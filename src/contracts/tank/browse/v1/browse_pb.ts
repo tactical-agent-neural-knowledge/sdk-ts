@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/browse/v1/browse.proto.
  */
 export const file_tank_browse_v1_browse: GenFile = /*@__PURE__*/
-  fileDesc("Cht0YW5rL2Jyb3dzZS92MS9icm93c2UucHJvdG8SDnRhbmsuYnJvd3NlLnYxIo0CCgRQYWdlEgoKAmlkGAEgASgJEhcKD2NvbnZlcnNhdGlvbl9pZBgCIAEoCRILCgN1cmwYAyABKAkSDQoFdGl0bGUYBCABKAkSEAoIb3duZXJfaWQYBSABKAkSEgoKb3duZXJfbmFtZRgGIAEoCRItCglvcGVuZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXN0YXRlGAggASgJEg4KBnJlYXNvbhgJIAEoCRIRCglkcml2ZXJfaWQYCiABKAkSEwoLZHJpdmVyX25hbWUYCyABKAkSFAoMc2l0ZV9yZWFkaW5nGAwgASgIEhIKCnNpdGVfcGFnZXMYDSABKAUiNAoQU2V0RHJpdmVyUmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkiNwoRU2V0RHJpdmVyUmVzcG9uc2USIgoEcGFnZRgBIAEoCzIULnRhbmsuYnJvd3NlLnYxLlBhZ2UiaAoPT3BlblBhZ2VSZXF1ZXN0EhcKD2NvbnZlcnNhdGlvbl9pZBgBIAEoCRILCgN1cmwYAiABKAkSFgoOdmlld3BvcnRfd2lkdGgYAyABKAUSFwoPdmlld3BvcnRfaGVpZ2h0GAQgASgFIjYKEE9wZW5QYWdlUmVzcG9uc2USIgoEcGFnZRgBIAEoCzIULnRhbmsuYnJvd3NlLnYxLlBhZ2UiIwoQQ2xvc2VQYWdlUmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJIhMKEUNsb3NlUGFnZVJlc3BvbnNlIisKEExpc3RQYWdlc1JlcXVlc3QSFwoPY29udmVyc2F0aW9uX2lkGAEgASgJIjgKEUxpc3RQYWdlc1Jlc3BvbnNlEiMKBXBhZ2VzGAEgAygLMhQudGFuay5icm93c2UudjEuUGFnZSLHAQoKQWN0UmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJEiQKA3RhcBgCIAEoCzIVLnRhbmsuYnJvd3NlLnYxLlBvaW50SAASDgoEdHlwZRgDIAEoCUgAEg0KA2tleRgEIAEoCUgAEhAKBnNjcm9sbBgFIAEoBUgAEg4KBGJhY2sYBiABKAhIABIRCgdmb3J3YXJkGAcgASgISAASEgoIbmF2aWdhdGUYCCABKAlIABIQCgZyZWxvYWQYCSABKAhIAEIICgZhY3Rpb24iHQoFUG9pbnQSCQoBeBgBIAEoARIJCgF5GAIgASgBIjEKC0FjdFJlc3BvbnNlEiIKBHBhZ2UYASABKAsyFC50YW5rLmJyb3dzZS52MS5QYWdlIiMKEFdhdGNoUGFnZVJlcXVlc3QSDwoHcGFnZV9pZBgBIAEoCSJqChFXYXRjaFBhZ2VSZXNwb25zZRImCgVmcmFtZRgBIAEoCzIVLnRhbmsuYnJvd3NlLnYxLkZyYW1lSAASJAoEcGFnZRgCIAEoCzIULnRhbmsuYnJvd3NlLnYxLlBhZ2VIAEIHCgVldmVudCK0AQoFRnJhbWUSDAoEanBlZxgBIAEoDBINCgV3aWR0aBgCIAEoBRIOCgZoZWlnaHQYAyABKAUSCwoDdXJsGAQgASgJEg0KBXRpdGxlGAUgASgJEiYKAmF0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIhCgVtYXJrcxgHIAMoCzISLnRhbmsuYXBwcy52MS5NYXJrEhcKD3dhaXRpbmdfZm9yX3RhcBgIIAEoCTLoAwoNQnJvd3NlU2VydmljZRJNCghPcGVuUGFnZRIfLnRhbmsuYnJvd3NlLnYxLk9wZW5QYWdlUmVxdWVzdBogLnRhbmsuYnJvd3NlLnYxLk9wZW5QYWdlUmVzcG9uc2USUAoJQ2xvc2VQYWdlEiAudGFuay5icm93c2UudjEuQ2xvc2VQYWdlUmVxdWVzdBohLnRhbmsuYnJvd3NlLnYxLkNsb3NlUGFnZVJlc3BvbnNlElAKCUxpc3RQYWdlcxIgLnRhbmsuYnJvd3NlLnYxLkxpc3RQYWdlc1JlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5MaXN0UGFnZXNSZXNwb25zZRI+CgNBY3QSGi50YW5rLmJyb3dzZS52MS5BY3RSZXF1ZXN0GhsudGFuay5icm93c2UudjEuQWN0UmVzcG9uc2USUAoJU2V0RHJpdmVyEiAudGFuay5icm93c2UudjEuU2V0RHJpdmVyUmVxdWVzdBohLnRhbmsuYnJvd3NlLnYxLlNldERyaXZlclJlc3BvbnNlElIKCVdhdGNoUGFnZRIgLnRhbmsuYnJvd3NlLnYxLldhdGNoUGFnZVJlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5XYXRjaFBhZ2VSZXNwb25zZTABQtABChJjb20udGFuay5icm93c2UudjFCC0Jyb3dzZVByb3RvUAFaU2dpdGh1Yi5jb20vdGFjdGljYWwtYWdlbnQtbmV1cmFsLWtub3dsZWRnZS9jb250cmFjdHMvZ2VuL2dvL3RhbmsvYnJvd3NlL3YxO2Jyb3dzZXYxogIDVEJYqgIOVGFuay5Ccm93c2UuVjHKAg5UYW5rXEJyb3dzZVxWMeICGlRhbmtcQnJvd3NlXFYxXEdQQk1ldGFkYXRh6gIQVGFuazo6QnJvd3NlOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp, file_tank_apps_v1_apps]);
+  fileDesc("Cht0YW5rL2Jyb3dzZS92MS9icm93c2UucHJvdG8SDnRhbmsuYnJvd3NlLnYxIo0CCgRQYWdlEgoKAmlkGAEgASgJEhcKD2NvbnZlcnNhdGlvbl9pZBgCIAEoCRILCgN1cmwYAyABKAkSDQoFdGl0bGUYBCABKAkSEAoIb3duZXJfaWQYBSABKAkSEgoKb3duZXJfbmFtZRgGIAEoCRItCglvcGVuZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXN0YXRlGAggASgJEg4KBnJlYXNvbhgJIAEoCRIRCglkcml2ZXJfaWQYCiABKAkSEwoLZHJpdmVyX25hbWUYCyABKAkSFAoMc2l0ZV9yZWFkaW5nGAwgASgIEhIKCnNpdGVfcGFnZXMYDSABKAUiNAoQU2V0RHJpdmVyUmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkiNwoRU2V0RHJpdmVyUmVzcG9uc2USIgoEcGFnZRgBIAEoCzIULnRhbmsuYnJvd3NlLnYxLlBhZ2UiaAoPT3BlblBhZ2VSZXF1ZXN0EhcKD2NvbnZlcnNhdGlvbl9pZBgBIAEoCRILCgN1cmwYAiABKAkSFgoOdmlld3BvcnRfd2lkdGgYAyABKAUSFwoPdmlld3BvcnRfaGVpZ2h0GAQgASgFIjYKEE9wZW5QYWdlUmVzcG9uc2USIgoEcGFnZRgBIAEoCzIULnRhbmsuYnJvd3NlLnYxLlBhZ2UiIwoQQ2xvc2VQYWdlUmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJIhMKEUNsb3NlUGFnZVJlc3BvbnNlIisKEExpc3RQYWdlc1JlcXVlc3QSFwoPY29udmVyc2F0aW9uX2lkGAEgASgJIjgKEUxpc3RQYWdlc1Jlc3BvbnNlEiMKBXBhZ2VzGAEgAygLMhQudGFuay5icm93c2UudjEuUGFnZSKHAgoKQWN0UmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJEiQKA3RhcBgCIAEoCzIVLnRhbmsuYnJvd3NlLnYxLlBvaW50SAASDgoEdHlwZRgDIAEoCUgAEg0KA2tleRgEIAEoCUgAEhAKBnNjcm9sbBgFIAEoBUgAEg4KBGJhY2sYBiABKAhIABIRCgdmb3J3YXJkGAcgASgISAASEgoIbmF2aWdhdGUYCCABKAlIABIQCgZyZWxvYWQYCSABKAhIABIpCgh0YXBfcGFnZRgKIAEoCzIVLnRhbmsuYnJvd3NlLnYxLlBvaW50SAASEwoJc2Nyb2xsX3RvGAsgASgFSABCCAoGYWN0aW9uIh0KBVBvaW50EgkKAXgYASABKAESCQoBeRgCIAEoASIxCgtBY3RSZXNwb25zZRIiCgRwYWdlGAEgASgLMhQudGFuay5icm93c2UudjEuUGFnZSIyChBXYXRjaFBhZ2VSZXF1ZXN0Eg8KB3BhZ2VfaWQYASABKAkSDQoFdGlsZXMYAiABKAgivAEKEVdhdGNoUGFnZVJlc3BvbnNlEiYKBWZyYW1lGAEgASgLMhUudGFuay5icm93c2UudjEuRnJhbWVIABIkCgRwYWdlGAIgASgLMhQudGFuay5icm93c2UudjEuUGFnZUgAEioKB2NhcHR1cmUYAyABKAsyFy50YW5rLmJyb3dzZS52MS5DYXB0dXJlSAASJAoEdGlsZRgEIAEoCzIULnRhbmsuYnJvd3NlLnYxLlRpbGVIAEIHCgVldmVudCK1AgoHQ2FwdHVyZRIKCgJpZBgBIAEoAxILCgN1cmwYAiABKAkSDQoFdGl0bGUYAyABKAkSJgoCYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXdpZHRoGAUgASgFEhcKD3ZpZXdwb3J0X2hlaWdodBgGIAEoBRIVCg1zY3JvbGxfaGVpZ2h0GAcgASgFEhcKD2NhcHR1cmVkX2hlaWdodBgIIAEoBRIQCghzY3JvbGxfeRgJIAEoBRINCgV0aWxlcxgKIAEoBRInCgd0YXJnZXRzGAsgAygLMhYudGFuay5icm93c2UudjEuVGFyZ2V0EikKCHNlY3Rpb25zGAwgAygLMhcudGFuay5icm93c2UudjEuU2VjdGlvbhINCgVhaGVhZBgNIAEoCCJhCgRUaWxlEhIKCmNhcHR1cmVfaWQYASABKAMSDQoFaW5kZXgYAiABKAUSCQoBeRgDIAEoBRIOCgZoZWlnaHQYBCABKAUSDAoEanBlZxgFIAEoDBINCgVzY2FsZRgGIAEoASJxCgZUYXJnZXQSDAoEa2luZBgBIAEoCRIMCgRuYW1lGAIgASgJEgwKBGhyZWYYAyABKAkSCQoBeBgEIAEoARIJCgF5GAUgASgBEgkKAXcYBiABKAESCQoBaBgHIAEoARIRCgluYXZpZ2F0ZXMYCCABKAgiMQoHU2VjdGlvbhIMCgRuYW1lGAEgASgJEgkKAXkYAiABKAUSDQoFbGV2ZWwYAyABKAUi2gEKBUZyYW1lEgwKBGpwZWcYASABKAwSDQoFd2lkdGgYAiABKAUSDgoGaGVpZ2h0GAMgASgFEgsKA3VybBgEIAEoCRINCgV0aXRsZRgFIAEoCRImCgJhdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASIQoFbWFya3MYByADKAsyEi50YW5rLmFwcHMudjEuTWFyaxIXCg93YWl0aW5nX2Zvcl90YXAYCCABKAkSEAoIc2Nyb2xsX3kYCSABKAUSEgoKY2FwdHVyZV9pZBgKIAEoAzLoAwoNQnJvd3NlU2VydmljZRJNCghPcGVuUGFnZRIfLnRhbmsuYnJvd3NlLnYxLk9wZW5QYWdlUmVxdWVzdBogLnRhbmsuYnJvd3NlLnYxLk9wZW5QYWdlUmVzcG9uc2USUAoJQ2xvc2VQYWdlEiAudGFuay5icm93c2UudjEuQ2xvc2VQYWdlUmVxdWVzdBohLnRhbmsuYnJvd3NlLnYxLkNsb3NlUGFnZVJlc3BvbnNlElAKCUxpc3RQYWdlcxIgLnRhbmsuYnJvd3NlLnYxLkxpc3RQYWdlc1JlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5MaXN0UGFnZXNSZXNwb25zZRI+CgNBY3QSGi50YW5rLmJyb3dzZS52MS5BY3RSZXF1ZXN0GhsudGFuay5icm93c2UudjEuQWN0UmVzcG9uc2USUAoJU2V0RHJpdmVyEiAudGFuay5icm93c2UudjEuU2V0RHJpdmVyUmVxdWVzdBohLnRhbmsuYnJvd3NlLnYxLlNldERyaXZlclJlc3BvbnNlElIKCVdhdGNoUGFnZRIgLnRhbmsuYnJvd3NlLnYxLldhdGNoUGFnZVJlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5XYXRjaFBhZ2VSZXNwb25zZTABQtABChJjb20udGFuay5icm93c2UudjFCC0Jyb3dzZVByb3RvUAFaU2dpdGh1Yi5jb20vdGFjdGljYWwtYWdlbnQtbmV1cmFsLWtub3dsZWRnZS9jb250cmFjdHMvZ2VuL2dvL3RhbmsvYnJvd3NlL3YxO2Jyb3dzZXYxogIDVEJYqgIOVGFuay5Ccm93c2UuVjHKAg5UYW5rXEJyb3dzZVxWMeICGlRhbmtcQnJvd3NlXFYxXEdQQk1ldGFkYXRh6gIQVGFuazo6QnJvd3NlOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp, file_tank_apps_v1_apps]);
 
 /**
  * @generated from message tank.browse.v1.Page
@@ -325,6 +325,25 @@ export type ActRequest = Message<"tank.browse.v1.ActRequest"> & {
      */
     value: boolean;
     case: "reload";
+  } | {
+    /**
+     * A tap at a point of the whole page (Capture), in the page's own CSS pixels from its
+     * top left: the client resolved it on the tiles it shows, and the browser scrolls there
+     * and presses it behind (Robby, 2026-11-28).
+     *
+     * @generated from field: tank.browse.v1.Point tap_page = 10;
+     */
+    value: Point;
+    case: "tapPage";
+  } | {
+    /**
+     * Scroll the browser so the top of its screen is this far down the page, in CSS pixels:
+     * the client scrolled the tiles itself and the browser catches up behind.
+     *
+     * @generated from field: int32 scroll_to = 11;
+     */
+    value: number;
+    case: "scrollTo";
   } | { case: undefined; value?: undefined };
 };
 
@@ -382,6 +401,14 @@ export type WatchPageRequest = Message<"tank.browse.v1.WatchPageRequest"> & {
    * @generated from field: string page_id = 1;
    */
   pageId: string;
+
+  /**
+   * The client draws whole-page captures (WatchPageResponse.capture and tile); a client that
+   * does not ask gets frames only, so it is not sent tiles it cannot use.
+   *
+   * @generated from field: bool tiles = 2;
+   */
+  tiles: boolean;
 };
 
 /**
@@ -412,6 +439,22 @@ export type WatchPageResponse = Message<"tank.browse.v1.WatchPageResponse"> & {
      */
     value: Page;
     case: "page";
+  } | {
+    /**
+     * The whole page, captured to be scrolled and zoomed on the client with no round trip
+     * (Robby, 2026-11-28). Its tiles follow as tile events; a client that does not know this
+     * event keeps showing frames, which never stop.
+     *
+     * @generated from field: tank.browse.v1.Capture capture = 3;
+     */
+    value: Capture;
+    case: "capture";
+  } | {
+    /**
+     * @generated from field: tank.browse.v1.Tile tile = 4;
+     */
+    value: Tile;
+    case: "tile";
   } | { case: undefined; value?: undefined };
 };
 
@@ -421,6 +464,243 @@ export type WatchPageResponse = Message<"tank.browse.v1.WatchPageResponse"> & {
  */
 export const WatchPageResponseSchema: GenMessage<WatchPageResponse> = /*@__PURE__*/
   messageDesc(file_tank_browse_v1_browse, 13);
+
+/**
+ * Capture is the whole page at one moment, as tiles of its full height (capped), with the
+ * boxes of what can be used on it, so a client scrolls, zooms and resolves a tap itself. All
+ * sizes are the page's CSS pixels; y grows down the page from its top.
+ *
+ * @generated from message tank.browse.v1.Capture
+ */
+export type Capture = Message<"tank.browse.v1.Capture"> & {
+  /**
+   * Grows with each capture of the page; tiles name the capture they belong to.
+   *
+   * @generated from field: int64 id = 1;
+   */
+  id: bigint;
+
+  /**
+   * @generated from field: string url = 2;
+   */
+  url: string;
+
+  /**
+   * @generated from field: string title = 3;
+   */
+  title: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp at = 4;
+   */
+  at?: Timestamp;
+
+  /**
+   * The page's width and the browser's screen height.
+   *
+   * @generated from field: int32 width = 5;
+   */
+  width: number;
+
+  /**
+   * @generated from field: int32 viewport_height = 6;
+   */
+  viewportHeight: number;
+
+  /**
+   * How tall the page is, and how much of it the tiles cover (from the top).
+   *
+   * @generated from field: int32 scroll_height = 7;
+   */
+  scrollHeight: number;
+
+  /**
+   * @generated from field: int32 captured_height = 8;
+   */
+  capturedHeight: number;
+
+  /**
+   * Where the browser's screen is now.
+   *
+   * @generated from field: int32 scroll_y = 9;
+   */
+  scrollY: number;
+
+  /**
+   * How many tiles this capture has; they arrive the screen's first.
+   *
+   * @generated from field: int32 tiles = 10;
+   */
+  tiles: number;
+
+  /**
+   * @generated from field: repeated tank.browse.v1.Target targets = 11;
+   */
+  targets: Target[];
+
+  /**
+   * The page's sections, top to bottom: headings and named anchors with where they start.
+   *
+   * @generated from field: repeated tank.browse.v1.Section sections = 12;
+   */
+  sections: Section[];
+
+  /**
+   * Kept from before (the page being gone back to) or read ahead in the background (a
+   * link likely to be opened next): shown at once while the browser gets there, and replaced
+   * by a fresh capture when it has.
+   *
+   * @generated from field: bool ahead = 13;
+   */
+  ahead: boolean;
+};
+
+/**
+ * Describes the message tank.browse.v1.Capture.
+ * Use `create(CaptureSchema)` to create a new message.
+ */
+export const CaptureSchema: GenMessage<Capture> = /*@__PURE__*/
+  messageDesc(file_tank_browse_v1_browse, 14);
+
+/**
+ * Tile is one horizontal band of a capture.
+ *
+ * @generated from message tank.browse.v1.Tile
+ */
+export type Tile = Message<"tank.browse.v1.Tile"> & {
+  /**
+   * @generated from field: int64 capture_id = 1;
+   */
+  captureId: bigint;
+
+  /**
+   * @generated from field: int32 index = 2;
+   */
+  index: number;
+
+  /**
+   * Where the band starts and how tall it is, in CSS pixels.
+   *
+   * @generated from field: int32 y = 3;
+   */
+  y: number;
+
+  /**
+   * @generated from field: int32 height = 4;
+   */
+  height: number;
+
+  /**
+   * @generated from field: bytes jpeg = 5;
+   */
+  jpeg: Uint8Array;
+
+  /**
+   * Image pixels per CSS pixel: sharper (2) where the screen is, plainer (1) elsewhere.
+   *
+   * @generated from field: double scale = 6;
+   */
+  scale: number;
+};
+
+/**
+ * Describes the message tank.browse.v1.Tile.
+ * Use `create(TileSchema)` to create a new message.
+ */
+export const TileSchema: GenMessage<Tile> = /*@__PURE__*/
+  messageDesc(file_tank_browse_v1_browse, 15);
+
+/**
+ * Target is something on the page a tap would use.
+ *
+ * @generated from message tank.browse.v1.Target
+ */
+export type Target = Message<"tank.browse.v1.Target"> & {
+  /**
+   * "link", "button", "input" (somewhere to type) or "search" (a search box).
+   *
+   * @generated from field: string kind = 1;
+   */
+  kind: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * A link's address.
+   *
+   * @generated from field: string href = 3;
+   */
+  href: string;
+
+  /**
+   * @generated from field: double x = 4;
+   */
+  x: number;
+
+  /**
+   * @generated from field: double y = 5;
+   */
+  y: number;
+
+  /**
+   * @generated from field: double w = 6;
+   */
+  w: number;
+
+  /**
+   * @generated from field: double h = 7;
+   */
+  h: number;
+
+  /**
+   * A tap on it opens another page of the same site by plain GET: the client may show it
+   * opening before the browser has.
+   *
+   * @generated from field: bool navigates = 8;
+   */
+  navigates: boolean;
+};
+
+/**
+ * Describes the message tank.browse.v1.Target.
+ * Use `create(TargetSchema)` to create a new message.
+ */
+export const TargetSchema: GenMessage<Target> = /*@__PURE__*/
+  messageDesc(file_tank_browse_v1_browse, 16);
+
+/**
+ * Section is where one part of the page starts.
+ *
+ * @generated from message tank.browse.v1.Section
+ */
+export type Section = Message<"tank.browse.v1.Section"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: int32 y = 2;
+   */
+  y: number;
+
+  /**
+   * A heading's level (1-6); 0 for an anchor.
+   *
+   * @generated from field: int32 level = 3;
+   */
+  level: number;
+};
+
+/**
+ * Describes the message tank.browse.v1.Section.
+ * Use `create(SectionSchema)` to create a new message.
+ */
+export const SectionSchema: GenMessage<Section> = /*@__PURE__*/
+  messageDesc(file_tank_browse_v1_browse, 17);
 
 /**
  * Frame is the page's screen at one moment.
@@ -472,6 +752,19 @@ export type Frame = Message<"tank.browse.v1.Frame"> & {
    * @generated from field: string waiting_for_tap = 8;
    */
   waitingForTap: string;
+
+  /**
+   * Where on the whole page this screen is, in CSS pixels from the top, and the capture it
+   * goes with: a client showing the capture lays the live screen over it there.
+   *
+   * @generated from field: int32 scroll_y = 9;
+   */
+  scrollY: number;
+
+  /**
+   * @generated from field: int64 capture_id = 10;
+   */
+  captureId: bigint;
 };
 
 /**
@@ -479,7 +772,7 @@ export type Frame = Message<"tank.browse.v1.Frame"> & {
  * Use `create(FrameSchema)` to create a new message.
  */
 export const FrameSchema: GenMessage<Frame> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 14);
+  messageDesc(file_tank_browse_v1_browse, 18);
 
 /**
  * Connect a webpage (Robby, 2026-11-11): a page opened in a Neural conversation, run by TANK in
@@ -545,8 +838,9 @@ export const BrowseService: GenService<{
     output: typeof SetDriverResponseSchema;
   },
   /**
-   * The page's screen as it changes (about once a second while it moves), with Neural's
-   * marks on it. Any member of the conversation may watch.
+   * The page's screen as it changes (pushed when it changes, a few times a second at most), with
+   * Neural's marks on it, and the whole page as tiles when it loads or changes (Capture). Any
+   * member of the conversation may watch.
    *
    * @generated from rpc tank.browse.v1.BrowseService.WatchPage
    */
