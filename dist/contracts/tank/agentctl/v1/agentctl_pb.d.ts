@@ -4045,6 +4045,62 @@ export type OpenPullRequestResponse = Message<"tank.agentctl.v1.OpenPullRequestR
  */
 export declare const OpenPullRequestResponseSchema: GenMessage<OpenPullRequestResponse>;
 /**
+ * ClosePullRequest closes an open pull request without merging it, for a pull request
+ * that has been superseded (Robby, 2026-11-27). The control plane closes it with the
+ * App's own token, so the sandbox never holds one. Only a repository the run may write
+ * to is allowed; closing an already closed pull request is not an error.
+ *
+ * @generated from message tank.agentctl.v1.ClosePullRequestRequest
+ */
+export type ClosePullRequestRequest = Message<"tank.agentctl.v1.ClosePullRequestRequest"> & {
+    /**
+     * owner/name; empty: the run's primary repository
+     *
+     * @generated from field: string repo = 1;
+     */
+    repo: string;
+    /**
+     * @generated from field: int32 pr_number = 2;
+     */
+    prNumber: number;
+    /**
+     * Posted on the pull request before it is closed, e.g. which one supersedes it.
+     *
+     * @generated from field: string comment = 3;
+     */
+    comment: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ClosePullRequestRequest.
+ * Use `create(ClosePullRequestRequestSchema)` to create a new message.
+ */
+export declare const ClosePullRequestRequestSchema: GenMessage<ClosePullRequestRequest>;
+/**
+ * @generated from message tank.agentctl.v1.ClosePullRequestResponse
+ */
+export type ClosePullRequestResponse = Message<"tank.agentctl.v1.ClosePullRequestResponse"> & {
+    /**
+     * @generated from field: string pr_url = 1;
+     */
+    prUrl: string;
+    /**
+     * GitHub's state after the call: "closed", or "merged" when it had already merged
+     * (nothing is changed then).
+     *
+     * @generated from field: string state = 2;
+     */
+    state: string;
+    /**
+     * @generated from field: tank.agentctl.v1.GuardrailRefusal refused = 3;
+     */
+    refused?: GuardrailRefusal;
+};
+/**
+ * Describes the message tank.agentctl.v1.ClosePullRequestResponse.
+ * Use `create(ClosePullRequestResponseSchema)` to create a new message.
+ */
+export declare const ClosePullRequestResponseSchema: GenMessage<ClosePullRequestResponse>;
+/**
  * Why an action was not performed: the guardrail and the exact blocker.
  *
  * @generated from message tank.agentctl.v1.GuardrailRefusal
@@ -4144,6 +4200,227 @@ export type GetCiFailureResponse = Message<"tank.agentctl.v1.GetCiFailureRespons
  * Use `create(GetCiFailureResponseSchema)` to create a new message.
  */
 export declare const GetCiFailureResponseSchema: GenMessage<GetCiFailureResponse>;
+/**
+ * ReleaseStatus is how a merged change went out, read live by the control plane: the
+ * workflow runs and job logs on its merge commit through TANK's App, TANK's own release
+ * records, and for an Expo app what the update server serves right now. A sandbox has no
+ * GitHub Actions access of its own; this is how a run answers "did it ship?" or "is there a
+ * TestFlight build?" from what happened, never from how the pipeline is meant to work
+ * (tank-team, 2026-11-28: mobile #449 had shipped as an update to build 429 at 09:51, and
+ * the run said it could not see whether anything ran). Only a repository the run may read.
+ *
+ * @generated from message tank.agentctl.v1.ReleaseStatusRequest
+ */
+export type ReleaseStatusRequest = Message<"tank.agentctl.v1.ReleaseStatusRequest"> & {
+    /**
+     * owner/name; empty: the run's primary repository
+     *
+     * @generated from field: string repo = 1;
+     */
+    repo: string;
+    /**
+     * a merged pull request, or
+     *
+     * @generated from field: int32 pr_number = 2;
+     */
+    prNumber: number;
+    /**
+     * a commit; one of the two is required
+     *
+     * @generated from field: string sha = 3;
+     */
+    sha: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ReleaseStatusRequest.
+ * Use `create(ReleaseStatusRequestSchema)` to create a new message.
+ */
+export declare const ReleaseStatusRequestSchema: GenMessage<ReleaseStatusRequest>;
+/**
+ * @generated from message tank.agentctl.v1.ReleaseStatusResponse
+ */
+export type ReleaseStatusResponse = Message<"tank.agentctl.v1.ReleaseStatusResponse"> & {
+    /**
+     * @generated from field: string repo = 1;
+     */
+    repo: string;
+    /**
+     * @generated from field: int32 pr_number = 2;
+     */
+    prNumber: number;
+    /**
+     * the merge commit read
+     *
+     * @generated from field: string sha = 3;
+     */
+    sha: string;
+    /**
+     * @generated from field: bool merged = 4;
+     */
+    merged: boolean;
+    /**
+     * @generated from field: google.protobuf.Timestamp merged_at = 5;
+     */
+    mergedAt?: Timestamp;
+    /**
+     * One plain sentence for a person, in UTC, e.g. "#449 shipped as an over-the-air update
+     * at 09:51 UTC to iOS build 429; no new TestFlight build was needed."
+     *
+     * @generated from field: string summary = 6;
+     */
+    summary: string;
+    /**
+     * @generated from field: repeated tank.agentctl.v1.ReleaseWorkflow workflows = 7;
+     */
+    workflows: ReleaseWorkflow[];
+    /**
+     * An Expo app's delivery per platform, from the build and update logs.
+     *
+     * @generated from field: repeated tank.agentctl.v1.ReleasePlatform platforms = 8;
+     */
+    platforms: ReleasePlatform[];
+    /**
+     * Each fact read, one per line, naming where it was read.
+     *
+     * @generated from field: repeated string facts = 9;
+     */
+    facts: string[];
+    /**
+     * What could not be read and why. Say so; never guess past it.
+     *
+     * @generated from field: repeated string unread = 10;
+     */
+    unread: string[];
+};
+/**
+ * Describes the message tank.agentctl.v1.ReleaseStatusResponse.
+ * Use `create(ReleaseStatusResponseSchema)` to create a new message.
+ */
+export declare const ReleaseStatusResponseSchema: GenMessage<ReleaseStatusResponse>;
+/**
+ * @generated from message tank.agentctl.v1.ReleaseWorkflow
+ */
+export type ReleaseWorkflow = Message<"tank.agentctl.v1.ReleaseWorkflow"> & {
+    /**
+     * @generated from field: string name = 1;
+     */
+    name: string;
+    /**
+     * queued | in_progress | completed
+     *
+     * @generated from field: string status = 2;
+     */
+    status: string;
+    /**
+     * success | failure | skipped | ...
+     *
+     * @generated from field: string conclusion = 3;
+     */
+    conclusion: string;
+    /**
+     * @generated from field: string url = 4;
+     */
+    url: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp started_at = 5;
+     */
+    startedAt?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp completed_at = 6;
+     */
+    completedAt?: Timestamp;
+    /**
+     * @generated from field: repeated tank.agentctl.v1.ReleaseJob jobs = 7;
+     */
+    jobs: ReleaseJob[];
+};
+/**
+ * Describes the message tank.agentctl.v1.ReleaseWorkflow.
+ * Use `create(ReleaseWorkflowSchema)` to create a new message.
+ */
+export declare const ReleaseWorkflowSchema: GenMessage<ReleaseWorkflow>;
+/**
+ * @generated from message tank.agentctl.v1.ReleaseJob
+ */
+export type ReleaseJob = Message<"tank.agentctl.v1.ReleaseJob"> & {
+    /**
+     * @generated from field: string name = 1;
+     */
+    name: string;
+    /**
+     * @generated from field: string conclusion = 2;
+     */
+    conclusion: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp completed_at = 3;
+     */
+    completedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.agentctl.v1.ReleaseJob.
+ * Use `create(ReleaseJobSchema)` to create a new message.
+ */
+export declare const ReleaseJobSchema: GenMessage<ReleaseJob>;
+/**
+ * @generated from message tank.agentctl.v1.ReleasePlatform
+ */
+export type ReleasePlatform = Message<"tank.agentctl.v1.ReleasePlatform"> & {
+    /**
+     * ios | android
+     *
+     * @generated from field: string platform = 1;
+     */
+    platform: string;
+    /**
+     * update: published over the air to an installed build; build: a new native build;
+     * skipped: neither, note says why; unknown: the logs did not say.
+     *
+     * @generated from field: string delivery = 2;
+     */
+    delivery: string;
+    /**
+     * the store build that runs it (update) or was made (build)
+     *
+     * @generated from field: string build_number = 3;
+     */
+    buildNumber: string;
+    /**
+     * @generated from field: string runtime_version = 4;
+     */
+    runtimeVersion: string;
+    /**
+     * @generated from field: string update_id = 5;
+     */
+    updateId: string;
+    /**
+     * @generated from field: string update_group_id = 6;
+     */
+    updateGroupId: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp published_at = 7;
+     */
+    publishedAt?: Timestamp;
+    /**
+     * @generated from field: string note = 8;
+     */
+    note: string;
+    /**
+     * What the update server hands this platform's production phones right now, asked as a
+     * phone would; empty when it was not asked. newer_serving: it is a later update than this.
+     *
+     * @generated from field: string serving_update_id = 9;
+     */
+    servingUpdateId: string;
+    /**
+     * @generated from field: bool newer_serving = 10;
+     */
+    newerServing: boolean;
+};
+/**
+ * Describes the message tank.agentctl.v1.ReleasePlatform.
+ * Use `create(ReleasePlatformSchema)` to create a new message.
+ */
+export declare const ReleasePlatformSchema: GenMessage<ReleasePlatform>;
 /**
  * @generated from message tank.agentctl.v1.RecordDecisionRequest
  */
@@ -10485,6 +10762,14 @@ export declare const RunnerService: GenService<{
         output: typeof OpenPullRequestResponseSchema;
     };
     /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.ClosePullRequest
+     */
+    closePullRequest: {
+        methodKind: "unary";
+        input: typeof ClosePullRequestRequestSchema;
+        output: typeof ClosePullRequestResponseSchema;
+    };
+    /**
      * @generated from rpc tank.agentctl.v1.RunnerService.RequestCiWatch
      */
     requestCiWatch: {
@@ -10499,6 +10784,14 @@ export declare const RunnerService: GenService<{
         methodKind: "unary";
         input: typeof GetCiFailureRequestSchema;
         output: typeof GetCiFailureResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.ReleaseStatus
+     */
+    releaseStatus: {
+        methodKind: "unary";
+        input: typeof ReleaseStatusRequestSchema;
+        output: typeof ReleaseStatusResponseSchema;
     };
     /**
      * @generated from rpc tank.agentctl.v1.RunnerService.RecordDecision
