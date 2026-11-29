@@ -3160,6 +3160,404 @@ export type CreateWorkspaceResponse = Message<"tank.platform.v1.CreateWorkspaceR
  */
 export declare const CreateWorkspaceResponseSchema: GenMessage<CreateWorkspaceResponse>;
 /**
+ * Benchmarks (Robby, 2026-11-29): how long a task takes from the ask until a person can
+ * see it, how often it finishes, and what it costs TANK against what TANK bills for it.
+ * Every figure is the server's; the console draws what it is handed.
+ *
+ * A task is a tasks row from the day tasks began (tasks_from). Before that there were no
+ * task rows, so a thread's runs are taken as one task: from its first run to its last
+ * run's ending, a later run in the thread being rework. methods says which period was
+ * counted which way.
+ *
+ * @generated from message tank.platform.v1.GetBenchmarksRequest
+ */
+export type GetBenchmarksRequest = Message<"tank.platform.v1.GetBenchmarksRequest"> & {
+    /**
+     * back from now; 0 is everything recorded
+     *
+     * @generated from field: int32 days = 1;
+     */
+    days: number;
+    /**
+     * one workspace; empty is every workspace
+     *
+     * @generated from field: string workspace_id = 2;
+     */
+    workspaceId: string;
+};
+/**
+ * Describes the message tank.platform.v1.GetBenchmarksRequest.
+ * Use `create(GetBenchmarksRequestSchema)` to create a new message.
+ */
+export declare const GetBenchmarksRequestSchema: GenMessage<GetBenchmarksRequest>;
+/**
+ * BenchmarkGroup is one slice of tasks: the whole range, a day, a size or a workspace.
+ * A task falls in the day it was asked for.
+ *
+ * @generated from message tank.platform.v1.BenchmarkGroup
+ */
+export type BenchmarkGroup = Message<"tank.platform.v1.BenchmarkGroup"> & {
+    /**
+     * "all", a day (YYYY-MM-DD), a size, or a workspace id
+     *
+     * @generated from field: string key = 1;
+     */
+    key: string;
+    /**
+     * a workspace's name; empty otherwise
+     *
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * "tasks", "runs", or "mixed" when the slice spans both
+     *
+     * @generated from field: string method = 3;
+     */
+    method: string;
+    /**
+     * @generated from field: int32 tasks = 4;
+     */
+    tasks: number;
+    /**
+     * done, ready to check or waiting on a deploy
+     *
+     * @generated from field: int32 finished = 5;
+     */
+    finished: number;
+    /**
+     * stuck, failed, or stopped by the system
+     *
+     * @generated from field: int32 not_finished = 6;
+     */
+    notFinished: number;
+    /**
+     * stopped by a person; outside the rate
+     *
+     * @generated from field: int32 cancelled = 7;
+     */
+    cancelled: number;
+    /**
+     * still queued, working or waiting on a person
+     *
+     * @generated from field: int32 open = 8;
+     */
+    open: number;
+    /**
+     * finished in one run with nothing sent back
+     *
+     * @generated from field: int32 first_try = 9;
+     */
+    firstTry: number;
+    /**
+     * finished / (finished + not_finished)
+     *
+     * @generated from field: double success_rate = 10;
+     */
+    successRate: number;
+    /**
+     * first_try / finished
+     *
+     * @generated from field: double first_try_rate = 11;
+     */
+    firstTryRate: number;
+    /**
+     * finished tasks whose ready moment is known
+     *
+     * @generated from field: int32 timed = 12;
+     */
+    timed: number;
+    /**
+     * ask to ready, over timed
+     *
+     * @generated from field: double duration_median_s = 13;
+     */
+    durationMedianS: number;
+    /**
+     * @generated from field: double duration_p90_s = 14;
+     */
+    durationP90S: number;
+    /**
+     * false for a day before model cost was recorded
+     *
+     * @generated from field: bool cost_recorded = 15;
+     */
+    costRecorded: boolean;
+    /**
+     * model calls at provider cost
+     *
+     * @generated from field: double model_usd = 16;
+     */
+    modelUsd: number;
+    /**
+     * estimate: run time at sandbox_hour_usd
+     *
+     * @generated from field: double sandbox_usd = 17;
+     */
+    sandboxUsd: number;
+    /**
+     * warm sandboxes the task's runs claimed
+     *
+     * @generated from field: double warm_usd = 18;
+     */
+    warmUsd: number;
+    /**
+     * model + sandbox + warm: what the tasks cost TANK
+     *
+     * @generated from field: double cost_usd = 19;
+     */
+    costUsd: number;
+    /**
+     * model cost at each workspace's markup (what Spend shows)
+     *
+     * @generated from field: double priced_usd = 20;
+     */
+    pricedUsd: number;
+    /**
+     * priced, only where the workspace pays for agent time
+     *
+     * @generated from field: double billed_usd = 21;
+     */
+    billedUsd: number;
+    /**
+     * billed - cost
+     *
+     * @generated from field: double margin_usd = 22;
+     */
+    marginUsd: number;
+    /**
+     * per task, over tasks with cost recorded
+     *
+     * @generated from field: double cost_median_usd = 23;
+     */
+    costMedianUsd: number;
+    /**
+     * @generated from field: double cost_p90_usd = 24;
+     */
+    costP90Usd: number;
+    /**
+     * @generated from field: double billed_median_usd = 25;
+     */
+    billedMedianUsd: number;
+    /**
+     * @generated from field: double billed_p90_usd = 26;
+     */
+    billedP90Usd: number;
+};
+/**
+ * Describes the message tank.platform.v1.BenchmarkGroup.
+ * Use `create(BenchmarkGroupSchema)` to create a new message.
+ */
+export declare const BenchmarkGroupSchema: GenMessage<BenchmarkGroup>;
+/**
+ * BenchmarkStage is how long after the ask a milestone was reached, over the tasks where
+ * it was recorded: acked, first_reply, sandbox_ready, first_edit, pull_request,
+ * checks_green, live.
+ *
+ * @generated from message tank.platform.v1.BenchmarkStage
+ */
+export type BenchmarkStage = Message<"tank.platform.v1.BenchmarkStage"> & {
+    /**
+     * @generated from field: string key = 1;
+     */
+    key: string;
+    /**
+     * @generated from field: int32 tasks = 2;
+     */
+    tasks: number;
+    /**
+     * @generated from field: double median_s = 3;
+     */
+    medianS: number;
+    /**
+     * @generated from field: double p90_s = 4;
+     */
+    p90S: number;
+    /**
+     * the first time this milestone was ever recorded
+     *
+     * @generated from field: google.protobuf.Timestamp recorded_from = 5;
+     */
+    recordedFrom?: Timestamp;
+};
+/**
+ * Describes the message tank.platform.v1.BenchmarkStage.
+ * Use `create(BenchmarkStageSchema)` to create a new message.
+ */
+export declare const BenchmarkStageSchema: GenMessage<BenchmarkStage>;
+/**
+ * BenchmarkLine is a cost that belongs to no one task: the control plane's own model calls,
+ * runs that are not a person's task, warm sandboxes nobody claimed, TANK checks.
+ *
+ * @generated from message tank.platform.v1.BenchmarkLine
+ */
+export type BenchmarkLine = Message<"tank.platform.v1.BenchmarkLine"> & {
+    /**
+     * control_calls, other_runs, warm_unclaimed, checks
+     *
+     * @generated from field: string key = 1;
+     */
+    key: string;
+    /**
+     * @generated from field: double usd = 2;
+     */
+    usd: number;
+    /**
+     * false: no dollar figure is recorded for it
+     *
+     * @generated from field: bool recorded = 3;
+     */
+    recorded: boolean;
+    /**
+     * @generated from field: bool estimate = 4;
+     */
+    estimate: boolean;
+    /**
+     * calls, runs, sandboxes or checks
+     *
+     * @generated from field: int32 count = 5;
+     */
+    count: number;
+    /**
+     * runner or sandbox hours, where it has them
+     *
+     * @generated from field: double hours = 6;
+     */
+    hours: number;
+    /**
+     * @generated from field: google.protobuf.Timestamp recorded_from = 7;
+     */
+    recordedFrom?: Timestamp;
+};
+/**
+ * Describes the message tank.platform.v1.BenchmarkLine.
+ * Use `create(BenchmarkLineSchema)` to create a new message.
+ */
+export declare const BenchmarkLineSchema: GenMessage<BenchmarkLine>;
+/**
+ * BenchmarkMethod is a stretch of the range counted one way: "runs" before tasks existed,
+ * "tasks" after.
+ *
+ * @generated from message tank.platform.v1.BenchmarkMethod
+ */
+export type BenchmarkMethod = Message<"tank.platform.v1.BenchmarkMethod"> & {
+    /**
+     * @generated from field: string method = 1;
+     */
+    method: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp from = 2;
+     */
+    from?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp to = 3;
+     */
+    to?: Timestamp;
+};
+/**
+ * Describes the message tank.platform.v1.BenchmarkMethod.
+ * Use `create(BenchmarkMethodSchema)` to create a new message.
+ */
+export declare const BenchmarkMethodSchema: GenMessage<BenchmarkMethod>;
+/**
+ * @generated from message tank.platform.v1.GetBenchmarksResponse
+ */
+export type GetBenchmarksResponse = Message<"tank.platform.v1.GetBenchmarksResponse"> & {
+    /**
+     * the range actually covered
+     *
+     * @generated from field: google.protobuf.Timestamp from = 1;
+     */
+    from?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp to = 2;
+     */
+    to?: Timestamp;
+    /**
+     * @generated from field: tank.platform.v1.BenchmarkGroup total = 3;
+     */
+    total?: BenchmarkGroup;
+    /**
+     * every day from the first run recorded in the range
+     *
+     * @generated from field: repeated tank.platform.v1.BenchmarkGroup days = 4;
+     */
+    days: BenchmarkGroup[];
+    /**
+     * tiny, single_area, multi_area, assist, other
+     *
+     * @generated from field: repeated tank.platform.v1.BenchmarkGroup sizes = 5;
+     */
+    sizes: BenchmarkGroup[];
+    /**
+     * most tasks first, at most 100
+     *
+     * @generated from field: repeated tank.platform.v1.BenchmarkGroup workspaces = 6;
+     */
+    workspaces: BenchmarkGroup[];
+    /**
+     * @generated from field: repeated tank.platform.v1.BenchmarkStage stages = 7;
+     */
+    stages: BenchmarkStage[];
+    /**
+     * @generated from field: repeated tank.platform.v1.BenchmarkLine platform = 8;
+     */
+    platform: BenchmarkLine[];
+    /**
+     * @generated from field: repeated tank.platform.v1.BenchmarkMethod methods = 9;
+     */
+    methods: BenchmarkMethod[];
+    /**
+     * where each series' data starts
+     *
+     * @generated from field: google.protobuf.Timestamp runs_from = 10;
+     */
+    runsFrom?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp tasks_from = 11;
+     */
+    tasksFrom?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp cost_from = 12;
+     */
+    costFrom?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp stages_from = 13;
+     */
+    stagesFrom?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp warm_from = 14;
+     */
+    warmFrom?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp checks_from = 15;
+     */
+    checksFrom?: Timestamp;
+    /**
+     * the hourly basis of sandbox_usd
+     *
+     * @generated from field: double sandbox_hour_usd = 16;
+     */
+    sandboxHourUsd: number;
+    /**
+     * debited from prepaid agent time in charged_months
+     *
+     * @generated from field: double charged_usd = 17;
+     */
+    chargedUsd: number;
+    /**
+     * YYYY-MM, every month the range touches
+     *
+     * @generated from field: repeated string charged_months = 18;
+     */
+    chargedMonths: string[];
+};
+/**
+ * Describes the message tank.platform.v1.GetBenchmarksResponse.
+ * Use `create(GetBenchmarksResponseSchema)` to create a new message.
+ */
+export declare const GetBenchmarksResponseSchema: GenMessage<GetBenchmarksResponse>;
+/**
  * @generated from service tank.platform.v1.PlatformService
  */
 export declare const PlatformService: GenService<{
@@ -3394,5 +3792,13 @@ export declare const PlatformService: GenService<{
         methodKind: "unary";
         input: typeof StartEvalRunRequestSchema;
         output: typeof StartEvalRunResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.platform.v1.PlatformService.GetBenchmarks
+     */
+    getBenchmarks: {
+        methodKind: "unary";
+        input: typeof GetBenchmarksRequestSchema;
+        output: typeof GetBenchmarksResponseSchema;
     };
 }>;
