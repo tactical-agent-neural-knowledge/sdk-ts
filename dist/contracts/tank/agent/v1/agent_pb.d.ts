@@ -1721,7 +1721,7 @@ export declare const SpendByDaySchema: GenMessage<SpendByDay>;
  */
 export type SpendByKind = Message<"tank.agent.v1.SpendByKind"> & {
     /**
-     * tread | crew | ops
+     * tread | crew | ops | neural | standing | warm | predicted | overdrive_fee
      *
      * @generated from field: string kind = 1;
      */
@@ -1742,6 +1742,14 @@ export type SpendByKind = Message<"tank.agent.v1.SpendByKind"> & {
      * @generated from field: double spend_today_usd = 5;
      */
     spendTodayUsd: number;
+    /**
+     * The line's own monthly cap, when it has one; 0 = none. For kind "warm" (sandboxes kept
+     * warm for the next ask, where runs_month counts the sandboxes) it is what keeping them
+     * warm may cost the workspace a month, the cap agent-control enforced.
+     *
+     * @generated from field: double cap_month_usd = 6;
+     */
+    capMonthUsd: number;
 };
 /**
  * Describes the message tank.agent.v1.SpendByKind.

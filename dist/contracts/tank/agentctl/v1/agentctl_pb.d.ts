@@ -10047,6 +10047,126 @@ export type PagePublishedResponse = Message<"tank.agentctl.v1.PagePublishedRespo
  */
 export declare const PagePublishedResponseSchema: GenMessage<PagePublishedResponse>;
 /**
+ * Long-poll by a warm sandbox. Returns when a run claims it, when it is no longer wanted, or
+ * after wait_ms with WAITING so the sandbox asks again. Carries
+ * "Authorization: Bearer <WARM_TOKEN>".
+ *
+ * @generated from message tank.agentctl.v1.AwaitClaimRequest
+ */
+export type AwaitClaimRequest = Message<"tank.agentctl.v1.AwaitClaimRequest"> & {
+    /**
+     * @generated from field: int32 wait_ms = 1;
+     */
+    waitMs: number;
+    /**
+     * The sandbox's own X25519 public key (32 bytes), made when it started and kept in its
+     * memory only. The run's tokens are sealed to it.
+     *
+     * @generated from field: bytes public_key = 2;
+     */
+    publicKey: Uint8Array;
+    /**
+     * True once the repositories are cloned and dependencies installed: only a ready
+     * sandbox is claimed.
+     *
+     * @generated from field: bool ready = 3;
+     */
+    ready: boolean;
+    /**
+     * What the sandbox has done, for the run panel and the speed report (e.g. "cloned
+     * owner/web at 1a2b3c4, dependencies installed in 41 s").
+     *
+     * @generated from field: string detail = 4;
+     */
+    detail: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.AwaitClaimRequest.
+ * Use `create(AwaitClaimRequestSchema)` to create a new message.
+ */
+export declare const AwaitClaimRequestSchema: GenMessage<AwaitClaimRequest>;
+/**
+ * @generated from message tank.agentctl.v1.AwaitClaimResponse
+ */
+export type AwaitClaimResponse = Message<"tank.agentctl.v1.AwaitClaimResponse"> & {
+    /**
+     * @generated from field: tank.agentctl.v1.WarmState state = 1;
+     */
+    state: WarmState;
+    /**
+     * CLAIMED: the environment the run's own sandbox would have started with, without its
+     * two tokens (RUN_ID, BRANCH, PHASE, MODEL, ...).
+     *
+     * @generated from field: map<string, string> env = 2;
+     */
+    env: {
+        [key: string]: string;
+    };
+    /**
+     * CLAIMED: the run token and the LLM token as JSON {"run_token":…,"llm_token":…},
+     * sealed to public_key: the control plane's ephemeral X25519 public key (32 bytes), a
+     * 12-byte nonce, then AES-256-GCM ciphertext under SHA-256(shared secret).
+     *
+     * @generated from field: bytes sealed_tokens = 3;
+     */
+    sealedTokens: Uint8Array;
+};
+/**
+ * Describes the message tank.agentctl.v1.AwaitClaimResponse.
+ * Use `create(AwaitClaimResponseSchema)` to create a new message.
+ */
+export declare const AwaitClaimResponseSchema: GenMessage<AwaitClaimResponse>;
+/**
+ * @generated from message tank.agentctl.v1.NoteActivityRequest
+ */
+export type NoteActivityRequest = Message<"tank.agentctl.v1.NoteActivityRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * Empty for WORKSPACE_OPENED.
+     *
+     * @generated from field: string channel_id = 2;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string user_id = 3;
+     */
+    userId: string;
+    /**
+     * @generated from field: tank.agentctl.v1.ActivityKind kind = 4;
+     */
+    kind: ActivityKind;
+    /**
+     * The thread, when the activity is in one.
+     *
+     * @generated from field: string thread_root_id = 5;
+     */
+    threadRootId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.NoteActivityRequest.
+ * Use `create(NoteActivityRequestSchema)` to create a new message.
+ */
+export declare const NoteActivityRequestSchema: GenMessage<NoteActivityRequest>;
+/**
+ * @generated from message tank.agentctl.v1.NoteActivityResponse
+ */
+export type NoteActivityResponse = Message<"tank.agentctl.v1.NoteActivityResponse"> & {
+    /**
+     * A sandbox is warm, or being warmed, for this Tread.
+     *
+     * @generated from field: bool warming = 1;
+     */
+    warming: boolean;
+};
+/**
+ * Describes the message tank.agentctl.v1.NoteActivityResponse.
+ * Use `create(NoteActivityResponseSchema)` to create a new message.
+ */
+export declare const NoteActivityResponseSchema: GenMessage<NoteActivityResponse>;
+/**
  * Phase the runner is being started for. The control plane decides; the runner
  * picks its permission mode from it (planning -> "plan", implementing ->
  * "acceptEdits").
@@ -10163,6 +10283,94 @@ export declare enum InboxKind {
  * Describes the enum tank.agentctl.v1.InboxKind.
  */
 export declare const InboxKindSchema: GenEnum<InboxKind>;
+/**
+ * Warm sandboxes (Lightning, 2026-11-29: "depending on activity in a workspace, get ready").
+ * A Tread with recent activity keeps a sandbox running with its repositories cloned at the
+ * current head and dependencies installed, so a run there starts in it instead of in a new
+ * pod. The warm sandbox belongs to no run and holds no run's credential: its own token opens
+ * AwaitClaim, the read-only git proxy for the Tread's repositories and the egress proxy for
+ * the Tread's hosts, and nothing else (no model, no thread, no secret). When a run in that
+ * Tread and workspace starts, the control plane claims the sandbox for it and seals the run's
+ * tokens to the public key the sandbox sent, so they exist in plaintext only inside the
+ * claimed pod; the warm token stops working at the claim.
+ *
+ * @generated from enum tank.agentctl.v1.WarmState
+ */
+export declare enum WarmState {
+    /**
+     * @generated from enum value: WARM_STATE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * Nothing yet; ask again.
+     *
+     * @generated from enum value: WARM_STATE_WAITING = 1;
+     */
+    WAITING = 1,
+    /**
+     * A run claimed this sandbox: `env` and `sealed_tokens` are set.
+     *
+     * @generated from enum value: WARM_STATE_CLAIMED = 2;
+     */
+    CLAIMED = 2,
+    /**
+     * The sandbox is no longer wanted (expired, its Tread went quiet, warming was turned
+     * off): the runner exits cleanly.
+     *
+     * @generated from enum value: WARM_STATE_OVER = 3;
+     */
+    OVER = 3
+}
+/**
+ * Describes the enum tank.agentctl.v1.WarmState.
+ */
+export declare const WarmStateSchema: GenEnum<WarmState>;
+/**
+ * What people are doing in a Tread, reported by the api so the control plane can warm a
+ * sandbox ahead of an ask (Lightning). Never message text.
+ *
+ * @generated from enum tank.agentctl.v1.ActivityKind
+ */
+export declare enum ActivityKind {
+    /**
+     * @generated from enum value: ACTIVITY_KIND_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * Someone opened the workspace (the app came to the foreground in it).
+     *
+     * @generated from enum value: ACTIVITY_KIND_WORKSPACE_OPENED = 1;
+     */
+    WORKSPACE_OPENED = 1,
+    /**
+     * Someone opened the Tread, or a thread in it.
+     *
+     * @generated from enum value: ACTIVITY_KIND_TREAD_OPENED = 2;
+     */
+    TREAD_OPENED = 2,
+    /**
+     * Someone with the Tread open is online (a presence heartbeat).
+     *
+     * @generated from enum value: ACTIVITY_KIND_PRESENT = 3;
+     */
+    PRESENT = 3,
+    /**
+     * Someone is typing in the Tread's composer.
+     *
+     * @generated from enum value: ACTIVITY_KIND_TYPING = 4;
+     */
+    TYPING = 4,
+    /**
+     * A task was queued for the Tread's agent.
+     *
+     * @generated from enum value: ACTIVITY_KIND_TASK_QUEUED = 5;
+     */
+    TASK_QUEUED = 5
+}
+/**
+ * Describes the enum tank.agentctl.v1.ActivityKind.
+ */
+export declare const ActivityKindSchema: GenEnum<ActivityKind>;
 /**
  * RunnerService is the only network surface the sandbox may reach besides the
  * LLM gateway. Every call carries "Authorization: Bearer <RUN_TOKEN>".
@@ -11672,5 +11880,35 @@ export declare const ControlService: GenService<{
         methodKind: "unary";
         input: typeof TakeWorkspacePredictedWorkRequestSchema;
         output: typeof TakeWorkspacePredictedWorkResponseSchema;
+    };
+}>;
+/**
+ * WarmService is the one call a warm sandbox makes to the control plane.
+ *
+ * @generated from service tank.agentctl.v1.WarmService
+ */
+export declare const WarmService: GenService<{
+    /**
+     * @generated from rpc tank.agentctl.v1.WarmService.AwaitClaim
+     */
+    awaitClaim: {
+        methodKind: "unary";
+        input: typeof AwaitClaimRequestSchema;
+        output: typeof AwaitClaimResponseSchema;
+    };
+}>;
+/**
+ * ActivityService takes activity signals from the api (service token).
+ *
+ * @generated from service tank.agentctl.v1.ActivityService
+ */
+export declare const ActivityService: GenService<{
+    /**
+     * @generated from rpc tank.agentctl.v1.ActivityService.NoteActivity
+     */
+    noteActivity: {
+        methodKind: "unary";
+        input: typeof NoteActivityRequestSchema;
+        output: typeof NoteActivityResponseSchema;
     };
 }>;
