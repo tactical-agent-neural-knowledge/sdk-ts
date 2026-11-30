@@ -961,6 +961,65 @@ describe("catching up a channel opened earlier this session", () => {
   });
 });
 
+describe("a thread left open while the phone sleeps", () => {
+  // tank-team #books, 2026-11-30: the CFO's answer replaced its "Reading the thread…" while
+  // the phone was asleep with the thread open. Catching the channel up asks only for newer
+  // messages, so the reply that changed in place was never fetched, and the thread showed the
+  // placeholder for half an hour after the answer was written.
+  const msg = (id: string, text: string, threadSeq: bigint) =>
+    create(MessageSchema, {
+      id,
+      workspaceId: "ws1",
+      channelId: "general",
+      threadRootId: id === "root" ? "" : "root",
+      channelSeq: id === "root" ? 1n : 0n,
+      threadSeq,
+      authorId: id === "root" ? "robby" : "cfo",
+      text,
+    });
+
+  it("reads the open thread again on reconnect, so a reply changed in place shows", async () => {
+    api.messages = [msg("root", "how many customers?", 0n), msg("reply", "Reading the thread…", 1n)];
+    const c = makeClient();
+    await c.bootstrap("ws1");
+    await c.start();
+    await until(() => c.store.getState().connection === "ready");
+    c.viewThread("root");
+    await c.loadThread("root");
+    expect(c.store.getState().messages.reply?.text).toBe("Reading the thread…");
+    // Written while the socket was down: no event reaches this device.
+    api.messages[1] = msg("reply", "About 40 new customers by December 31.", 1n);
+    gw.closeAll();
+    await until(() => c.store.getState().messages.reply?.text === "About 40 new customers by December 31.");
+  });
+
+  it("reopening a thread shows a reply that changed in place since it was loaded", async () => {
+    api.messages = [msg("root", "q", 0n), msg("reply", "Reading the thread…", 1n)];
+    const c = makeClient();
+    await c.bootstrap("ws1");
+    await c.loadThread("root");
+    api.messages[1] = msg("reply", "The answer.", 1n);
+    await c.loadThread("root");
+    expect(c.store.getState().messages.reply?.text).toBe("The answer.");
+  });
+
+  it("stops reading a thread once its screen has gone", async () => {
+    api.messages = [msg("root", "q", 0n), msg("reply", "first", 1n)];
+    const c = makeClient();
+    await c.bootstrap("ws1");
+    await c.start();
+    await until(() => c.store.getState().connection === "ready");
+    c.viewThread("root");
+    await c.loadThread("root");
+    c.leaveThread("root");
+    api.messages[1] = msg("reply", "changed", 1n);
+    gw.closeAll();
+    await until(() => c.store.getState().connection === "ready");
+    await sleep(100);
+    expect(c.store.getState().messages.reply?.text).toBe("first");
+  });
+});
+
 describe("searchMembers", () => {
   it("asks the server and folds the results into the store", async () => {
     // Bootstrap loads at most 200 members; suggestions used to filter only

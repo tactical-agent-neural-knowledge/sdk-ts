@@ -397,7 +397,7 @@ export function useThread(rootId: string, opts: { view?: boolean } = {}): Thread
     if (!view || !rootId) return;
     client.viewThread(rootId);
     void client.loadThread(rootId).catch(() => undefined);
-    return () => client.realtime.unsubscribe({ threadRootIds: [rootId] });
+    return () => client.leaveThread(rootId);
   }, [client, rootId, view]);
   return thread;
 }
