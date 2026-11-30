@@ -4,7 +4,7 @@ import type { DismissPredictedWorkRequest, ListPredictedWorkRequest, ListPredict
 import type { AppAccount, CallToolRequest, CallToolResponse, GetToolsRequest, GetToolsResponse, ListAppsRequest, ListAppsResponse } from "../../apps/v1/apps_pb.js";
 import type { Blocks, Check, GateKind, PlanStep, StepStatus } from "../../blocks/v1/blocks_pb.js";
 import type { Board, RunReplay } from "../../board/v1/board_pb.js";
-import type { CashSummary, Customer, Expense, Invoice, InvoiceLine, Recurring, Report } from "../../books/v1/books_pb.js";
+import type { CashSummary, Customer, Expense, Goal, Invoice, InvoiceLine, Recurring, Report } from "../../books/v1/books_pb.js";
 import type { Answer, Canvas } from "../../canvas/v1/canvas_pb.js";
 import type { Guardrail, GuardrailKind, GuardrailScope, Rating, Verdict } from "../../guardrails/v1/guardrails_pb.js";
 import type { CreateConnectionRequest, CreateConnectionResponse, CreateRelayRequest, CreateRelayResponse, DeleteConnectionRequest, DeleteConnectionResponse, DeleteRunbookRequest, DeleteRunbookResponse, GetConnectionRequest, GetConnectionResponse, GetSetupGuideRequest, GetSetupGuideResponse, ListConnectionsRequest, ListConnectionsResponse, ListRelaysRequest, ListRelaysResponse, ListRunbooksRequest as ListRunbooksRequest$1, ListRunbooksResponse as ListRunbooksResponse$1, ListUsesRequest, ListUsesResponse, ListWorkflowCandidatesRequest, ListWorkflowCandidatesResponse, Provider, PutRunbookRequest, PutRunbookResponse, RevokeRelayRequest, RevokeRelayResponse, Runbook, TestConnectionRequest, TestConnectionResponse, UpdateConnectionRequest, UpdateConnectionResponse } from "../../infra/v1/infra_pb.js";
@@ -479,6 +479,19 @@ export type RunContext = Message<"tank.agentctl.v1.RunContext"> & {
      * @generated from field: string preview_ca_pem = 44;
      */
     previewCaPem: string;
+    /**
+     * Reproduce first (2026-11-30): set when the control plane classed the ask as a report
+     * of broken behavior. The text is the control plane's rule for this run, the same for
+     * every engine and model; a runner shows it as it is. The control plane enforces it at
+     * open_pull_request and report_completion whatever the runner does.
+     *
+     * @generated from field: bool bug_fix = 45;
+     */
+    bugFix: boolean;
+    /**
+     * @generated from field: string reproduce_first = 46;
+     */
+    reproduceFirst: string;
 };
 /**
  * Describes the message tank.agentctl.v1.RunContext.
@@ -2797,6 +2810,108 @@ export type BooksProposeRecurringResponse = Message<"tank.agentctl.v1.BooksPropo
  * Use `create(BooksProposeRecurringResponseSchema)` to create a new message.
  */
 export declare const BooksProposeRecurringResponseSchema: GenMessage<BooksProposeRecurringResponse>;
+/**
+ * Forecast goals: a target Books tracks actual cash against. A goal is never a forecast rule
+ * and never changes the forecast.
+ *
+ * @generated from message tank.agentctl.v1.BooksListGoalsRequest
+ */
+export type BooksListGoalsRequest = Message<"tank.agentctl.v1.BooksListGoalsRequest"> & {};
+/**
+ * Describes the message tank.agentctl.v1.BooksListGoalsRequest.
+ * Use `create(BooksListGoalsRequestSchema)` to create a new message.
+ */
+export declare const BooksListGoalsRequestSchema: GenMessage<BooksListGoalsRequest>;
+/**
+ * @generated from message tank.agentctl.v1.BooksListGoalsResponse
+ */
+export type BooksListGoalsResponse = Message<"tank.agentctl.v1.BooksListGoalsResponse"> & {
+    /**
+     * active and paused, with progress
+     *
+     * @generated from field: repeated tank.books.v1.Goal goals = 1;
+     */
+    goals: Goal[];
+    /**
+     * @generated from field: repeated tank.books.v1.Goal archived = 2;
+     */
+    archived: Goal[];
+};
+/**
+ * Describes the message tank.agentctl.v1.BooksListGoalsResponse.
+ * Use `create(BooksListGoalsResponseSchema)` to create a new message.
+ */
+export declare const BooksListGoalsResponseSchema: GenMessage<BooksListGoalsResponse>;
+/**
+ * @generated from message tank.agentctl.v1.BooksSetGoalRequest
+ */
+export type BooksSetGoalRequest = Message<"tank.agentctl.v1.BooksSetGoalRequest"> & {
+    /**
+     * "Cache7 at 2x November"
+     *
+     * @generated from field: string name = 1;
+     */
+    name: string;
+    /**
+     * net_cash | cash_in | cash_out | customer_cash_in
+     *
+     * @generated from field: string metric = 2;
+     */
+    metric: string;
+    /**
+     * net_cash may be zero (break even) or negative
+     *
+     * @generated from field: int64 target_cents = 3;
+     */
+    targetCents: bigint;
+    /**
+     * YYYY-MM-DD; empty = today
+     *
+     * @generated from field: string starts_on = 4;
+     */
+    startsOn: string;
+    /**
+     * YYYY-MM-DD, inclusive
+     *
+     * @generated from field: string ends_on = 5;
+     */
+    endsOn: string;
+    /**
+     * customer_cash_in: found by name, never created
+     *
+     * @generated from field: string customer_name = 6;
+     */
+    customerName: string;
+    /**
+     * @generated from field: string note = 7;
+     */
+    note: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.BooksSetGoalRequest.
+ * Use `create(BooksSetGoalRequestSchema)` to create a new message.
+ */
+export declare const BooksSetGoalRequestSchema: GenMessage<BooksSetGoalRequest>;
+/**
+ * @generated from message tank.agentctl.v1.BooksSetGoalResponse
+ */
+export type BooksSetGoalResponse = Message<"tank.agentctl.v1.BooksSetGoalResponse"> & {
+    /**
+     * @generated from field: tank.books.v1.Goal goal = 1;
+     */
+    goal?: Goal;
+    /**
+     * set | already_there
+     *
+     * @generated from field: string outcome = 2;
+     */
+    outcome: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.BooksSetGoalResponse.
+ * Use `create(BooksSetGoalResponseSchema)` to create a new message.
+ */
+export declare const BooksSetGoalResponseSchema: GenMessage<BooksSetGoalResponse>;
 /**
  * @generated from message tank.agentctl.v1.BooksRecordPaymentRequest
  */
@@ -10167,6 +10282,87 @@ export type NoteActivityResponse = Message<"tank.agentctl.v1.NoteActivityRespons
  */
 export declare const NoteActivityResponseSchema: GenMessage<NoteActivityResponse>;
 /**
+ * @generated from message tank.agentctl.v1.ProveFixRequest
+ */
+export type ProveFixRequest = Message<"tank.agentctl.v1.ProveFixRequest"> & {
+    /**
+     * The repository the fix was pushed to; empty is the run's own.
+     *
+     * @generated from field: string repo = 1;
+     */
+    repo: string;
+    /**
+     * The branch the runner pushed there; empty is the run's own branch.
+     *
+     * @generated from field: string branch = 2;
+     */
+    branch: string;
+    /**
+     * The shell line that runs the test reproducing the reported behavior, from the
+     * repository's root (e.g. "npx jest src/test/layout/neural.matrix.part1of4.test.tsx -t composer").
+     *
+     * @generated from field: string command = 3;
+     */
+    command: string;
+    /**
+     * A short name for what it proves.
+     *
+     * @generated from field: string name = 4;
+     */
+    name: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ProveFixRequest.
+ * Use `create(ProveFixRequestSchema)` to create a new message.
+ */
+export declare const ProveFixRequestSchema: GenMessage<ProveFixRequest>;
+/**
+ * @generated from message tank.agentctl.v1.ProveFixResponse
+ */
+export type ProveFixResponse = Message<"tank.agentctl.v1.ProveFixResponse"> & {
+    /**
+     * Both halves held: the test failed without the fix and passed with it.
+     *
+     * @generated from field: bool proven = 1;
+     */
+    proven: boolean;
+    /**
+     * @generated from field: string head_sha = 2;
+     */
+    headSha: string;
+    /**
+     * @generated from field: string base_sha = 3;
+     */
+    baseSha: string;
+    /**
+     * @generated from field: int32 red_exit = 4;
+     */
+    redExit: number;
+    /**
+     * @generated from field: int32 green_exit = 5;
+     */
+    greenExit: number;
+    /**
+     * @generated from field: string red_excerpt = 6;
+     */
+    redExcerpt: string;
+    /**
+     * @generated from field: string green_excerpt = 7;
+     */
+    greenExcerpt: string;
+    /**
+     * What happened, for the agent: why it is not proven and what to do.
+     *
+     * @generated from field: string message = 8;
+     */
+    message: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ProveFixResponse.
+ * Use `create(ProveFixResponseSchema)` to create a new message.
+ */
+export declare const ProveFixResponseSchema: GenMessage<ProveFixResponse>;
+/**
  * Phase the runner is being started for. The control plane decides; the runner
  * picks its permission mode from it (planning -> "plan", implementing ->
  * "acceptEdits").
@@ -10810,6 +11006,22 @@ export declare const RunnerService: GenService<{
         output: typeof BooksProposeRecurringResponseSchema;
     };
     /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.BooksListGoals
+     */
+    booksListGoals: {
+        methodKind: "unary";
+        input: typeof BooksListGoalsRequestSchema;
+        output: typeof BooksListGoalsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.BooksSetGoal
+     */
+    booksSetGoal: {
+        methodKind: "unary";
+        input: typeof BooksSetGoalRequestSchema;
+        output: typeof BooksSetGoalResponseSchema;
+    };
+    /**
      * @generated from rpc tank.agentctl.v1.RunnerService.SocialAccounts
      */
     socialAccounts: {
@@ -11049,6 +11261,19 @@ export declare const RunnerService: GenService<{
         methodKind: "unary";
         input: typeof ProveMigrationOnCloneRequestSchema;
         output: typeof ProveMigrationOnCloneResponseSchema;
+    };
+    /**
+     * Reproduce first: TANK runs a test command on the pushed branch twice in its own check
+     * job, once with the change's non-test files put back as they are on the base branch
+     * (it must fail) and once as pushed (it must pass), and records both. A bug-fix run's
+     * pull request and completion are refused without a passing proof for its head commit.
+     *
+     * @generated from rpc tank.agentctl.v1.RunnerService.ProveFix
+     */
+    proveFix: {
+        methodKind: "unary";
+        input: typeof ProveFixRequestSchema;
+        output: typeof ProveFixResponseSchema;
     };
     /**
      * Client-streaming transcript: assistant_delta, tool_call, tool_result,

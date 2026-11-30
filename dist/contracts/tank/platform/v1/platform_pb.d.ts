@@ -1220,6 +1220,12 @@ export type AgentRunRow = Message<"tank.platform.v1.AgentRunRow"> & {
      * @generated from field: double cost_usd = 7;
      */
     costUsd: number;
+    /**
+     * the models that answered it, from the usage ledger; empty before it was recorded
+     *
+     * @generated from field: repeated string models = 8;
+     */
+    models: string[];
 };
 /**
  * Describes the message tank.platform.v1.AgentRunRow.
