@@ -1,7 +1,7 @@
 {
   "generated_by": "TANK Neural Knowledge",
-  "commit": "5a19bf7e597eb3cf0b7e0ee47a8926854ab21d77",
-  "refreshed_at": "2026-11-23T00:22:17.722Z",
+  "commit": "054de3c1e91d75b77037ef1200c497bb18efdffd",
+  "refreshed_at": "2026-11-30T00:16:27.445Z",
   "areas": {
     ".": {
       "neurons": ".neural/neurons/root.md",
@@ -26,17 +26,6 @@
         "vitest.config.ts"
       ]
     },
-    ".github": {
-      "neurons": ".neural/neurons/github.md",
-      "hot": [
-        ".github/workflows/ci.yml",
-        ".github/workflows/security.yml"
-      ],
-      "files": [
-        ".github/workflows/ci.yml",
-        ".github/workflows/security.yml"
-      ]
-    },
     "scripts": {
       "neurons": ".neural/neurons/scripts.md",
       "hot": [
@@ -59,16 +48,18 @@
       "neurons": ".neural/neurons/src-blocks.md",
       "hot": [
         "src/blocks/normalize.ts",
-        "src/blocks/blocks.test.ts",
         "src/blocks/richtext.ts",
         "src/blocks/runTone.test.ts",
         "src/blocks/runTone.ts",
-        "src/blocks/builders.ts"
+        "src/blocks/blocks.test.ts",
+        "src/blocks/index.ts"
       ],
       "files": [
         "src/blocks/blocks.test.ts",
         "src/blocks/builders.ts",
         "src/blocks/index.ts",
+        "src/blocks/localtime.test.ts",
+        "src/blocks/localtime.ts",
         "src/blocks/marks.ts",
         "src/blocks/normalize.ts",
         "src/blocks/plan.test.ts",
@@ -83,19 +74,22 @@
     "src/blocks-native": {
       "neurons": ".neural/neurons/src-blocks-native.md",
       "hot": [
+        "src/blocks-native/blocks.tsx",
         "src/blocks-native/BlocksViewNative.test.tsx",
         "src/blocks-native/RichTextViewNative.tsx",
         "src/blocks-native/__snapshots__/BlocksViewNative.test.tsx.snap",
-        "src/blocks-native/blocks.tsx",
-        "src/blocks-native/RichTextViewNative.test.tsx",
-        "src/blocks-native/BlocksViewNative.tsx"
+        "src/blocks-native/BlocksViewNative.tsx",
+        "src/blocks-native/RichTextViewNative.test.tsx"
       ],
       "files": [
         "src/blocks-native/BlocksViewNative.test.tsx",
         "src/blocks-native/BlocksViewNative.tsx",
+        "src/blocks-native/LocalTimeNative.test.tsx",
         "src/blocks-native/Mark.tsx",
         "src/blocks-native/RichTextViewNative.test.tsx",
         "src/blocks-native/RichTextViewNative.tsx",
+        "src/blocks-native/StatusLine.test.tsx",
+        "src/blocks-native/StatusLine.tsx",
         "src/blocks-native/__snapshots__/BlocksViewNative.test.tsx.snap",
         "src/blocks-native/blocks.tsx",
         "src/blocks-native/context.ts",
@@ -106,18 +100,21 @@
       "neurons": ".neural/neurons/src-blocks-web.md",
       "hot": [
         "src/blocks-web/BlocksView.test.tsx",
-        "src/blocks-web/RichTextView.test.tsx",
-        "src/blocks-web/RichTextView.tsx",
         "src/blocks-web/blocks.tsx",
+        "src/blocks-web/RichTextView.tsx",
         "src/blocks-web/BlocksView.tsx",
-        "src/blocks-web/Mark.tsx"
+        "src/blocks-web/RichTextView.test.tsx",
+        "src/blocks-web/index.ts"
       ],
       "files": [
         "src/blocks-web/BlocksView.test.tsx",
         "src/blocks-web/BlocksView.tsx",
+        "src/blocks-web/LocalTime.test.tsx",
         "src/blocks-web/Mark.tsx",
         "src/blocks-web/RichTextView.test.tsx",
         "src/blocks-web/RichTextView.tsx",
+        "src/blocks-web/StatusLine.test.tsx",
+        "src/blocks-web/StatusLine.tsx",
         "src/blocks-web/__snapshots__/BlocksView.test.tsx.snap",
         "src/blocks-web/blocks.tsx",
         "src/blocks-web/index.ts",
@@ -127,12 +124,12 @@
     "src/client": {
       "neurons": ".neural/neurons/src-client.md",
       "hot": [
-        "src/client/client.ts",
         "src/client/index.ts",
+        "src/client/client.ts",
         "src/client/store.ts",
         "src/client/tasks.test.ts",
-        "src/client/tasks.ts",
-        "src/client/store-notifications-runs-files.test.ts"
+        "src/client/overdrive.test.ts",
+        "src/client/overdrive.ts"
       ],
       "files": [
         "src/client/aiReactions.test.ts",
@@ -145,25 +142,40 @@
         "src/client/codefile.test.ts",
         "src/client/codefile.ts",
         "src/client/emitter.ts",
+        "src/client/fresh.test.ts",
+        "src/client/fresh.ts",
         "src/client/helpers.test.ts",
         "src/client/index.ts",
+        "src/client/live-default.test.ts",
         "src/client/live-events.test.ts",
         "src/client/me.test.ts",
         "src/client/members-lookup.test.ts",
         "src/client/models.ts",
+        "src/client/offer.test.ts",
+        "src/client/offer.ts",
+        "src/client/overdrive.test.ts",
+        "src/client/overdrive.ts",
         "src/client/paywall.test.ts",
         "src/client/paywall.ts",
         "src/client/plainPreview.test.ts",
         "src/client/plainPreview.ts",
+        "src/client/prepare.test.ts",
+        "src/client/prepare.ts",
         "src/client/previewable.test.ts",
         "src/client/previewable.ts",
         "src/client/realtime.test.ts",
         "src/client/realtime.ts",
         "src/client/receipts.test.ts",
+        "src/client/replay.test.ts",
+        "src/client/replay.ts",
+        "src/client/reveal.test.ts",
+        "src/client/reveal.ts",
         "src/client/shortcodes.test.ts",
         "src/client/shortcodes.ts",
         "src/client/starters.test.ts",
         "src/client/starters.ts",
+        "src/client/statusWords.test.ts",
+        "src/client/statusWords.ts",
         "src/client/storage-idb.ts",
         "src/client/storage.ts",
         "src/client/store-notifications-runs-files.test.ts",
@@ -185,11 +197,11 @@
       "neurons": ".neural/neurons/src-contracts.md",
       "hot": [
         "src/contracts/VERSION",
-        "src/contracts/tank/ai/v1/ai_pb.ts",
-        "src/contracts/tank/agentctl/v1/agentctl_pb.ts",
-        "src/contracts/tank/platform/v1/platform_pb.ts",
         "src/contracts/tank/agent/v1/agent_pb.ts",
-        "src/contracts/tank/apps/v1/apps_pb.ts"
+        "src/contracts/tank/agentctl/v1/agentctl_pb.ts",
+        "src/contracts/tank/ai/v1/ai_pb.ts",
+        "src/contracts/tank/platform/v1/platform_pb.ts",
+        "src/contracts/tank/task/v1/task_pb.ts"
       ],
       "files": [
         "src/contracts/VERSION",

@@ -1,11 +1,11 @@
-# Neural Knowledge by TANK · refreshed 2026-11-23 · 5a19bf7e597e
+# Neural Knowledge by TANK · refreshed 2026-11-30 · 054de3c1e91d
 
 sdk-ts is the TypeScript SDK package `@tactical-agent-neural-knowledge/sdk`, built with `tsc` into a committed `dist/`. It ships the Connect client, the realtime gateway client, a normalized store, React hooks, design tokens, and block renderers for web (MUI) and native (react-native-paper). Consumers `web`, `mobile` and `agent-runner` install it as a git dependency pinned to a commit sha, so a green `main` commit is the release.
 
 ## Commands
 - `pnpm install --frozen-lockfile`
-- `pnpm check` (lint, typecheck, test, build and the `dist/` diff: the CI gate)
-- `pnpm lint`
+- `pnpm check` (lint, typecheck, test, build and the `dist/` diff: the local gate; TANK's checks run the same steps)
+- `pnpm lint` (Biome `check .`; warnings do not fail it)
 - `pnpm typecheck`
 - `pnpm test` (Vitest, `vitest run`)
 - `pnpm vitest run <file>` (one test file)
@@ -14,7 +14,7 @@ sdk-ts is the TypeScript SDK package `@tactical-agent-neural-knowledge/sdk`, bui
 - `UPDATE_FIXTURES=1 pnpm test` (regenerate block goldens after editing `src/test/fixture-defs.ts`)
 - `pnpm vitest run -u src/blocks-web` (renderer snapshots; only for a deliberate visual change)
 - `pnpm sync-contracts <contracts-sha>`
-- Scripts come from `package.json`; the refresh that wrote this file could not run them because the sandbox could not fetch pnpm.
+- Verified at 054de3c1e91d on node v22.23.5: install, `pnpm lint`, `pnpm typecheck` and `pnpm vitest run` (470 of 470) passed; `pnpm build` was not run here.
 
 ## Areas
 - `.` package root: exports, build and CI config; read `.neural/neurons/root.md`
