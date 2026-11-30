@@ -7,102 +7,117 @@ import { file_tank_apps_v1_apps } from "../../apps/v1/apps_pb.js";
 /**
  * Describes the file tank/browse/v1/browse.proto.
  */
-export const file_tank_browse_v1_browse = /*@__PURE__*/ fileDesc("Cht0YW5rL2Jyb3dzZS92MS9icm93c2UucHJvdG8SDnRhbmsuYnJvd3NlLnYxIo0CCgRQYWdlEgoKAmlkGAEgASgJEhcKD2NvbnZlcnNhdGlvbl9pZBgCIAEoCRILCgN1cmwYAyABKAkSDQoFdGl0bGUYBCABKAkSEAoIb3duZXJfaWQYBSABKAkSEgoKb3duZXJfbmFtZRgGIAEoCRItCglvcGVuZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXN0YXRlGAggASgJEg4KBnJlYXNvbhgJIAEoCRIRCglkcml2ZXJfaWQYCiABKAkSEwoLZHJpdmVyX25hbWUYCyABKAkSFAoMc2l0ZV9yZWFkaW5nGAwgASgIEhIKCnNpdGVfcGFnZXMYDSABKAUiNAoQU2V0RHJpdmVyUmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkiNwoRU2V0RHJpdmVyUmVzcG9uc2USIgoEcGFnZRgBIAEoCzIULnRhbmsuYnJvd3NlLnYxLlBhZ2UiaAoPT3BlblBhZ2VSZXF1ZXN0EhcKD2NvbnZlcnNhdGlvbl9pZBgBIAEoCRILCgN1cmwYAiABKAkSFgoOdmlld3BvcnRfd2lkdGgYAyABKAUSFwoPdmlld3BvcnRfaGVpZ2h0GAQgASgFIjYKEE9wZW5QYWdlUmVzcG9uc2USIgoEcGFnZRgBIAEoCzIULnRhbmsuYnJvd3NlLnYxLlBhZ2UiIwoQQ2xvc2VQYWdlUmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJIhMKEUNsb3NlUGFnZVJlc3BvbnNlIisKEExpc3RQYWdlc1JlcXVlc3QSFwoPY29udmVyc2F0aW9uX2lkGAEgASgJIjgKEUxpc3RQYWdlc1Jlc3BvbnNlEiMKBXBhZ2VzGAEgAygLMhQudGFuay5icm93c2UudjEuUGFnZSKHAgoKQWN0UmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJEiQKA3RhcBgCIAEoCzIVLnRhbmsuYnJvd3NlLnYxLlBvaW50SAASDgoEdHlwZRgDIAEoCUgAEg0KA2tleRgEIAEoCUgAEhAKBnNjcm9sbBgFIAEoBUgAEg4KBGJhY2sYBiABKAhIABIRCgdmb3J3YXJkGAcgASgISAASEgoIbmF2aWdhdGUYCCABKAlIABIQCgZyZWxvYWQYCSABKAhIABIpCgh0YXBfcGFnZRgKIAEoCzIVLnRhbmsuYnJvd3NlLnYxLlBvaW50SAASEwoJc2Nyb2xsX3RvGAsgASgFSABCCAoGYWN0aW9uIh0KBVBvaW50EgkKAXgYASABKAESCQoBeRgCIAEoASIxCgtBY3RSZXNwb25zZRIiCgRwYWdlGAEgASgLMhQudGFuay5icm93c2UudjEuUGFnZSIyChBXYXRjaFBhZ2VSZXF1ZXN0Eg8KB3BhZ2VfaWQYASABKAkSDQoFdGlsZXMYAiABKAgivAEKEVdhdGNoUGFnZVJlc3BvbnNlEiYKBWZyYW1lGAEgASgLMhUudGFuay5icm93c2UudjEuRnJhbWVIABIkCgRwYWdlGAIgASgLMhQudGFuay5icm93c2UudjEuUGFnZUgAEioKB2NhcHR1cmUYAyABKAsyFy50YW5rLmJyb3dzZS52MS5DYXB0dXJlSAASJAoEdGlsZRgEIAEoCzIULnRhbmsuYnJvd3NlLnYxLlRpbGVIAEIHCgVldmVudCK1AgoHQ2FwdHVyZRIKCgJpZBgBIAEoAxILCgN1cmwYAiABKAkSDQoFdGl0bGUYAyABKAkSJgoCYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXdpZHRoGAUgASgFEhcKD3ZpZXdwb3J0X2hlaWdodBgGIAEoBRIVCg1zY3JvbGxfaGVpZ2h0GAcgASgFEhcKD2NhcHR1cmVkX2hlaWdodBgIIAEoBRIQCghzY3JvbGxfeRgJIAEoBRINCgV0aWxlcxgKIAEoBRInCgd0YXJnZXRzGAsgAygLMhYudGFuay5icm93c2UudjEuVGFyZ2V0EikKCHNlY3Rpb25zGAwgAygLMhcudGFuay5icm93c2UudjEuU2VjdGlvbhINCgVhaGVhZBgNIAEoCCJhCgRUaWxlEhIKCmNhcHR1cmVfaWQYASABKAMSDQoFaW5kZXgYAiABKAUSCQoBeRgDIAEoBRIOCgZoZWlnaHQYBCABKAUSDAoEanBlZxgFIAEoDBINCgVzY2FsZRgGIAEoASJxCgZUYXJnZXQSDAoEa2luZBgBIAEoCRIMCgRuYW1lGAIgASgJEgwKBGhyZWYYAyABKAkSCQoBeBgEIAEoARIJCgF5GAUgASgBEgkKAXcYBiABKAESCQoBaBgHIAEoARIRCgluYXZpZ2F0ZXMYCCABKAgiMQoHU2VjdGlvbhIMCgRuYW1lGAEgASgJEgkKAXkYAiABKAUSDQoFbGV2ZWwYAyABKAUi2gEKBUZyYW1lEgwKBGpwZWcYASABKAwSDQoFd2lkdGgYAiABKAUSDgoGaGVpZ2h0GAMgASgFEgsKA3VybBgEIAEoCRINCgV0aXRsZRgFIAEoCRImCgJhdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASIQoFbWFya3MYByADKAsyEi50YW5rLmFwcHMudjEuTWFyaxIXCg93YWl0aW5nX2Zvcl90YXAYCCABKAkSEAoIc2Nyb2xsX3kYCSABKAUSEgoKY2FwdHVyZV9pZBgKIAEoAzLoAwoNQnJvd3NlU2VydmljZRJNCghPcGVuUGFnZRIfLnRhbmsuYnJvd3NlLnYxLk9wZW5QYWdlUmVxdWVzdBogLnRhbmsuYnJvd3NlLnYxLk9wZW5QYWdlUmVzcG9uc2USUAoJQ2xvc2VQYWdlEiAudGFuay5icm93c2UudjEuQ2xvc2VQYWdlUmVxdWVzdBohLnRhbmsuYnJvd3NlLnYxLkNsb3NlUGFnZVJlc3BvbnNlElAKCUxpc3RQYWdlcxIgLnRhbmsuYnJvd3NlLnYxLkxpc3RQYWdlc1JlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5MaXN0UGFnZXNSZXNwb25zZRI+CgNBY3QSGi50YW5rLmJyb3dzZS52MS5BY3RSZXF1ZXN0GhsudGFuay5icm93c2UudjEuQWN0UmVzcG9uc2USUAoJU2V0RHJpdmVyEiAudGFuay5icm93c2UudjEuU2V0RHJpdmVyUmVxdWVzdBohLnRhbmsuYnJvd3NlLnYxLlNldERyaXZlclJlc3BvbnNlElIKCVdhdGNoUGFnZRIgLnRhbmsuYnJvd3NlLnYxLldhdGNoUGFnZVJlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5XYXRjaFBhZ2VSZXNwb25zZTABQtABChJjb20udGFuay5icm93c2UudjFCC0Jyb3dzZVByb3RvUAFaU2dpdGh1Yi5jb20vdGFjdGljYWwtYWdlbnQtbmV1cmFsLWtub3dsZWRnZS9jb250cmFjdHMvZ2VuL2dvL3RhbmsvYnJvd3NlL3YxO2Jyb3dzZXYxogIDVEJYqgIOVGFuay5Ccm93c2UuVjHKAg5UYW5rXEJyb3dzZVxWMeICGlRhbmtcQnJvd3NlXFYxXEdQQk1ldGFkYXRh6gIQVGFuazo6QnJvd3NlOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp, file_tank_apps_v1_apps]);
+export const file_tank_browse_v1_browse = /*@__PURE__*/ fileDesc("Cht0YW5rL2Jyb3dzZS92MS9icm93c2UucHJvdG8SDnRhbmsuYnJvd3NlLnYxIkkKEFNlYXJjaFdlYlJlcXVlc3QSFwoPY29udmVyc2F0aW9uX2lkGAEgASgJEg0KBXF1ZXJ5GAIgASgJEg0KBWxpbWl0GAMgASgFIkIKEVNlYXJjaFdlYlJlc3BvbnNlEi0KB3Jlc3VsdHMYASADKAsyHC50YW5rLmJyb3dzZS52MS5TZWFyY2hSZXN1bHQiUAoMU2VhcmNoUmVzdWx0Eg0KBXRpdGxlGAEgASgJEgsKA3VybBgCIAEoCRITCgtkaXNwbGF5X3VybBgDIAEoCRIPCgdzbmlwcGV0GAQgASgJIo0CCgRQYWdlEgoKAmlkGAEgASgJEhcKD2NvbnZlcnNhdGlvbl9pZBgCIAEoCRILCgN1cmwYAyABKAkSDQoFdGl0bGUYBCABKAkSEAoIb3duZXJfaWQYBSABKAkSEgoKb3duZXJfbmFtZRgGIAEoCRItCglvcGVuZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXN0YXRlGAggASgJEg4KBnJlYXNvbhgJIAEoCRIRCglkcml2ZXJfaWQYCiABKAkSEwoLZHJpdmVyX25hbWUYCyABKAkSFAoMc2l0ZV9yZWFkaW5nGAwgASgIEhIKCnNpdGVfcGFnZXMYDSABKAUiNAoQU2V0RHJpdmVyUmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkiNwoRU2V0RHJpdmVyUmVzcG9uc2USIgoEcGFnZRgBIAEoCzIULnRhbmsuYnJvd3NlLnYxLlBhZ2UiaAoPT3BlblBhZ2VSZXF1ZXN0EhcKD2NvbnZlcnNhdGlvbl9pZBgBIAEoCRILCgN1cmwYAiABKAkSFgoOdmlld3BvcnRfd2lkdGgYAyABKAUSFwoPdmlld3BvcnRfaGVpZ2h0GAQgASgFIjYKEE9wZW5QYWdlUmVzcG9uc2USIgoEcGFnZRgBIAEoCzIULnRhbmsuYnJvd3NlLnYxLlBhZ2UiIwoQQ2xvc2VQYWdlUmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJIhMKEUNsb3NlUGFnZVJlc3BvbnNlIisKEExpc3RQYWdlc1JlcXVlc3QSFwoPY29udmVyc2F0aW9uX2lkGAEgASgJIjgKEUxpc3RQYWdlc1Jlc3BvbnNlEiMKBXBhZ2VzGAEgAygLMhQudGFuay5icm93c2UudjEuUGFnZSKHAgoKQWN0UmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJEiQKA3RhcBgCIAEoCzIVLnRhbmsuYnJvd3NlLnYxLlBvaW50SAASDgoEdHlwZRgDIAEoCUgAEg0KA2tleRgEIAEoCUgAEhAKBnNjcm9sbBgFIAEoBUgAEg4KBGJhY2sYBiABKAhIABIRCgdmb3J3YXJkGAcgASgISAASEgoIbmF2aWdhdGUYCCABKAlIABIQCgZyZWxvYWQYCSABKAhIABIpCgh0YXBfcGFnZRgKIAEoCzIVLnRhbmsuYnJvd3NlLnYxLlBvaW50SAASEwoJc2Nyb2xsX3RvGAsgASgFSABCCAoGYWN0aW9uIh0KBVBvaW50EgkKAXgYASABKAESCQoBeRgCIAEoASIxCgtBY3RSZXNwb25zZRIiCgRwYWdlGAEgASgLMhQudGFuay5icm93c2UudjEuUGFnZSIyChBXYXRjaFBhZ2VSZXF1ZXN0Eg8KB3BhZ2VfaWQYASABKAkSDQoFdGlsZXMYAiABKAgivAEKEVdhdGNoUGFnZVJlc3BvbnNlEiYKBWZyYW1lGAEgASgLMhUudGFuay5icm93c2UudjEuRnJhbWVIABIkCgRwYWdlGAIgASgLMhQudGFuay5icm93c2UudjEuUGFnZUgAEioKB2NhcHR1cmUYAyABKAsyFy50YW5rLmJyb3dzZS52MS5DYXB0dXJlSAASJAoEdGlsZRgEIAEoCzIULnRhbmsuYnJvd3NlLnYxLlRpbGVIAEIHCgVldmVudCK1AgoHQ2FwdHVyZRIKCgJpZBgBIAEoAxILCgN1cmwYAiABKAkSDQoFdGl0bGUYAyABKAkSJgoCYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXdpZHRoGAUgASgFEhcKD3ZpZXdwb3J0X2hlaWdodBgGIAEoBRIVCg1zY3JvbGxfaGVpZ2h0GAcgASgFEhcKD2NhcHR1cmVkX2hlaWdodBgIIAEoBRIQCghzY3JvbGxfeRgJIAEoBRINCgV0aWxlcxgKIAEoBRInCgd0YXJnZXRzGAsgAygLMhYudGFuay5icm93c2UudjEuVGFyZ2V0EikKCHNlY3Rpb25zGAwgAygLMhcudGFuay5icm93c2UudjEuU2VjdGlvbhINCgVhaGVhZBgNIAEoCCJhCgRUaWxlEhIKCmNhcHR1cmVfaWQYASABKAMSDQoFaW5kZXgYAiABKAUSCQoBeRgDIAEoBRIOCgZoZWlnaHQYBCABKAUSDAoEanBlZxgFIAEoDBINCgVzY2FsZRgGIAEoASJxCgZUYXJnZXQSDAoEa2luZBgBIAEoCRIMCgRuYW1lGAIgASgJEgwKBGhyZWYYAyABKAkSCQoBeBgEIAEoARIJCgF5GAUgASgBEgkKAXcYBiABKAESCQoBaBgHIAEoARIRCgluYXZpZ2F0ZXMYCCABKAgiMQoHU2VjdGlvbhIMCgRuYW1lGAEgASgJEgkKAXkYAiABKAUSDQoFbGV2ZWwYAyABKAUi2gEKBUZyYW1lEgwKBGpwZWcYASABKAwSDQoFd2lkdGgYAiABKAUSDgoGaGVpZ2h0GAMgASgFEgsKA3VybBgEIAEoCRINCgV0aXRsZRgFIAEoCRImCgJhdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASIQoFbWFya3MYByADKAsyEi50YW5rLmFwcHMudjEuTWFyaxIXCg93YWl0aW5nX2Zvcl90YXAYCCABKAkSEAoIc2Nyb2xsX3kYCSABKAUSEgoKY2FwdHVyZV9pZBgKIAEoAzK6BAoNQnJvd3NlU2VydmljZRJNCghPcGVuUGFnZRIfLnRhbmsuYnJvd3NlLnYxLk9wZW5QYWdlUmVxdWVzdBogLnRhbmsuYnJvd3NlLnYxLk9wZW5QYWdlUmVzcG9uc2USUAoJQ2xvc2VQYWdlEiAudGFuay5icm93c2UudjEuQ2xvc2VQYWdlUmVxdWVzdBohLnRhbmsuYnJvd3NlLnYxLkNsb3NlUGFnZVJlc3BvbnNlElAKCUxpc3RQYWdlcxIgLnRhbmsuYnJvd3NlLnYxLkxpc3RQYWdlc1JlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5MaXN0UGFnZXNSZXNwb25zZRI+CgNBY3QSGi50YW5rLmJyb3dzZS52MS5BY3RSZXF1ZXN0GhsudGFuay5icm93c2UudjEuQWN0UmVzcG9uc2USUAoJU2V0RHJpdmVyEiAudGFuay5icm93c2UudjEuU2V0RHJpdmVyUmVxdWVzdBohLnRhbmsuYnJvd3NlLnYxLlNldERyaXZlclJlc3BvbnNlElIKCVdhdGNoUGFnZRIgLnRhbmsuYnJvd3NlLnYxLldhdGNoUGFnZVJlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5XYXRjaFBhZ2VSZXNwb25zZTABElAKCVNlYXJjaFdlYhIgLnRhbmsuYnJvd3NlLnYxLlNlYXJjaFdlYlJlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5TZWFyY2hXZWJSZXNwb25zZULQAQoSY29tLnRhbmsuYnJvd3NlLnYxQgtCcm93c2VQcm90b1ABWlNnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL2Jyb3dzZS92MTticm93c2V2MaICA1RCWKoCDlRhbmsuQnJvd3NlLlYxygIOVGFua1xCcm93c2VcVjHiAhpUYW5rXEJyb3dzZVxWMVxHUEJNZXRhZGF0YeoCEFRhbms6OkJyb3dzZTo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp, file_tank_apps_v1_apps]);
+/**
+ * Describes the message tank.browse.v1.SearchWebRequest.
+ * Use `create(SearchWebRequestSchema)` to create a new message.
+ */
+export const SearchWebRequestSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 0);
+/**
+ * Describes the message tank.browse.v1.SearchWebResponse.
+ * Use `create(SearchWebResponseSchema)` to create a new message.
+ */
+export const SearchWebResponseSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 1);
+/**
+ * Describes the message tank.browse.v1.SearchResult.
+ * Use `create(SearchResultSchema)` to create a new message.
+ */
+export const SearchResultSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 2);
 /**
  * Describes the message tank.browse.v1.Page.
  * Use `create(PageSchema)` to create a new message.
  */
-export const PageSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 0);
+export const PageSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 3);
 /**
  * Describes the message tank.browse.v1.SetDriverRequest.
  * Use `create(SetDriverRequestSchema)` to create a new message.
  */
-export const SetDriverRequestSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 1);
+export const SetDriverRequestSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 4);
 /**
  * Describes the message tank.browse.v1.SetDriverResponse.
  * Use `create(SetDriverResponseSchema)` to create a new message.
  */
-export const SetDriverResponseSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 2);
+export const SetDriverResponseSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 5);
 /**
  * Describes the message tank.browse.v1.OpenPageRequest.
  * Use `create(OpenPageRequestSchema)` to create a new message.
  */
-export const OpenPageRequestSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 3);
+export const OpenPageRequestSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 6);
 /**
  * Describes the message tank.browse.v1.OpenPageResponse.
  * Use `create(OpenPageResponseSchema)` to create a new message.
  */
-export const OpenPageResponseSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 4);
+export const OpenPageResponseSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 7);
 /**
  * Describes the message tank.browse.v1.ClosePageRequest.
  * Use `create(ClosePageRequestSchema)` to create a new message.
  */
-export const ClosePageRequestSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 5);
+export const ClosePageRequestSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 8);
 /**
  * Describes the message tank.browse.v1.ClosePageResponse.
  * Use `create(ClosePageResponseSchema)` to create a new message.
  */
-export const ClosePageResponseSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 6);
+export const ClosePageResponseSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 9);
 /**
  * Describes the message tank.browse.v1.ListPagesRequest.
  * Use `create(ListPagesRequestSchema)` to create a new message.
  */
-export const ListPagesRequestSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 7);
+export const ListPagesRequestSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 10);
 /**
  * Describes the message tank.browse.v1.ListPagesResponse.
  * Use `create(ListPagesResponseSchema)` to create a new message.
  */
-export const ListPagesResponseSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 8);
+export const ListPagesResponseSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 11);
 /**
  * Describes the message tank.browse.v1.ActRequest.
  * Use `create(ActRequestSchema)` to create a new message.
  */
-export const ActRequestSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 9);
+export const ActRequestSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 12);
 /**
  * Describes the message tank.browse.v1.Point.
  * Use `create(PointSchema)` to create a new message.
  */
-export const PointSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 10);
+export const PointSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 13);
 /**
  * Describes the message tank.browse.v1.ActResponse.
  * Use `create(ActResponseSchema)` to create a new message.
  */
-export const ActResponseSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 11);
+export const ActResponseSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 14);
 /**
  * Describes the message tank.browse.v1.WatchPageRequest.
  * Use `create(WatchPageRequestSchema)` to create a new message.
  */
-export const WatchPageRequestSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 12);
+export const WatchPageRequestSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 15);
 /**
  * Describes the message tank.browse.v1.WatchPageResponse.
  * Use `create(WatchPageResponseSchema)` to create a new message.
  */
-export const WatchPageResponseSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 13);
+export const WatchPageResponseSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 16);
 /**
  * Describes the message tank.browse.v1.Capture.
  * Use `create(CaptureSchema)` to create a new message.
  */
-export const CaptureSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 14);
+export const CaptureSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 17);
 /**
  * Describes the message tank.browse.v1.Tile.
  * Use `create(TileSchema)` to create a new message.
  */
-export const TileSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 15);
+export const TileSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 18);
 /**
  * Describes the message tank.browse.v1.Target.
  * Use `create(TargetSchema)` to create a new message.
  */
-export const TargetSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 16);
+export const TargetSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 19);
 /**
  * Describes the message tank.browse.v1.Section.
  * Use `create(SectionSchema)` to create a new message.
  */
-export const SectionSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 17);
+export const SectionSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 20);
 /**
  * Describes the message tank.browse.v1.Frame.
  * Use `create(FrameSchema)` to create a new message.
  */
-export const FrameSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 18);
+export const FrameSchema = /*@__PURE__*/ messageDesc(file_tank_browse_v1_browse, 21);
 /**
  * Connect a webpage (Robby, 2026-11-11): a page opened in a Neural conversation, run by TANK in
  * an isolated browser that reaches only the public internet, and shown in the chat the way a

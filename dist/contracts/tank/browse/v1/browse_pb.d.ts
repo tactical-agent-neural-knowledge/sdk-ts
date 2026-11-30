@@ -7,6 +7,74 @@ import type { Message } from "@bufbuild/protobuf";
  */
 export declare const file_tank_browse_v1_browse: GenFile;
 /**
+ * @generated from message tank.browse.v1.SearchWebRequest
+ */
+export type SearchWebRequest = Message<"tank.browse.v1.SearchWebRequest"> & {
+    /**
+     * @generated from field: string conversation_id = 1;
+     */
+    conversationId: string;
+    /**
+     * @generated from field: string query = 2;
+     */
+    query: string;
+    /**
+     * At most this many results; 0 takes the server's default.
+     *
+     * @generated from field: int32 limit = 3;
+     */
+    limit: number;
+};
+/**
+ * Describes the message tank.browse.v1.SearchWebRequest.
+ * Use `create(SearchWebRequestSchema)` to create a new message.
+ */
+export declare const SearchWebRequestSchema: GenMessage<SearchWebRequest>;
+/**
+ * @generated from message tank.browse.v1.SearchWebResponse
+ */
+export type SearchWebResponse = Message<"tank.browse.v1.SearchWebResponse"> & {
+    /**
+     * @generated from field: repeated tank.browse.v1.SearchResult results = 1;
+     */
+    results: SearchResult[];
+};
+/**
+ * Describes the message tank.browse.v1.SearchWebResponse.
+ * Use `create(SearchWebResponseSchema)` to create a new message.
+ */
+export declare const SearchWebResponseSchema: GenMessage<SearchWebResponse>;
+/**
+ * SearchResult is one hit: a public http(s) address the person can open.
+ *
+ * @generated from message tank.browse.v1.SearchResult
+ */
+export type SearchResult = Message<"tank.browse.v1.SearchResult"> & {
+    /**
+     * @generated from field: string title = 1;
+     */
+    title: string;
+    /**
+     * @generated from field: string url = 2;
+     */
+    url: string;
+    /**
+     * The site as a person reads it ("example.com").
+     *
+     * @generated from field: string display_url = 3;
+     */
+    displayUrl: string;
+    /**
+     * @generated from field: string snippet = 4;
+     */
+    snippet: string;
+};
+/**
+ * Describes the message tank.browse.v1.SearchResult.
+ * Use `create(SearchResultSchema)` to create a new message.
+ */
+export declare const SearchResultSchema: GenMessage<SearchResult>;
+/**
  * @generated from message tank.browse.v1.Page
  */
 export type Page = Message<"tank.browse.v1.Page"> & {
@@ -732,5 +800,16 @@ export declare const BrowseService: GenService<{
         methodKind: "server_streaming";
         input: typeof WatchPageRequestSchema;
         output: typeof WatchPageResponseSchema;
+    };
+    /**
+     * Search the web from the connect-a-webpage sheet (Robby, 2026-11-30): a list of results to
+     * pick from. Picking one is OpenPage on its url; nothing about the search is stored.
+     *
+     * @generated from rpc tank.browse.v1.BrowseService.SearchWeb
+     */
+    searchWeb: {
+        methodKind: "unary";
+        input: typeof SearchWebRequestSchema;
+        output: typeof SearchWebResponseSchema;
     };
 }>;
