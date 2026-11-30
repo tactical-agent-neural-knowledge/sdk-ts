@@ -12,6 +12,7 @@ import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { type ReactNode, useEffect, useState } from "react";
+import { endedRunButton, GATE_EXPIRED, gateExpiryMs, gateView, withGitHubLinks } from "../blocks/gate.js";
 import { formatLocalTime } from "../blocks/localtime.js";
 import { MARKS, planMark, stepMark } from "../blocks/marks.js";
 import { type PlanFileActions, planGlance, planMarkdown } from "../blocks/plan.js";
@@ -58,6 +59,11 @@ export interface BlockContext extends Pick<RichTextViewProps, "resolveUser" | "r
    * there. Without it the button says the key can no longer be shown.
    */
   revealKey?: ((revealId: string) => Promise<boolean>) | undefined;
+  /**
+   * Whether the run with this id has ended. A run's own buttons (Cancel) are not offered
+   * under a run that is over; without it every button shows, as before.
+   */
+  isRunEnded?: ((runId: string) => boolean) | undefined;
 }
 
 // Branch names, run ids and diagnostic codes are single unbroken tokens that
@@ -147,7 +153,7 @@ export function SectionBlock({ value, ctx }: { value: Section; ctx: BlockContext
     <Stack direction="row" spacing={2} alignItems="flex-start">
       <Box sx={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 1 }}>
         <RichTextView
-          richText={value.text}
+          richText={withGitHubLinks(value.text)}
           resolveUser={ctx.resolveUser}
           resolveChannel={ctx.resolveChannel}
         />
@@ -185,7 +191,7 @@ export function ContextBlock({ value, ctx }: { value: Context; ctx: BlockContext
       {value.elements.map((e, i) => (
         <RichTextView
           key={i}
-          richText={e}
+          richText={withGitHubLinks(e)}
           variant="caption"
           resolveUser={ctx.resolveUser}
           resolveChannel={ctx.resolveChannel}
@@ -321,9 +327,11 @@ function RevealKeyButton({
 }
 
 export function ActionsBlock({ value, ctx }: { value: Actions; ctx: BlockContext }) {
+  const buttons = value.buttons.filter((b) => !endedRunButton(b, ctx.isRunEnded));
+  if (buttons.length === 0) return null;
   return (
     <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-      {value.buttons.map((b, i) => (
+      {buttons.map((b, i) => (
         <ActionButton key={b.actionId || b.url || i} button={b} ctx={ctx} />
       ))}
     </Stack>
@@ -895,7 +903,8 @@ export function ApprovalPromptBlock({ value, ctx }: { value: ApprovalPrompt; ctx
     setPending(actionId);
     ctx.onAction?.({ blockId: ctx.blockId, actionId, value: value.gateId });
   };
-  const expires = tsMs(value.expiresAt);
+  const expires = gateExpiryMs(value.expiresAt);
+  const view = gateView(value);
   const fmt = ctx.formatTime ?? ((ms: number) => formatLocalTime(ms, "f"));
   if (value.kind === GateKind.GUARDRAIL) return <GuardrailPromptBlock value={value} ctx={ctx} />;
   return (
@@ -925,7 +934,7 @@ export function ApprovalPromptBlock({ value, ctx }: { value: ApprovalPrompt; ctx
         <Typography variant="caption" color="text.secondary">
           {value.minApprovals} approval{value.minApprovals === 1 ? "" : "s"} needed
           {value.approverIds.length ? ` from ${names(value.approverIds, ctx)}` : ""}
-          {expires !== undefined && !value.decided ? ` · expires ${fmt(expires)}` : ""}
+          {expires !== undefined && view === "open" ? ` · expires ${fmt(expires)}` : ""}
         </Typography>
       )}
       {/* Decided with its sentence ("Approved by Robby at 7:01 AM.") in the detail: the
@@ -941,6 +950,10 @@ export function ApprovalPromptBlock({ value, ctx }: { value: ApprovalPrompt; ctx
             sx={{ alignSelf: "flex-start" }}
           />
         )
+      ) : view === "expired" ? (
+        <Typography variant="body2" color="text.secondary" data-testid="approval-expired">
+          {GATE_EXPIRED}
+        </Typography>
       ) : (
         <Stack direction="row" spacing={1}>
           <Button

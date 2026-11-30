@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { Alert, Image, Linking, Pressable, StyleSheet, View } from "react-native";
 import { Button, Chip, Divider, type MD3Theme, ProgressBar, Text, useTheme } from "react-native-paper";
+import { endedRunButton, GATE_EXPIRED, gateExpiryMs, gateView, withGitHubLinks } from "../blocks/gate.js";
 import { formatLocalTime } from "../blocks/localtime.js";
 import { MARKS, planMark, stepMark } from "../blocks/marks.js";
 import { planGlance, planMarkdown } from "../blocks/plan.js";
@@ -187,7 +188,7 @@ export function SectionBlock({ value, ctx }: { value: Section; ctx: BlockContext
     <View style={styles.row}>
       <View style={styles.grow}>
         <RichTextViewNative
-          richText={value.text}
+          richText={withGitHubLinks(value.text)}
           resolveUser={ctx.resolveUser}
           resolveChannel={ctx.resolveChannel}
           codeFontFamily={ctx.codeFontFamily}
@@ -217,7 +218,7 @@ export function ContextBlock({ value, ctx }: { value: Context; ctx: BlockContext
       {value.elements.map((e, i) => (
         <RichTextViewNative
           key={i}
-          richText={e}
+          richText={withGitHubLinks(e)}
           variant="bodySmall"
           resolveUser={ctx.resolveUser}
           resolveChannel={ctx.resolveChannel}
@@ -352,9 +353,11 @@ function RevealKeyButton({ button, ctx }: { button: ButtonMsg; ctx: BlockContext
 }
 
 export function ActionsBlock({ value, ctx }: { value: Actions; ctx: BlockContext }) {
+  const buttons = value.buttons.filter((b) => !endedRunButton(b, ctx.isRunEnded));
+  if (buttons.length === 0) return null;
   return (
     <View style={styles.wrap}>
-      {value.buttons.map((b, i) => (
+      {buttons.map((b, i) => (
         <ActionButton key={b.actionId || b.url || i} button={b} ctx={ctx} />
       ))}
     </View>
@@ -864,7 +867,8 @@ function usePendingDecision(decided: boolean): [string | null, (which: string) =
 
 export function ApprovalPromptBlock({ value, ctx }: { value: ApprovalPrompt; ctx: BlockContext }) {
   const theme = useTheme();
-  const expires = tsMs(value.expiresAt);
+  const expires = gateExpiryMs(value.expiresAt);
+  const view = gateView(value);
   const fmt = ctx.formatTime ?? ((ms: number) => formatLocalTime(ms, "f"));
   const [pending, setPending] = usePendingDecision(value.decided);
   if (value.kind === GateKind.GUARDRAIL) return <GuardrailPromptBlock value={value} ctx={ctx} />;
@@ -895,7 +899,7 @@ export function ApprovalPromptBlock({ value, ctx }: { value: ApprovalPrompt; ctx
         <Text variant="bodySmall" style={{ color: theme.colors.onSurfaceVariant }}>
           {value.minApprovals} approval{value.minApprovals === 1 ? "" : "s"} needed
           {value.approverIds.length ? ` from ${names(value.approverIds, ctx)}` : ""}
-          {expires !== undefined && !value.decided ? ` · expires ${fmt(expires)}` : ""}
+          {expires !== undefined && view === "open" ? ` · expires ${fmt(expires)}` : ""}
         </Text>
       )}
       {/* Decided with its sentence ("Approved by Robby at 7:01 AM.") in the detail: the
@@ -910,6 +914,10 @@ export function ApprovalPromptBlock({ value, ctx }: { value: ApprovalPrompt; ctx
             testID="approval-decision"
           />
         )
+      ) : view === "expired" ? (
+        <Text variant="bodyMedium" style={{ color: theme.colors.onSurfaceVariant }} testID="approval-expired">
+          {GATE_EXPIRED}
+        </Text>
       ) : (
         <View style={styles.wrap}>
           <Button

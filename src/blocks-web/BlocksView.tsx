@@ -19,7 +19,10 @@ import {
 } from "./blocks.js";
 
 export interface BlocksViewProps
-  extends Pick<BlockContext, "resolveUser" | "resolveChannel" | "formatTime" | "planFile" | "revealKey"> {
+  extends Pick<
+    BlockContext,
+    "resolveUser" | "resolveChannel" | "formatTime" | "planFile" | "revealKey" | "isRunEnded"
+  > {
   blocks: Blocks | Block[] | undefined;
   onAction?: (action: BlockActionEvent) => void;
 }

@@ -684,6 +684,21 @@ export function useRuns(workspaceId: string): Run[] {
   return useTankSelector(useCallback((s: TankStore) => s.selectRuns(workspaceId), [workspaceId]));
 }
 
+/**
+ * Whether a run has ended, by id: what `BlocksView`'s `isRunEnded` takes, so a card's Cancel
+ * is not offered under a run that is over. A run the store does not know is not ended.
+ */
+export function useIsRunEnded(): (runId: string) => boolean {
+  const runs = useTankSelector(useCallback((s: TankStore) => s.getState().runsById, []));
+  return useCallback(
+    (runId: string) => {
+      const r = runs[runId];
+      return r !== undefined && isTerminalRunState(r.state);
+    },
+    [runs],
+  );
+}
+
 /** The whole thread root id → run map (stable reference); message lists index it per row. */
 export function useRunsByThread(): Record<string, Run> {
   return useTankSelector(useCallback((s: TankStore) => s.getState().runsByThread, []));

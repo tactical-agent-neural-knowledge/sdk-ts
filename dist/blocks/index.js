@@ -1,4 +1,5 @@
 export * from "./builders.js";
+export { ACTION_RUN_CANCEL, endedRunButton, GATE_EXPIRED, gateExpiryMs, gateView, githubRefLabel, splitGitHubRefs, withGitHubLinks, } from "./gate.js";
 export { formatLocalTime, hasTimeTokens, localizeTimes, localTimes, timeToken, } from "./localtime.js";
 export { MARK_HEX, MARKS, planItemMark, planMark, progressMark, stepMark, } from "./marks.js";
 export { LIMITS, normalizeBlocks, normalizeRichText, truncate, validateBlocks, } from "./normalize.js";

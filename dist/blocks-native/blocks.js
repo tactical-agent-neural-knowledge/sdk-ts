@@ -2,6 +2,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useState } from "react";
 import { Alert, Image, Linking, Pressable, StyleSheet, View } from "react-native";
 import { Button, Chip, Divider, ProgressBar, Text, useTheme } from "react-native-paper";
+import { endedRunButton, GATE_EXPIRED, gateExpiryMs, gateView, withGitHubLinks } from "../blocks/gate.js";
 import { formatLocalTime } from "../blocks/localtime.js";
 import { MARKS, planMark, stepMark } from "../blocks/marks.js";
 import { planGlance, planMarkdown } from "../blocks/plan.js";
@@ -94,10 +95,10 @@ export function HeaderBlock({ value }) {
 }
 export function SectionBlock({ value, ctx }) {
     const theme = useTheme();
-    return (_jsxs(View, { style: styles.row, children: [_jsxs(View, { style: styles.grow, children: [_jsx(RichTextViewNative, { richText: value.text, resolveUser: ctx.resolveUser, resolveChannel: ctx.resolveChannel, codeFontFamily: ctx.codeFontFamily, openUrl: ctx.openUrl }), value.fields.length > 0 ? (_jsx(View, { style: styles.fields, children: value.fields.map((f) => (_jsxs(View, { style: styles.field, children: [_jsx(Text, { variant: "labelSmall", style: { color: theme.colors.onSurfaceVariant }, children: f.label }), _jsx(Text, { variant: "bodyMedium", children: f.value })] }, f.label))) })) : null] }), value.accessory ? _jsx(ActionButton, { button: value.accessory, ctx: ctx }) : null] }));
+    return (_jsxs(View, { style: styles.row, children: [_jsxs(View, { style: styles.grow, children: [_jsx(RichTextViewNative, { richText: withGitHubLinks(value.text), resolveUser: ctx.resolveUser, resolveChannel: ctx.resolveChannel, codeFontFamily: ctx.codeFontFamily, openUrl: ctx.openUrl }), value.fields.length > 0 ? (_jsx(View, { style: styles.fields, children: value.fields.map((f) => (_jsxs(View, { style: styles.field, children: [_jsx(Text, { variant: "labelSmall", style: { color: theme.colors.onSurfaceVariant }, children: f.label }), _jsx(Text, { variant: "bodyMedium", children: f.value })] }, f.label))) })) : null] }), value.accessory ? _jsx(ActionButton, { button: value.accessory, ctx: ctx }) : null] }));
 }
 export function ContextBlock({ value, ctx }) {
-    return (_jsx(View, { style: styles.wrap, children: value.elements.map((e, i) => (_jsx(RichTextViewNative, { richText: e, variant: "bodySmall", resolveUser: ctx.resolveUser, resolveChannel: ctx.resolveChannel, codeFontFamily: ctx.codeFontFamily, openUrl: ctx.openUrl }, i))) }));
+    return (_jsx(View, { style: styles.wrap, children: value.elements.map((e, i) => (_jsx(RichTextViewNative, { richText: withGitHubLinks(e), variant: "bodySmall", resolveUser: ctx.resolveUser, resolveChannel: ctx.resolveChannel, codeFontFamily: ctx.codeFontFamily, openUrl: ctx.openUrl }, i))) }));
 }
 export function DividerBlock() {
     return _jsx(Divider, {});
@@ -166,7 +167,10 @@ function RevealKeyButton({ button, ctx }) {
     return (_jsxs(View, { children: [_jsx(WrappingButton, { mode: "contained", danger: false, onPress: () => void press(), disabled: busy, testID: `action-${button.actionId}`, accessibilityLabel: copied ? REVEAL_COPIED : button.text, children: copied ? REVEAL_COPIED : button.text }), gone ? (_jsx(Text, { variant: "bodySmall", style: { color: theme.colors.onSurfaceVariant }, testID: "reveal-gone", children: REVEAL_GONE })) : null] }));
 }
 export function ActionsBlock({ value, ctx }) {
-    return (_jsx(View, { style: styles.wrap, children: value.buttons.map((b, i) => (_jsx(ActionButton, { button: b, ctx: ctx }, b.actionId || b.url || i))) }));
+    const buttons = value.buttons.filter((b) => !endedRunButton(b, ctx.isRunEnded));
+    if (buttons.length === 0)
+        return null;
+    return (_jsx(View, { style: styles.wrap, children: buttons.map((b, i) => (_jsx(ActionButton, { button: b, ctx: ctx }, b.actionId || b.url || i))) }));
 }
 // ------------------------------------------------------------------ agent cards
 const STEP_GLYPH = {
@@ -355,7 +359,8 @@ function usePendingDecision(decided) {
 }
 export function ApprovalPromptBlock({ value, ctx }) {
     const theme = useTheme();
-    const expires = tsMs(value.expiresAt);
+    const expires = gateExpiryMs(value.expiresAt);
+    const view = gateView(value);
     const fmt = ctx.formatTime ?? ((ms) => formatLocalTime(ms, "f"));
     const [pending, setPending] = usePendingDecision(value.decided);
     if (value.kind === GateKind.GUARDRAIL)
@@ -369,7 +374,7 @@ export function ApprovalPromptBlock({ value, ctx }) {
         setPending(actionId);
         ctx.onAction?.({ blockId: ctx.blockId, actionId, value: value.gateId });
     };
-    return (_jsxs(Card, { accent: "alert", label: GATE_LABEL[value.kind] ?? "approval", children: [isWebUrl(value.subject) ? (_jsx(LinkText, { url: value.subject.trim(), ctx: ctx, children: value.subject })) : value.subject.trim() ? (_jsx(Text, { variant: "bodyLarge", children: value.subject })) : null, value.detail ? (_jsx(Text, { variant: "bodyMedium", style: { color: theme.colors.onSurfaceVariant }, testID: "approval-detail", children: value.detail })) : (_jsxs(Text, { variant: "bodySmall", style: { color: theme.colors.onSurfaceVariant }, children: [value.minApprovals, " approval", value.minApprovals === 1 ? "" : "s", " needed", value.approverIds.length ? ` from ${names(value.approverIds, ctx)}` : "", expires !== undefined && !value.decided ? ` · expires ${fmt(expires)}` : ""] })), value.decided ? (value.detail ? null : (_jsx(ToneChip, { tone: value.decision === "approved" ? "success" : value.decision === "rejected" ? "error" : "muted", label: value.decision || "decided", testID: "approval-decision" }))) : (_jsxs(View, { style: styles.wrap, children: [_jsx(Button, { compact: true, mode: "contained", onPress: () => fire("gate.approve"), disabled: pending !== null, loading: pending === "gate.approve", testID: "action-approve", style: styles.button, children: pending === "gate.approve" ? "Approving…" : value.approveLabel || "Approve" }), _jsx(Button, { compact: true, mode: "outlined", textColor: theme.colors.error, onPress: () => fire("gate.request_changes"), disabled: pending !== null, loading: pending === "gate.request_changes", testID: "action-reject", style: styles.button, children: pending === "gate.request_changes" ? "Sending…" : value.rejectLabel || "Reject" })] }))] }));
+    return (_jsxs(Card, { accent: "alert", label: GATE_LABEL[value.kind] ?? "approval", children: [isWebUrl(value.subject) ? (_jsx(LinkText, { url: value.subject.trim(), ctx: ctx, children: value.subject })) : value.subject.trim() ? (_jsx(Text, { variant: "bodyLarge", children: value.subject })) : null, value.detail ? (_jsx(Text, { variant: "bodyMedium", style: { color: theme.colors.onSurfaceVariant }, testID: "approval-detail", children: value.detail })) : (_jsxs(Text, { variant: "bodySmall", style: { color: theme.colors.onSurfaceVariant }, children: [value.minApprovals, " approval", value.minApprovals === 1 ? "" : "s", " needed", value.approverIds.length ? ` from ${names(value.approverIds, ctx)}` : "", expires !== undefined && view === "open" ? ` · expires ${fmt(expires)}` : ""] })), value.decided ? (value.detail ? null : (_jsx(ToneChip, { tone: value.decision === "approved" ? "success" : value.decision === "rejected" ? "error" : "muted", label: value.decision || "decided", testID: "approval-decision" }))) : view === "expired" ? (_jsx(Text, { variant: "bodyMedium", style: { color: theme.colors.onSurfaceVariant }, testID: "approval-expired", children: GATE_EXPIRED })) : (_jsxs(View, { style: styles.wrap, children: [_jsx(Button, { compact: true, mode: "contained", onPress: () => fire("gate.approve"), disabled: pending !== null, loading: pending === "gate.approve", testID: "action-approve", style: styles.button, children: pending === "gate.approve" ? "Approving…" : value.approveLabel || "Approve" }), _jsx(Button, { compact: true, mode: "outlined", textColor: theme.colors.error, onPress: () => fire("gate.request_changes"), disabled: pending !== null, loading: pending === "gate.request_changes", testID: "action-reject", style: styles.button, children: pending === "gate.request_changes" ? "Sending…" : value.rejectLabel || "Reject" })] }))] }));
 }
 export function ToolLogBlock({ value, ctx }) {
     const theme = useTheme();

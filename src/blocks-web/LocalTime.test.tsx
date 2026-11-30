@@ -3,11 +3,20 @@ process.env.TZ = "America/New_York";
 
 import { ThemeProvider } from "@mui/material/styles";
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { approvalPrompt, blocks, context, richText, timeToken } from "../blocks/index.js";
 import { BlocksView } from "./BlocksView.js";
 import { RichTextView } from "./RichTextView.js";
 import { tankTheme } from "./theme.js";
+
+// The gates on these cards expire at fixed times that are now in the past, and a gate past its
+// expiry reads "Expired" without its buttons: the clock is set to when the cards were made.
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ["Date"], now: Date.UTC(2026, 8, 18, 12) });
+});
+afterAll(() => {
+  vi.useRealTimers();
+});
 
 const AT = Date.UTC(2026, 10, 25, 11, 16);
 

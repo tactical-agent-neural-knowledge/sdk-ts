@@ -49,7 +49,7 @@ export declare function ActionButton({ button, ctx }: {
 export declare function ActionsBlock({ value, ctx }: {
     value: Actions;
     ctx: BlockContext;
-}): import("react").JSX.Element;
+}): import("react").JSX.Element | null;
 export declare function PlanCardBlock({ value, ctx }: {
     value: PlanCard;
     ctx: BlockContext;

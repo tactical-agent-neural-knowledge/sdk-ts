@@ -1,5 +1,17 @@
 export * from "./builders.js";
 export {
+  ACTION_RUN_CANCEL,
+  endedRunButton,
+  GATE_EXPIRED,
+  type GateView,
+  type GitHubRef,
+  gateExpiryMs,
+  gateView,
+  githubRefLabel,
+  splitGitHubRefs,
+  withGitHubLinks,
+} from "./gate.js";
+export {
   formatLocalTime,
   hasTimeTokens,
   type LocalTimeOptions,

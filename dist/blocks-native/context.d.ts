@@ -22,6 +22,11 @@ export interface BlocksNativeOptions extends Pick<RichTextViewNativeProps, "reso
      * there. Without it the button says the key can no longer be shown.
      */
     revealKey?: ((revealId: string) => Promise<boolean>) | undefined;
+    /**
+     * Whether the run with this id has ended. A run's own buttons (Cancel) are not offered
+     * under a run that is over; without it every button shows, as before.
+     */
+    isRunEnded?: ((runId: string) => boolean) | undefined;
 }
 export interface BlockContext extends BlocksNativeOptions {
     blockId: string;
