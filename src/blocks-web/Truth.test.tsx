@@ -89,3 +89,40 @@ describe("an agent card says one true state", () => {
     expect(document.body.textContent).not.toContain("https://");
   });
 });
+
+describe("a gate on a run that has ended", () => {
+  it("offers nothing: a plan's prompt is gone, a merge keeps only its link", () => {
+    const ended = (id: string) => id === "r1";
+    const { container, unmount } = view(
+      <BlocksView
+        blocks={blocks([approvalPrompt({ gateId: "g1", kind: "plan", subject: "" })])}
+        cardRunId="r1"
+        isRunEnded={ended}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Approve" })).toBeNull();
+    expect(container.textContent).not.toContain("approval");
+    unmount();
+    const url = "https://github.com/o/api/pull/386";
+    view(
+      <BlocksView
+        blocks={blocks([approvalPrompt({ gateId: "g2", kind: "merge", subject: url })])}
+        cardRunId="r1"
+        isRunEnded={ended}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Approve" })).toBeNull();
+    expect(screen.getByTestId("approval-subject-link").getAttribute("href")).toBe(url);
+  });
+
+  it("still asks while its run works", () => {
+    view(
+      <BlocksView
+        blocks={blocks([approvalPrompt({ gateId: "g1", kind: "plan", subject: "" })])}
+        cardRunId="r1"
+        isRunEnded={() => false}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Approve" })).toBeTruthy();
+  });
+});

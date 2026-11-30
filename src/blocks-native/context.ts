@@ -31,6 +31,8 @@ export interface BlocksNativeOptions extends Pick<RichTextViewNativeProps, "reso
    * under a run that is over; without it every button shows, as before.
    */
   isRunEnded?: ((runId: string) => boolean) | undefined;
+  /** The run the card's message belongs to (`cardRunId(message.metadata)`). */
+  cardRunId?: string | undefined;
 }
 
 export interface BlockContext extends BlocksNativeOptions {

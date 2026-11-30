@@ -67,7 +67,7 @@ export declare function CiStatusBlock({ value, ctx }: {
 export declare function ApprovalPromptBlock({ value, ctx }: {
     value: ApprovalPrompt;
     ctx: BlockContext;
-}): import("react").JSX.Element;
+}): import("react").JSX.Element | null;
 export declare function ToolLogBlock({ value, ctx }: {
     value: ToolLog;
     ctx: BlockContext;

@@ -1,5 +1,5 @@
 export * from "./builders.js";
-export { ACTION_RUN_CANCEL, endedRunButton, GATE_EXPIRED, type GateView, type GitHubRef, gateExpiryMs, gateView, githubRefLabel, splitGitHubRefs, withGitHubLinks, } from "./gate.js";
+export { ACTION_RUN_CANCEL, cardRunId, endedRunButton, GATE_EXPIRED, type GateView, type GitHubRef, gateExpiryMs, gateMoot, gateView, githubRefLabel, splitGitHubRefs, withGitHubLinks, } from "./gate.js";
 export { formatLocalTime, hasTimeTokens, type LocalTimeOptions, type LocalTimeStyle, localizeTimes, localTimes, timeToken, } from "./localtime.js";
 export { MARK_HEX, MARKS, type MarkKind, type MarkSpec, planItemMark, planMark, progressMark, stepMark, } from "./marks.js";
 export { type BlockIssue, LIMITS, normalizeBlocks, normalizeRichText, truncate, validateBlocks, } from "./normalize.js";

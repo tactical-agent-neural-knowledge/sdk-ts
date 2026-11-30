@@ -21,7 +21,7 @@ import {
 export interface BlocksViewProps
   extends Pick<
     BlockContext,
-    "resolveUser" | "resolveChannel" | "formatTime" | "planFile" | "revealKey" | "isRunEnded"
+    "resolveUser" | "resolveChannel" | "formatTime" | "planFile" | "revealKey" | "isRunEnded" | "cardRunId"
   > {
   blocks: Blocks | Block[] | undefined;
   onAction?: (action: BlockActionEvent) => void;
