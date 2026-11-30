@@ -1,11 +1,13 @@
 export * from "./builders.js";
 export {
   ACTION_RUN_CANCEL,
+  cardRunId,
   endedRunButton,
   GATE_EXPIRED,
   type GateView,
   type GitHubRef,
   gateExpiryMs,
+  gateMoot,
   gateView,
   githubRefLabel,
   splitGitHubRefs,

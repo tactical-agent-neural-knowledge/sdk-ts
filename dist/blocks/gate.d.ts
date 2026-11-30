@@ -13,6 +13,18 @@ export declare function gateView(value: {
         nanos: number;
     } | undefined;
 }, nowMs?: number): GateView;
+/**
+ * Whether an undecided gate is moot: the run that posted its card has ended, and a run that
+ * has ended closed every gate it held. Its buttons would act on nothing (tank-team,
+ * 2026-11-29: a plan approved at 7:01 still offered Approve and Reject at 7:47).
+ */
+export declare function gateMoot(value: {
+    decided: boolean;
+}, cardRunId: string | undefined, isRunEnded: ((runId: string) => boolean) | undefined): boolean;
+/** The run a card message belongs to, from its metadata (agent-control's run_id). */
+export declare function cardRunId(metadata: {
+    [k: string]: unknown;
+} | undefined): string | undefined;
 /** What an expired gate says in place of its buttons. */
 export declare const GATE_EXPIRED = "Expired";
 /** The action id of a run's Cancel button (agent-control internal/cards ActionCancel). */

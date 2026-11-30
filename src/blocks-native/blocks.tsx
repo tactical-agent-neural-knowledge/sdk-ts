@@ -1,7 +1,14 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { Alert, Image, Linking, Pressable, StyleSheet, View } from "react-native";
 import { Button, Chip, Divider, type MD3Theme, ProgressBar, Text, useTheme } from "react-native-paper";
-import { endedRunButton, GATE_EXPIRED, gateExpiryMs, gateView, withGitHubLinks } from "../blocks/gate.js";
+import {
+  endedRunButton,
+  GATE_EXPIRED,
+  gateExpiryMs,
+  gateMoot,
+  gateView,
+  withGitHubLinks,
+} from "../blocks/gate.js";
 import { formatLocalTime } from "../blocks/localtime.js";
 import { MARKS, planMark, stepMark } from "../blocks/marks.js";
 import { planGlance, planMarkdown } from "../blocks/plan.js";
@@ -872,6 +879,10 @@ export function ApprovalPromptBlock({ value, ctx }: { value: ApprovalPrompt; ctx
   const fmt = ctx.formatTime ?? ((ms: number) => formatLocalTime(ms, "f"));
   const [pending, setPending] = usePendingDecision(value.decided);
   if (value.kind === GateKind.GUARDRAIL) return <GuardrailPromptBlock value={value} ctx={ctx} />;
+  // A gate left undecided on a run that has ended has nothing to decide: no caption, no
+  // expiry, no buttons. A merge keeps its pull request's link.
+  const moot = gateMoot(value, ctx.cardRunId, ctx.isRunEnded);
+  if (moot && !isWebUrl(value.subject)) return null;
   // The ids the control plane answers to (agent-control/internal/cards: gate.approve,
   // gate.request_changes). These sent "approve" / "reject" until 2026-10-15 and were
   // ignored, which is why every approval card carried a second pair of buttons.
@@ -891,7 +902,7 @@ export function ApprovalPromptBlock({ value, ctx }: { value: ApprovalPrompt; ctx
       ) : value.subject.trim() ? (
         <Text variant="bodyLarge">{value.subject}</Text>
       ) : null}
-      {value.detail ? (
+      {moot ? null : value.detail ? (
         <Text variant="bodyMedium" style={{ color: theme.colors.onSurfaceVariant }} testID="approval-detail">
           {value.detail}
         </Text>
@@ -914,7 +925,7 @@ export function ApprovalPromptBlock({ value, ctx }: { value: ApprovalPrompt; ctx
             testID="approval-decision"
           />
         )
-      ) : view === "expired" ? (
+      ) : moot ? null : view === "expired" ? (
         <Text variant="bodyMedium" style={{ color: theme.colors.onSurfaceVariant }} testID="approval-expired">
           {GATE_EXPIRED}
         </Text>

@@ -94,3 +94,17 @@ describe("an agent card says one true state on the phone", () => {
     ).toBeGreaterThanOrEqual(2);
   });
 });
+
+describe("a gate on a run that has ended, on the phone", () => {
+  it("offers nothing", () => {
+    const r = render(
+      <BlocksViewNative
+        blocks={blocks([approvalPrompt({ gateId: "g1", kind: "plan", subject: "" })])}
+        cardRunId="r1"
+        isRunEnded={(id) => id === "r1"}
+      />,
+    );
+    expect(ids(r.root, "action-approve")).toHaveLength(0);
+    expect(textOf(r.root)).not.toContain("approval");
+  });
+});

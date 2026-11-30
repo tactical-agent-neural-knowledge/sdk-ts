@@ -12,7 +12,14 @@ import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { type ReactNode, useEffect, useState } from "react";
-import { endedRunButton, GATE_EXPIRED, gateExpiryMs, gateView, withGitHubLinks } from "../blocks/gate.js";
+import {
+  endedRunButton,
+  GATE_EXPIRED,
+  gateExpiryMs,
+  gateMoot,
+  gateView,
+  withGitHubLinks,
+} from "../blocks/gate.js";
 import { formatLocalTime } from "../blocks/localtime.js";
 import { MARKS, planMark, stepMark } from "../blocks/marks.js";
 import { type PlanFileActions, planGlance, planMarkdown } from "../blocks/plan.js";
@@ -64,6 +71,8 @@ export interface BlockContext extends Pick<RichTextViewProps, "resolveUser" | "r
    * under a run that is over; without it every button shows, as before.
    */
   isRunEnded?: ((runId: string) => boolean) | undefined;
+  /** The run the card's message belongs to (`cardRunId(message.metadata)`). */
+  cardRunId?: string | undefined;
 }
 
 // Branch names, run ids and diagnostic codes are single unbroken tokens that
@@ -907,6 +916,10 @@ export function ApprovalPromptBlock({ value, ctx }: { value: ApprovalPrompt; ctx
   const view = gateView(value);
   const fmt = ctx.formatTime ?? ((ms: number) => formatLocalTime(ms, "f"));
   if (value.kind === GateKind.GUARDRAIL) return <GuardrailPromptBlock value={value} ctx={ctx} />;
+  // A gate left undecided on a run that has ended has nothing to decide: no caption, no
+  // expiry, no buttons. A merge keeps its pull request's link.
+  const moot = gateMoot(value, ctx.cardRunId, ctx.isRunEnded);
+  if (moot && !isWebUrl(value.subject)) return null;
   return (
     <Card accent="alert" label={GATE_LABEL[value.kind] ?? "approval"}>
       {/* A merge's subject is its pull request: a link before and after the decision
@@ -926,7 +939,7 @@ export function ApprovalPromptBlock({ value, ctx }: { value: ApprovalPrompt; ctx
       ) : value.subject.trim() ? (
         <Typography variant="body1">{value.subject}</Typography>
       ) : null}
-      {value.detail ? (
+      {moot ? null : value.detail ? (
         <Typography variant="body2" color="text.secondary" data-testid="approval-detail">
           {value.detail}
         </Typography>
@@ -950,7 +963,7 @@ export function ApprovalPromptBlock({ value, ctx }: { value: ApprovalPrompt; ctx
             sx={{ alignSelf: "flex-start" }}
           />
         )
-      ) : view === "expired" ? (
+      ) : moot ? null : view === "expired" ? (
         <Typography variant="body2" color="text.secondary" data-testid="approval-expired">
           {GATE_EXPIRED}
         </Typography>

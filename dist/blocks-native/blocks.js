@@ -2,7 +2,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useState } from "react";
 import { Alert, Image, Linking, Pressable, StyleSheet, View } from "react-native";
 import { Button, Chip, Divider, ProgressBar, Text, useTheme } from "react-native-paper";
-import { endedRunButton, GATE_EXPIRED, gateExpiryMs, gateView, withGitHubLinks } from "../blocks/gate.js";
+import { endedRunButton, GATE_EXPIRED, gateExpiryMs, gateMoot, gateView, withGitHubLinks, } from "../blocks/gate.js";
 import { formatLocalTime } from "../blocks/localtime.js";
 import { MARKS, planMark, stepMark } from "../blocks/marks.js";
 import { planGlance, planMarkdown } from "../blocks/plan.js";
@@ -365,6 +365,11 @@ export function ApprovalPromptBlock({ value, ctx }) {
     const [pending, setPending] = usePendingDecision(value.decided);
     if (value.kind === GateKind.GUARDRAIL)
         return _jsx(GuardrailPromptBlock, { value: value, ctx: ctx });
+    // A gate left undecided on a run that has ended has nothing to decide: no caption, no
+    // expiry, no buttons. A merge keeps its pull request's link.
+    const moot = gateMoot(value, ctx.cardRunId, ctx.isRunEnded);
+    if (moot && !isWebUrl(value.subject))
+        return null;
     // The ids the control plane answers to (agent-control/internal/cards: gate.approve,
     // gate.request_changes). These sent "approve" / "reject" until 2026-10-15 and were
     // ignored, which is why every approval card carried a second pair of buttons.
@@ -374,7 +379,7 @@ export function ApprovalPromptBlock({ value, ctx }) {
         setPending(actionId);
         ctx.onAction?.({ blockId: ctx.blockId, actionId, value: value.gateId });
     };
-    return (_jsxs(Card, { accent: "alert", label: GATE_LABEL[value.kind] ?? "approval", children: [isWebUrl(value.subject) ? (_jsx(LinkText, { url: value.subject.trim(), ctx: ctx, children: value.subject })) : value.subject.trim() ? (_jsx(Text, { variant: "bodyLarge", children: value.subject })) : null, value.detail ? (_jsx(Text, { variant: "bodyMedium", style: { color: theme.colors.onSurfaceVariant }, testID: "approval-detail", children: value.detail })) : (_jsxs(Text, { variant: "bodySmall", style: { color: theme.colors.onSurfaceVariant }, children: [value.minApprovals, " approval", value.minApprovals === 1 ? "" : "s", " needed", value.approverIds.length ? ` from ${names(value.approverIds, ctx)}` : "", expires !== undefined && view === "open" ? ` · expires ${fmt(expires)}` : ""] })), value.decided ? (value.detail ? null : (_jsx(ToneChip, { tone: value.decision === "approved" ? "success" : value.decision === "rejected" ? "error" : "muted", label: value.decision || "decided", testID: "approval-decision" }))) : view === "expired" ? (_jsx(Text, { variant: "bodyMedium", style: { color: theme.colors.onSurfaceVariant }, testID: "approval-expired", children: GATE_EXPIRED })) : (_jsxs(View, { style: styles.wrap, children: [_jsx(Button, { compact: true, mode: "contained", onPress: () => fire("gate.approve"), disabled: pending !== null, loading: pending === "gate.approve", testID: "action-approve", style: styles.button, children: pending === "gate.approve" ? "Approving…" : value.approveLabel || "Approve" }), _jsx(Button, { compact: true, mode: "outlined", textColor: theme.colors.error, onPress: () => fire("gate.request_changes"), disabled: pending !== null, loading: pending === "gate.request_changes", testID: "action-reject", style: styles.button, children: pending === "gate.request_changes" ? "Sending…" : value.rejectLabel || "Reject" })] }))] }));
+    return (_jsxs(Card, { accent: "alert", label: GATE_LABEL[value.kind] ?? "approval", children: [isWebUrl(value.subject) ? (_jsx(LinkText, { url: value.subject.trim(), ctx: ctx, children: value.subject })) : value.subject.trim() ? (_jsx(Text, { variant: "bodyLarge", children: value.subject })) : null, moot ? null : value.detail ? (_jsx(Text, { variant: "bodyMedium", style: { color: theme.colors.onSurfaceVariant }, testID: "approval-detail", children: value.detail })) : (_jsxs(Text, { variant: "bodySmall", style: { color: theme.colors.onSurfaceVariant }, children: [value.minApprovals, " approval", value.minApprovals === 1 ? "" : "s", " needed", value.approverIds.length ? ` from ${names(value.approverIds, ctx)}` : "", expires !== undefined && view === "open" ? ` · expires ${fmt(expires)}` : ""] })), value.decided ? (value.detail ? null : (_jsx(ToneChip, { tone: value.decision === "approved" ? "success" : value.decision === "rejected" ? "error" : "muted", label: value.decision || "decided", testID: "approval-decision" }))) : moot ? null : view === "expired" ? (_jsx(Text, { variant: "bodyMedium", style: { color: theme.colors.onSurfaceVariant }, testID: "approval-expired", children: GATE_EXPIRED })) : (_jsxs(View, { style: styles.wrap, children: [_jsx(Button, { compact: true, mode: "contained", onPress: () => fire("gate.approve"), disabled: pending !== null, loading: pending === "gate.approve", testID: "action-approve", style: styles.button, children: pending === "gate.approve" ? "Approving…" : value.approveLabel || "Approve" }), _jsx(Button, { compact: true, mode: "outlined", textColor: theme.colors.error, onPress: () => fire("gate.request_changes"), disabled: pending !== null, loading: pending === "gate.request_changes", testID: "action-reject", style: styles.button, children: pending === "gate.request_changes" ? "Sending…" : value.rejectLabel || "Reject" })] }))] }));
 }
 export function ToolLogBlock({ value, ctx }) {
     const theme = useTheme();

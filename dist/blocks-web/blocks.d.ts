@@ -26,6 +26,8 @@ export interface BlockContext extends Pick<RichTextViewProps, "resolveUser" | "r
      * under a run that is over; without it every button shows, as before.
      */
     isRunEnded?: ((runId: string) => boolean) | undefined;
+    /** The run the card's message belongs to (`cardRunId(message.metadata)`). */
+    cardRunId?: string | undefined;
 }
 /** Accent stripe for agent cards: purple = agent execution, cyan = AI/context, amber = needs a human. */
 export declare function Card({ accent, children, label, icon, }: {
@@ -76,7 +78,7 @@ export declare function CiStatusBlock({ value }: {
 export declare function ApprovalPromptBlock({ value, ctx }: {
     value: ApprovalPrompt;
     ctx: BlockContext;
-}): import("react").JSX.Element;
+}): import("react").JSX.Element | null;
 export declare function ToolLogBlock({ value, ctx }: {
     value: ToolLog;
     ctx: BlockContext;

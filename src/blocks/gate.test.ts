@@ -1,8 +1,10 @@
 import { timestampFromMs } from "@bufbuild/protobuf/wkt";
 import { describe, expect, it } from "vitest";
 import {
+  cardRunId,
   endedRunButton,
   gateExpiryMs,
+  gateMoot,
   gateView,
   githubRefLabel,
   splitGitHubRefs,
@@ -77,5 +79,18 @@ describe("GitHub addresses", () => {
     ).toEqual(["Still open: ", "[api #386](https://github.com/o/api/pull/386)", " (checks failed)."]);
     const plain = richText("Merged.");
     expect(withGitHubLinks(plain)).toBe(plain);
+  });
+});
+
+describe("moot gates", () => {
+  it("are undecided gates whose card's run has ended", () => {
+    const ended = (id: string) => id === "r1";
+    expect(gateMoot({ decided: false }, "r1", ended)).toBe(true);
+    expect(gateMoot({ decided: true }, "r1", ended)).toBe(false);
+    expect(gateMoot({ decided: false }, "r2", ended)).toBe(false);
+    expect(gateMoot({ decided: false }, undefined, ended)).toBe(false);
+    expect(cardRunId({ run_id: "385580980462790554", card_type: "plan_card" })).toBe("385580980462790554");
+    expect(cardRunId({})).toBeUndefined();
+    expect(cardRunId(undefined)).toBeUndefined();
   });
 });
