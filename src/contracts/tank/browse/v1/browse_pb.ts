@@ -14,7 +14,89 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/browse/v1/browse.proto.
  */
 export const file_tank_browse_v1_browse: GenFile = /*@__PURE__*/
-  fileDesc("Cht0YW5rL2Jyb3dzZS92MS9icm93c2UucHJvdG8SDnRhbmsuYnJvd3NlLnYxIo0CCgRQYWdlEgoKAmlkGAEgASgJEhcKD2NvbnZlcnNhdGlvbl9pZBgCIAEoCRILCgN1cmwYAyABKAkSDQoFdGl0bGUYBCABKAkSEAoIb3duZXJfaWQYBSABKAkSEgoKb3duZXJfbmFtZRgGIAEoCRItCglvcGVuZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXN0YXRlGAggASgJEg4KBnJlYXNvbhgJIAEoCRIRCglkcml2ZXJfaWQYCiABKAkSEwoLZHJpdmVyX25hbWUYCyABKAkSFAoMc2l0ZV9yZWFkaW5nGAwgASgIEhIKCnNpdGVfcGFnZXMYDSABKAUiNAoQU2V0RHJpdmVyUmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkiNwoRU2V0RHJpdmVyUmVzcG9uc2USIgoEcGFnZRgBIAEoCzIULnRhbmsuYnJvd3NlLnYxLlBhZ2UiaAoPT3BlblBhZ2VSZXF1ZXN0EhcKD2NvbnZlcnNhdGlvbl9pZBgBIAEoCRILCgN1cmwYAiABKAkSFgoOdmlld3BvcnRfd2lkdGgYAyABKAUSFwoPdmlld3BvcnRfaGVpZ2h0GAQgASgFIjYKEE9wZW5QYWdlUmVzcG9uc2USIgoEcGFnZRgBIAEoCzIULnRhbmsuYnJvd3NlLnYxLlBhZ2UiIwoQQ2xvc2VQYWdlUmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJIhMKEUNsb3NlUGFnZVJlc3BvbnNlIisKEExpc3RQYWdlc1JlcXVlc3QSFwoPY29udmVyc2F0aW9uX2lkGAEgASgJIjgKEUxpc3RQYWdlc1Jlc3BvbnNlEiMKBXBhZ2VzGAEgAygLMhQudGFuay5icm93c2UudjEuUGFnZSKHAgoKQWN0UmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJEiQKA3RhcBgCIAEoCzIVLnRhbmsuYnJvd3NlLnYxLlBvaW50SAASDgoEdHlwZRgDIAEoCUgAEg0KA2tleRgEIAEoCUgAEhAKBnNjcm9sbBgFIAEoBUgAEg4KBGJhY2sYBiABKAhIABIRCgdmb3J3YXJkGAcgASgISAASEgoIbmF2aWdhdGUYCCABKAlIABIQCgZyZWxvYWQYCSABKAhIABIpCgh0YXBfcGFnZRgKIAEoCzIVLnRhbmsuYnJvd3NlLnYxLlBvaW50SAASEwoJc2Nyb2xsX3RvGAsgASgFSABCCAoGYWN0aW9uIh0KBVBvaW50EgkKAXgYASABKAESCQoBeRgCIAEoASIxCgtBY3RSZXNwb25zZRIiCgRwYWdlGAEgASgLMhQudGFuay5icm93c2UudjEuUGFnZSIyChBXYXRjaFBhZ2VSZXF1ZXN0Eg8KB3BhZ2VfaWQYASABKAkSDQoFdGlsZXMYAiABKAgivAEKEVdhdGNoUGFnZVJlc3BvbnNlEiYKBWZyYW1lGAEgASgLMhUudGFuay5icm93c2UudjEuRnJhbWVIABIkCgRwYWdlGAIgASgLMhQudGFuay5icm93c2UudjEuUGFnZUgAEioKB2NhcHR1cmUYAyABKAsyFy50YW5rLmJyb3dzZS52MS5DYXB0dXJlSAASJAoEdGlsZRgEIAEoCzIULnRhbmsuYnJvd3NlLnYxLlRpbGVIAEIHCgVldmVudCK1AgoHQ2FwdHVyZRIKCgJpZBgBIAEoAxILCgN1cmwYAiABKAkSDQoFdGl0bGUYAyABKAkSJgoCYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXdpZHRoGAUgASgFEhcKD3ZpZXdwb3J0X2hlaWdodBgGIAEoBRIVCg1zY3JvbGxfaGVpZ2h0GAcgASgFEhcKD2NhcHR1cmVkX2hlaWdodBgIIAEoBRIQCghzY3JvbGxfeRgJIAEoBRINCgV0aWxlcxgKIAEoBRInCgd0YXJnZXRzGAsgAygLMhYudGFuay5icm93c2UudjEuVGFyZ2V0EikKCHNlY3Rpb25zGAwgAygLMhcudGFuay5icm93c2UudjEuU2VjdGlvbhINCgVhaGVhZBgNIAEoCCJhCgRUaWxlEhIKCmNhcHR1cmVfaWQYASABKAMSDQoFaW5kZXgYAiABKAUSCQoBeRgDIAEoBRIOCgZoZWlnaHQYBCABKAUSDAoEanBlZxgFIAEoDBINCgVzY2FsZRgGIAEoASJxCgZUYXJnZXQSDAoEa2luZBgBIAEoCRIMCgRuYW1lGAIgASgJEgwKBGhyZWYYAyABKAkSCQoBeBgEIAEoARIJCgF5GAUgASgBEgkKAXcYBiABKAESCQoBaBgHIAEoARIRCgluYXZpZ2F0ZXMYCCABKAgiMQoHU2VjdGlvbhIMCgRuYW1lGAEgASgJEgkKAXkYAiABKAUSDQoFbGV2ZWwYAyABKAUi2gEKBUZyYW1lEgwKBGpwZWcYASABKAwSDQoFd2lkdGgYAiABKAUSDgoGaGVpZ2h0GAMgASgFEgsKA3VybBgEIAEoCRINCgV0aXRsZRgFIAEoCRImCgJhdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASIQoFbWFya3MYByADKAsyEi50YW5rLmFwcHMudjEuTWFyaxIXCg93YWl0aW5nX2Zvcl90YXAYCCABKAkSEAoIc2Nyb2xsX3kYCSABKAUSEgoKY2FwdHVyZV9pZBgKIAEoAzLoAwoNQnJvd3NlU2VydmljZRJNCghPcGVuUGFnZRIfLnRhbmsuYnJvd3NlLnYxLk9wZW5QYWdlUmVxdWVzdBogLnRhbmsuYnJvd3NlLnYxLk9wZW5QYWdlUmVzcG9uc2USUAoJQ2xvc2VQYWdlEiAudGFuay5icm93c2UudjEuQ2xvc2VQYWdlUmVxdWVzdBohLnRhbmsuYnJvd3NlLnYxLkNsb3NlUGFnZVJlc3BvbnNlElAKCUxpc3RQYWdlcxIgLnRhbmsuYnJvd3NlLnYxLkxpc3RQYWdlc1JlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5MaXN0UGFnZXNSZXNwb25zZRI+CgNBY3QSGi50YW5rLmJyb3dzZS52MS5BY3RSZXF1ZXN0GhsudGFuay5icm93c2UudjEuQWN0UmVzcG9uc2USUAoJU2V0RHJpdmVyEiAudGFuay5icm93c2UudjEuU2V0RHJpdmVyUmVxdWVzdBohLnRhbmsuYnJvd3NlLnYxLlNldERyaXZlclJlc3BvbnNlElIKCVdhdGNoUGFnZRIgLnRhbmsuYnJvd3NlLnYxLldhdGNoUGFnZVJlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5XYXRjaFBhZ2VSZXNwb25zZTABQtABChJjb20udGFuay5icm93c2UudjFCC0Jyb3dzZVByb3RvUAFaU2dpdGh1Yi5jb20vdGFjdGljYWwtYWdlbnQtbmV1cmFsLWtub3dsZWRnZS9jb250cmFjdHMvZ2VuL2dvL3RhbmsvYnJvd3NlL3YxO2Jyb3dzZXYxogIDVEJYqgIOVGFuay5Ccm93c2UuVjHKAg5UYW5rXEJyb3dzZVxWMeICGlRhbmtcQnJvd3NlXFYxXEdQQk1ldGFkYXRh6gIQVGFuazo6QnJvd3NlOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp, file_tank_apps_v1_apps]);
+  fileDesc("Cht0YW5rL2Jyb3dzZS92MS9icm93c2UucHJvdG8SDnRhbmsuYnJvd3NlLnYxIkkKEFNlYXJjaFdlYlJlcXVlc3QSFwoPY29udmVyc2F0aW9uX2lkGAEgASgJEg0KBXF1ZXJ5GAIgASgJEg0KBWxpbWl0GAMgASgFIkIKEVNlYXJjaFdlYlJlc3BvbnNlEi0KB3Jlc3VsdHMYASADKAsyHC50YW5rLmJyb3dzZS52MS5TZWFyY2hSZXN1bHQiUAoMU2VhcmNoUmVzdWx0Eg0KBXRpdGxlGAEgASgJEgsKA3VybBgCIAEoCRITCgtkaXNwbGF5X3VybBgDIAEoCRIPCgdzbmlwcGV0GAQgASgJIo0CCgRQYWdlEgoKAmlkGAEgASgJEhcKD2NvbnZlcnNhdGlvbl9pZBgCIAEoCRILCgN1cmwYAyABKAkSDQoFdGl0bGUYBCABKAkSEAoIb3duZXJfaWQYBSABKAkSEgoKb3duZXJfbmFtZRgGIAEoCRItCglvcGVuZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXN0YXRlGAggASgJEg4KBnJlYXNvbhgJIAEoCRIRCglkcml2ZXJfaWQYCiABKAkSEwoLZHJpdmVyX25hbWUYCyABKAkSFAoMc2l0ZV9yZWFkaW5nGAwgASgIEhIKCnNpdGVfcGFnZXMYDSABKAUiNAoQU2V0RHJpdmVyUmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkiNwoRU2V0RHJpdmVyUmVzcG9uc2USIgoEcGFnZRgBIAEoCzIULnRhbmsuYnJvd3NlLnYxLlBhZ2UiaAoPT3BlblBhZ2VSZXF1ZXN0EhcKD2NvbnZlcnNhdGlvbl9pZBgBIAEoCRILCgN1cmwYAiABKAkSFgoOdmlld3BvcnRfd2lkdGgYAyABKAUSFwoPdmlld3BvcnRfaGVpZ2h0GAQgASgFIjYKEE9wZW5QYWdlUmVzcG9uc2USIgoEcGFnZRgBIAEoCzIULnRhbmsuYnJvd3NlLnYxLlBhZ2UiIwoQQ2xvc2VQYWdlUmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJIhMKEUNsb3NlUGFnZVJlc3BvbnNlIisKEExpc3RQYWdlc1JlcXVlc3QSFwoPY29udmVyc2F0aW9uX2lkGAEgASgJIjgKEUxpc3RQYWdlc1Jlc3BvbnNlEiMKBXBhZ2VzGAEgAygLMhQudGFuay5icm93c2UudjEuUGFnZSKHAgoKQWN0UmVxdWVzdBIPCgdwYWdlX2lkGAEgASgJEiQKA3RhcBgCIAEoCzIVLnRhbmsuYnJvd3NlLnYxLlBvaW50SAASDgoEdHlwZRgDIAEoCUgAEg0KA2tleRgEIAEoCUgAEhAKBnNjcm9sbBgFIAEoBUgAEg4KBGJhY2sYBiABKAhIABIRCgdmb3J3YXJkGAcgASgISAASEgoIbmF2aWdhdGUYCCABKAlIABIQCgZyZWxvYWQYCSABKAhIABIpCgh0YXBfcGFnZRgKIAEoCzIVLnRhbmsuYnJvd3NlLnYxLlBvaW50SAASEwoJc2Nyb2xsX3RvGAsgASgFSABCCAoGYWN0aW9uIh0KBVBvaW50EgkKAXgYASABKAESCQoBeRgCIAEoASIxCgtBY3RSZXNwb25zZRIiCgRwYWdlGAEgASgLMhQudGFuay5icm93c2UudjEuUGFnZSIyChBXYXRjaFBhZ2VSZXF1ZXN0Eg8KB3BhZ2VfaWQYASABKAkSDQoFdGlsZXMYAiABKAgivAEKEVdhdGNoUGFnZVJlc3BvbnNlEiYKBWZyYW1lGAEgASgLMhUudGFuay5icm93c2UudjEuRnJhbWVIABIkCgRwYWdlGAIgASgLMhQudGFuay5icm93c2UudjEuUGFnZUgAEioKB2NhcHR1cmUYAyABKAsyFy50YW5rLmJyb3dzZS52MS5DYXB0dXJlSAASJAoEdGlsZRgEIAEoCzIULnRhbmsuYnJvd3NlLnYxLlRpbGVIAEIHCgVldmVudCK1AgoHQ2FwdHVyZRIKCgJpZBgBIAEoAxILCgN1cmwYAiABKAkSDQoFdGl0bGUYAyABKAkSJgoCYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXdpZHRoGAUgASgFEhcKD3ZpZXdwb3J0X2hlaWdodBgGIAEoBRIVCg1zY3JvbGxfaGVpZ2h0GAcgASgFEhcKD2NhcHR1cmVkX2hlaWdodBgIIAEoBRIQCghzY3JvbGxfeRgJIAEoBRINCgV0aWxlcxgKIAEoBRInCgd0YXJnZXRzGAsgAygLMhYudGFuay5icm93c2UudjEuVGFyZ2V0EikKCHNlY3Rpb25zGAwgAygLMhcudGFuay5icm93c2UudjEuU2VjdGlvbhINCgVhaGVhZBgNIAEoCCJhCgRUaWxlEhIKCmNhcHR1cmVfaWQYASABKAMSDQoFaW5kZXgYAiABKAUSCQoBeRgDIAEoBRIOCgZoZWlnaHQYBCABKAUSDAoEanBlZxgFIAEoDBINCgVzY2FsZRgGIAEoASJxCgZUYXJnZXQSDAoEa2luZBgBIAEoCRIMCgRuYW1lGAIgASgJEgwKBGhyZWYYAyABKAkSCQoBeBgEIAEoARIJCgF5GAUgASgBEgkKAXcYBiABKAESCQoBaBgHIAEoARIRCgluYXZpZ2F0ZXMYCCABKAgiMQoHU2VjdGlvbhIMCgRuYW1lGAEgASgJEgkKAXkYAiABKAUSDQoFbGV2ZWwYAyABKAUi2gEKBUZyYW1lEgwKBGpwZWcYASABKAwSDQoFd2lkdGgYAiABKAUSDgoGaGVpZ2h0GAMgASgFEgsKA3VybBgEIAEoCRINCgV0aXRsZRgFIAEoCRImCgJhdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASIQoFbWFya3MYByADKAsyEi50YW5rLmFwcHMudjEuTWFyaxIXCg93YWl0aW5nX2Zvcl90YXAYCCABKAkSEAoIc2Nyb2xsX3kYCSABKAUSEgoKY2FwdHVyZV9pZBgKIAEoAzK6BAoNQnJvd3NlU2VydmljZRJNCghPcGVuUGFnZRIfLnRhbmsuYnJvd3NlLnYxLk9wZW5QYWdlUmVxdWVzdBogLnRhbmsuYnJvd3NlLnYxLk9wZW5QYWdlUmVzcG9uc2USUAoJQ2xvc2VQYWdlEiAudGFuay5icm93c2UudjEuQ2xvc2VQYWdlUmVxdWVzdBohLnRhbmsuYnJvd3NlLnYxLkNsb3NlUGFnZVJlc3BvbnNlElAKCUxpc3RQYWdlcxIgLnRhbmsuYnJvd3NlLnYxLkxpc3RQYWdlc1JlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5MaXN0UGFnZXNSZXNwb25zZRI+CgNBY3QSGi50YW5rLmJyb3dzZS52MS5BY3RSZXF1ZXN0GhsudGFuay5icm93c2UudjEuQWN0UmVzcG9uc2USUAoJU2V0RHJpdmVyEiAudGFuay5icm93c2UudjEuU2V0RHJpdmVyUmVxdWVzdBohLnRhbmsuYnJvd3NlLnYxLlNldERyaXZlclJlc3BvbnNlElIKCVdhdGNoUGFnZRIgLnRhbmsuYnJvd3NlLnYxLldhdGNoUGFnZVJlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5XYXRjaFBhZ2VSZXNwb25zZTABElAKCVNlYXJjaFdlYhIgLnRhbmsuYnJvd3NlLnYxLlNlYXJjaFdlYlJlcXVlc3QaIS50YW5rLmJyb3dzZS52MS5TZWFyY2hXZWJSZXNwb25zZULQAQoSY29tLnRhbmsuYnJvd3NlLnYxQgtCcm93c2VQcm90b1ABWlNnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL2Jyb3dzZS92MTticm93c2V2MaICA1RCWKoCDlRhbmsuQnJvd3NlLlYxygIOVGFua1xCcm93c2VcVjHiAhpUYW5rXEJyb3dzZVxWMVxHUEJNZXRhZGF0YeoCEFRhbms6OkJyb3dzZTo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp, file_tank_apps_v1_apps]);
+
+/**
+ * @generated from message tank.browse.v1.SearchWebRequest
+ */
+export type SearchWebRequest = Message<"tank.browse.v1.SearchWebRequest"> & {
+  /**
+   * @generated from field: string conversation_id = 1;
+   */
+  conversationId: string;
+
+  /**
+   * @generated from field: string query = 2;
+   */
+  query: string;
+
+  /**
+   * At most this many results; 0 takes the server's default.
+   *
+   * @generated from field: int32 limit = 3;
+   */
+  limit: number;
+};
+
+/**
+ * Describes the message tank.browse.v1.SearchWebRequest.
+ * Use `create(SearchWebRequestSchema)` to create a new message.
+ */
+export const SearchWebRequestSchema: GenMessage<SearchWebRequest> = /*@__PURE__*/
+  messageDesc(file_tank_browse_v1_browse, 0);
+
+/**
+ * @generated from message tank.browse.v1.SearchWebResponse
+ */
+export type SearchWebResponse = Message<"tank.browse.v1.SearchWebResponse"> & {
+  /**
+   * @generated from field: repeated tank.browse.v1.SearchResult results = 1;
+   */
+  results: SearchResult[];
+};
+
+/**
+ * Describes the message tank.browse.v1.SearchWebResponse.
+ * Use `create(SearchWebResponseSchema)` to create a new message.
+ */
+export const SearchWebResponseSchema: GenMessage<SearchWebResponse> = /*@__PURE__*/
+  messageDesc(file_tank_browse_v1_browse, 1);
+
+/**
+ * SearchResult is one hit: a public http(s) address the person can open.
+ *
+ * @generated from message tank.browse.v1.SearchResult
+ */
+export type SearchResult = Message<"tank.browse.v1.SearchResult"> & {
+  /**
+   * @generated from field: string title = 1;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string url = 2;
+   */
+  url: string;
+
+  /**
+   * The site as a person reads it ("example.com").
+   *
+   * @generated from field: string display_url = 3;
+   */
+  displayUrl: string;
+
+  /**
+   * @generated from field: string snippet = 4;
+   */
+  snippet: string;
+};
+
+/**
+ * Describes the message tank.browse.v1.SearchResult.
+ * Use `create(SearchResultSchema)` to create a new message.
+ */
+export const SearchResultSchema: GenMessage<SearchResult> = /*@__PURE__*/
+  messageDesc(file_tank_browse_v1_browse, 2);
 
 /**
  * @generated from message tank.browse.v1.Page
@@ -99,7 +181,7 @@ export type Page = Message<"tank.browse.v1.Page"> & {
  * Use `create(PageSchema)` to create a new message.
  */
 export const PageSchema: GenMessage<Page> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 0);
+  messageDesc(file_tank_browse_v1_browse, 3);
 
 /**
  * @generated from message tank.browse.v1.SetDriverRequest
@@ -121,7 +203,7 @@ export type SetDriverRequest = Message<"tank.browse.v1.SetDriverRequest"> & {
  * Use `create(SetDriverRequestSchema)` to create a new message.
  */
 export const SetDriverRequestSchema: GenMessage<SetDriverRequest> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 1);
+  messageDesc(file_tank_browse_v1_browse, 4);
 
 /**
  * @generated from message tank.browse.v1.SetDriverResponse
@@ -138,7 +220,7 @@ export type SetDriverResponse = Message<"tank.browse.v1.SetDriverResponse"> & {
  * Use `create(SetDriverResponseSchema)` to create a new message.
  */
 export const SetDriverResponseSchema: GenMessage<SetDriverResponse> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 2);
+  messageDesc(file_tank_browse_v1_browse, 5);
 
 /**
  * @generated from message tank.browse.v1.OpenPageRequest
@@ -174,7 +256,7 @@ export type OpenPageRequest = Message<"tank.browse.v1.OpenPageRequest"> & {
  * Use `create(OpenPageRequestSchema)` to create a new message.
  */
 export const OpenPageRequestSchema: GenMessage<OpenPageRequest> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 3);
+  messageDesc(file_tank_browse_v1_browse, 6);
 
 /**
  * @generated from message tank.browse.v1.OpenPageResponse
@@ -191,7 +273,7 @@ export type OpenPageResponse = Message<"tank.browse.v1.OpenPageResponse"> & {
  * Use `create(OpenPageResponseSchema)` to create a new message.
  */
 export const OpenPageResponseSchema: GenMessage<OpenPageResponse> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 4);
+  messageDesc(file_tank_browse_v1_browse, 7);
 
 /**
  * @generated from message tank.browse.v1.ClosePageRequest
@@ -208,7 +290,7 @@ export type ClosePageRequest = Message<"tank.browse.v1.ClosePageRequest"> & {
  * Use `create(ClosePageRequestSchema)` to create a new message.
  */
 export const ClosePageRequestSchema: GenMessage<ClosePageRequest> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 5);
+  messageDesc(file_tank_browse_v1_browse, 8);
 
 /**
  * @generated from message tank.browse.v1.ClosePageResponse
@@ -221,7 +303,7 @@ export type ClosePageResponse = Message<"tank.browse.v1.ClosePageResponse"> & {
  * Use `create(ClosePageResponseSchema)` to create a new message.
  */
 export const ClosePageResponseSchema: GenMessage<ClosePageResponse> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 6);
+  messageDesc(file_tank_browse_v1_browse, 9);
 
 /**
  * @generated from message tank.browse.v1.ListPagesRequest
@@ -238,7 +320,7 @@ export type ListPagesRequest = Message<"tank.browse.v1.ListPagesRequest"> & {
  * Use `create(ListPagesRequestSchema)` to create a new message.
  */
 export const ListPagesRequestSchema: GenMessage<ListPagesRequest> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 7);
+  messageDesc(file_tank_browse_v1_browse, 10);
 
 /**
  * @generated from message tank.browse.v1.ListPagesResponse
@@ -255,7 +337,7 @@ export type ListPagesResponse = Message<"tank.browse.v1.ListPagesResponse"> & {
  * Use `create(ListPagesResponseSchema)` to create a new message.
  */
 export const ListPagesResponseSchema: GenMessage<ListPagesResponse> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 8);
+  messageDesc(file_tank_browse_v1_browse, 11);
 
 /**
  * @generated from message tank.browse.v1.ActRequest
@@ -352,7 +434,7 @@ export type ActRequest = Message<"tank.browse.v1.ActRequest"> & {
  * Use `create(ActRequestSchema)` to create a new message.
  */
 export const ActRequestSchema: GenMessage<ActRequest> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 9);
+  messageDesc(file_tank_browse_v1_browse, 12);
 
 /**
  * @generated from message tank.browse.v1.Point
@@ -374,7 +456,7 @@ export type Point = Message<"tank.browse.v1.Point"> & {
  * Use `create(PointSchema)` to create a new message.
  */
 export const PointSchema: GenMessage<Point> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 10);
+  messageDesc(file_tank_browse_v1_browse, 13);
 
 /**
  * @generated from message tank.browse.v1.ActResponse
@@ -391,7 +473,7 @@ export type ActResponse = Message<"tank.browse.v1.ActResponse"> & {
  * Use `create(ActResponseSchema)` to create a new message.
  */
 export const ActResponseSchema: GenMessage<ActResponse> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 11);
+  messageDesc(file_tank_browse_v1_browse, 14);
 
 /**
  * @generated from message tank.browse.v1.WatchPageRequest
@@ -416,7 +498,7 @@ export type WatchPageRequest = Message<"tank.browse.v1.WatchPageRequest"> & {
  * Use `create(WatchPageRequestSchema)` to create a new message.
  */
 export const WatchPageRequestSchema: GenMessage<WatchPageRequest> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 12);
+  messageDesc(file_tank_browse_v1_browse, 15);
 
 /**
  * @generated from message tank.browse.v1.WatchPageResponse
@@ -463,7 +545,7 @@ export type WatchPageResponse = Message<"tank.browse.v1.WatchPageResponse"> & {
  * Use `create(WatchPageResponseSchema)` to create a new message.
  */
 export const WatchPageResponseSchema: GenMessage<WatchPageResponse> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 13);
+  messageDesc(file_tank_browse_v1_browse, 16);
 
 /**
  * Capture is the whole page at one moment, as tiles of its full height (capped), with the
@@ -560,7 +642,7 @@ export type Capture = Message<"tank.browse.v1.Capture"> & {
  * Use `create(CaptureSchema)` to create a new message.
  */
 export const CaptureSchema: GenMessage<Capture> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 14);
+  messageDesc(file_tank_browse_v1_browse, 17);
 
 /**
  * Tile is one horizontal band of a capture.
@@ -608,7 +690,7 @@ export type Tile = Message<"tank.browse.v1.Tile"> & {
  * Use `create(TileSchema)` to create a new message.
  */
 export const TileSchema: GenMessage<Tile> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 15);
+  messageDesc(file_tank_browse_v1_browse, 18);
 
 /**
  * Target is something on the page a tap would use.
@@ -669,7 +751,7 @@ export type Target = Message<"tank.browse.v1.Target"> & {
  * Use `create(TargetSchema)` to create a new message.
  */
 export const TargetSchema: GenMessage<Target> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 16);
+  messageDesc(file_tank_browse_v1_browse, 19);
 
 /**
  * Section is where one part of the page starts.
@@ -700,7 +782,7 @@ export type Section = Message<"tank.browse.v1.Section"> & {
  * Use `create(SectionSchema)` to create a new message.
  */
 export const SectionSchema: GenMessage<Section> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 17);
+  messageDesc(file_tank_browse_v1_browse, 20);
 
 /**
  * Frame is the page's screen at one moment.
@@ -772,7 +854,7 @@ export type Frame = Message<"tank.browse.v1.Frame"> & {
  * Use `create(FrameSchema)` to create a new message.
  */
 export const FrameSchema: GenMessage<Frame> = /*@__PURE__*/
-  messageDesc(file_tank_browse_v1_browse, 18);
+  messageDesc(file_tank_browse_v1_browse, 21);
 
 /**
  * Connect a webpage (Robby, 2026-11-11): a page opened in a Neural conversation, run by TANK in
@@ -848,6 +930,17 @@ export const BrowseService: GenService<{
     methodKind: "server_streaming";
     input: typeof WatchPageRequestSchema;
     output: typeof WatchPageResponseSchema;
+  },
+  /**
+   * Search the web from the connect-a-webpage sheet (Robby, 2026-11-30): a list of results to
+   * pick from. Picking one is OpenPage on its url; nothing about the search is stored.
+   *
+   * @generated from rpc tank.browse.v1.BrowseService.SearchWeb
+   */
+  searchWeb: {
+    methodKind: "unary";
+    input: typeof SearchWebRequestSchema;
+    output: typeof SearchWebResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_tank_browse_v1_browse, 0);
