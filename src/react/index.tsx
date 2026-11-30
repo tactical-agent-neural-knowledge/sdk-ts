@@ -785,7 +785,8 @@ export function usePreparation(channelId: string, threadRootId: string): Prepara
   useEffect(() => {
     if (!live || expiresAt === undefined) return;
     const timer = setTimeout(
-      () => client.store.dispatch({ type: "preparation/expire", now: Date.now() }),
+      // A timer can fire a millisecond early; this one is for expiresAt, so never expire with an earlier clock.
+      () => client.store.dispatch({ type: "preparation/expire", now: Math.max(Date.now(), expiresAt) }),
       Math.max(0, expiresAt - Date.now()),
     );
     return () => clearTimeout(timer);
