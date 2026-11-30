@@ -310,6 +310,9 @@ export interface ThreadLiveStreamInput {
   enabled: boolean;
 }
 
+/** How many of a thread's newest replies are read again whenever it is loaded. */
+const REREAD_REPLIES = 50n;
+
 export class TankClient {
   readonly transport: Transport;
   readonly auth: Client<typeof AuthService>;
@@ -727,6 +730,12 @@ export class TankClient {
       if (r.threadSeq !== after + 1n) break;
       after = r.threadSeq;
     }
+    // And the newest replies again, whatever is held: a reply can change in place (an agent's
+    // answer replacing its "Reading the thread…"), and asking only for what follows left it as
+    // the placeholder until the app restarted (tank-team #books, 2026-11-30).
+    const newest = view.replies.reduce((m, r) => (r.threadSeq > m ? r.threadSeq : m), 0n);
+    const tail = newest > REREAD_REPLIES ? newest - REREAD_REPLIES : 0n;
+    if (tail < after) after = tail;
     const res = await this.chat.getThread({
       threadRootId: rootId,
       afterThreadSeq: after,
@@ -745,7 +754,16 @@ export class TankClient {
   }
 
   viewThread(rootId: string): void {
+    this.openThreads.set(rootId, (this.openThreads.get(rootId) ?? 0) + 1);
     this.realtime.subscribe({ threadRootIds: [rootId] });
+  }
+
+  /** The other half of viewThread: the thread's screen has gone. */
+  leaveThread(rootId: string): void {
+    const n = (this.openThreads.get(rootId) ?? 0) - 1;
+    if (n > 0) this.openThreads.set(rootId, n);
+    else this.openThreads.delete(rootId);
+    this.realtime.unsubscribe({ threadRootIds: [rootId] });
   }
 
   // ------------------------------------------------------------ writes
@@ -1732,6 +1750,8 @@ export class TankClient {
   }
 
   private readyBefore = false;
+  /** Threads on screen, by how many screens hold each (viewThread / leaveThread). */
+  private readonly openThreads = new Map<string, number>();
 
   /**
    * Fetches everything posted in a channel after the newest message this device holds,
@@ -1749,7 +1769,22 @@ export class TankClient {
   }
 
   private async catchUpRecent(): Promise<void> {
-    await Promise.allSettled(this.recentChannels.map((id) => this.catchUpChannel(id)));
+    await Promise.allSettled([
+      ...this.recentChannels.map((id) => this.catchUpChannel(id)),
+      ...this.reloadOpenThreads(),
+    ]);
+  }
+
+  /**
+   * Every thread still on screen, read again whole. Catching a channel up asks only for what
+   * came after its newest message, so a reply that changed in place while the phone slept (an
+   * agent's answer replacing its "Reading the thread…") was never fetched, and a thread left
+   * open showed the placeholder for half an hour after the answer was written (tank-team
+   * #books, 2026-11-30). A thread is loaded on opening it; one that stays open is loaded again
+   * on every reconnect and resync.
+   */
+  private reloadOpenThreads(): Promise<boolean>[] {
+    return [...this.openThreads.keys()].map((id) => this.loadThread(id));
   }
 
   private async resync(): Promise<void> {
@@ -1762,6 +1797,7 @@ export class TankClient {
         .filter((id) => (this.store.getState().messageIdsByChannel[id]?.length ?? 0) > 0)
         .map((id) => this.loadChannel(id, { direction: "after", limit: 200 })),
     );
+    await Promise.allSettled(this.reloadOpenThreads());
     this.events.emit("resync", undefined);
   }
 

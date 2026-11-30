@@ -317,6 +317,8 @@ export declare class TankClient {
     /** Subscribe to a channel's live events, mark it focused, and remember it for caching. */
     viewChannel(channelId: string): void;
     viewThread(rootId: string): void;
+    /** The other half of viewThread: the thread's screen has gone. */
+    leaveThread(rootId: string): void;
     /**
      * Optimistic send: the message shows up immediately under its client_msg_id,
      * is persisted to the outbox, posted (retried with backoff on transient
@@ -514,6 +516,8 @@ export declare class TankClient {
     /** Re-reads a held Tread once at a time; a NotFound answer removes it. */
     private ensureChannelStillExists;
     private readyBefore;
+    /** Threads on screen, by how many screens hold each (viewThread / leaveThread). */
+    private readonly openThreads;
     /**
      * Fetches everything posted in a channel after the newest message this device holds,
      * page by page. A channel loaded once in a session was never asked again: leaving it
@@ -523,6 +527,15 @@ export declare class TankClient {
      */
     catchUpChannel(channelId: string): Promise<void>;
     private catchUpRecent;
+    /**
+     * Every thread still on screen, read again whole. Catching a channel up asks only for what
+     * came after its newest message, so a reply that changed in place while the phone slept (an
+     * agent's answer replacing its "Reading the thread…") was never fetched, and a thread left
+     * open showed the placeholder for half an hour after the answer was written (tank-team
+     * #books, 2026-11-30). A thread is loaded on opening it; one that stays open is loaded again
+     * on every reconnect and resync.
+     */
+    private reloadOpenThreads;
     private resync;
     private touchRecent;
     private schedulePersist;
