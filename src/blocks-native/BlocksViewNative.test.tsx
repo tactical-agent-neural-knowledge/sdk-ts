@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fromJson, type JsonValue } from "@bufbuild/protobuf";
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from "react-test-renderer";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   actions,
   approvalPrompt,
@@ -18,6 +18,15 @@ import { BlocksSchema } from "../contracts/tank/blocks/v1/blocks_pb.js";
 import { FIXTURE_NAMES } from "../test/fixture-defs.js";
 import { alerts, opened } from "../test/mocks/react-native.js";
 import { BlocksViewNative } from "./BlocksViewNative.js";
+
+// The gates on these cards expire at fixed times that are now in the past, and a gate past its
+// expiry reads "Expired" without its buttons: the clock is set to when the cards were made.
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ["Date"], now: Date.UTC(2026, 8, 18, 12) });
+});
+afterAll(() => {
+  vi.useRealTimers();
+});
 
 const FIXTURES_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "fixtures");
 const load = (name: string) =>

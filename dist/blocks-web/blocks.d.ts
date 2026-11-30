@@ -21,6 +21,11 @@ export interface BlockContext extends Pick<RichTextViewProps, "resolveUser" | "r
      * there. Without it the button says the key can no longer be shown.
      */
     revealKey?: ((revealId: string) => Promise<boolean>) | undefined;
+    /**
+     * Whether the run with this id has ended. A run's own buttons (Cancel) are not offered
+     * under a run that is over; without it every button shows, as before.
+     */
+    isRunEnded?: ((runId: string) => boolean) | undefined;
 }
 /** Accent stripe for agent cards: purple = agent execution, cyan = AI/context, amber = needs a human. */
 export declare function Card({ accent, children, label, icon, }: {
@@ -50,7 +55,7 @@ export declare function ActionButton({ button, ctx, size, }: {
 export declare function ActionsBlock({ value, ctx }: {
     value: Actions;
     ctx: BlockContext;
-}): import("react").JSX.Element;
+}): import("react").JSX.Element | null;
 export declare function PlanCardBlock({ value, ctx }: {
     value: PlanCard;
     ctx: BlockContext;

@@ -165,6 +165,11 @@ export interface TreadPlanState {
 export declare function useTreadPlan(channelId: string): TreadPlanState;
 /** Runs in a workspace, newest first (whatever `ListRuns` pages and events have put in the store). */
 export declare function useRuns(workspaceId: string): Run[];
+/**
+ * Whether a run has ended, by id: what `BlocksView`'s `isRunEnded` takes, so a card's Cancel
+ * is not offered under a run that is over. A run the store does not know is not ended.
+ */
+export declare function useIsRunEnded(): (runId: string) => boolean;
 /** The whole thread root id → run map (stable reference); message lists index it per row. */
 export declare function useRunsByThread(): Record<string, Run>;
 /** The live `agent_status` frame for a thread root id (or channel id); `undefined` once it expires (30 s). */

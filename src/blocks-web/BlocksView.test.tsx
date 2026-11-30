@@ -4,12 +4,21 @@ import { fileURLToPath } from "node:url";
 import { fromJson, type JsonValue } from "@bufbuild/protobuf";
 import { ThemeProvider } from "@mui/material/styles";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { actions, approvalPrompt, blocks, header, normalizeBlocks, planCard } from "../blocks/index.js";
 import { BlocksSchema } from "../contracts/tank/blocks/v1/blocks_pb.js";
 import { FIXTURE_NAMES } from "../test/fixture-defs.js";
 import { BlocksView } from "./BlocksView.js";
 import { tankTheme } from "./theme.js";
+
+// The gates on these cards expire at fixed times that are now in the past, and a gate past its
+// expiry reads "Expired" without its buttons: the clock is set to when the cards were made.
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ["Date"], now: Date.UTC(2026, 8, 18, 12) });
+});
+afterAll(() => {
+  vi.useRealTimers();
+});
 
 const FIXTURES_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "fixtures");
 const load = (name: string) =>
