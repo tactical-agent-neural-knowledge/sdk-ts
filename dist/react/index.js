@@ -543,7 +543,9 @@ export function usePreparation(channelId, threadRootId) {
     useEffect(() => {
         if (!live || expiresAt === undefined)
             return;
-        const timer = setTimeout(() => client.store.dispatch({ type: "preparation/expire", now: Date.now() }), Math.max(0, expiresAt - Date.now()));
+        const timer = setTimeout(
+        // A timer can fire a millisecond early; this one is for expiresAt, so never expire with an earlier clock.
+        () => client.store.dispatch({ type: "preparation/expire", now: Math.max(Date.now(), expiresAt) }), Math.max(0, expiresAt - Date.now()));
         return () => clearTimeout(timer);
     }, [client, live, expiresAt]);
     return useMemo(() => ({

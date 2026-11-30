@@ -2454,6 +2454,248 @@ export type SetRecurringStatusResponse = Message<"tank.books.v1.SetRecurringStat
  */
 export declare const SetRecurringStatusResponseSchema: GenMessage<SetRecurringStatusResponse>;
 /**
+ * A target to track actuals against, such as "net cash at or above zero by Dec 31". A goal
+ * is not a forecast rule: it never counts as booked or expected money and never changes the
+ * forecast; Books only reads actual cash against it.
+ *
+ * @generated from message tank.books.v1.Goal
+ */
+export type Goal = Message<"tank.books.v1.Goal"> & {
+    /**
+     * a Snowflake id
+     *
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * @generated from field: tank.books.v1.GoalMetric metric = 3;
+     */
+    metric: GoalMetric;
+    /**
+     * The target, in the books' currency cents. NET_CASH may be zero or negative.
+     *
+     * @generated from field: int64 target_cents = 4;
+     */
+    targetCents: bigint;
+    /**
+     * The period it is measured over, as days at midnight in the books' timezone; ends_on inclusive.
+     *
+     * @generated from field: google.protobuf.Timestamp starts_on = 5;
+     */
+    startsOn?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp ends_on = 6;
+     */
+    endsOn?: Timestamp;
+    /**
+     * CUSTOMER_CASH_IN only
+     *
+     * @generated from field: string customer_id = 7;
+     */
+    customerId: string;
+    /**
+     * @generated from field: string customer_name = 8;
+     */
+    customerName: string;
+    /**
+     * @generated from field: string note = 9;
+     */
+    note: string;
+    /**
+     * @generated from field: tank.books.v1.GoalStatus status = 10;
+     */
+    status: GoalStatus;
+    /**
+     * user id, or "agent"
+     *
+     * @generated from field: string created_by = 11;
+     */
+    createdBy: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp created_at = 12;
+     */
+    createdAt?: Timestamp;
+    /**
+     * filled when listed
+     *
+     * @generated from field: tank.books.v1.GoalProgress progress = 13;
+     */
+    progress?: GoalProgress;
+};
+/**
+ * Describes the message tank.books.v1.Goal.
+ * Use `create(GoalSchema)` to create a new message.
+ */
+export declare const GoalSchema: GenMessage<Goal>;
+/**
+ * @generated from message tank.books.v1.GoalProgress
+ */
+export type GoalProgress = Message<"tank.books.v1.GoalProgress"> & {
+    /**
+     * what the books show for the metric over the period so far
+     *
+     * @generated from field: int64 actual_cents = 1;
+     */
+    actualCents: bigint;
+    /**
+     * Floor goals: target less actual, floored at zero. Ceiling goals: target less actual,
+     * negative once crossed.
+     *
+     * @generated from field: int64 remaining_cents = 2;
+     */
+    remainingCents: bigint;
+    /**
+     * actual as a share of target, in whole percent; 0 when the target is zero or less.
+     *
+     * @generated from field: int32 percent = 3;
+     */
+    percent: number;
+    /**
+     * Where an even pace from the first day to the last puts the target today.
+     *
+     * @generated from field: int64 pace_cents = 4;
+     */
+    paceCents: bigint;
+    /**
+     * @generated from field: tank.books.v1.GoalState state = 5;
+     */
+    state: GoalState;
+    /**
+     * whole days to ends_on, 0 once it has passed
+     *
+     * @generated from field: int32 days_left = 6;
+     */
+    daysLeft: number;
+    /**
+     * @generated from field: int32 days_total = 7;
+     */
+    daysTotal: number;
+};
+/**
+ * Describes the message tank.books.v1.GoalProgress.
+ * Use `create(GoalProgressSchema)` to create a new message.
+ */
+export declare const GoalProgressSchema: GenMessage<GoalProgress>;
+/**
+ * @generated from message tank.books.v1.ListGoalsRequest
+ */
+export type ListGoalsRequest = Message<"tank.books.v1.ListGoalsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+};
+/**
+ * Describes the message tank.books.v1.ListGoalsRequest.
+ * Use `create(ListGoalsRequestSchema)` to create a new message.
+ */
+export declare const ListGoalsRequestSchema: GenMessage<ListGoalsRequest>;
+/**
+ * @generated from message tank.books.v1.ListGoalsResponse
+ */
+export type ListGoalsResponse = Message<"tank.books.v1.ListGoalsResponse"> & {
+    /**
+     * active and paused, soonest end first; progress filled
+     *
+     * @generated from field: repeated tank.books.v1.Goal goals = 1;
+     */
+    goals: Goal[];
+    /**
+     * @generated from field: repeated tank.books.v1.Goal archived = 2;
+     */
+    archived: Goal[];
+    /**
+     * the caller may pause and archive goals
+     *
+     * @generated from field: bool can_edit = 3;
+     */
+    canEdit: boolean;
+    /**
+     * @generated from field: string currency = 4;
+     */
+    currency: string;
+};
+/**
+ * Describes the message tank.books.v1.ListGoalsResponse.
+ * Use `create(ListGoalsResponseSchema)` to create a new message.
+ */
+export declare const ListGoalsResponseSchema: GenMessage<ListGoalsResponse>;
+/**
+ * @generated from message tank.books.v1.UpsertGoalRequest
+ */
+export type UpsertGoalRequest = Message<"tank.books.v1.UpsertGoalRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * id empty to add one. Read from it: name, metric, target_cents, starts_on (unset = today),
+     * ends_on (required), customer_id (CUSTOMER_CASH_IN), note. Changing a goal is an admin's call.
+     *
+     * @generated from field: tank.books.v1.Goal goal = 2;
+     */
+    goal?: Goal;
+};
+/**
+ * Describes the message tank.books.v1.UpsertGoalRequest.
+ * Use `create(UpsertGoalRequestSchema)` to create a new message.
+ */
+export declare const UpsertGoalRequestSchema: GenMessage<UpsertGoalRequest>;
+/**
+ * @generated from message tank.books.v1.UpsertGoalResponse
+ */
+export type UpsertGoalResponse = Message<"tank.books.v1.UpsertGoalResponse"> & {
+    /**
+     * @generated from field: tank.books.v1.Goal goal = 1;
+     */
+    goal?: Goal;
+};
+/**
+ * Describes the message tank.books.v1.UpsertGoalResponse.
+ * Use `create(UpsertGoalResponseSchema)` to create a new message.
+ */
+export declare const UpsertGoalResponseSchema: GenMessage<UpsertGoalResponse>;
+/**
+ * @generated from message tank.books.v1.SetGoalStatusRequest
+ */
+export type SetGoalStatusRequest = Message<"tank.books.v1.SetGoalStatusRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string id = 2;
+     */
+    id: string;
+    /**
+     * @generated from field: tank.books.v1.GoalStatus status = 3;
+     */
+    status: GoalStatus;
+};
+/**
+ * Describes the message tank.books.v1.SetGoalStatusRequest.
+ * Use `create(SetGoalStatusRequestSchema)` to create a new message.
+ */
+export declare const SetGoalStatusRequestSchema: GenMessage<SetGoalStatusRequest>;
+/**
+ * @generated from message tank.books.v1.SetGoalStatusResponse
+ */
+export type SetGoalStatusResponse = Message<"tank.books.v1.SetGoalStatusResponse"> & {
+    /**
+     * @generated from field: tank.books.v1.Goal goal = 1;
+     */
+    goal?: Goal;
+};
+/**
+ * Describes the message tank.books.v1.SetGoalStatusResponse.
+ * Use `create(SetGoalStatusResponseSchema)` to create a new message.
+ */
+export declare const SetGoalStatusResponseSchema: GenMessage<SetGoalStatusResponse>;
+/**
  * What is behind one cell: the invoices, payments and expenses in a category and a
  * period, on a basis.
  *
@@ -3014,6 +3256,109 @@ export declare enum RecurringStatus {
  */
 export declare const RecurringStatusSchema: GenEnum<RecurringStatus>;
 /**
+ * @generated from enum tank.books.v1.GoalMetric
+ */
+export declare enum GoalMetric {
+    /**
+     * @generated from enum value: GOAL_METRIC_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * cash in less cash out in the period; reach target_cents (0 = break even)
+     *
+     * @generated from enum value: GOAL_METRIC_NET_CASH = 1;
+     */
+    NET_CASH = 1,
+    /**
+     * cash received in the period; reach target_cents
+     *
+     * @generated from enum value: GOAL_METRIC_CASH_IN = 2;
+     */
+    CASH_IN = 2,
+    /**
+     * cash paid out in the period; stay at or under target_cents
+     *
+     * @generated from enum value: GOAL_METRIC_CASH_OUT = 3;
+     */
+    CASH_OUT = 3,
+    /**
+     * cash received from one customer in the period; reach target_cents
+     *
+     * @generated from enum value: GOAL_METRIC_CUSTOMER_CASH_IN = 4;
+     */
+    CUSTOMER_CASH_IN = 4
+}
+/**
+ * Describes the enum tank.books.v1.GoalMetric.
+ */
+export declare const GoalMetricSchema: GenEnum<GoalMetric>;
+/**
+ * @generated from enum tank.books.v1.GoalStatus
+ */
+export declare enum GoalStatus {
+    /**
+     * @generated from enum value: GOAL_STATUS_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: GOAL_STATUS_ACTIVE = 1;
+     */
+    ACTIVE = 1,
+    /**
+     * @generated from enum value: GOAL_STATUS_PAUSED = 2;
+     */
+    PAUSED = 2,
+    /**
+     * @generated from enum value: GOAL_STATUS_ARCHIVED = 3;
+     */
+    ARCHIVED = 3
+}
+/**
+ * Describes the enum tank.books.v1.GoalStatus.
+ */
+export declare const GoalStatusSchema: GenEnum<GoalStatus>;
+/**
+ * Where a goal stands against what was actually booked. Never forecast.
+ *
+ * @generated from enum tank.books.v1.GoalState
+ */
+export declare enum GoalState {
+    /**
+     * @generated from enum value: GOAL_STATE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: GOAL_STATE_NOT_STARTED = 1;
+     */
+    NOT_STARTED = 1,
+    /**
+     * at or ahead of an even pace to the end date
+     *
+     * @generated from enum value: GOAL_STATE_ON_TRACK = 2;
+     */
+    ON_TRACK = 2,
+    /**
+     * @generated from enum value: GOAL_STATE_BEHIND = 3;
+     */
+    BEHIND = 3,
+    /**
+     * a floor met, or a ceiling still held at the end of the period
+     *
+     * @generated from enum value: GOAL_STATE_REACHED = 4;
+     */
+    REACHED = 4,
+    /**
+     * the period ended short of a floor, or a ceiling was crossed
+     *
+     * @generated from enum value: GOAL_STATE_MISSED = 5;
+     */
+    MISSED = 5
+}
+/**
+ * Describes the enum tank.books.v1.GoalState.
+ */
+export declare const GoalStateSchema: GenEnum<GoalState>;
+/**
  * @generated from service tank.books.v1.BooksService
  */
 export declare const BooksService: GenService<{
@@ -3248,5 +3593,31 @@ export declare const BooksService: GenService<{
         methodKind: "unary";
         input: typeof GetForecastRequestSchema;
         output: typeof GetForecastResponseSchema;
+    };
+    /**
+     * Goals: targets tracked against actuals, separate from forecast rules.
+     *
+     * @generated from rpc tank.books.v1.BooksService.ListGoals
+     */
+    listGoals: {
+        methodKind: "unary";
+        input: typeof ListGoalsRequestSchema;
+        output: typeof ListGoalsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.books.v1.BooksService.UpsertGoal
+     */
+    upsertGoal: {
+        methodKind: "unary";
+        input: typeof UpsertGoalRequestSchema;
+        output: typeof UpsertGoalResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.books.v1.BooksService.SetGoalStatus
+     */
+    setGoalStatus: {
+        methodKind: "unary";
+        input: typeof SetGoalStatusRequestSchema;
+        output: typeof SetGoalStatusResponseSchema;
     };
 }>;
