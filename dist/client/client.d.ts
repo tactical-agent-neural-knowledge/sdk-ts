@@ -9,6 +9,7 @@ import { CommandService } from "../contracts/tank/command/v1/command_pb.js";
 import { EnvironmentService } from "../contracts/tank/environment/v1/environment_pb.js";
 import { EnvVarService } from "../contracts/tank/envvars/v1/envvars_pb.js";
 import { type File, FilesService } from "../contracts/tank/files/v1/files_pb.js";
+import { GuideService } from "../contracts/tank/guide/v1/guide_pb.js";
 import { HostingService } from "../contracts/tank/hosting/v1/hosting_pb.js";
 import { ChatService, type Message, MessageKind, type PostMessageRequest } from "../contracts/tank/message/v1/message_pb.js";
 import { MonitorService, type Widget } from "../contracts/tank/monitor/v1/monitor_pb.js";
@@ -215,6 +216,8 @@ export declare class TankClient {
     readonly envVars: Client<typeof EnvVarService>;
     /** Tasks: one piece of work in a Tread, moving through stages; Command is every Tread's. */
     readonly tasks: Client<typeof TaskService>;
+    /** Guide: what can be done on a connected webpage, the walk-through of a task, and how it is worded. */
+    readonly guide: Client<typeof GuideService>;
     readonly realtime: RealtimeClient;
     readonly store: TankStore;
     readonly storage: TankStorage;
