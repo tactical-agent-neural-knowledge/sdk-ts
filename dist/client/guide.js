@@ -10,7 +10,7 @@
  * Robby's yes. A step's own sentence (Step.say) comes from the server, already worded.
  */
 import { create } from "@bufbuild/protobuf";
-import { GuideState, LevelChoice, SurfaceSchema, } from "../contracts/tank/guide/v1/guide_pb.js";
+import { GuideState, Involvement, LevelChoice, OutlineSchema, SurfaceSchema, } from "../contracts/tank/guide/v1/guide_pb.js";
 export const GUIDE_WORDS = {
     /** Above the tasks offered for a connected page. */
     tasksTitle: "What you can do here",
@@ -44,7 +44,82 @@ export const GUIDE_WORDS = {
     levelSimpler: "Simpler: smaller steps, everyday words",
     levelStandard: "Standard",
     levelExpert: "Expert: short, with the proper names",
+    /** Settings: how much of Guide a person sees without asking. Proposed 2026-12-01. */
+    involvementTitle: "How involved Guide gets",
+    involvementOff: "Off",
+    involvementOffLine: "Nothing is shown anywhere.",
+    involvementAsk: "When I ask",
+    involvementAskLine: "Hidden until you open it or ask Neural how to do something.",
+    involvementSuggest: "Suggest",
+    involvementSuggestLine: "Shows what you can do on screens you haven't used before, then gets out of the way.",
+    involvementLead: "Lead",
+    involvementLeadLine: "Offers a walk-through the first time you open a screen, and offers help when you stall.",
+    /** Under the drive toggle. */
+    driveLine: "Guide never sends, pays, signs or deletes for you.",
+    /** Workspace settings, for its admins. */
+    workspaceTitle: "Guide for this workspace",
+    workspaceDefault: "Default for members",
+    workspaceOff: "Turn Guide off for everyone",
+    /** What a member reads in their own settings when an admin turned it off. */
+    workspaceIsOff: "Guide is off for this workspace.",
 };
+/** The app id of TANK's own web and mobile apps as a Guide surface. */
+export const TANK_APP_ID = "tank";
+/** The involvement choices in the order settings show them. */
+export const INVOLVEMENT_CHOICES = [
+    Involvement.OFF,
+    Involvement.ASK,
+    Involvement.SUGGEST,
+    Involvement.LEAD,
+];
+/**
+ * The name and the line under it for one involvement. Pass what is in use
+ * (Settings.effective, or the workspace's default), which the server never leaves unset; an
+ * unset value reads as Suggest, which is what the server does with it.
+ */
+export function involvementWords(involvement) {
+    switch (involvement) {
+        case Involvement.OFF:
+            return { label: GUIDE_WORDS.involvementOff, line: GUIDE_WORDS.involvementOffLine };
+        case Involvement.ASK:
+            return { label: GUIDE_WORDS.involvementAsk, line: GUIDE_WORDS.involvementAskLine };
+        case Involvement.LEAD:
+            return { label: GUIDE_WORDS.involvementLead, line: GUIDE_WORDS.involvementLeadLine };
+        default:
+            return { label: GUIDE_WORDS.involvementSuggest, line: GUIDE_WORDS.involvementSuggestLine };
+    }
+}
+/**
+ * The surface of one of TANK's own screens: an embed with app id "tank" and what is on the
+ * screen now. The person is whoever is signed in, so no visitor is named.
+ */
+export function tankSurface(outline) {
+    return create(SurfaceSchema, {
+        where: {
+            case: "embed",
+            value: { appId: TANK_APP_ID, outline: create(OutlineSchema, outline) },
+        },
+    });
+}
+/**
+ * How involved Guide gets for the signed-in person in a workspace: their own choice, what is
+ * in use now, the workspace's default and off switch, and the wording level.
+ */
+export async function getGuideSettings(client, workspaceId) {
+    return (await client.guide.getSettings({ workspaceId })).settings;
+}
+/** Changes the person's own choices and answers the settings as they now stand. */
+export async function setGuideSettings(client, workspaceId, change) {
+    return (await client.guide.setSettings({ workspaceId, ...change })).settings;
+}
+/** A workspace's Guide settings. The server refuses anyone but its admins and owners. */
+export async function getGuideWorkspaceSettings(client, workspaceId) {
+    return (await client.guide.getWorkspaceSettings({ workspaceId })).settings;
+}
+/** Changes a workspace's Guide settings. Admins and owners only. */
+export async function setGuideWorkspaceSettings(client, workspaceId, change) {
+    return (await client.guide.setWorkspaceSettings({ workspaceId, ...change })).settings;
+}
 /** The choices in the order settings show them. */
 export const LEVEL_CHOICES = [
     LevelChoice.AUTO,

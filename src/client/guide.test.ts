@@ -3,19 +3,29 @@ import { describe, expect, it } from "vitest";
 import {
   GuideSchema,
   GuideState,
+  Involvement,
   LevelChoice,
+  type SetSettingsRequest,
+  type SetWorkspaceSettingsRequest,
   StepSchema,
   TargetSchema,
 } from "../contracts/tank/guide/v1/guide_pb.js";
 import {
   GUIDE_WORDS,
+  getGuideSettings,
+  getGuideWorkspaceSettings,
   guideBox,
   guideEnded,
   guideProgress,
   guideRing,
+  INVOLVEMENT_CHOICES,
+  involvementWords,
   LEVEL_CHOICES,
   levelChoiceLabel,
   pageSurface,
+  setGuideSettings,
+  setGuideWorkspaceSettings,
+  tankSurface,
 } from "./guide.js";
 
 const target = (x: number, y: number, w: number, h: number) =>
@@ -125,5 +135,70 @@ describe("guideRing", () => {
   it("is absent when the step points at nothing", () => {
     expect(guideRing(create(StepSchema, { say: "Wait for the page." }), surface)).toBeUndefined();
     expect(guideRing(undefined, surface)).toBeUndefined();
+  });
+});
+
+describe("guide involvement", () => {
+  it("names every choice, in the order settings show them", () => {
+    expect(INVOLVEMENT_CHOICES.map((c) => involvementWords(c).label)).toEqual([
+      "Off",
+      "When I ask",
+      "Suggest",
+      "Lead",
+    ]);
+    expect(involvementWords(Involvement.OFF).line).toBe("Nothing is shown anywhere.");
+  });
+
+  it("reads an unset involvement as Suggest, as the server does", () => {
+    expect(involvementWords(Involvement.UNSPECIFIED).label).toBe(GUIDE_WORDS.involvementSuggest);
+  });
+
+  it("makes TANK's own screen an embed with app id tank and no visitor", () => {
+    const s = tankSurface({ path: "/w/acme/treads", title: "Treads" });
+    expect(s.where.case).toBe("embed");
+    if (s.where.case !== "embed") return;
+    expect(s.where.value.appId).toBe("tank");
+    expect(s.where.value.visitor).toBe("");
+    expect(s.where.value.outline?.path).toBe("/w/acme/treads");
+  });
+});
+
+describe("guide settings calls", () => {
+  const sent: Record<string, unknown>[] = [];
+  const answer = async (req: Record<string, unknown>) => {
+    sent.push(req);
+    return { settings: undefined };
+  };
+  const client = {
+    guide: {
+      getSettings: answer,
+      setSettings: answer,
+      getWorkspaceSettings: answer,
+      setWorkspaceSettings: answer,
+    },
+  } as unknown as Parameters<typeof getGuideSettings>[0];
+
+  it("sends only what was changed, so one setting never resets another", async () => {
+    sent.length = 0;
+    await setGuideSettings(client, "W1", { drive: true });
+    await setGuideSettings(client, "W1", { involvement: Involvement.UNSPECIFIED });
+    await setGuideWorkspaceSettings(client, "W1", { off: true });
+    const [a, b, c] = sent as [
+      Partial<SetSettingsRequest>,
+      Partial<SetSettingsRequest>,
+      Partial<SetWorkspaceSettingsRequest>,
+    ];
+    expect(a).toEqual({ workspaceId: "W1", drive: true });
+    expect("involvement" in a).toBe(false);
+    // Present and unspecified: back to the workspace's default.
+    expect(b).toEqual({ workspaceId: "W1", involvement: Involvement.UNSPECIFIED });
+    expect(c).toEqual({ workspaceId: "W1", off: true });
+  });
+
+  it("asks for a workspace by id", async () => {
+    sent.length = 0;
+    await getGuideSettings(client, "W1");
+    await getGuideWorkspaceSettings(client, "W1");
+    expect(sent).toEqual([{ workspaceId: "W1" }, { workspaceId: "W1" }]);
   });
 });

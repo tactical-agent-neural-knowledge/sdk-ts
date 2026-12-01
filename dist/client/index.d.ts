@@ -5,7 +5,7 @@ export { type CreateChannelInput, type CreateTaskInput, createTankClient, type L
 export { codeFileName, codeFileType, fenceFileName } from "./codefile.js";
 export { Emitter, type Handler } from "./emitter.js";
 export { BLOCK_WINDOW_MS, BlockGate, FRESH_FADE_MS, FRESH_MAX_RUNS, FRESH_TICK_MS, type FreshPiece, type FreshRun, FreshTail, freshAlpha, freshChars, freshPieces, MARKER_HOLD_MS, openMarker, TINT_MAX_RUNS, TINT_SETTLE_MS, } from "./fresh.js";
-export { GUIDE_WORDS, type GuideBox, guideBox, guideEnded, guideProgress, guideRing, LEVEL_CHOICES, levelChoiceLabel, pageSurface, } from "./guide.js";
+export { GUIDE_WORDS, type GuideBox, type GuideSettingsChange, type GuideWorkspaceSettingsChange, getGuideSettings, getGuideWorkspaceSettings, guideBox, guideEnded, guideProgress, guideRing, INVOLVEMENT_CHOICES, involvementWords, LEVEL_CHOICES, levelChoiceLabel, pageSurface, setGuideSettings, setGuideWorkspaceSettings, TANK_APP_ID, tankSurface, } from "./guide.js";
 export { MODEL_CHOICES, type ModelChoice, modelLabel, TANK_NEURAL, TANK_NEURAL_NEXT } from "./models.js";
 export { OFFER_COPY, withOfferedMention } from "./offer.js";
 export * from "./overdrive.js";
