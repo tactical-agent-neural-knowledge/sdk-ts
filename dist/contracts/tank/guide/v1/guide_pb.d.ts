@@ -47,7 +47,10 @@ export declare const SurfaceSchema: GenMessage<Surface>;
  */
 export type Embed = Message<"tank.guide.v1.Embed"> & {
     /**
-     * The published app (tank.yaml neural_app), as tank.ai.v1 names it.
+     * The published app (tank.yaml neural_app), as tank.ai.v1 names it. "tank" is TANK's own
+     * web and mobile apps guiding a signed-in person on TANK's own screens: the server takes it
+     * from a person's session (any other app id only from the Neural door), the person is the
+     * caller, and visitor stays empty.
      *
      * @generated from field: string app_id = 1;
      */
@@ -253,6 +256,14 @@ export type ListTasksRequest = Message<"tank.guide.v1.ListTasksRequest"> & {
      * @generated from field: int32 limit = 2;
      */
     limit: number;
+    /**
+     * The workspace the person is in, which decides how involved Guide is (its default and its
+     * off switch). Empty: the server uses the workspace the surface belongs to when it knows
+     * one (a connected page's conversation), else the person's own choice alone.
+     *
+     * @generated from field: string workspace_id = 3;
+     */
+    workspaceId: string;
 };
 /**
  * Describes the message tank.guide.v1.ListTasksRequest.
@@ -280,12 +291,58 @@ export type ListTasksResponse = Message<"tank.guide.v1.ListTasksResponse"> & {
      * @generated from field: string unavailable = 3;
      */
     unavailable: string;
+    /**
+     * What the client does with the tasks, decided by the server from the person's involvement
+     * in use and whether they have used this screen before. Clients follow it and never work
+     * the rule out themselves.
+     *
+     * @generated from field: tank.guide.v1.Show show = 4;
+     */
+    show: Show;
+    /**
+     * This person has used this screen before (MarkSeen was called for it).
+     *
+     * @generated from field: bool seen_before = 5;
+     */
+    seenBefore: boolean;
+    /**
+     * Above 0: offer "Stuck?" once the person has done nothing on the screen for this many
+     * seconds (INVOLVEMENT_LEAD). 0: never offer it unasked.
+     *
+     * @generated from field: int32 stall_seconds = 6;
+     */
+    stallSeconds: number;
 };
 /**
  * Describes the message tank.guide.v1.ListTasksResponse.
  * Use `create(ListTasksResponseSchema)` to create a new message.
  */
 export declare const ListTasksResponseSchema: GenMessage<ListTasksResponse>;
+/**
+ * @generated from message tank.guide.v1.MarkSeenRequest
+ */
+export type MarkSeenRequest = Message<"tank.guide.v1.MarkSeenRequest"> & {
+    /**
+     * The screen: an embed with its outline's path, or a connected page as it is now.
+     *
+     * @generated from field: tank.guide.v1.Surface surface = 1;
+     */
+    surface?: Surface;
+};
+/**
+ * Describes the message tank.guide.v1.MarkSeenRequest.
+ * Use `create(MarkSeenRequestSchema)` to create a new message.
+ */
+export declare const MarkSeenRequestSchema: GenMessage<MarkSeenRequest>;
+/**
+ * @generated from message tank.guide.v1.MarkSeenResponse
+ */
+export type MarkSeenResponse = Message<"tank.guide.v1.MarkSeenResponse"> & {};
+/**
+ * Describes the message tank.guide.v1.MarkSeenResponse.
+ * Use `create(MarkSeenResponseSchema)` to create a new message.
+ */
+export declare const MarkSeenResponseSchema: GenMessage<MarkSeenResponse>;
 /**
  * @generated from message tank.guide.v1.StartGuideRequest
  */
@@ -319,7 +376,9 @@ export type StartGuideRequest = Message<"tank.guide.v1.StartGuideRequest"> & {
     };
     /**
      * Neural may take the harmless steps itself (opening a menu, following a link, scrolling)
-     * and stops at the first step that is the person's. Off: the person does every step.
+     * and stops at the first step that is the person's. Off: the person does every step,
+     * unless their own Settings.drive is on, which the server applies to every walk-through
+     * they start without the client passing it here.
      *
      * @generated from field: bool drive = 4;
      */
@@ -723,6 +782,238 @@ export type SetLevelResponse = Message<"tank.guide.v1.SetLevelResponse"> & {
  */
 export declare const SetLevelResponseSchema: GenMessage<SetLevelResponse>;
 /**
+ * Settings is how involved Guide gets for one person. The person's own choices are theirs
+ * everywhere; what is in use depends on the workspace they are in.
+ *
+ * @generated from message tank.guide.v1.Settings
+ */
+export type Settings = Message<"tank.guide.v1.Settings"> & {
+    /**
+     * The person's own choice. Unspecified: they follow the workspace's default.
+     *
+     * @generated from field: tank.guide.v1.Involvement involvement = 1;
+     */
+    involvement: Involvement;
+    /**
+     * "Do the easy steps for me": Guide takes the harmless steps of a walk-through itself
+     * (opening a menu, following a link, scrolling) and stops at the first step that is the
+     * person's. It never sends, pays, signs or deletes (Step.yours).
+     *
+     * @generated from field: bool drive = 2;
+     */
+    drive: boolean;
+    /**
+     * What is in use now, never unspecified: OFF when workspace_off, else the person's choice,
+     * else the workspace's default, else SUGGEST. Set by the server only.
+     *
+     * @generated from field: tank.guide.v1.Involvement effective = 3;
+     */
+    effective: Involvement;
+    /**
+     * The workspace's default for its members, never unspecified (SUGGEST when the workspace
+     * has not chosen). Set by the server only.
+     *
+     * @generated from field: tank.guide.v1.Involvement workspace_default = 4;
+     */
+    workspaceDefault: Involvement;
+    /**
+     * An admin turned Guide off for the whole workspace. It wins over every choice here: the
+     * client shows the settings disabled with a sentence saying so. Set by the server only.
+     *
+     * @generated from field: bool workspace_off = 5;
+     */
+    workspaceOff: boolean;
+    /**
+     * How Guide words things for this person: what GetLevel answers. Changed with SetLevel.
+     * Set by the server only.
+     *
+     * @generated from field: tank.guide.v1.LevelChoice level_choice = 6;
+     */
+    levelChoice: LevelChoice;
+    /**
+     * @generated from field: tank.guide.v1.Level level = 7;
+     */
+    level: Level;
+};
+/**
+ * Describes the message tank.guide.v1.Settings.
+ * Use `create(SettingsSchema)` to create a new message.
+ */
+export declare const SettingsSchema: GenMessage<Settings>;
+/**
+ * @generated from message tank.guide.v1.GetSettingsRequest
+ */
+export type GetSettingsRequest = Message<"tank.guide.v1.GetSettingsRequest"> & {
+    /**
+     * The workspace the person is in. Empty: no workspace default or off switch applies, and
+     * effective is the person's own choice, or SUGGEST.
+     *
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * Empty for the signed-in person. An embedding app names its visitor, as in GetLevel.
+     *
+     * @generated from field: tank.guide.v1.Embed embed = 2;
+     */
+    embed?: Embed;
+};
+/**
+ * Describes the message tank.guide.v1.GetSettingsRequest.
+ * Use `create(GetSettingsRequestSchema)` to create a new message.
+ */
+export declare const GetSettingsRequestSchema: GenMessage<GetSettingsRequest>;
+/**
+ * @generated from message tank.guide.v1.GetSettingsResponse
+ */
+export type GetSettingsResponse = Message<"tank.guide.v1.GetSettingsResponse"> & {
+    /**
+     * @generated from field: tank.guide.v1.Settings settings = 1;
+     */
+    settings?: Settings;
+};
+/**
+ * Describes the message tank.guide.v1.GetSettingsResponse.
+ * Use `create(GetSettingsResponseSchema)` to create a new message.
+ */
+export declare const GetSettingsResponseSchema: GenMessage<GetSettingsResponse>;
+/**
+ * @generated from message tank.guide.v1.SetSettingsRequest
+ */
+export type SetSettingsRequest = Message<"tank.guide.v1.SetSettingsRequest"> & {
+    /**
+     * The workspace the answer's effective values are worked out for. The choices themselves
+     * are the person's and are not kept per workspace.
+     *
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: tank.guide.v1.Embed embed = 2;
+     */
+    embed?: Embed;
+    /**
+     * Each is changed only when present, so one can be set without the other. An involvement
+     * present and unspecified goes back to following the workspace's default.
+     *
+     * @generated from field: optional tank.guide.v1.Involvement involvement = 3;
+     */
+    involvement?: Involvement;
+    /**
+     * @generated from field: optional bool drive = 4;
+     */
+    drive?: boolean;
+};
+/**
+ * Describes the message tank.guide.v1.SetSettingsRequest.
+ * Use `create(SetSettingsRequestSchema)` to create a new message.
+ */
+export declare const SetSettingsRequestSchema: GenMessage<SetSettingsRequest>;
+/**
+ * @generated from message tank.guide.v1.SetSettingsResponse
+ */
+export type SetSettingsResponse = Message<"tank.guide.v1.SetSettingsResponse"> & {
+    /**
+     * @generated from field: tank.guide.v1.Settings settings = 1;
+     */
+    settings?: Settings;
+};
+/**
+ * Describes the message tank.guide.v1.SetSettingsResponse.
+ * Use `create(SetSettingsResponseSchema)` to create a new message.
+ */
+export declare const SetSettingsResponseSchema: GenMessage<SetSettingsResponse>;
+/**
+ * WorkspaceSettings is what a workspace's admins decide about Guide for everyone in it.
+ *
+ * @generated from message tank.guide.v1.WorkspaceSettings
+ */
+export type WorkspaceSettings = Message<"tank.guide.v1.WorkspaceSettings"> & {
+    /**
+     * What a member gets until they choose for themselves. Unspecified means SUGGEST.
+     *
+     * @generated from field: tank.guide.v1.Involvement default_involvement = 1;
+     */
+    defaultInvolvement: Involvement;
+    /**
+     * Guide is off for everyone in the workspace, whatever they chose.
+     *
+     * @generated from field: bool off = 2;
+     */
+    off: boolean;
+};
+/**
+ * Describes the message tank.guide.v1.WorkspaceSettings.
+ * Use `create(WorkspaceSettingsSchema)` to create a new message.
+ */
+export declare const WorkspaceSettingsSchema: GenMessage<WorkspaceSettings>;
+/**
+ * @generated from message tank.guide.v1.GetWorkspaceSettingsRequest
+ */
+export type GetWorkspaceSettingsRequest = Message<"tank.guide.v1.GetWorkspaceSettingsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+};
+/**
+ * Describes the message tank.guide.v1.GetWorkspaceSettingsRequest.
+ * Use `create(GetWorkspaceSettingsRequestSchema)` to create a new message.
+ */
+export declare const GetWorkspaceSettingsRequestSchema: GenMessage<GetWorkspaceSettingsRequest>;
+/**
+ * @generated from message tank.guide.v1.GetWorkspaceSettingsResponse
+ */
+export type GetWorkspaceSettingsResponse = Message<"tank.guide.v1.GetWorkspaceSettingsResponse"> & {
+    /**
+     * @generated from field: tank.guide.v1.WorkspaceSettings settings = 1;
+     */
+    settings?: WorkspaceSettings;
+};
+/**
+ * Describes the message tank.guide.v1.GetWorkspaceSettingsResponse.
+ * Use `create(GetWorkspaceSettingsResponseSchema)` to create a new message.
+ */
+export declare const GetWorkspaceSettingsResponseSchema: GenMessage<GetWorkspaceSettingsResponse>;
+/**
+ * @generated from message tank.guide.v1.SetWorkspaceSettingsRequest
+ */
+export type SetWorkspaceSettingsRequest = Message<"tank.guide.v1.SetWorkspaceSettingsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * Each is changed only when present.
+     *
+     * @generated from field: optional tank.guide.v1.Involvement default_involvement = 2;
+     */
+    defaultInvolvement?: Involvement;
+    /**
+     * @generated from field: optional bool off = 3;
+     */
+    off?: boolean;
+};
+/**
+ * Describes the message tank.guide.v1.SetWorkspaceSettingsRequest.
+ * Use `create(SetWorkspaceSettingsRequestSchema)` to create a new message.
+ */
+export declare const SetWorkspaceSettingsRequestSchema: GenMessage<SetWorkspaceSettingsRequest>;
+/**
+ * @generated from message tank.guide.v1.SetWorkspaceSettingsResponse
+ */
+export type SetWorkspaceSettingsResponse = Message<"tank.guide.v1.SetWorkspaceSettingsResponse"> & {
+    /**
+     * @generated from field: tank.guide.v1.WorkspaceSettings settings = 1;
+     */
+    settings?: WorkspaceSettings;
+};
+/**
+ * Describes the message tank.guide.v1.SetWorkspaceSettingsResponse.
+ * Use `create(SetWorkspaceSettingsResponseSchema)` to create a new message.
+ */
+export declare const SetWorkspaceSettingsResponseSchema: GenMessage<SetWorkspaceSettingsResponse>;
+/**
  * @generated from message tank.guide.v1.GetMapRequest
  */
 export type GetMapRequest = Message<"tank.guide.v1.GetMapRequest"> & {
@@ -1026,6 +1317,50 @@ export declare enum TaskKind {
  */
 export declare const TaskKindSchema: GenEnum<TaskKind>;
 /**
+ * Show is what a client does with a ListTasksResponse.
+ *
+ * @generated from enum tank.guide.v1.Show
+ */
+export declare enum Show {
+    /**
+     * A server from before involvement existed: show the tasks as the client always has.
+     *
+     * @generated from enum value: SHOW_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * Show nothing of Guide here, not even a way to open it. Guide is off for this person or
+     * their workspace, and tasks is empty.
+     *
+     * @generated from enum value: SHOW_HIDDEN = 1;
+     */
+    HIDDEN = 1,
+    /**
+     * Keep the tasks out of sight until the person opens Guide (the help button, or asking
+     * Neural how to do something).
+     *
+     * @generated from enum value: SHOW_ON_ASK = 2;
+     */
+    ON_ASK = 2,
+    /**
+     * Show the "What you can do here" row unprompted. Call MarkSeen once the person starts a
+     * task, closes the row or leaves the screen.
+     *
+     * @generated from enum value: SHOW_ROW = 3;
+     */
+    ROW = 3,
+    /**
+     * Show the row and offer a walk-through of the screen. MarkSeen as for SHOW_ROW.
+     *
+     * @generated from enum value: SHOW_LEAD = 4;
+     */
+    LEAD = 4
+}
+/**
+ * Describes the enum tank.guide.v1.Show.
+ */
+export declare const ShowSchema: GenEnum<Show>;
+/**
  * @generated from enum tank.guide.v1.Signal
  */
 export declare enum Signal {
@@ -1218,6 +1553,50 @@ export declare enum LevelChoice {
  */
 export declare const LevelChoiceSchema: GenEnum<LevelChoice>;
 /**
+ * Involvement is how much of Guide a person sees without asking for it.
+ *
+ * @generated from enum tank.guide.v1.Involvement
+ */
+export declare enum Involvement {
+    /**
+     * As a person's own choice: follow the workspace's default.
+     *
+     * @generated from enum value: INVOLVEMENT_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * Nothing of Guide is shown anywhere.
+     *
+     * @generated from enum value: INVOLVEMENT_OFF = 1;
+     */
+    OFF = 1,
+    /**
+     * "When I ask": hidden until the person opens it (the help button, or asking Neural how to
+     * do something).
+     *
+     * @generated from enum value: INVOLVEMENT_ASK = 2;
+     */
+    ASK = 2,
+    /**
+     * The "What you can do here" row appears on screens the person has not used before, then
+     * gets out of the way. What a new person gets when nobody has chosen otherwise.
+     *
+     * @generated from enum value: INVOLVEMENT_SUGGEST = 3;
+     */
+    SUGGEST = 3,
+    /**
+     * Offers a walk-through on the first visit to a screen, and offers "Stuck?" when the
+     * person stalls.
+     *
+     * @generated from enum value: INVOLVEMENT_LEAD = 4;
+     */
+    LEAD = 4
+}
+/**
+ * Describes the enum tank.guide.v1.Involvement.
+ */
+export declare const InvolvementSchema: GenEnum<Involvement>;
+/**
  * Guide (Robby, 2026-11-30): Neural onboards anyone to any application, whether or not TANK
  * helped build it. Add a webpage to Neural and it says what can be done there, walks the
  * person through a task one step at a time by pointing at the thing to use, learns from every
@@ -1313,6 +1692,59 @@ export declare const GuideService: GenService<{
         methodKind: "unary";
         input: typeof SetLevelRequestSchema;
         output: typeof SetLevelResponseSchema;
+    };
+    /**
+     * How involved Guide gets for this person (Robby, 2026-12-01): their own choice, whether
+     * Guide may take the easy steps, and what is in use now once the workspace's default and its
+     * off switch are counted. One call feeds the whole settings screen, wording level included.
+     *
+     * @generated from rpc tank.guide.v1.GuideService.GetSettings
+     */
+    getSettings: {
+        methodKind: "unary";
+        input: typeof GetSettingsRequestSchema;
+        output: typeof GetSettingsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.guide.v1.GuideService.SetSettings
+     */
+    setSettings: {
+        methodKind: "unary";
+        input: typeof SetSettingsRequestSchema;
+        output: typeof SetSettingsResponseSchema;
+    };
+    /**
+     * A workspace's own Guide settings: the default for its members and the off switch for
+     * everyone in it. Admins and owners of the workspace only, for both: the server refuses
+     * anyone else with permission_denied. A member reads what applies to them from GetSettings.
+     *
+     * @generated from rpc tank.guide.v1.GuideService.GetWorkspaceSettings
+     */
+    getWorkspaceSettings: {
+        methodKind: "unary";
+        input: typeof GetWorkspaceSettingsRequestSchema;
+        output: typeof GetWorkspaceSettingsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.guide.v1.GuideService.SetWorkspaceSettings
+     */
+    setWorkspaceSettings: {
+        methodKind: "unary";
+        input: typeof SetWorkspaceSettingsRequestSchema;
+        output: typeof SetWorkspaceSettingsResponseSchema;
+    };
+    /**
+     * The person has now used this screen: they started a task from the row, closed the row,
+     * or left the screen after it was shown. The server remembers the screen (its path with ids
+     * replaced, never a query) for this person, and the next ListTasks there answers
+     * seen_before, so the row no longer shows unprompted. Safe to call more than once.
+     *
+     * @generated from rpc tank.guide.v1.GuideService.MarkSeen
+     */
+    markSeen: {
+        methodKind: "unary";
+        input: typeof MarkSeenRequestSchema;
+        output: typeof MarkSeenResponseSchema;
     };
     /**
      * What Guide has learned about a site or an app: its tasks, their steps, and how often each

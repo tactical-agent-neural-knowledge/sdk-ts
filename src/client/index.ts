@@ -58,13 +58,23 @@ export {
 export {
   GUIDE_WORDS,
   type GuideBox,
+  type GuideSettingsChange,
+  type GuideWorkspaceSettingsChange,
+  getGuideSettings,
+  getGuideWorkspaceSettings,
   guideBox,
   guideEnded,
   guideProgress,
   guideRing,
+  INVOLVEMENT_CHOICES,
+  involvementWords,
   LEVEL_CHOICES,
   levelChoiceLabel,
   pageSurface,
+  setGuideSettings,
+  setGuideWorkspaceSettings,
+  TANK_APP_ID,
+  tankSurface,
 } from "./guide.js";
 export { MODEL_CHOICES, type ModelChoice, modelLabel, TANK_NEURAL, TANK_NEURAL_NEXT } from "./models.js";
 export { OFFER_COPY, withOfferedMention } from "./offer.js";
