@@ -11,6 +11,7 @@ import { CommandService } from "../contracts/tank/command/v1/command_pb.js";
 import { EnvironmentService } from "../contracts/tank/environment/v1/environment_pb.js";
 import { EnvVarService } from "../contracts/tank/envvars/v1/envvars_pb.js";
 import { FilesService } from "../contracts/tank/files/v1/files_pb.js";
+import { GuideService } from "../contracts/tank/guide/v1/guide_pb.js";
 import { HostingService } from "../contracts/tank/hosting/v1/hosting_pb.js";
 import { ChatService, MessageKind, MessageSchema, PostMessageRequestSchema, } from "../contracts/tank/message/v1/message_pb.js";
 import { MonitorService } from "../contracts/tank/monitor/v1/monitor_pb.js";
@@ -88,6 +89,8 @@ export class TankClient {
     envVars;
     /** Tasks: one piece of work in a Tread, moving through stages; Command is every Tread's. */
     tasks;
+    /** Guide: what can be done on a connected webpage, the walk-through of a task, and how it is worded. */
+    guide;
     realtime;
     store;
     storage;
@@ -147,6 +150,7 @@ export class TankClient {
         this.hosting = createClient(HostingService, this.transport);
         this.envVars = createClient(EnvVarService, this.transport);
         this.tasks = createClient(TaskService, this.transport);
+        this.guide = createClient(GuideService, this.transport);
         this.realtime = new RealtimeClient({
             wsUrl: opts.wsUrl,
             getGatewayToken: async () => (await this.auth.mintGatewayToken({})).token,

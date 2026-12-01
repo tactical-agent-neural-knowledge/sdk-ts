@@ -5,6 +5,7 @@ export { createTankClient, TankClient, } from "./client.js";
 export { codeFileName, codeFileType, fenceFileName } from "./codefile.js";
 export { Emitter } from "./emitter.js";
 export { BLOCK_WINDOW_MS, BlockGate, FRESH_FADE_MS, FRESH_MAX_RUNS, FRESH_TICK_MS, FreshTail, freshAlpha, freshChars, freshPieces, MARKER_HOLD_MS, openMarker, TINT_MAX_RUNS, TINT_SETTLE_MS, } from "./fresh.js";
+export { GUIDE_WORDS, guideBox, guideEnded, guideProgress, guideRing, LEVEL_CHOICES, levelChoiceLabel, pageSurface, } from "./guide.js";
 export { MODEL_CHOICES, modelLabel, TANK_NEURAL, TANK_NEURAL_NEXT } from "./models.js";
 export { OFFER_COPY, withOfferedMention } from "./offer.js";
 export * from "./overdrive.js";
