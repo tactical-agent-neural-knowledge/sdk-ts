@@ -12,6 +12,7 @@ import type { Message as Message$1 } from "../../message/v1/message_pb.js";
 import type { Health, Widget } from "../../monitor/v1/monitor_pb.js";
 import type { Presence } from "../../presence/v1/presence_pb.js";
 import type { Task } from "../../task/v1/task_pb.js";
+import type { ThinkTank } from "../../thinktank/v1/thinktank_pb.js";
 import type { Mark } from "../../topo/v1/topo_pb.js";
 import type { ChannelBookmark, CustomEmoji, Draft, Member, Preferences, PreparationState, Role, ScheduledMessage, ThreadLiveStream, UserGroup } from "../../workspace/v1/workspace_pb.js";
 import type { Message } from "@bufbuild/protobuf";
@@ -910,6 +911,72 @@ export type HuddleParticipantsChanged = Message<"tank.events.v1.HuddleParticipan
  * Use `create(HuddleParticipantsChangedSchema)` to create a new message.
  */
 export declare const HuddleParticipantsChangedSchema: GenMessage<HuddleParticipantsChanged>;
+/**
+ * think_tank.started on evt.{ws}.ch.{channel} (and evt.{ws}.ws for public
+ * channels); every member of the conversation is alerted from this event.
+ *
+ * @generated from message tank.events.v1.ThinkTankStarted
+ */
+export type ThinkTankStarted = Message<"tank.events.v1.ThinkTankStarted"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ThinkTank think_tank = 1;
+     */
+    thinkTank?: ThinkTank;
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankStarted.
+ * Use `create(ThinkTankStartedSchema)` to create a new message.
+ */
+export declare const ThinkTankStartedSchema: GenMessage<ThinkTankStarted>;
+/**
+ * think_tank.ended on the same subjects as think_tank.started.
+ *
+ * @generated from message tank.events.v1.ThinkTankEnded
+ */
+export type ThinkTankEnded = Message<"tank.events.v1.ThinkTankEnded"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ThinkTank think_tank = 1;
+     */
+    thinkTank?: ThinkTank;
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankEnded.
+ * Use `create(ThinkTankEndedSchema)` to create a new message.
+ */
+export declare const ThinkTankEndedSchema: GenMessage<ThinkTankEnded>;
+/**
+ * think_tank.participants.changed on the same subjects: a join, leave, media
+ * state change, lock or host change; think_tank carries the full roster.
+ *
+ * @generated from message tank.events.v1.ThinkTankParticipantsChanged
+ */
+export type ThinkTankParticipantsChanged = Message<"tank.events.v1.ThinkTankParticipantsChanged"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ThinkTank think_tank = 1;
+     */
+    thinkTank?: ThinkTank;
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankParticipantsChanged.
+ * Use `create(ThinkTankParticipantsChangedSchema)` to create a new message.
+ */
+export declare const ThinkTankParticipantsChangedSchema: GenMessage<ThinkTankParticipantsChanged>;
+/**
+ * think_tank.removed on the removed user's subject: the host removed them.
+ *
+ * @generated from message tank.events.v1.ThinkTankRemoved
+ */
+export type ThinkTankRemoved = Message<"tank.events.v1.ThinkTankRemoved"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ThinkTank think_tank = 1;
+     */
+    thinkTank?: ThinkTank;
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankRemoved.
+ * Use `create(ThinkTankRemovedSchema)` to create a new message.
+ */
+export declare const ThinkTankRemovedSchema: GenMessage<ThinkTankRemoved>;
 /**
  * member.role_changed on evt.{ws}.ws and on the member's user subject.
  *

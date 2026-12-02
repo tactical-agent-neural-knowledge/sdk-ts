@@ -510,7 +510,8 @@ export var Involvement;
      */
     Involvement[Involvement["UNSPECIFIED"] = 0] = "UNSPECIFIED";
     /**
-     * Nothing of Guide is shown anywhere.
+     * Nothing of Guide is shown anywhere. What everyone gets until they, or their workspace,
+     * choose otherwise: Guide is off until someone turns it on (Robby, 2026-12-01).
      *
      * @generated from enum value: INVOLVEMENT_OFF = 1;
      */
@@ -524,7 +525,7 @@ export var Involvement;
     Involvement[Involvement["ASK"] = 2] = "ASK";
     /**
      * The "What you can do here" row appears on screens the person has not used before, then
-     * gets out of the way. What a new person gets when nobody has chosen otherwise.
+     * gets out of the way.
      *
      * @generated from enum value: INVOLVEMENT_SUGGEST = 3;
      */

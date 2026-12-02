@@ -46,6 +46,10 @@ import {
   type ReadStateUpdated,
   type ScheduledMessageSent,
   type TaskChanged,
+  type ThinkTankEnded,
+  type ThinkTankParticipantsChanged,
+  type ThinkTankRemoved,
+  type ThinkTankStarted,
   type ThreadDeleted,
   type ThreadLiveStreamUpdated,
   type TopoMarkUpdated,
@@ -1442,6 +1446,10 @@ export type KnownEventPayload =
   | HuddleStarted
   | HuddleParticipantsChanged
   | HuddleEnded
+  | ThinkTankStarted
+  | ThinkTankParticipantsChanged
+  | ThinkTankEnded
+  | ThinkTankRemoved
   | CardAction
   | AppCommand
   | PresenceChanged
