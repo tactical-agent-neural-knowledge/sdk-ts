@@ -949,14 +949,14 @@ export type Settings = Message<"tank.guide.v1.Settings"> & {
 
   /**
    * What is in use now, never unspecified: OFF when workspace_off, else the person's choice,
-   * else the workspace's default, else SUGGEST. Set by the server only.
+   * else the workspace's default, else OFF. Set by the server only.
    *
    * @generated from field: tank.guide.v1.Involvement effective = 3;
    */
   effective: Involvement;
 
   /**
-   * The workspace's default for its members, never unspecified (SUGGEST when the workspace
+   * The workspace's default for its members, never unspecified (OFF when the workspace
    * has not chosen). Set by the server only.
    *
    * @generated from field: tank.guide.v1.Involvement workspace_default = 4;
@@ -998,7 +998,7 @@ export const SettingsSchema: GenMessage<Settings> = /*@__PURE__*/
 export type GetSettingsRequest = Message<"tank.guide.v1.GetSettingsRequest"> & {
   /**
    * The workspace the person is in. Empty: no workspace default or off switch applies, and
-   * effective is the person's own choice, or SUGGEST.
+   * effective is the person's own choice, or OFF.
    *
    * @generated from field: string workspace_id = 1;
    */
@@ -1098,7 +1098,7 @@ export const SetSettingsResponseSchema: GenMessage<SetSettingsResponse> = /*@__P
  */
 export type WorkspaceSettings = Message<"tank.guide.v1.WorkspaceSettings"> & {
   /**
-   * What a member gets until they choose for themselves. Unspecified means SUGGEST.
+   * What a member gets until they choose for themselves. Unspecified means OFF.
    *
    * @generated from field: tank.guide.v1.Involvement default_involvement = 1;
    */
@@ -1854,7 +1854,8 @@ export enum Involvement {
   UNSPECIFIED = 0,
 
   /**
-   * Nothing of Guide is shown anywhere.
+   * Nothing of Guide is shown anywhere. What everyone gets until they, or their workspace,
+   * choose otherwise: Guide is off until someone turns it on (Robby, 2026-12-01).
    *
    * @generated from enum value: INVOLVEMENT_OFF = 1;
    */
@@ -1870,7 +1871,7 @@ export enum Involvement {
 
   /**
    * The "What you can do here" row appears on screens the person has not used before, then
-   * gets out of the way. What a new person gets when nobody has chosen otherwise.
+   * gets out of the way.
    *
    * @generated from enum value: INVOLVEMENT_SUGGEST = 3;
    */
