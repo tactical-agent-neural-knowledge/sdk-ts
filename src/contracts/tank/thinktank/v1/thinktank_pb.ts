@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/thinktank/v1/thinktank.proto.
  */
 export const file_tank_thinktank_v1_thinktank: GenFile = /*@__PURE__*/
-  fileDesc("CiF0YW5rL3RoaW5rdGFuay92MS90aGlua3RhbmsucHJvdG8SEXRhbmsudGhpbmt0YW5rLnYxIq4BChRUaGlua1RhbmtQYXJ0aWNpcGFudBIPCgd1c2VyX2lkGAEgASgJEi0KCWpvaW5lZF9hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDQoFbXV0ZWQYAyABKAgSEAoIdmlkZW9fb24YBCABKAgSDwoHc2hhcmluZxgFIAEoCBITCgtoYW5kX3JhaXNlZBgGIAEoCBIPCgdpc19ob3N0GAcgASgIItYCCglUaGlua1RhbmsSCgoCaWQYASABKAkSFAoMd29ya3NwYWNlX2lkGAIgASgJEhIKCmNoYW5uZWxfaWQYAyABKAkSDQoFdGl0bGUYBCABKAkSEQoJcm9vbV9uYW1lGAUgASgJEhIKCnN0YXJ0ZWRfYnkYBiABKAkSMAoFc3RhdGUYByABKA4yIS50YW5rLnRoaW5rdGFuay52MS5UaGlua1RhbmtTdGF0ZRIuCgpzdGFydGVkX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIsCghlbmRlZF9hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASPQoMcGFydGljaXBhbnRzGAogAygLMicudGFuay50aGlua3RhbmsudjEuVGhpbmtUYW5rUGFydGljaXBhbnQSDgoGbG9ja2VkGAsgASgIIk4KFVN0YXJ0VGhpbmtUYW5rUmVxdWVzdBISCgpjaGFubmVsX2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEhIKCmF1ZGlvX29ubHkYAyABKAgilgEKFlN0YXJ0VGhpbmtUYW5rUmVzcG9uc2USMAoKdGhpbmtfdGFuaxgBIAEoCzIcLnRhbmsudGhpbmt0YW5rLnYxLlRoaW5rVGFuaxILCgN1cmwYAiABKAkSDQoFdG9rZW4YAyABKAkSLgoKZXhwaXJlc19hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiQQoUSm9pblRoaW5rVGFua1JlcXVlc3QSFQoNdGhpbmtfdGFua19pZBgBIAEoCRISCgphdWRpb19vbmx5GAIgASgIIpUBChVKb2luVGhpbmtUYW5rUmVzcG9uc2USCwoDdXJsGAEgASgJEg0KBXRva2VuGAIgASgJEi4KCmV4cGlyZXNfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjAKCnRoaW5rX3RhbmsYBCABKAsyHC50YW5rLnRoaW5rdGFuay52MS5UaGlua1RhbmsiLgoVTGVhdmVUaGlua1RhbmtSZXF1ZXN0EhUKDXRoaW5rX3RhbmtfaWQYASABKAkiGAoWTGVhdmVUaGlua1RhbmtSZXNwb25zZSIsChNFbmRUaGlua1RhbmtSZXF1ZXN0EhUKDXRoaW5rX3RhbmtfaWQYASABKAkiSAoURW5kVGhpbmtUYW5rUmVzcG9uc2USMAoKdGhpbmtfdGFuaxgBIAEoCzIcLnRhbmsudGhpbmt0YW5rLnYxLlRoaW5rVGFuayIsChNHZXRUaGlua1RhbmtSZXF1ZXN0EhUKDXRoaW5rX3RhbmtfaWQYASABKAkiSAoUR2V0VGhpbmtUYW5rUmVzcG9uc2USMAoKdGhpbmtfdGFuaxgBIAEoCzIcLnRhbmsudGhpbmt0YW5rLnYxLlRoaW5rVGFuayIvChlHZXRBY3RpdmVUaGlua1RhbmtSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkiTgoaR2V0QWN0aXZlVGhpbmtUYW5rUmVzcG9uc2USMAoKdGhpbmtfdGFuaxgBIAEoCzIcLnRhbmsudGhpbmt0YW5rLnYxLlRoaW5rVGFuayIzChtMaXN0QWN0aXZlVGhpbmtUYW5rc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIlEKHExpc3RBY3RpdmVUaGlua1RhbmtzUmVzcG9uc2USMQoLdGhpbmtfdGFua3MYASADKAsyHC50YW5rLnRoaW5rdGFuay52MS5UaGlua1RhbmsiwQEKGlNldFBhcnRpY2lwYW50U3RhdGVSZXF1ZXN0EhUKDXRoaW5rX3RhbmtfaWQYASABKAkSEgoFbXV0ZWQYAiABKAhIAIgBARIVCgh2aWRlb19vbhgDIAEoCEgBiAEBEhQKB3NoYXJpbmcYBCABKAhIAogBARIYCgtoYW5kX3JhaXNlZBgFIAEoCEgDiAEBQggKBl9tdXRlZEILCglfdmlkZW9fb25CCgoIX3NoYXJpbmdCDgoMX2hhbmRfcmFpc2VkIh0KG1NldFBhcnRpY2lwYW50U3RhdGVSZXNwb25zZSJAChZNdXRlUGFydGljaXBhbnRSZXF1ZXN0EhUKDXRoaW5rX3RhbmtfaWQYASABKAkSDwoHdXNlcl9pZBgCIAEoCSIZChdNdXRlUGFydGljaXBhbnRSZXNwb25zZSJCChhSZW1vdmVQYXJ0aWNpcGFudFJlcXVlc3QSFQoNdGhpbmtfdGFua19pZBgBIAEoCRIPCgd1c2VyX2lkGAIgASgJIhsKGVJlbW92ZVBhcnRpY2lwYW50UmVzcG9uc2UiOQoQU2V0TG9ja2VkUmVxdWVzdBIVCg10aGlua190YW5rX2lkGAEgASgJEg4KBmxvY2tlZBgCIAEoCCJFChFTZXRMb2NrZWRSZXNwb25zZRIwCgp0aGlua190YW5rGAEgASgLMhwudGFuay50aGlua3RhbmsudjEuVGhpbmtUYW5rIjwKElByb21vdGVIb3N0UmVxdWVzdBIVCg10aGlua190YW5rX2lkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkiFQoTUHJvbW90ZUhvc3RSZXNwb25zZSItChVHZXRFbnRpdGxlbWVudFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJInIKFkdldEVudGl0bGVtZW50UmVzcG9uc2USDwoHZW5hYmxlZBgBIAEoCBIXCg9hdWRpb19vbmx5X2ZyZWUYAiABKAgSGAoQaW5jbHVkZWRfbWludXRlcxgDIAEoAxIUCgx1c2VkX21pbnV0ZXMYBCABKAMqaQoOVGhpbmtUYW5rU3RhdGUSIAocVEhJTktfVEFOS19TVEFURV9VTlNQRUNJRklFRBAAEhkKFVRISU5LX1RBTktfU1RBVEVfTElWRRABEhoKFlRISU5LX1RBTktfU1RBVEVfRU5ERUQQAjLfCgoQVGhpbmtUYW5rU2VydmljZRJlCg5TdGFydFRoaW5rVGFuaxIoLnRhbmsudGhpbmt0YW5rLnYxLlN0YXJ0VGhpbmtUYW5rUmVxdWVzdBopLnRhbmsudGhpbmt0YW5rLnYxLlN0YXJ0VGhpbmtUYW5rUmVzcG9uc2USYgoNSm9pblRoaW5rVGFuaxInLnRhbmsudGhpbmt0YW5rLnYxLkpvaW5UaGlua1RhbmtSZXF1ZXN0GigudGFuay50aGlua3RhbmsudjEuSm9pblRoaW5rVGFua1Jlc3BvbnNlEmUKDkxlYXZlVGhpbmtUYW5rEigudGFuay50aGlua3RhbmsudjEuTGVhdmVUaGlua1RhbmtSZXF1ZXN0GikudGFuay50aGlua3RhbmsudjEuTGVhdmVUaGlua1RhbmtSZXNwb25zZRJfCgxFbmRUaGlua1RhbmsSJi50YW5rLnRoaW5rdGFuay52MS5FbmRUaGlua1RhbmtSZXF1ZXN0GicudGFuay50aGlua3RhbmsudjEuRW5kVGhpbmtUYW5rUmVzcG9uc2USXwoMR2V0VGhpbmtUYW5rEiYudGFuay50aGlua3RhbmsudjEuR2V0VGhpbmtUYW5rUmVxdWVzdBonLnRhbmsudGhpbmt0YW5rLnYxLkdldFRoaW5rVGFua1Jlc3BvbnNlEnEKEkdldEFjdGl2ZVRoaW5rVGFuaxIsLnRhbmsudGhpbmt0YW5rLnYxLkdldEFjdGl2ZVRoaW5rVGFua1JlcXVlc3QaLS50YW5rLnRoaW5rdGFuay52MS5HZXRBY3RpdmVUaGlua1RhbmtSZXNwb25zZRJ3ChRMaXN0QWN0aXZlVGhpbmtUYW5rcxIuLnRhbmsudGhpbmt0YW5rLnYxLkxpc3RBY3RpdmVUaGlua1RhbmtzUmVxdWVzdBovLnRhbmsudGhpbmt0YW5rLnYxLkxpc3RBY3RpdmVUaGlua1RhbmtzUmVzcG9uc2USdAoTU2V0UGFydGljaXBhbnRTdGF0ZRItLnRhbmsudGhpbmt0YW5rLnYxLlNldFBhcnRpY2lwYW50U3RhdGVSZXF1ZXN0Gi4udGFuay50aGlua3RhbmsudjEuU2V0UGFydGljaXBhbnRTdGF0ZVJlc3BvbnNlEmgKD011dGVQYXJ0aWNpcGFudBIpLnRhbmsudGhpbmt0YW5rLnYxLk11dGVQYXJ0aWNpcGFudFJlcXVlc3QaKi50YW5rLnRoaW5rdGFuay52MS5NdXRlUGFydGljaXBhbnRSZXNwb25zZRJuChFSZW1vdmVQYXJ0aWNpcGFudBIrLnRhbmsudGhpbmt0YW5rLnYxLlJlbW92ZVBhcnRpY2lwYW50UmVxdWVzdBosLnRhbmsudGhpbmt0YW5rLnYxLlJlbW92ZVBhcnRpY2lwYW50UmVzcG9uc2USVgoJU2V0TG9ja2VkEiMudGFuay50aGlua3RhbmsudjEuU2V0TG9ja2VkUmVxdWVzdBokLnRhbmsudGhpbmt0YW5rLnYxLlNldExvY2tlZFJlc3BvbnNlElwKC1Byb21vdGVIb3N0EiUudGFuay50aGlua3RhbmsudjEuUHJvbW90ZUhvc3RSZXF1ZXN0GiYudGFuay50aGlua3RhbmsudjEuUHJvbW90ZUhvc3RSZXNwb25zZRJlCg5HZXRFbnRpdGxlbWVudBIoLnRhbmsudGhpbmt0YW5rLnYxLkdldEVudGl0bGVtZW50UmVxdWVzdBopLnRhbmsudGhpbmt0YW5rLnYxLkdldEVudGl0bGVtZW50UmVzcG9uc2VC6AEKFWNvbS50YW5rLnRoaW5rdGFuay52MUIOVGhpbmt0YW5rUHJvdG9QAVpZZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay90aGlua3RhbmsvdjE7dGhpbmt0YW5rdjGiAgNUVFiqAhFUYW5rLlRoaW5rdGFuay5WMcoCEVRhbmtcVGhpbmt0YW5rXFYx4gIdVGFua1xUaGlua3RhbmtcVjFcR1BCTWV0YWRhdGHqAhNUYW5rOjpUaGlua3Rhbms6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
+  fileDesc("CiF0YW5rL3RoaW5rdGFuay92MS90aGlua3RhbmsucHJvdG8SEXRhbmsudGhpbmt0YW5rLnYxIq4BChRUaGlua1RhbmtQYXJ0aWNpcGFudBIPCgd1c2VyX2lkGAEgASgJEi0KCWpvaW5lZF9hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDQoFbXV0ZWQYAyABKAgSEAoIdmlkZW9fb24YBCABKAgSDwoHc2hhcmluZxgFIAEoCBITCgtoYW5kX3JhaXNlZBgGIAEoCBIPCgdpc19ob3N0GAcgASgIIocDCglUaGlua1RhbmsSCgoCaWQYASABKAkSFAoMd29ya3NwYWNlX2lkGAIgASgJEhIKCmNoYW5uZWxfaWQYAyABKAkSDQoFdGl0bGUYBCABKAkSEQoJcm9vbV9uYW1lGAUgASgJEhIKCnN0YXJ0ZWRfYnkYBiABKAkSMAoFc3RhdGUYByABKA4yIS50YW5rLnRoaW5rdGFuay52MS5UaGlua1RhbmtTdGF0ZRIuCgpzdGFydGVkX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIsCghlbmRlZF9hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASPQoMcGFydGljaXBhbnRzGAogAygLMicudGFuay50aGlua3RhbmsudjEuVGhpbmtUYW5rUGFydGljaXBhbnQSDgoGbG9ja2VkGAsgASgIEi8KCXJlY29yZGluZxgMIAEoCzIcLnRhbmsudGhpbmt0YW5rLnYxLlJlY29yZGluZyJOChVTdGFydFRoaW5rVGFua1JlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRISCgphdWRpb19vbmx5GAMgASgIIpYBChZTdGFydFRoaW5rVGFua1Jlc3BvbnNlEjAKCnRoaW5rX3RhbmsYASABKAsyHC50YW5rLnRoaW5rdGFuay52MS5UaGlua1RhbmsSCwoDdXJsGAIgASgJEg0KBXRva2VuGAMgASgJEi4KCmV4cGlyZXNfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIkEKFEpvaW5UaGlua1RhbmtSZXF1ZXN0EhUKDXRoaW5rX3RhbmtfaWQYASABKAkSEgoKYXVkaW9fb25seRgCIAEoCCKVAQoVSm9pblRoaW5rVGFua1Jlc3BvbnNlEgsKA3VybBgBIAEoCRINCgV0b2tlbhgCIAEoCRIuCgpleHBpcmVzX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgp0aGlua190YW5rGAQgASgLMhwudGFuay50aGlua3RhbmsudjEuVGhpbmtUYW5rIi4KFUxlYXZlVGhpbmtUYW5rUmVxdWVzdBIVCg10aGlua190YW5rX2lkGAEgASgJIhgKFkxlYXZlVGhpbmtUYW5rUmVzcG9uc2UiLAoTRW5kVGhpbmtUYW5rUmVxdWVzdBIVCg10aGlua190YW5rX2lkGAEgASgJIkgKFEVuZFRoaW5rVGFua1Jlc3BvbnNlEjAKCnRoaW5rX3RhbmsYASABKAsyHC50YW5rLnRoaW5rdGFuay52MS5UaGlua1RhbmsiLAoTR2V0VGhpbmtUYW5rUmVxdWVzdBIVCg10aGlua190YW5rX2lkGAEgASgJIkgKFEdldFRoaW5rVGFua1Jlc3BvbnNlEjAKCnRoaW5rX3RhbmsYASABKAsyHC50YW5rLnRoaW5rdGFuay52MS5UaGlua1RhbmsiLwoZR2V0QWN0aXZlVGhpbmtUYW5rUmVxdWVzdBISCgpjaGFubmVsX2lkGAEgASgJIk4KGkdldEFjdGl2ZVRoaW5rVGFua1Jlc3BvbnNlEjAKCnRoaW5rX3RhbmsYASABKAsyHC50YW5rLnRoaW5rdGFuay52MS5UaGlua1RhbmsiMwobTGlzdEFjdGl2ZVRoaW5rVGFua3NSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCSJRChxMaXN0QWN0aXZlVGhpbmtUYW5rc1Jlc3BvbnNlEjEKC3RoaW5rX3RhbmtzGAEgAygLMhwudGFuay50aGlua3RhbmsudjEuVGhpbmtUYW5rIsEBChpTZXRQYXJ0aWNpcGFudFN0YXRlUmVxdWVzdBIVCg10aGlua190YW5rX2lkGAEgASgJEhIKBW11dGVkGAIgASgISACIAQESFQoIdmlkZW9fb24YAyABKAhIAYgBARIUCgdzaGFyaW5nGAQgASgISAKIAQESGAoLaGFuZF9yYWlzZWQYBSABKAhIA4gBAUIICgZfbXV0ZWRCCwoJX3ZpZGVvX29uQgoKCF9zaGFyaW5nQg4KDF9oYW5kX3JhaXNlZCIdChtTZXRQYXJ0aWNpcGFudFN0YXRlUmVzcG9uc2UiQAoWTXV0ZVBhcnRpY2lwYW50UmVxdWVzdBIVCg10aGlua190YW5rX2lkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkiGQoXTXV0ZVBhcnRpY2lwYW50UmVzcG9uc2UiQgoYUmVtb3ZlUGFydGljaXBhbnRSZXF1ZXN0EhUKDXRoaW5rX3RhbmtfaWQYASABKAkSDwoHdXNlcl9pZBgCIAEoCSIbChlSZW1vdmVQYXJ0aWNpcGFudFJlc3BvbnNlIjkKEFNldExvY2tlZFJlcXVlc3QSFQoNdGhpbmtfdGFua19pZBgBIAEoCRIOCgZsb2NrZWQYAiABKAgiRQoRU2V0TG9ja2VkUmVzcG9uc2USMAoKdGhpbmtfdGFuaxgBIAEoCzIcLnRhbmsudGhpbmt0YW5rLnYxLlRoaW5rVGFuayI8ChJQcm9tb3RlSG9zdFJlcXVlc3QSFQoNdGhpbmtfdGFua19pZBgBIAEoCRIPCgd1c2VyX2lkGAIgASgJIhUKE1Byb21vdGVIb3N0UmVzcG9uc2UiLQoVR2V0RW50aXRsZW1lbnRSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCSJyChZHZXRFbnRpdGxlbWVudFJlc3BvbnNlEg8KB2VuYWJsZWQYASABKAgSFwoPYXVkaW9fb25seV9mcmVlGAIgASgIEhgKEGluY2x1ZGVkX21pbnV0ZXMYAyABKAMSFAoMdXNlZF9taW51dGVzGAQgASgDIvsBCglSZWNvcmRpbmcSMAoFc3RhdGUYASABKA4yIS50YW5rLnRoaW5rdGFuay52MS5SZWNvcmRpbmdTdGF0ZRISCgpzdGFydGVkX2J5GAIgASgJEi4KCnN0YXJ0ZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi4KCnN0b3BwZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhgKEGR1cmF0aW9uX3NlY29uZHMYBSABKAMSFgoOc2tpcHBlZF9yZWFzb24YBiABKAkSFgoOZmFpbHVyZV9yZWFzb24YByABKAkifgoRVHJhbnNjcmlwdFNlZ21lbnQSCgoCaWQYASABKAkSFwoPc3BlYWtlcl91c2VyX2lkGAIgASgJEhQKDHNwZWFrZXJfbmFtZRgDIAEoCRIQCghzdGFydF9tcxgEIAEoAxIOCgZlbmRfbXMYBSABKAMSDAoEdGV4dBgGIAEoCSKLAQoMVGFza0FwcHJvdmFsEg8KB3VzZXJfaWQYASABKAkSOgoIZGVjaXNpb24YAiABKA4yKC50YW5rLnRoaW5rdGFuay52MS5UYXNrQ2FuZGlkYXRlRGVjaXNpb24SLgoKZGVjaWRlZF9hdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAi/wEKDVRhc2tDYW5kaWRhdGUSCgoCaWQYASABKAkSFQoNdGhpbmtfdGFua19pZBgCIAEoCRINCgV0aXRsZRgDIAEoCRIOCgZkZXRhaWwYBCABKAkSFAoMc291cmNlX3F1b3RlGAUgASgJEjYKBnN0YXR1cxgGIAEoDjImLnRhbmsudGhpbmt0YW5rLnYxLlRhc2tDYW5kaWRhdGVTdGF0dXMSMgoJYXBwcm92YWxzGAcgAygLMh8udGFuay50aGlua3RhbmsudjEuVGFza0FwcHJvdmFsEg8KB3Rhc2tfaWQYCCABKAkSGQoRYXR0ZW5kZWVfdXNlcl9pZHMYCSADKAkiLgoVU3RhcnRSZWNvcmRpbmdSZXF1ZXN0EhUKDXRoaW5rX3RhbmtfaWQYASABKAkiSQoWU3RhcnRSZWNvcmRpbmdSZXNwb25zZRIvCglyZWNvcmRpbmcYASABKAsyHC50YW5rLnRoaW5rdGFuay52MS5SZWNvcmRpbmciLQoUU3RvcFJlY29yZGluZ1JlcXVlc3QSFQoNdGhpbmtfdGFua19pZBgBIAEoCSJIChVTdG9wUmVjb3JkaW5nUmVzcG9uc2USLwoJcmVjb3JkaW5nGAEgASgLMhwudGFuay50aGlua3RhbmsudjEuUmVjb3JkaW5nIiwKE0dldFJlY29yZGluZ1JlcXVlc3QSFQoNdGhpbmtfdGFua19pZBgBIAEoCSJHChRHZXRSZWNvcmRpbmdSZXNwb25zZRIvCglyZWNvcmRpbmcYASABKAsyHC50YW5rLnRoaW5rdGFuay52MS5SZWNvcmRpbmciLgoVTGlzdFRyYW5zY3JpcHRSZXF1ZXN0EhUKDXRoaW5rX3RhbmtfaWQYASABKAkiUAoWTGlzdFRyYW5zY3JpcHRSZXNwb25zZRI2CghzZWdtZW50cxgBIAMoCzIkLnRhbmsudGhpbmt0YW5rLnYxLlRyYW5zY3JpcHRTZWdtZW50IjIKGUxpc3RUYXNrQ2FuZGlkYXRlc1JlcXVlc3QSFQoNdGhpbmtfdGFua19pZBgBIAEoCSJSChpMaXN0VGFza0NhbmRpZGF0ZXNSZXNwb25zZRI0CgpjYW5kaWRhdGVzGAEgAygLMiAudGFuay50aGlua3RhbmsudjEuVGFza0NhbmRpZGF0ZSJzChpEZWNpZGVUYXNrQ2FuZGlkYXRlUmVxdWVzdBIZChF0YXNrX2NhbmRpZGF0ZV9pZBgBIAEoCRI6CghkZWNpc2lvbhgCIAEoDjIoLnRhbmsudGhpbmt0YW5rLnYxLlRhc2tDYW5kaWRhdGVEZWNpc2lvbiJSChtEZWNpZGVUYXNrQ2FuZGlkYXRlUmVzcG9uc2USMwoJY2FuZGlkYXRlGAEgASgLMiAudGFuay50aGlua3RhbmsudjEuVGFza0NhbmRpZGF0ZSppCg5UaGlua1RhbmtTdGF0ZRIgChxUSElOS19UQU5LX1NUQVRFX1VOU1BFQ0lGSUVEEAASGQoVVEhJTktfVEFOS19TVEFURV9MSVZFEAESGgoWVEhJTktfVEFOS19TVEFURV9FTkRFRBACKsEBCg5SZWNvcmRpbmdTdGF0ZRIfChtSRUNPUkRJTkdfU1RBVEVfVU5TUEVDSUZJRUQQABIYChRSRUNPUkRJTkdfU1RBVEVfTk9ORRABEh0KGVJFQ09SRElOR19TVEFURV9SRUNPUkRJTkcQAhIeChpSRUNPUkRJTkdfU1RBVEVfUFJPQ0VTU0lORxADEhkKFVJFQ09SRElOR19TVEFURV9SRUFEWRAEEhoKFlJFQ09SRElOR19TVEFURV9GQUlMRUQQBSrLAQoTVGFza0NhbmRpZGF0ZVN0YXR1cxIlCiFUQVNLX0NBTkRJREFURV9TVEFUVVNfVU5TUEVDSUZJRUQQABIiCh5UQVNLX0NBTkRJREFURV9TVEFUVVNfUFJPUE9TRUQQARIiCh5UQVNLX0NBTkRJREFURV9TVEFUVVNfQVBQUk9WRUQQAhIiCh5UQVNLX0NBTkRJREFURV9TVEFUVVNfREVDTElORUQQAxIhCh1UQVNLX0NBTkRJREFURV9TVEFUVVNfQ1JFQVRFRBAEKooBChVUYXNrQ2FuZGlkYXRlRGVjaXNpb24SJwojVEFTS19DQU5ESURBVEVfREVDSVNJT05fVU5TUEVDSUZJRUQQABIjCh9UQVNLX0NBTkRJREFURV9ERUNJU0lPTl9BUFBST1ZFEAESIwofVEFTS19DQU5ESURBVEVfREVDSVNJT05fREVDTElORRACMtsPChBUaGlua1RhbmtTZXJ2aWNlEmUKDlN0YXJ0VGhpbmtUYW5rEigudGFuay50aGlua3RhbmsudjEuU3RhcnRUaGlua1RhbmtSZXF1ZXN0GikudGFuay50aGlua3RhbmsudjEuU3RhcnRUaGlua1RhbmtSZXNwb25zZRJiCg1Kb2luVGhpbmtUYW5rEicudGFuay50aGlua3RhbmsudjEuSm9pblRoaW5rVGFua1JlcXVlc3QaKC50YW5rLnRoaW5rdGFuay52MS5Kb2luVGhpbmtUYW5rUmVzcG9uc2USZQoOTGVhdmVUaGlua1RhbmsSKC50YW5rLnRoaW5rdGFuay52MS5MZWF2ZVRoaW5rVGFua1JlcXVlc3QaKS50YW5rLnRoaW5rdGFuay52MS5MZWF2ZVRoaW5rVGFua1Jlc3BvbnNlEl8KDEVuZFRoaW5rVGFuaxImLnRhbmsudGhpbmt0YW5rLnYxLkVuZFRoaW5rVGFua1JlcXVlc3QaJy50YW5rLnRoaW5rdGFuay52MS5FbmRUaGlua1RhbmtSZXNwb25zZRJfCgxHZXRUaGlua1RhbmsSJi50YW5rLnRoaW5rdGFuay52MS5HZXRUaGlua1RhbmtSZXF1ZXN0GicudGFuay50aGlua3RhbmsudjEuR2V0VGhpbmtUYW5rUmVzcG9uc2UScQoSR2V0QWN0aXZlVGhpbmtUYW5rEiwudGFuay50aGlua3RhbmsudjEuR2V0QWN0aXZlVGhpbmtUYW5rUmVxdWVzdBotLnRhbmsudGhpbmt0YW5rLnYxLkdldEFjdGl2ZVRoaW5rVGFua1Jlc3BvbnNlEncKFExpc3RBY3RpdmVUaGlua1RhbmtzEi4udGFuay50aGlua3RhbmsudjEuTGlzdEFjdGl2ZVRoaW5rVGFua3NSZXF1ZXN0Gi8udGFuay50aGlua3RhbmsudjEuTGlzdEFjdGl2ZVRoaW5rVGFua3NSZXNwb25zZRJ0ChNTZXRQYXJ0aWNpcGFudFN0YXRlEi0udGFuay50aGlua3RhbmsudjEuU2V0UGFydGljaXBhbnRTdGF0ZVJlcXVlc3QaLi50YW5rLnRoaW5rdGFuay52MS5TZXRQYXJ0aWNpcGFudFN0YXRlUmVzcG9uc2USaAoPTXV0ZVBhcnRpY2lwYW50EikudGFuay50aGlua3RhbmsudjEuTXV0ZVBhcnRpY2lwYW50UmVxdWVzdBoqLnRhbmsudGhpbmt0YW5rLnYxLk11dGVQYXJ0aWNpcGFudFJlc3BvbnNlEm4KEVJlbW92ZVBhcnRpY2lwYW50EisudGFuay50aGlua3RhbmsudjEuUmVtb3ZlUGFydGljaXBhbnRSZXF1ZXN0GiwudGFuay50aGlua3RhbmsudjEuUmVtb3ZlUGFydGljaXBhbnRSZXNwb25zZRJWCglTZXRMb2NrZWQSIy50YW5rLnRoaW5rdGFuay52MS5TZXRMb2NrZWRSZXF1ZXN0GiQudGFuay50aGlua3RhbmsudjEuU2V0TG9ja2VkUmVzcG9uc2USXAoLUHJvbW90ZUhvc3QSJS50YW5rLnRoaW5rdGFuay52MS5Qcm9tb3RlSG9zdFJlcXVlc3QaJi50YW5rLnRoaW5rdGFuay52MS5Qcm9tb3RlSG9zdFJlc3BvbnNlEmUKDkdldEVudGl0bGVtZW50EigudGFuay50aGlua3RhbmsudjEuR2V0RW50aXRsZW1lbnRSZXF1ZXN0GikudGFuay50aGlua3RhbmsudjEuR2V0RW50aXRsZW1lbnRSZXNwb25zZRJlCg5TdGFydFJlY29yZGluZxIoLnRhbmsudGhpbmt0YW5rLnYxLlN0YXJ0UmVjb3JkaW5nUmVxdWVzdBopLnRhbmsudGhpbmt0YW5rLnYxLlN0YXJ0UmVjb3JkaW5nUmVzcG9uc2USYgoNU3RvcFJlY29yZGluZxInLnRhbmsudGhpbmt0YW5rLnYxLlN0b3BSZWNvcmRpbmdSZXF1ZXN0GigudGFuay50aGlua3RhbmsudjEuU3RvcFJlY29yZGluZ1Jlc3BvbnNlEl8KDEdldFJlY29yZGluZxImLnRhbmsudGhpbmt0YW5rLnYxLkdldFJlY29yZGluZ1JlcXVlc3QaJy50YW5rLnRoaW5rdGFuay52MS5HZXRSZWNvcmRpbmdSZXNwb25zZRJlCg5MaXN0VHJhbnNjcmlwdBIoLnRhbmsudGhpbmt0YW5rLnYxLkxpc3RUcmFuc2NyaXB0UmVxdWVzdBopLnRhbmsudGhpbmt0YW5rLnYxLkxpc3RUcmFuc2NyaXB0UmVzcG9uc2UScQoSTGlzdFRhc2tDYW5kaWRhdGVzEiwudGFuay50aGlua3RhbmsudjEuTGlzdFRhc2tDYW5kaWRhdGVzUmVxdWVzdBotLnRhbmsudGhpbmt0YW5rLnYxLkxpc3RUYXNrQ2FuZGlkYXRlc1Jlc3BvbnNlEnQKE0RlY2lkZVRhc2tDYW5kaWRhdGUSLS50YW5rLnRoaW5rdGFuay52MS5EZWNpZGVUYXNrQ2FuZGlkYXRlUmVxdWVzdBouLnRhbmsudGhpbmt0YW5rLnYxLkRlY2lkZVRhc2tDYW5kaWRhdGVSZXNwb25zZULoAQoVY29tLnRhbmsudGhpbmt0YW5rLnYxQg5UaGlua3RhbmtQcm90b1ABWllnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL3RoaW5rdGFuay92MTt0aGlua3Rhbmt2MaICA1RUWKoCEVRhbmsuVGhpbmt0YW5rLlYxygIRVGFua1xUaGlua3RhbmtcVjHiAh1UYW5rXFRoaW5rdGFua1xWMVxHUEJNZXRhZGF0YeoCE1Rhbms6OlRoaW5rdGFuazo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message tank.thinktank.v1.ThinkTankParticipant
@@ -133,6 +133,13 @@ export type ThinkTank = Message<"tank.thinktank.v1.ThinkTank"> & {
    * @generated from field: bool locked = 11;
    */
   locked: boolean;
+
+  /**
+   * the meeting's recording; state NONE when never started
+   *
+   * @generated from field: tank.thinktank.v1.Recording recording = 12;
+   */
+  recording?: Recording;
 };
 
 /**
@@ -688,6 +695,414 @@ export const GetEntitlementResponseSchema: GenMessage<GetEntitlementResponse> = 
   messageDesc(file_tank_thinktank_v1_thinktank, 27);
 
 /**
+ * @generated from message tank.thinktank.v1.Recording
+ */
+export type Recording = Message<"tank.thinktank.v1.Recording"> & {
+  /**
+   * @generated from field: tank.thinktank.v1.RecordingState state = 1;
+   */
+  state: RecordingState;
+
+  /**
+   * @generated from field: string started_by = 2;
+   */
+  startedBy: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp started_at = 3;
+   */
+  startedAt?: Timestamp;
+
+  /**
+   * set once stopped
+   *
+   * @generated from field: google.protobuf.Timestamp stopped_at = 4;
+   */
+  stoppedAt?: Timestamp;
+
+  /**
+   * set once stopped
+   *
+   * @generated from field: int64 duration_seconds = 5;
+   */
+  durationSeconds: bigint;
+
+  /**
+   * Set when a step was not run, e.g. the workspace has no agent time left for the
+   * task proposal or the transcript summary. Empty otherwise.
+   *
+   * @generated from field: string skipped_reason = 6;
+   */
+  skippedReason: string;
+
+  /**
+   * set when state is FAILED
+   *
+   * @generated from field: string failure_reason = 7;
+   */
+  failureReason: string;
+};
+
+/**
+ * Describes the message tank.thinktank.v1.Recording.
+ * Use `create(RecordingSchema)` to create a new message.
+ */
+export const RecordingSchema: GenMessage<Recording> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 28);
+
+/**
+ * @generated from message tank.thinktank.v1.TranscriptSegment
+ */
+export type TranscriptSegment = Message<"tank.thinktank.v1.TranscriptSegment"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * empty when the speaker could not be matched to a participant
+   *
+   * @generated from field: string speaker_user_id = 2;
+   */
+  speakerUserId: string;
+
+  /**
+   * @generated from field: string speaker_name = 3;
+   */
+  speakerName: string;
+
+  /**
+   * offset from the start of the recording
+   *
+   * @generated from field: int64 start_ms = 4;
+   */
+  startMs: bigint;
+
+  /**
+   * @generated from field: int64 end_ms = 5;
+   */
+  endMs: bigint;
+
+  /**
+   * @generated from field: string text = 6;
+   */
+  text: string;
+};
+
+/**
+ * Describes the message tank.thinktank.v1.TranscriptSegment.
+ * Use `create(TranscriptSegmentSchema)` to create a new message.
+ */
+export const TranscriptSegmentSchema: GenMessage<TranscriptSegment> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 29);
+
+/**
+ * @generated from message tank.thinktank.v1.TaskApproval
+ */
+export type TaskApproval = Message<"tank.thinktank.v1.TaskApproval"> & {
+  /**
+   * @generated from field: string user_id = 1;
+   */
+  userId: string;
+
+  /**
+   * @generated from field: tank.thinktank.v1.TaskCandidateDecision decision = 2;
+   */
+  decision: TaskCandidateDecision;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp decided_at = 3;
+   */
+  decidedAt?: Timestamp;
+};
+
+/**
+ * Describes the message tank.thinktank.v1.TaskApproval.
+ * Use `create(TaskApprovalSchema)` to create a new message.
+ */
+export const TaskApprovalSchema: GenMessage<TaskApproval> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 30);
+
+/**
+ * @generated from message tank.thinktank.v1.TaskCandidate
+ */
+export type TaskCandidate = Message<"tank.thinktank.v1.TaskCandidate"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string think_tank_id = 2;
+   */
+  thinkTankId: string;
+
+  /**
+   * @generated from field: string title = 3;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string detail = 4;
+   */
+  detail: string;
+
+  /**
+   * a verbatim substring of the transcript
+   *
+   * @generated from field: string source_quote = 5;
+   */
+  sourceQuote: string;
+
+  /**
+   * @generated from field: tank.thinktank.v1.TaskCandidateStatus status = 6;
+   */
+  status: TaskCandidateStatus;
+
+  /**
+   * @generated from field: repeated tank.thinktank.v1.TaskApproval approvals = 7;
+   */
+  approvals: TaskApproval[];
+
+  /**
+   * set once CREATED
+   *
+   * @generated from field: string task_id = 8;
+   */
+  taskId: string;
+
+  /**
+   * everyone who was in the meeting; all must approve
+   *
+   * @generated from field: repeated string attendee_user_ids = 9;
+   */
+  attendeeUserIds: string[];
+};
+
+/**
+ * Describes the message tank.thinktank.v1.TaskCandidate.
+ * Use `create(TaskCandidateSchema)` to create a new message.
+ */
+export const TaskCandidateSchema: GenMessage<TaskCandidate> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 31);
+
+/**
+ * @generated from message tank.thinktank.v1.StartRecordingRequest
+ */
+export type StartRecordingRequest = Message<"tank.thinktank.v1.StartRecordingRequest"> & {
+  /**
+   * @generated from field: string think_tank_id = 1;
+   */
+  thinkTankId: string;
+};
+
+/**
+ * Describes the message tank.thinktank.v1.StartRecordingRequest.
+ * Use `create(StartRecordingRequestSchema)` to create a new message.
+ */
+export const StartRecordingRequestSchema: GenMessage<StartRecordingRequest> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 32);
+
+/**
+ * @generated from message tank.thinktank.v1.StartRecordingResponse
+ */
+export type StartRecordingResponse = Message<"tank.thinktank.v1.StartRecordingResponse"> & {
+  /**
+   * @generated from field: tank.thinktank.v1.Recording recording = 1;
+   */
+  recording?: Recording;
+};
+
+/**
+ * Describes the message tank.thinktank.v1.StartRecordingResponse.
+ * Use `create(StartRecordingResponseSchema)` to create a new message.
+ */
+export const StartRecordingResponseSchema: GenMessage<StartRecordingResponse> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 33);
+
+/**
+ * Host only. Stopping ends the egress; the transcript is produced after LiveKit reports it.
+ *
+ * @generated from message tank.thinktank.v1.StopRecordingRequest
+ */
+export type StopRecordingRequest = Message<"tank.thinktank.v1.StopRecordingRequest"> & {
+  /**
+   * @generated from field: string think_tank_id = 1;
+   */
+  thinkTankId: string;
+};
+
+/**
+ * Describes the message tank.thinktank.v1.StopRecordingRequest.
+ * Use `create(StopRecordingRequestSchema)` to create a new message.
+ */
+export const StopRecordingRequestSchema: GenMessage<StopRecordingRequest> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 34);
+
+/**
+ * @generated from message tank.thinktank.v1.StopRecordingResponse
+ */
+export type StopRecordingResponse = Message<"tank.thinktank.v1.StopRecordingResponse"> & {
+  /**
+   * @generated from field: tank.thinktank.v1.Recording recording = 1;
+   */
+  recording?: Recording;
+};
+
+/**
+ * Describes the message tank.thinktank.v1.StopRecordingResponse.
+ * Use `create(StopRecordingResponseSchema)` to create a new message.
+ */
+export const StopRecordingResponseSchema: GenMessage<StopRecordingResponse> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 35);
+
+/**
+ * @generated from message tank.thinktank.v1.GetRecordingRequest
+ */
+export type GetRecordingRequest = Message<"tank.thinktank.v1.GetRecordingRequest"> & {
+  /**
+   * @generated from field: string think_tank_id = 1;
+   */
+  thinkTankId: string;
+};
+
+/**
+ * Describes the message tank.thinktank.v1.GetRecordingRequest.
+ * Use `create(GetRecordingRequestSchema)` to create a new message.
+ */
+export const GetRecordingRequestSchema: GenMessage<GetRecordingRequest> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 36);
+
+/**
+ * @generated from message tank.thinktank.v1.GetRecordingResponse
+ */
+export type GetRecordingResponse = Message<"tank.thinktank.v1.GetRecordingResponse"> & {
+  /**
+   * @generated from field: tank.thinktank.v1.Recording recording = 1;
+   */
+  recording?: Recording;
+};
+
+/**
+ * Describes the message tank.thinktank.v1.GetRecordingResponse.
+ * Use `create(GetRecordingResponseSchema)` to create a new message.
+ */
+export const GetRecordingResponseSchema: GenMessage<GetRecordingResponse> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 37);
+
+/**
+ * Attendees of the meeting only; empty until the transcript is READY.
+ *
+ * @generated from message tank.thinktank.v1.ListTranscriptRequest
+ */
+export type ListTranscriptRequest = Message<"tank.thinktank.v1.ListTranscriptRequest"> & {
+  /**
+   * @generated from field: string think_tank_id = 1;
+   */
+  thinkTankId: string;
+};
+
+/**
+ * Describes the message tank.thinktank.v1.ListTranscriptRequest.
+ * Use `create(ListTranscriptRequestSchema)` to create a new message.
+ */
+export const ListTranscriptRequestSchema: GenMessage<ListTranscriptRequest> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 38);
+
+/**
+ * @generated from message tank.thinktank.v1.ListTranscriptResponse
+ */
+export type ListTranscriptResponse = Message<"tank.thinktank.v1.ListTranscriptResponse"> & {
+  /**
+   * @generated from field: repeated tank.thinktank.v1.TranscriptSegment segments = 1;
+   */
+  segments: TranscriptSegment[];
+};
+
+/**
+ * Describes the message tank.thinktank.v1.ListTranscriptResponse.
+ * Use `create(ListTranscriptResponseSchema)` to create a new message.
+ */
+export const ListTranscriptResponseSchema: GenMessage<ListTranscriptResponse> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 39);
+
+/**
+ * @generated from message tank.thinktank.v1.ListTaskCandidatesRequest
+ */
+export type ListTaskCandidatesRequest = Message<"tank.thinktank.v1.ListTaskCandidatesRequest"> & {
+  /**
+   * @generated from field: string think_tank_id = 1;
+   */
+  thinkTankId: string;
+};
+
+/**
+ * Describes the message tank.thinktank.v1.ListTaskCandidatesRequest.
+ * Use `create(ListTaskCandidatesRequestSchema)` to create a new message.
+ */
+export const ListTaskCandidatesRequestSchema: GenMessage<ListTaskCandidatesRequest> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 40);
+
+/**
+ * @generated from message tank.thinktank.v1.ListTaskCandidatesResponse
+ */
+export type ListTaskCandidatesResponse = Message<"tank.thinktank.v1.ListTaskCandidatesResponse"> & {
+  /**
+   * @generated from field: repeated tank.thinktank.v1.TaskCandidate candidates = 1;
+   */
+  candidates: TaskCandidate[];
+};
+
+/**
+ * Describes the message tank.thinktank.v1.ListTaskCandidatesResponse.
+ * Use `create(ListTaskCandidatesResponseSchema)` to create a new message.
+ */
+export const ListTaskCandidatesResponseSchema: GenMessage<ListTaskCandidatesResponse> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 41);
+
+/**
+ * Each attendee approves or declines once. Nothing is created until every attendee
+ * has approved; a single decline marks the candidate DECLINED.
+ *
+ * @generated from message tank.thinktank.v1.DecideTaskCandidateRequest
+ */
+export type DecideTaskCandidateRequest = Message<"tank.thinktank.v1.DecideTaskCandidateRequest"> & {
+  /**
+   * @generated from field: string task_candidate_id = 1;
+   */
+  taskCandidateId: string;
+
+  /**
+   * @generated from field: tank.thinktank.v1.TaskCandidateDecision decision = 2;
+   */
+  decision: TaskCandidateDecision;
+};
+
+/**
+ * Describes the message tank.thinktank.v1.DecideTaskCandidateRequest.
+ * Use `create(DecideTaskCandidateRequestSchema)` to create a new message.
+ */
+export const DecideTaskCandidateRequestSchema: GenMessage<DecideTaskCandidateRequest> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 42);
+
+/**
+ * @generated from message tank.thinktank.v1.DecideTaskCandidateResponse
+ */
+export type DecideTaskCandidateResponse = Message<"tank.thinktank.v1.DecideTaskCandidateResponse"> & {
+  /**
+   * @generated from field: tank.thinktank.v1.TaskCandidate candidate = 1;
+   */
+  candidate?: TaskCandidate;
+};
+
+/**
+ * Describes the message tank.thinktank.v1.DecideTaskCandidateResponse.
+ * Use `create(DecideTaskCandidateResponseSchema)` to create a new message.
+ */
+export const DecideTaskCandidateResponseSchema: GenMessage<DecideTaskCandidateResponse> = /*@__PURE__*/
+  messageDesc(file_tank_thinktank_v1_thinktank, 43);
+
+/**
  * A Think Tank is a video meeting (LiveKit room tt-{workspace_id}-{id}) that
  * replaces Huddles. It is started from a DM or a channel ("tread") and every
  * member of that conversation is alerted.
@@ -716,6 +1131,129 @@ export enum ThinkTankState {
  */
 export const ThinkTankStateSchema: GenEnum<ThinkTankState> = /*@__PURE__*/
   enumDesc(file_tank_thinktank_v1_thinktank, 0);
+
+/**
+ * Recording lifecycle of a think tank. Only a recorded meeting is ever transcribed.
+ *
+ * @generated from enum tank.thinktank.v1.RecordingState
+ */
+export enum RecordingState {
+  /**
+   * @generated from enum value: RECORDING_STATE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * never recorded
+   *
+   * @generated from enum value: RECORDING_STATE_NONE = 1;
+   */
+  NONE = 1,
+
+  /**
+   * a host started it and the egress is running
+   *
+   * @generated from enum value: RECORDING_STATE_RECORDING = 2;
+   */
+  RECORDING = 2,
+
+  /**
+   * stopped; transcript being produced
+   *
+   * @generated from enum value: RECORDING_STATE_PROCESSING = 3;
+   */
+  PROCESSING = 3,
+
+  /**
+   * transcript written; task candidates follow
+   *
+   * @generated from enum value: RECORDING_STATE_READY = 4;
+   */
+  READY = 4,
+
+  /**
+   * see failure_reason
+   *
+   * @generated from enum value: RECORDING_STATE_FAILED = 5;
+   */
+  FAILED = 5,
+}
+
+/**
+ * Describes the enum tank.thinktank.v1.RecordingState.
+ */
+export const RecordingStateSchema: GenEnum<RecordingState> = /*@__PURE__*/
+  enumDesc(file_tank_thinktank_v1_thinktank, 1);
+
+/**
+ * @generated from enum tank.thinktank.v1.TaskCandidateStatus
+ */
+export enum TaskCandidateStatus {
+  /**
+   * @generated from enum value: TASK_CANDIDATE_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * waiting for every attendee to approve
+   *
+   * @generated from enum value: TASK_CANDIDATE_STATUS_PROPOSED = 1;
+   */
+  PROPOSED = 1,
+
+  /**
+   * every attendee approved; the task is being created
+   *
+   * @generated from enum value: TASK_CANDIDATE_STATUS_APPROVED = 2;
+   */
+  APPROVED = 2,
+
+  /**
+   * any attendee declined; nothing is created
+   *
+   * @generated from enum value: TASK_CANDIDATE_STATUS_DECLINED = 3;
+   */
+  DECLINED = 3,
+
+  /**
+   * a real task exists; task_id is set
+   *
+   * @generated from enum value: TASK_CANDIDATE_STATUS_CREATED = 4;
+   */
+  CREATED = 4,
+}
+
+/**
+ * Describes the enum tank.thinktank.v1.TaskCandidateStatus.
+ */
+export const TaskCandidateStatusSchema: GenEnum<TaskCandidateStatus> = /*@__PURE__*/
+  enumDesc(file_tank_thinktank_v1_thinktank, 2);
+
+/**
+ * @generated from enum tank.thinktank.v1.TaskCandidateDecision
+ */
+export enum TaskCandidateDecision {
+  /**
+   * @generated from enum value: TASK_CANDIDATE_DECISION_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: TASK_CANDIDATE_DECISION_APPROVE = 1;
+   */
+  APPROVE = 1,
+
+  /**
+   * @generated from enum value: TASK_CANDIDATE_DECISION_DECLINE = 2;
+   */
+  DECLINE = 2,
+}
+
+/**
+ * Describes the enum tank.thinktank.v1.TaskCandidateDecision.
+ */
+export const TaskCandidateDecisionSchema: GenEnum<TaskCandidateDecision> = /*@__PURE__*/
+  enumDesc(file_tank_thinktank_v1_thinktank, 3);
 
 /**
  * @generated from service tank.thinktank.v1.ThinkTankService
@@ -824,6 +1362,54 @@ export const ThinkTankService: GenService<{
     methodKind: "unary";
     input: typeof GetEntitlementRequestSchema;
     output: typeof GetEntitlementResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.thinktank.v1.ThinkTankService.StartRecording
+   */
+  startRecording: {
+    methodKind: "unary";
+    input: typeof StartRecordingRequestSchema;
+    output: typeof StartRecordingResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.thinktank.v1.ThinkTankService.StopRecording
+   */
+  stopRecording: {
+    methodKind: "unary";
+    input: typeof StopRecordingRequestSchema;
+    output: typeof StopRecordingResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.thinktank.v1.ThinkTankService.GetRecording
+   */
+  getRecording: {
+    methodKind: "unary";
+    input: typeof GetRecordingRequestSchema;
+    output: typeof GetRecordingResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.thinktank.v1.ThinkTankService.ListTranscript
+   */
+  listTranscript: {
+    methodKind: "unary";
+    input: typeof ListTranscriptRequestSchema;
+    output: typeof ListTranscriptResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.thinktank.v1.ThinkTankService.ListTaskCandidates
+   */
+  listTaskCandidates: {
+    methodKind: "unary";
+    input: typeof ListTaskCandidatesRequestSchema;
+    output: typeof ListTaskCandidatesResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.thinktank.v1.ThinkTankService.DecideTaskCandidate
+   */
+  decideTaskCandidate: {
+    methodKind: "unary";
+    input: typeof DecideTaskCandidateRequestSchema;
+    output: typeof DecideTaskCandidateResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_tank_thinktank_v1_thinktank, 0);

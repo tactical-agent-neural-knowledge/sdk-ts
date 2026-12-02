@@ -105,6 +105,12 @@ export type ThinkTank = Message<"tank.thinktank.v1.ThinkTank"> & {
      * @generated from field: bool locked = 11;
      */
     locked: boolean;
+    /**
+     * the meeting's recording; state NONE when never started
+     *
+     * @generated from field: tank.thinktank.v1.Recording recording = 12;
+     */
+    recording?: Recording;
 };
 /**
  * Describes the message tank.thinktank.v1.ThinkTank.
@@ -554,6 +560,344 @@ export type GetEntitlementResponse = Message<"tank.thinktank.v1.GetEntitlementRe
  */
 export declare const GetEntitlementResponseSchema: GenMessage<GetEntitlementResponse>;
 /**
+ * @generated from message tank.thinktank.v1.Recording
+ */
+export type Recording = Message<"tank.thinktank.v1.Recording"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.RecordingState state = 1;
+     */
+    state: RecordingState;
+    /**
+     * @generated from field: string started_by = 2;
+     */
+    startedBy: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp started_at = 3;
+     */
+    startedAt?: Timestamp;
+    /**
+     * set once stopped
+     *
+     * @generated from field: google.protobuf.Timestamp stopped_at = 4;
+     */
+    stoppedAt?: Timestamp;
+    /**
+     * set once stopped
+     *
+     * @generated from field: int64 duration_seconds = 5;
+     */
+    durationSeconds: bigint;
+    /**
+     * Set when a step was not run, e.g. the workspace has no agent time left for the
+     * task proposal or the transcript summary. Empty otherwise.
+     *
+     * @generated from field: string skipped_reason = 6;
+     */
+    skippedReason: string;
+    /**
+     * set when state is FAILED
+     *
+     * @generated from field: string failure_reason = 7;
+     */
+    failureReason: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.Recording.
+ * Use `create(RecordingSchema)` to create a new message.
+ */
+export declare const RecordingSchema: GenMessage<Recording>;
+/**
+ * @generated from message tank.thinktank.v1.TranscriptSegment
+ */
+export type TranscriptSegment = Message<"tank.thinktank.v1.TranscriptSegment"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * empty when the speaker could not be matched to a participant
+     *
+     * @generated from field: string speaker_user_id = 2;
+     */
+    speakerUserId: string;
+    /**
+     * @generated from field: string speaker_name = 3;
+     */
+    speakerName: string;
+    /**
+     * offset from the start of the recording
+     *
+     * @generated from field: int64 start_ms = 4;
+     */
+    startMs: bigint;
+    /**
+     * @generated from field: int64 end_ms = 5;
+     */
+    endMs: bigint;
+    /**
+     * @generated from field: string text = 6;
+     */
+    text: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.TranscriptSegment.
+ * Use `create(TranscriptSegmentSchema)` to create a new message.
+ */
+export declare const TranscriptSegmentSchema: GenMessage<TranscriptSegment>;
+/**
+ * @generated from message tank.thinktank.v1.TaskApproval
+ */
+export type TaskApproval = Message<"tank.thinktank.v1.TaskApproval"> & {
+    /**
+     * @generated from field: string user_id = 1;
+     */
+    userId: string;
+    /**
+     * @generated from field: tank.thinktank.v1.TaskCandidateDecision decision = 2;
+     */
+    decision: TaskCandidateDecision;
+    /**
+     * @generated from field: google.protobuf.Timestamp decided_at = 3;
+     */
+    decidedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.thinktank.v1.TaskApproval.
+ * Use `create(TaskApprovalSchema)` to create a new message.
+ */
+export declare const TaskApprovalSchema: GenMessage<TaskApproval>;
+/**
+ * @generated from message tank.thinktank.v1.TaskCandidate
+ */
+export type TaskCandidate = Message<"tank.thinktank.v1.TaskCandidate"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string think_tank_id = 2;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string title = 3;
+     */
+    title: string;
+    /**
+     * @generated from field: string detail = 4;
+     */
+    detail: string;
+    /**
+     * a verbatim substring of the transcript
+     *
+     * @generated from field: string source_quote = 5;
+     */
+    sourceQuote: string;
+    /**
+     * @generated from field: tank.thinktank.v1.TaskCandidateStatus status = 6;
+     */
+    status: TaskCandidateStatus;
+    /**
+     * @generated from field: repeated tank.thinktank.v1.TaskApproval approvals = 7;
+     */
+    approvals: TaskApproval[];
+    /**
+     * set once CREATED
+     *
+     * @generated from field: string task_id = 8;
+     */
+    taskId: string;
+    /**
+     * everyone who was in the meeting; all must approve
+     *
+     * @generated from field: repeated string attendee_user_ids = 9;
+     */
+    attendeeUserIds: string[];
+};
+/**
+ * Describes the message tank.thinktank.v1.TaskCandidate.
+ * Use `create(TaskCandidateSchema)` to create a new message.
+ */
+export declare const TaskCandidateSchema: GenMessage<TaskCandidate>;
+/**
+ * @generated from message tank.thinktank.v1.StartRecordingRequest
+ */
+export type StartRecordingRequest = Message<"tank.thinktank.v1.StartRecordingRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.StartRecordingRequest.
+ * Use `create(StartRecordingRequestSchema)` to create a new message.
+ */
+export declare const StartRecordingRequestSchema: GenMessage<StartRecordingRequest>;
+/**
+ * @generated from message tank.thinktank.v1.StartRecordingResponse
+ */
+export type StartRecordingResponse = Message<"tank.thinktank.v1.StartRecordingResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.Recording recording = 1;
+     */
+    recording?: Recording;
+};
+/**
+ * Describes the message tank.thinktank.v1.StartRecordingResponse.
+ * Use `create(StartRecordingResponseSchema)` to create a new message.
+ */
+export declare const StartRecordingResponseSchema: GenMessage<StartRecordingResponse>;
+/**
+ * Host only. Stopping ends the egress; the transcript is produced after LiveKit reports it.
+ *
+ * @generated from message tank.thinktank.v1.StopRecordingRequest
+ */
+export type StopRecordingRequest = Message<"tank.thinktank.v1.StopRecordingRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.StopRecordingRequest.
+ * Use `create(StopRecordingRequestSchema)` to create a new message.
+ */
+export declare const StopRecordingRequestSchema: GenMessage<StopRecordingRequest>;
+/**
+ * @generated from message tank.thinktank.v1.StopRecordingResponse
+ */
+export type StopRecordingResponse = Message<"tank.thinktank.v1.StopRecordingResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.Recording recording = 1;
+     */
+    recording?: Recording;
+};
+/**
+ * Describes the message tank.thinktank.v1.StopRecordingResponse.
+ * Use `create(StopRecordingResponseSchema)` to create a new message.
+ */
+export declare const StopRecordingResponseSchema: GenMessage<StopRecordingResponse>;
+/**
+ * @generated from message tank.thinktank.v1.GetRecordingRequest
+ */
+export type GetRecordingRequest = Message<"tank.thinktank.v1.GetRecordingRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.GetRecordingRequest.
+ * Use `create(GetRecordingRequestSchema)` to create a new message.
+ */
+export declare const GetRecordingRequestSchema: GenMessage<GetRecordingRequest>;
+/**
+ * @generated from message tank.thinktank.v1.GetRecordingResponse
+ */
+export type GetRecordingResponse = Message<"tank.thinktank.v1.GetRecordingResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.Recording recording = 1;
+     */
+    recording?: Recording;
+};
+/**
+ * Describes the message tank.thinktank.v1.GetRecordingResponse.
+ * Use `create(GetRecordingResponseSchema)` to create a new message.
+ */
+export declare const GetRecordingResponseSchema: GenMessage<GetRecordingResponse>;
+/**
+ * Attendees of the meeting only; empty until the transcript is READY.
+ *
+ * @generated from message tank.thinktank.v1.ListTranscriptRequest
+ */
+export type ListTranscriptRequest = Message<"tank.thinktank.v1.ListTranscriptRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.ListTranscriptRequest.
+ * Use `create(ListTranscriptRequestSchema)` to create a new message.
+ */
+export declare const ListTranscriptRequestSchema: GenMessage<ListTranscriptRequest>;
+/**
+ * @generated from message tank.thinktank.v1.ListTranscriptResponse
+ */
+export type ListTranscriptResponse = Message<"tank.thinktank.v1.ListTranscriptResponse"> & {
+    /**
+     * @generated from field: repeated tank.thinktank.v1.TranscriptSegment segments = 1;
+     */
+    segments: TranscriptSegment[];
+};
+/**
+ * Describes the message tank.thinktank.v1.ListTranscriptResponse.
+ * Use `create(ListTranscriptResponseSchema)` to create a new message.
+ */
+export declare const ListTranscriptResponseSchema: GenMessage<ListTranscriptResponse>;
+/**
+ * @generated from message tank.thinktank.v1.ListTaskCandidatesRequest
+ */
+export type ListTaskCandidatesRequest = Message<"tank.thinktank.v1.ListTaskCandidatesRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.ListTaskCandidatesRequest.
+ * Use `create(ListTaskCandidatesRequestSchema)` to create a new message.
+ */
+export declare const ListTaskCandidatesRequestSchema: GenMessage<ListTaskCandidatesRequest>;
+/**
+ * @generated from message tank.thinktank.v1.ListTaskCandidatesResponse
+ */
+export type ListTaskCandidatesResponse = Message<"tank.thinktank.v1.ListTaskCandidatesResponse"> & {
+    /**
+     * @generated from field: repeated tank.thinktank.v1.TaskCandidate candidates = 1;
+     */
+    candidates: TaskCandidate[];
+};
+/**
+ * Describes the message tank.thinktank.v1.ListTaskCandidatesResponse.
+ * Use `create(ListTaskCandidatesResponseSchema)` to create a new message.
+ */
+export declare const ListTaskCandidatesResponseSchema: GenMessage<ListTaskCandidatesResponse>;
+/**
+ * Each attendee approves or declines once. Nothing is created until every attendee
+ * has approved; a single decline marks the candidate DECLINED.
+ *
+ * @generated from message tank.thinktank.v1.DecideTaskCandidateRequest
+ */
+export type DecideTaskCandidateRequest = Message<"tank.thinktank.v1.DecideTaskCandidateRequest"> & {
+    /**
+     * @generated from field: string task_candidate_id = 1;
+     */
+    taskCandidateId: string;
+    /**
+     * @generated from field: tank.thinktank.v1.TaskCandidateDecision decision = 2;
+     */
+    decision: TaskCandidateDecision;
+};
+/**
+ * Describes the message tank.thinktank.v1.DecideTaskCandidateRequest.
+ * Use `create(DecideTaskCandidateRequestSchema)` to create a new message.
+ */
+export declare const DecideTaskCandidateRequestSchema: GenMessage<DecideTaskCandidateRequest>;
+/**
+ * @generated from message tank.thinktank.v1.DecideTaskCandidateResponse
+ */
+export type DecideTaskCandidateResponse = Message<"tank.thinktank.v1.DecideTaskCandidateResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.TaskCandidate candidate = 1;
+     */
+    candidate?: TaskCandidate;
+};
+/**
+ * Describes the message tank.thinktank.v1.DecideTaskCandidateResponse.
+ * Use `create(DecideTaskCandidateResponseSchema)` to create a new message.
+ */
+export declare const DecideTaskCandidateResponseSchema: GenMessage<DecideTaskCandidateResponse>;
+/**
  * A Think Tank is a video meeting (LiveKit room tt-{workspace_id}-{id}) that
  * replaces Huddles. It is started from a DM or a channel ("tread") and every
  * member of that conversation is alerted.
@@ -578,6 +922,109 @@ export declare enum ThinkTankState {
  * Describes the enum tank.thinktank.v1.ThinkTankState.
  */
 export declare const ThinkTankStateSchema: GenEnum<ThinkTankState>;
+/**
+ * Recording lifecycle of a think tank. Only a recorded meeting is ever transcribed.
+ *
+ * @generated from enum tank.thinktank.v1.RecordingState
+ */
+export declare enum RecordingState {
+    /**
+     * @generated from enum value: RECORDING_STATE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * never recorded
+     *
+     * @generated from enum value: RECORDING_STATE_NONE = 1;
+     */
+    NONE = 1,
+    /**
+     * a host started it and the egress is running
+     *
+     * @generated from enum value: RECORDING_STATE_RECORDING = 2;
+     */
+    RECORDING = 2,
+    /**
+     * stopped; transcript being produced
+     *
+     * @generated from enum value: RECORDING_STATE_PROCESSING = 3;
+     */
+    PROCESSING = 3,
+    /**
+     * transcript written; task candidates follow
+     *
+     * @generated from enum value: RECORDING_STATE_READY = 4;
+     */
+    READY = 4,
+    /**
+     * see failure_reason
+     *
+     * @generated from enum value: RECORDING_STATE_FAILED = 5;
+     */
+    FAILED = 5
+}
+/**
+ * Describes the enum tank.thinktank.v1.RecordingState.
+ */
+export declare const RecordingStateSchema: GenEnum<RecordingState>;
+/**
+ * @generated from enum tank.thinktank.v1.TaskCandidateStatus
+ */
+export declare enum TaskCandidateStatus {
+    /**
+     * @generated from enum value: TASK_CANDIDATE_STATUS_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * waiting for every attendee to approve
+     *
+     * @generated from enum value: TASK_CANDIDATE_STATUS_PROPOSED = 1;
+     */
+    PROPOSED = 1,
+    /**
+     * every attendee approved; the task is being created
+     *
+     * @generated from enum value: TASK_CANDIDATE_STATUS_APPROVED = 2;
+     */
+    APPROVED = 2,
+    /**
+     * any attendee declined; nothing is created
+     *
+     * @generated from enum value: TASK_CANDIDATE_STATUS_DECLINED = 3;
+     */
+    DECLINED = 3,
+    /**
+     * a real task exists; task_id is set
+     *
+     * @generated from enum value: TASK_CANDIDATE_STATUS_CREATED = 4;
+     */
+    CREATED = 4
+}
+/**
+ * Describes the enum tank.thinktank.v1.TaskCandidateStatus.
+ */
+export declare const TaskCandidateStatusSchema: GenEnum<TaskCandidateStatus>;
+/**
+ * @generated from enum tank.thinktank.v1.TaskCandidateDecision
+ */
+export declare enum TaskCandidateDecision {
+    /**
+     * @generated from enum value: TASK_CANDIDATE_DECISION_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: TASK_CANDIDATE_DECISION_APPROVE = 1;
+     */
+    APPROVE = 1,
+    /**
+     * @generated from enum value: TASK_CANDIDATE_DECISION_DECLINE = 2;
+     */
+    DECLINE = 2
+}
+/**
+ * Describes the enum tank.thinktank.v1.TaskCandidateDecision.
+ */
+export declare const TaskCandidateDecisionSchema: GenEnum<TaskCandidateDecision>;
 /**
  * @generated from service tank.thinktank.v1.ThinkTankService
  */
@@ -685,5 +1132,53 @@ export declare const ThinkTankService: GenService<{
         methodKind: "unary";
         input: typeof GetEntitlementRequestSchema;
         output: typeof GetEntitlementResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.StartRecording
+     */
+    startRecording: {
+        methodKind: "unary";
+        input: typeof StartRecordingRequestSchema;
+        output: typeof StartRecordingResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.StopRecording
+     */
+    stopRecording: {
+        methodKind: "unary";
+        input: typeof StopRecordingRequestSchema;
+        output: typeof StopRecordingResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.GetRecording
+     */
+    getRecording: {
+        methodKind: "unary";
+        input: typeof GetRecordingRequestSchema;
+        output: typeof GetRecordingResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.ListTranscript
+     */
+    listTranscript: {
+        methodKind: "unary";
+        input: typeof ListTranscriptRequestSchema;
+        output: typeof ListTranscriptResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.ListTaskCandidates
+     */
+    listTaskCandidates: {
+        methodKind: "unary";
+        input: typeof ListTaskCandidatesRequestSchema;
+        output: typeof ListTaskCandidatesResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.DecideTaskCandidate
+     */
+    decideTaskCandidate: {
+        methodKind: "unary";
+        input: typeof DecideTaskCandidateRequestSchema;
+        output: typeof DecideTaskCandidateResponseSchema;
     };
 }>;

@@ -12,7 +12,7 @@ import type { Message as Message$1 } from "../../message/v1/message_pb.js";
 import type { Health, Widget } from "../../monitor/v1/monitor_pb.js";
 import type { Presence } from "../../presence/v1/presence_pb.js";
 import type { Task } from "../../task/v1/task_pb.js";
-import type { ThinkTank } from "../../thinktank/v1/thinktank_pb.js";
+import type { Recording, ThinkTank } from "../../thinktank/v1/thinktank_pb.js";
 import type { Mark } from "../../topo/v1/topo_pb.js";
 import type { ChannelBookmark, CustomEmoji, Draft, Member, Preferences, PreparationState, Role, ScheduledMessage, ThreadLiveStream, UserGroup } from "../../workspace/v1/workspace_pb.js";
 import type { Message } from "@bufbuild/protobuf";
@@ -977,6 +977,27 @@ export type ThinkTankRemoved = Message<"tank.events.v1.ThinkTankRemoved"> & {
  * Use `create(ThinkTankRemovedSchema)` to create a new message.
  */
 export declare const ThinkTankRemovedSchema: GenMessage<ThinkTankRemoved>;
+/**
+ * think_tank.recording.changed on the same subjects as think_tank.started: a host
+ * started or stopped the recording, or its state moved (PROCESSING, READY, FAILED).
+ *
+ * @generated from message tank.events.v1.ThinkTankRecordingChanged
+ */
+export type ThinkTankRecordingChanged = Message<"tank.events.v1.ThinkTankRecordingChanged"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ThinkTank think_tank = 1;
+     */
+    thinkTank?: ThinkTank;
+    /**
+     * @generated from field: tank.thinktank.v1.Recording recording = 2;
+     */
+    recording?: Recording;
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankRecordingChanged.
+ * Use `create(ThinkTankRecordingChangedSchema)` to create a new message.
+ */
+export declare const ThinkTankRecordingChangedSchema: GenMessage<ThinkTankRecordingChanged>;
 /**
  * member.role_changed on evt.{ws}.ws and on the member's user subject.
  *
