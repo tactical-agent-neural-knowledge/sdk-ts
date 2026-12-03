@@ -244,12 +244,16 @@ export class TankClient {
     /**
      * Fetch what the run has streamed so far and put it in the store under `key` (thread root id, else
      * channel id). Call it when a `stale` stream entry appears or a thread is opened mid-run. The server
-     * answers empty when the person's live-output preference is off or the run has ended; that clears
-     * nothing and adds nothing.
+     * answers empty when the person's live-output preference is off, the run has ended, or its live
+     * line is over while the run goes on (its checks, its merge, its deploy). An empty answer drops
+     * the entry the store held when the request was sent, unless a frame arrived in the meantime:
+     * what the server no longer has is not what the run is doing now.
      */
     async refreshAgentStreamTail(key, runId, channelId) {
+        const held = this.store.getState().agentStream[key];
+        const since = held ? { runId: held.runId, lastSeq: held.lastSeq } : null;
         const res = await this.agents.getRunStreamTail({ runId });
-        if (res.lastSeq === 0n && res.text === "" && res.status === "")
+        if (!held && res.lastSeq === 0n && res.text === "" && res.status === "")
             return;
         this.store.dispatch({
             type: "agentStream/tail",
@@ -261,6 +265,7 @@ export class TankClient {
             text: res.text,
             status: res.status,
             lastSeq: res.lastSeq,
+            since,
         });
     }
     /**

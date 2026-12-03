@@ -371,7 +371,12 @@ export type Action =
   | { type: "agentStatus/expire"; now: number }
   /** One live `AgentStreamDelta`: TEXT appends (a `reset` starts over), STATUS replaces the status line, END drops the entry. */
   | { type: "agentStream"; delta: AgentStreamDelta }
-  /** The server's tail for a run, applied after a gap or when opening a thread mid-run. Ignored if the run moved on. */
+  /**
+   * The server's tail for a run, applied after a gap or when opening a thread mid-run. Ignored if
+   * the run moved on. With `since` (what the store held for `key` when the request was sent), an
+   * entry that has not moved since then takes the server's answer whatever it is: an empty tail
+   * (the run has no live line now) drops the entry, and a lower `lastSeq` or another run replaces it.
+   */
   | {
       type: "agentStream/tail";
       key: string;
@@ -381,6 +386,8 @@ export type Action =
       text: string;
       status: string;
       lastSeq: bigint;
+      /** The entry under `key` when the tail was asked for: its run and `lastSeq`, or null for none. */
+      since?: { runId: string; lastSeq: bigint } | null;
     }
   /** Mark every entry stale (a reconnect lost frames): text is hidden until a tail arrives. */
   | { type: "agentStream/stale" }
@@ -1143,11 +1150,26 @@ export function reduce(state: TankState, action: Action): TankState {
     case "agentStream/tail": {
       if (!liveOn(state, threadLiveStreamKey(action.channelId, action.key))) return state;
       const cur = state.agentStream[action.key];
-      if (cur && cur.runId !== action.runId) return state;
-      if (cur && cur.lastSeq > action.lastSeq) {
+      // No frame arrived while the tail was in flight: the server's answer is what is true now.
+      // A phone asleep through a run's END kept "Searching the code" for 34 minutes (2026-12-03):
+      // the tail it asked for on waking was empty, and an empty answer changed nothing.
+      const since = action.since;
+      const unmoved = !!cur && !!since && cur.runId === since.runId && cur.lastSeq === since.lastSeq;
+      if (action.lastSeq === 0n && action.text === "" && action.status === "") {
+        // Nothing live on the server. Only an entry for this run that did not move is dropped.
+        if (!cur || !unmoved || cur.runId !== action.runId) return state;
+        const agentStream = { ...state.agentStream };
+        delete agentStream[action.key];
+        return { ...state, agentStream };
+      }
+      if (cur && cur.runId !== action.runId && !unmoved) return state;
+      if (cur && cur.lastSeq > action.lastSeq && !unmoved) {
         // Newer deltas arrived while the tail was in flight: keep the live status, take the text only if we had none.
         return state;
       }
+      // An entry the server's count has gone back under (it starts again after a run's END) or
+      // another run's entry: the lines it held are not this tail's, so they do not carry over.
+      const kept = cur && cur.runId === action.runId && cur.lastSeq <= action.lastSeq ? cur.steps : [];
       return {
         ...state,
         agentStream: {
@@ -1157,7 +1179,7 @@ export function reduce(state: TankState, action: Action): TankState {
             text: action.text,
             status: action.status,
             // The lines seen so far are kept, ending with the one the server says is current.
-            steps: withStep(cur?.steps ?? [], action.status),
+            steps: withStep(kept, action.status),
             lastSeq: action.lastSeq,
             stale: false,
           },

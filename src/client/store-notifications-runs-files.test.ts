@@ -498,6 +498,52 @@ describe("agent_stream frames", () => {
     expect(store.getState().agentStream.root1?.text).toBe("abcdef");
   });
 
+  it("a tail asked for while holding an entry: the server's answer wins unless a frame arrived since", () => {
+    const store = onStore();
+    store.dispatch({
+      type: "agentStream",
+      delta: delta(7, AgentStreamDelta_Kind.STATUS, "Searching the code"),
+    });
+    const empty = {
+      type: "agentStream/tail",
+      key: "root1",
+      channelId: "c1",
+      runId: "r1",
+      text: "",
+      status: "",
+      lastSeq: 0n,
+    } as const;
+    // Without what was held when it was asked for, an empty tail changes nothing, as before.
+    store.dispatch(empty);
+    expect(store.getState().agentStream.root1?.status).toBe("Searching the code");
+    // The entry moved on since the request: kept.
+    store.dispatch({ ...empty, since: { runId: "r1", lastSeq: 6n } });
+    expect(store.getState().agentStream.root1?.status).toBe("Searching the code");
+    // Another run's empty tail never drops this run's entry.
+    store.dispatch({ ...empty, runId: "r2", since: { runId: "r1", lastSeq: 7n } });
+    expect(store.getState().agentStream.root1?.status).toBe("Searching the code");
+    // An older run's entry gives way to the tail of the run that is going.
+    store.dispatch({
+      type: "agentStream/tail",
+      key: "root1",
+      channelId: "c1",
+      runId: "r2",
+      text: "",
+      status: "Reading the plan",
+      lastSeq: 2n,
+      since: { runId: "r1", lastSeq: 7n },
+    });
+    expect(store.getState().agentStream.root1).toMatchObject({
+      runId: "r2",
+      status: "Reading the plan",
+      steps: ["Reading the plan"],
+      lastSeq: 2n,
+    });
+    // Unmoved and the server has nothing: gone.
+    store.dispatch({ ...empty, runId: "r2", since: { runId: "r2", lastSeq: 2n } });
+    expect(store.getState().agentStream.root1).toBeUndefined();
+  });
+
   it("opening mid-run (first delta seq > 1) is stale, and a reconnect marks everything stale", () => {
     const store = onStore();
     store.dispatch({ type: "agentStream", delta: delta(7, AgentStreamDelta_Kind.TEXT, "x") });

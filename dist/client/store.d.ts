@@ -302,7 +302,12 @@ export type Action = {
     type: "agentStream";
     delta: AgentStreamDelta;
 }
-/** The server's tail for a run, applied after a gap or when opening a thread mid-run. Ignored if the run moved on. */
+/**
+ * The server's tail for a run, applied after a gap or when opening a thread mid-run. Ignored if
+ * the run moved on. With `since` (what the store held for `key` when the request was sent), an
+ * entry that has not moved since then takes the server's answer whatever it is: an empty tail
+ * (the run has no live line now) drops the entry, and a lower `lastSeq` or another run replaces it.
+ */
  | {
     type: "agentStream/tail";
     key: string;
@@ -312,6 +317,11 @@ export type Action = {
     text: string;
     status: string;
     lastSeq: bigint;
+    /** The entry under `key` when the tail was asked for: its run and `lastSeq`, or null for none. */
+    since?: {
+        runId: string;
+        lastSeq: bigint;
+    } | null;
 }
 /** Mark every entry stale (a reconnect lost frames): text is hidden until a tail arrives. */
  | {

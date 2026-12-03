@@ -197,6 +197,78 @@ describe("per-user per-thread live agent stream", () => {
     expect(c.store.selectThreadLiveStream(CH, ROOT)).toBe(true);
   });
 
+  // tank-team, 2026-12-03: a phone asleep from 13:23:40 woke at 13:57 still showing the step
+  // of 13:23:39. The run's live line had ended at 13:53 (its checks, merge and deploy went on),
+  // so the tail the phone asked for was empty, and an empty answer changed nothing.
+  it("an empty tail for a run still going drops the line the store held", async () => {
+    const s = newServer();
+    const c = makeClient(s);
+    s.on.add(`${CH}:${ROOT}`);
+    c.store.dispatch({ type: "threadLiveStream/set", channelId: CH, threadRootId: ROOT, enabled: true });
+    c.store.dispatch({
+      type: "agentStream",
+      delta: delta(CH, ROOT, 7, AgentStreamDelta_Kind.STATUS, "Searching the code"),
+    });
+    c.store.dispatch({ type: "agentStream/stale" });
+    expect(c.store.getState().agentStream[ROOT]?.status).toBe("Searching the code");
+
+    await c.refreshAgentStreamTail(ROOT, "r1", CH);
+    expect(c.store.getState().agentStream[ROOT]).toBeUndefined();
+  });
+
+  it("a tail whose count started again after a missed END replaces the held line", async () => {
+    const s = newServer();
+    const c = makeClient(s);
+    s.on.add(`${CH}:${ROOT}`);
+    c.store.dispatch({ type: "threadLiveStream/set", channelId: CH, threadRootId: ROOT, enabled: true });
+    c.store.dispatch({
+      type: "agentStream",
+      delta: delta(CH, ROOT, 14, AgentStreamDelta_Kind.STATUS, "Writing the plan"),
+    });
+    s.tail = { text: "", status: "Checking the code", lastSeq: 3n };
+
+    await c.refreshAgentStreamTail(ROOT, "r1", CH);
+    expect(c.store.getState().agentStream[ROOT]).toMatchObject({
+      status: "Checking the code",
+      steps: ["Checking the code"],
+      lastSeq: 3n,
+      stale: false,
+    });
+    // And the frames that follow are no longer taken for ones already seen.
+    c.store.dispatch({
+      type: "agentStream",
+      delta: delta(CH, ROOT, 4, AgentStreamDelta_Kind.STATUS, "Running the tests"),
+    });
+    expect(c.store.getState().agentStream[ROOT]?.status).toBe("Running the tests");
+  });
+
+  it("a frame that arrives while the tail is in flight is kept, whatever the tail says", async () => {
+    const s = newServer();
+    const c = makeClient(s);
+    s.on.add(`${CH}:${ROOT}`);
+    c.store.dispatch({ type: "threadLiveStream/set", channelId: CH, threadRootId: ROOT, enabled: true });
+    c.store.dispatch({
+      type: "agentStream",
+      delta: delta(CH, ROOT, 7, AgentStreamDelta_Kind.STATUS, "Searching the code"),
+    });
+    const asked = c.refreshAgentStreamTail(ROOT, "r1", CH);
+    c.store.dispatch({
+      type: "agentStream",
+      delta: delta(CH, ROOT, 8, AgentStreamDelta_Kind.STATUS, "Running the tests"),
+    });
+    await asked;
+    expect(c.store.getState().agentStream[ROOT]).toMatchObject({ status: "Running the tests", lastSeq: 8n });
+  });
+
+  it("an empty tail with nothing held adds nothing", async () => {
+    const s = newServer();
+    const c = makeClient(s);
+    s.on.add(`${CH}:${ROOT}`);
+    c.store.dispatch({ type: "threadLiveStream/set", channelId: CH, threadRootId: ROOT, enabled: true });
+    await c.refreshAgentStreamTail(ROOT, "r1", CH);
+    expect(c.store.getState().agentStream).toEqual({});
+  });
+
   it("the setting is per thread: other threads and other channels stay out", () => {
     const c = makeClient(newServer());
     c.store.dispatch({ type: "threadLiveStream/set", channelId: CH, threadRootId: ROOT, enabled: true });
