@@ -139,6 +139,13 @@ export type Conversation = Message$1<"tank.ai.v1.Conversation"> & {
      * @generated from field: string last_message_id = 22;
      */
     lastMessageId: string;
+    /**
+     * The conversation's live voice or video call, unset when there is none. Anyone in the
+     * conversation may join it; it is never about anyone who is not a member.
+     *
+     * @generated from field: tank.ai.v1.Call active_call = 23;
+     */
+    activeCall?: Call;
 };
 /**
  * Describes the message tank.ai.v1.Conversation.
@@ -167,6 +174,13 @@ export type AppConnection = Message$1<"tank.ai.v1.AppConnection"> & {
      * @generated from field: bool needs_login = 4;
      */
     needsLogin: boolean;
+    /**
+     * Set when only one of the app's connections was attached (tank.apps.v1.Connection.name):
+     * the conversation reads that thing's tools and no others. Empty: the whole app.
+     *
+     * @generated from field: string connection = 5;
+     */
+    connection: string;
 };
 /**
  * Describes the message tank.ai.v1.AppConnection.
@@ -1693,6 +1707,282 @@ export type GetUsageResponse = Message$1<"tank.ai.v1.GetUsageResponse"> & {
  */
 export declare const GetUsageResponseSchema: GenMessage<GetUsageResponse>;
 /**
+ * Call is one voice or video call in a conversation. A conversation has many over its life.
+ *
+ * @generated from message tank.ai.v1.Call
+ */
+export type Call = Message$1<"tank.ai.v1.Call"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string conversation_id = 2;
+     */
+    conversationId: string;
+    /**
+     * The member who started it.
+     *
+     * @generated from field: string started_by = 3;
+     */
+    startedBy: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp started_at = 4;
+     */
+    startedAt?: Timestamp;
+    /**
+     * Unset while it is live.
+     *
+     * @generated from field: google.protobuf.Timestamp ended_at = 5;
+     */
+    endedAt?: Timestamp;
+    /**
+     * Who is connected now, longest first. Empty once the call has ended.
+     *
+     * @generated from field: repeated tank.ai.v1.CallParticipant participants = 6;
+     */
+    participants: CallParticipant[];
+    /**
+     * True when it started as voice only; people may still turn a camera on unless their own
+     * join asked for audio only.
+     *
+     * @generated from field: bool audio_only = 7;
+     */
+    audioOnly: boolean;
+};
+/**
+ * Describes the message tank.ai.v1.Call.
+ * Use `create(CallSchema)` to create a new message.
+ */
+export declare const CallSchema: GenMessage<Call>;
+/**
+ * CallParticipant is a member connected to a call.
+ *
+ * @generated from message tank.ai.v1.CallParticipant
+ */
+export type CallParticipant = Message$1<"tank.ai.v1.CallParticipant"> & {
+    /**
+     * @generated from field: string user_id = 1;
+     */
+    userId: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * @generated from field: string avatar_url = 3;
+     */
+    avatarUrl: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp joined_at = 4;
+     */
+    joinedAt?: Timestamp;
+    /**
+     * Their microphone is off.
+     *
+     * @generated from field: bool muted = 5;
+     */
+    muted: boolean;
+};
+/**
+ * Describes the message tank.ai.v1.CallParticipant.
+ * Use `create(CallParticipantSchema)` to create a new message.
+ */
+export declare const CallParticipantSchema: GenMessage<CallParticipant>;
+/**
+ * @generated from message tank.ai.v1.StartCallRequest
+ */
+export type StartCallRequest = Message$1<"tank.ai.v1.StartCallRequest"> & {
+    /**
+     * @generated from field: string conversation_id = 1;
+     */
+    conversationId: string;
+    /**
+     * Voice only: the caller's token carries no camera or screen, and the call is marked so.
+     *
+     * @generated from field: bool audio_only = 2;
+     */
+    audioOnly: boolean;
+};
+/**
+ * Describes the message tank.ai.v1.StartCallRequest.
+ * Use `create(StartCallRequestSchema)` to create a new message.
+ */
+export declare const StartCallRequestSchema: GenMessage<StartCallRequest>;
+/**
+ * @generated from message tank.ai.v1.StartCallResponse
+ */
+export type StartCallResponse = Message$1<"tank.ai.v1.StartCallResponse"> & {
+    /**
+     * @generated from field: tank.ai.v1.Call call = 1;
+     */
+    call?: Call;
+    /**
+     * False when a call was already live and the caller joined it.
+     *
+     * @generated from field: bool started = 2;
+     */
+    started: boolean;
+    /**
+     * What the caller connects with.
+     *
+     * @generated from field: string url = 3;
+     */
+    url: string;
+    /**
+     * @generated from field: string token = 4;
+     */
+    token: string;
+    /**
+     * @generated from field: string room_name = 5;
+     */
+    roomName: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp expires_at = 6;
+     */
+    expiresAt?: Timestamp;
+};
+/**
+ * Describes the message tank.ai.v1.StartCallResponse.
+ * Use `create(StartCallResponseSchema)` to create a new message.
+ */
+export declare const StartCallResponseSchema: GenMessage<StartCallResponse>;
+/**
+ * @generated from message tank.ai.v1.JoinCallRequest
+ */
+export type JoinCallRequest = Message$1<"tank.ai.v1.JoinCallRequest"> & {
+    /**
+     * @generated from field: string conversation_id = 1;
+     */
+    conversationId: string;
+    /**
+     * The caller will not publish video.
+     *
+     * @generated from field: bool audio_only = 2;
+     */
+    audioOnly: boolean;
+};
+/**
+ * Describes the message tank.ai.v1.JoinCallRequest.
+ * Use `create(JoinCallRequestSchema)` to create a new message.
+ */
+export declare const JoinCallRequestSchema: GenMessage<JoinCallRequest>;
+/**
+ * @generated from message tank.ai.v1.JoinCallResponse
+ */
+export type JoinCallResponse = Message$1<"tank.ai.v1.JoinCallResponse"> & {
+    /**
+     * @generated from field: tank.ai.v1.Call call = 1;
+     */
+    call?: Call;
+    /**
+     * @generated from field: string url = 2;
+     */
+    url: string;
+    /**
+     * @generated from field: string token = 3;
+     */
+    token: string;
+    /**
+     * @generated from field: string room_name = 4;
+     */
+    roomName: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp expires_at = 5;
+     */
+    expiresAt?: Timestamp;
+};
+/**
+ * Describes the message tank.ai.v1.JoinCallResponse.
+ * Use `create(JoinCallResponseSchema)` to create a new message.
+ */
+export declare const JoinCallResponseSchema: GenMessage<JoinCallResponse>;
+/**
+ * @generated from message tank.ai.v1.LeaveCallRequest
+ */
+export type LeaveCallRequest = Message$1<"tank.ai.v1.LeaveCallRequest"> & {
+    /**
+     * @generated from field: string conversation_id = 1;
+     */
+    conversationId: string;
+};
+/**
+ * Describes the message tank.ai.v1.LeaveCallRequest.
+ * Use `create(LeaveCallRequestSchema)` to create a new message.
+ */
+export declare const LeaveCallRequestSchema: GenMessage<LeaveCallRequest>;
+/**
+ * @generated from message tank.ai.v1.LeaveCallResponse
+ */
+export type LeaveCallResponse = Message$1<"tank.ai.v1.LeaveCallResponse"> & {};
+/**
+ * Describes the message tank.ai.v1.LeaveCallResponse.
+ * Use `create(LeaveCallResponseSchema)` to create a new message.
+ */
+export declare const LeaveCallResponseSchema: GenMessage<LeaveCallResponse>;
+/**
+ * @generated from message tank.ai.v1.EndCallRequest
+ */
+export type EndCallRequest = Message$1<"tank.ai.v1.EndCallRequest"> & {
+    /**
+     * @generated from field: string conversation_id = 1;
+     */
+    conversationId: string;
+};
+/**
+ * Describes the message tank.ai.v1.EndCallRequest.
+ * Use `create(EndCallRequestSchema)` to create a new message.
+ */
+export declare const EndCallRequestSchema: GenMessage<EndCallRequest>;
+/**
+ * @generated from message tank.ai.v1.EndCallResponse
+ */
+export type EndCallResponse = Message$1<"tank.ai.v1.EndCallResponse"> & {
+    /**
+     * @generated from field: tank.ai.v1.Call call = 1;
+     */
+    call?: Call;
+};
+/**
+ * Describes the message tank.ai.v1.EndCallResponse.
+ * Use `create(EndCallResponseSchema)` to create a new message.
+ */
+export declare const EndCallResponseSchema: GenMessage<EndCallResponse>;
+/**
+ * @generated from message tank.ai.v1.ListCallsRequest
+ */
+export type ListCallsRequest = Message$1<"tank.ai.v1.ListCallsRequest"> & {
+    /**
+     * @generated from field: string conversation_id = 1;
+     */
+    conversationId: string;
+    /**
+     * At most this many (default and ceiling 50).
+     *
+     * @generated from field: int32 limit = 2;
+     */
+    limit: number;
+};
+/**
+ * Describes the message tank.ai.v1.ListCallsRequest.
+ * Use `create(ListCallsRequestSchema)` to create a new message.
+ */
+export declare const ListCallsRequestSchema: GenMessage<ListCallsRequest>;
+/**
+ * @generated from message tank.ai.v1.ListCallsResponse
+ */
+export type ListCallsResponse = Message$1<"tank.ai.v1.ListCallsResponse"> & {
+    /**
+     * @generated from field: repeated tank.ai.v1.Call calls = 1;
+     */
+    calls: Call[];
+};
+/**
+ * Describes the message tank.ai.v1.ListCallsResponse.
+ * Use `create(ListCallsResponseSchema)` to create a new message.
+ */
+export declare const ListCallsResponseSchema: GenMessage<ListCallsResponse>;
+/**
  * @generated from message tank.ai.v1.PrepareRequest
  */
 export type PrepareRequest = Message$1<"tank.ai.v1.PrepareRequest"> & {
@@ -2000,6 +2290,13 @@ export type ConnectAppRequest = Message$1<"tank.ai.v1.ConnectAppRequest"> & {
      * @generated from field: string app_id = 2;
      */
     appId: string;
+    /**
+     * Attach one of the app's connections (tank.apps.v1.App.connections) instead of the whole
+     * app. Empty connects the whole app. Connecting the whole app after a connection widens it.
+     *
+     * @generated from field: string connection = 3;
+     */
+    connection: string;
 };
 /**
  * Describes the message tank.ai.v1.ConnectAppRequest.
@@ -2391,6 +2688,15 @@ export type WatchResponse = Message$1<"tank.ai.v1.WatchResponse"> & {
          */
         value: ReceiptsChanged;
         case: "receipts";
+    } | {
+        /**
+         * A call in the conversation started, changed who is in it, or ended (ended_at set). Sent
+         * to every member watching, and only to them.
+         *
+         * @generated from field: tank.ai.v1.Call call = 12;
+         */
+        value: Call;
+        case: "call";
     } | {
         case: undefined;
         value?: undefined;
@@ -3003,5 +3309,59 @@ export declare const AiService: GenService<{
         methodKind: "unary";
         input: typeof PrepareRequestSchema;
         output: typeof PrepareResponseSchema;
+    };
+    /**
+     * Starts a voice or video call in a conversation the caller is a member of, or, when one is
+     * already live there, joins it (started = false). Any conversation can have calls, one after
+     * another; the chat carries on after each one ends. The answer holds what the caller connects
+     * with; only members are ever given it.
+     *
+     * @generated from rpc tank.ai.v1.AiService.StartCall
+     */
+    startCall: {
+        methodKind: "unary";
+        input: typeof StartCallRequestSchema;
+        output: typeof StartCallResponseSchema;
+    };
+    /**
+     * Joins the conversation's live call as a member. FailedPrecondition when none is live.
+     *
+     * @generated from rpc tank.ai.v1.AiService.JoinCall
+     */
+    joinCall: {
+        methodKind: "unary";
+        input: typeof JoinCallRequestSchema;
+        output: typeof JoinCallResponseSchema;
+    };
+    /**
+     * Hangs up the caller only; the call carries on for the others and ends when the last one
+     * leaves. Idempotent, and open to someone who has since left the conversation.
+     *
+     * @generated from rpc tank.ai.v1.AiService.LeaveCall
+     */
+    leaveCall: {
+        methodKind: "unary";
+        input: typeof LeaveCallRequestSchema;
+        output: typeof LeaveCallResponseSchema;
+    };
+    /**
+     * Ends the live call for everyone in it. The call's starter or the conversation's owner.
+     *
+     * @generated from rpc tank.ai.v1.AiService.EndCall
+     */
+    endCall: {
+        methodKind: "unary";
+        input: typeof EndCallRequestSchema;
+        output: typeof EndCallResponseSchema;
+    };
+    /**
+     * The conversation's calls, newest first: the live one (if any) and the ones that ended.
+     *
+     * @generated from rpc tank.ai.v1.AiService.ListCalls
+     */
+    listCalls: {
+        methodKind: "unary";
+        input: typeof ListCallsRequestSchema;
+        output: typeof ListCallsResponseSchema;
     };
 }>;
