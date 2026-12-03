@@ -111,6 +111,18 @@ export type ThinkTank = Message<"tank.thinktank.v1.ThinkTank"> & {
      * @generated from field: tank.thinktank.v1.Recording recording = 12;
      */
     recording?: Recording;
+    /**
+     * the host invited Neural into the meeting
+     *
+     * @generated from field: bool neural_enabled = 13;
+     */
+    neuralEnabled: boolean;
+    /**
+     * the ScheduledThinkTank this was started from; empty for instant ones
+     *
+     * @generated from field: string scheduled_id = 14;
+     */
+    scheduledId: string;
 };
 /**
  * Describes the message tank.thinktank.v1.ThinkTank.
@@ -135,6 +147,12 @@ export type StartThinkTankRequest = Message<"tank.thinktank.v1.StartThinkTankReq
      * @generated from field: bool audio_only = 3;
      */
     audioOnly: boolean;
+    /**
+     * start a ScheduledThinkTank; the rest of its fields come from it
+     *
+     * @generated from field: string scheduled_id = 4;
+     */
+    scheduledId: string;
 };
 /**
  * Describes the message tank.thinktank.v1.StartThinkTankRequest.
@@ -898,6 +916,173 @@ export type DecideTaskCandidateResponse = Message<"tank.thinktank.v1.DecideTaskC
  */
 export declare const DecideTaskCandidateResponseSchema: GenMessage<DecideTaskCandidateResponse>;
 /**
+ * Host only. Neural joins (or leaves) the meeting. Turning it on needs agent time.
+ *
+ * @generated from message tank.thinktank.v1.SetNeuralRequest
+ */
+export type SetNeuralRequest = Message<"tank.thinktank.v1.SetNeuralRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: bool enabled = 2;
+     */
+    enabled: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.SetNeuralRequest.
+ * Use `create(SetNeuralRequestSchema)` to create a new message.
+ */
+export declare const SetNeuralRequestSchema: GenMessage<SetNeuralRequest>;
+/**
+ * @generated from message tank.thinktank.v1.SetNeuralResponse
+ */
+export type SetNeuralResponse = Message<"tank.thinktank.v1.SetNeuralResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ThinkTank think_tank = 1;
+     */
+    thinkTank?: ThinkTank;
+};
+/**
+ * Describes the message tank.thinktank.v1.SetNeuralResponse.
+ * Use `create(SetNeuralResponseSchema)` to create a new message.
+ */
+export declare const SetNeuralResponseSchema: GenMessage<SetNeuralResponse>;
+/**
+ * A think tank planned for later. Everyone in the conversation sees it; the host starts it.
+ *
+ * @generated from message tank.thinktank.v1.ScheduledThinkTank
+ */
+export type ScheduledThinkTank = Message<"tank.thinktank.v1.ScheduledThinkTank"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string workspace_id = 2;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string channel_id = 3;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string title = 4;
+     */
+    title: string;
+    /**
+     * @generated from field: string created_by = 5;
+     */
+    createdBy: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp scheduled_at = 6;
+     */
+    scheduledAt?: Timestamp;
+    /**
+     * set once someone started it
+     *
+     * @generated from field: string think_tank_id = 7;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.ScheduledThinkTank.
+ * Use `create(ScheduledThinkTankSchema)` to create a new message.
+ */
+export declare const ScheduledThinkTankSchema: GenMessage<ScheduledThinkTank>;
+/**
+ * @generated from message tank.thinktank.v1.ScheduleThinkTankRequest
+ */
+export type ScheduleThinkTankRequest = Message<"tank.thinktank.v1.ScheduleThinkTankRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string title = 2;
+     */
+    title: string;
+    /**
+     * must be in the future
+     *
+     * @generated from field: google.protobuf.Timestamp scheduled_at = 3;
+     */
+    scheduledAt?: Timestamp;
+};
+/**
+ * Describes the message tank.thinktank.v1.ScheduleThinkTankRequest.
+ * Use `create(ScheduleThinkTankRequestSchema)` to create a new message.
+ */
+export declare const ScheduleThinkTankRequestSchema: GenMessage<ScheduleThinkTankRequest>;
+/**
+ * @generated from message tank.thinktank.v1.ScheduleThinkTankResponse
+ */
+export type ScheduleThinkTankResponse = Message<"tank.thinktank.v1.ScheduleThinkTankResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ScheduledThinkTank scheduled = 1;
+     */
+    scheduled?: ScheduledThinkTank;
+};
+/**
+ * Describes the message tank.thinktank.v1.ScheduleThinkTankResponse.
+ * Use `create(ScheduleThinkTankResponseSchema)` to create a new message.
+ */
+export declare const ScheduleThinkTankResponseSchema: GenMessage<ScheduleThinkTankResponse>;
+/**
+ * Upcoming, not-yet-started think tanks in the workspace the caller can see.
+ *
+ * @generated from message tank.thinktank.v1.ListScheduledThinkTanksRequest
+ */
+export type ListScheduledThinkTanksRequest = Message<"tank.thinktank.v1.ListScheduledThinkTanksRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.ListScheduledThinkTanksRequest.
+ * Use `create(ListScheduledThinkTanksRequestSchema)` to create a new message.
+ */
+export declare const ListScheduledThinkTanksRequestSchema: GenMessage<ListScheduledThinkTanksRequest>;
+/**
+ * @generated from message tank.thinktank.v1.ListScheduledThinkTanksResponse
+ */
+export type ListScheduledThinkTanksResponse = Message<"tank.thinktank.v1.ListScheduledThinkTanksResponse"> & {
+    /**
+     * @generated from field: repeated tank.thinktank.v1.ScheduledThinkTank scheduled = 1;
+     */
+    scheduled: ScheduledThinkTank[];
+};
+/**
+ * Describes the message tank.thinktank.v1.ListScheduledThinkTanksResponse.
+ * Use `create(ListScheduledThinkTanksResponseSchema)` to create a new message.
+ */
+export declare const ListScheduledThinkTanksResponseSchema: GenMessage<ListScheduledThinkTanksResponse>;
+/**
+ * @generated from message tank.thinktank.v1.CancelScheduledThinkTankRequest
+ */
+export type CancelScheduledThinkTankRequest = Message<"tank.thinktank.v1.CancelScheduledThinkTankRequest"> & {
+    /**
+     * @generated from field: string scheduled_id = 1;
+     */
+    scheduledId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.CancelScheduledThinkTankRequest.
+ * Use `create(CancelScheduledThinkTankRequestSchema)` to create a new message.
+ */
+export declare const CancelScheduledThinkTankRequestSchema: GenMessage<CancelScheduledThinkTankRequest>;
+/**
+ * @generated from message tank.thinktank.v1.CancelScheduledThinkTankResponse
+ */
+export type CancelScheduledThinkTankResponse = Message<"tank.thinktank.v1.CancelScheduledThinkTankResponse"> & {};
+/**
+ * Describes the message tank.thinktank.v1.CancelScheduledThinkTankResponse.
+ * Use `create(CancelScheduledThinkTankResponseSchema)` to create a new message.
+ */
+export declare const CancelScheduledThinkTankResponseSchema: GenMessage<CancelScheduledThinkTankResponse>;
+/**
  * A Think Tank is a video meeting (LiveKit room tt-{workspace_id}-{id}) that
  * replaces Huddles. It is started from a DM or a channel ("tread") and every
  * member of that conversation is alerted.
@@ -1180,5 +1365,37 @@ export declare const ThinkTankService: GenService<{
         methodKind: "unary";
         input: typeof DecideTaskCandidateRequestSchema;
         output: typeof DecideTaskCandidateResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.SetNeural
+     */
+    setNeural: {
+        methodKind: "unary";
+        input: typeof SetNeuralRequestSchema;
+        output: typeof SetNeuralResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.ScheduleThinkTank
+     */
+    scheduleThinkTank: {
+        methodKind: "unary";
+        input: typeof ScheduleThinkTankRequestSchema;
+        output: typeof ScheduleThinkTankResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.ListScheduledThinkTanks
+     */
+    listScheduledThinkTanks: {
+        methodKind: "unary";
+        input: typeof ListScheduledThinkTanksRequestSchema;
+        output: typeof ListScheduledThinkTanksResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.CancelScheduledThinkTank
+     */
+    cancelScheduledThinkTank: {
+        methodKind: "unary";
+        input: typeof CancelScheduledThinkTankRequestSchema;
+        output: typeof CancelScheduledThinkTankResponseSchema;
     };
 }>;
