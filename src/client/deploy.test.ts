@@ -8,6 +8,7 @@ import {
   deployFromForm,
   parseClusters,
   parseNames,
+  releaseSecretNameOk,
   releaseState,
 } from "./deploy.js";
 
@@ -61,5 +62,15 @@ describe("deploy form", () => {
     expect(deployForm(back)).toEqual(f);
     expect(deployCount(back.deploy)).toBe(6);
     expect(deployCount(undefined)).toBe(0);
+  });
+});
+
+describe("releaseSecretNameOk", () => {
+  it("takes the names a release.yaml uses", () => {
+    expect(releaseSecretNameOk("EXPO_TOKEN")).toBe(true);
+    expect(releaseSecretNameOk("_x.y-z")).toBe(true);
+    expect(releaseSecretNameOk("1BAD")).toBe(false);
+    expect(releaseSecretNameOk("has space")).toBe(false);
+    expect(releaseSecretNameOk("")).toBe(false);
   });
 });

@@ -31,6 +31,30 @@ export declare const DEPLOY_COPY: {
     readonly onFor: (n: number) => string;
     readonly adminsOnly: "Workspace admins on Premium set up deploys.";
 };
+/**
+ * Release secrets: values a release into the workspace's own cloud reads by exact name (a helm
+ * step's secrets:, an eas step's Expo token and App Store Connect key). Write only.
+ */
+export declare const RELEASE_SECRETS_COPY: {
+    readonly title: "Release secrets";
+    readonly intro: "Values your releases read by name, like EXPO_TOKEN. TANK keeps them in Lockbox and never shows them again.";
+    readonly none: "No release secrets yet.";
+    readonly nameLabel: "Name";
+    readonly valueLabel: "Value";
+    readonly add: "Add secret";
+    readonly replace: "Replace";
+    readonly remove: "Delete";
+    readonly removeConfirm: (name: string) => string;
+    readonly saved: "Secret saved.";
+    readonly removed: "Secret deleted.";
+    readonly updated: (when: string) => string;
+    readonly unavailable: "Release secrets are not available yet.";
+    readonly adminsOnly: "Workspace admins on Premium manage release secrets.";
+};
+/** The names releases commonly read, offered as one-tap starts. */
+export declare const SUGGESTED_RELEASE_SECRETS: readonly ["EXPO_TOKEN", "ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_API_KEY_P8"];
+/** A release secret's name as a release.yaml can use it. Same rule as the control plane. */
+export declare function releaseSecretNameOk(name: string): boolean;
 /** Where TANK building and deploying another organization's repository stands. */
 export type ReleaseState = "needs_deploy_target" | "needs_release_spec" | "on_tank" | "";
 export declare const RELEASE_COPY: {

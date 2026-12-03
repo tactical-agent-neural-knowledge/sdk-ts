@@ -1330,6 +1330,136 @@ export type RevokeRelayResponse = Message<"tank.infra.v1.RevokeRelayResponse"> &
  */
 export declare const RevokeRelayResponseSchema: GenMessage<RevokeRelayResponse>;
 /**
+ * A release secret (2026-12-03, TANK deploys external workspaces): a value a release into the
+ * workspace's own cloud needs, kept in the Lockbox Agent vault as an item of kind "release" and
+ * looked up by its exact name (a helm step's secrets:, an eas step's EXPO_TOKEN, ASC_KEY_ID,
+ * ASC_ISSUER_ID, ASC_API_KEY_P8). The value is write only: nothing returns it.
+ *
+ * @generated from message tank.infra.v1.ReleaseSecret
+ */
+export type ReleaseSecret = Message<"tank.infra.v1.ReleaseSecret"> & {
+    /**
+     * @generated from field: string name = 1;
+     */
+    name: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp updated_at = 2;
+     */
+    updatedAt?: Timestamp;
+    /**
+     * @generated from field: string updated_by = 3;
+     */
+    updatedBy: string;
+};
+/**
+ * Describes the message tank.infra.v1.ReleaseSecret.
+ * Use `create(ReleaseSecretSchema)` to create a new message.
+ */
+export declare const ReleaseSecretSchema: GenMessage<ReleaseSecret>;
+/**
+ * @generated from message tank.infra.v1.ListReleaseSecretsRequest
+ */
+export type ListReleaseSecretsRequest = Message<"tank.infra.v1.ListReleaseSecretsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+};
+/**
+ * Describes the message tank.infra.v1.ListReleaseSecretsRequest.
+ * Use `create(ListReleaseSecretsRequestSchema)` to create a new message.
+ */
+export declare const ListReleaseSecretsRequestSchema: GenMessage<ListReleaseSecretsRequest>;
+/**
+ * @generated from message tank.infra.v1.ListReleaseSecretsResponse
+ */
+export type ListReleaseSecretsResponse = Message<"tank.infra.v1.ListReleaseSecretsResponse"> & {
+    /**
+     * @generated from field: repeated tank.infra.v1.ReleaseSecret secrets = 1;
+     */
+    secrets: ReleaseSecret[];
+};
+/**
+ * Describes the message tank.infra.v1.ListReleaseSecretsResponse.
+ * Use `create(ListReleaseSecretsResponseSchema)` to create a new message.
+ */
+export declare const ListReleaseSecretsResponseSchema: GenMessage<ListReleaseSecretsResponse>;
+/**
+ * Creates the secret, or replaces its value when one with the name exists.
+ *
+ * @generated from message tank.infra.v1.PutReleaseSecretRequest
+ */
+export type PutReleaseSecretRequest = Message<"tank.infra.v1.PutReleaseSecretRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * write only
+     *
+     * @generated from field: string value = 3;
+     */
+    value: string;
+    /**
+     * @generated from field: string requested_by = 4;
+     */
+    requestedBy: string;
+};
+/**
+ * Describes the message tank.infra.v1.PutReleaseSecretRequest.
+ * Use `create(PutReleaseSecretRequestSchema)` to create a new message.
+ */
+export declare const PutReleaseSecretRequestSchema: GenMessage<PutReleaseSecretRequest>;
+/**
+ * @generated from message tank.infra.v1.PutReleaseSecretResponse
+ */
+export type PutReleaseSecretResponse = Message<"tank.infra.v1.PutReleaseSecretResponse"> & {
+    /**
+     * @generated from field: tank.infra.v1.ReleaseSecret secret = 1;
+     */
+    secret?: ReleaseSecret;
+};
+/**
+ * Describes the message tank.infra.v1.PutReleaseSecretResponse.
+ * Use `create(PutReleaseSecretResponseSchema)` to create a new message.
+ */
+export declare const PutReleaseSecretResponseSchema: GenMessage<PutReleaseSecretResponse>;
+/**
+ * @generated from message tank.infra.v1.DeleteReleaseSecretRequest
+ */
+export type DeleteReleaseSecretRequest = Message<"tank.infra.v1.DeleteReleaseSecretRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * @generated from field: string requested_by = 3;
+     */
+    requestedBy: string;
+};
+/**
+ * Describes the message tank.infra.v1.DeleteReleaseSecretRequest.
+ * Use `create(DeleteReleaseSecretRequestSchema)` to create a new message.
+ */
+export declare const DeleteReleaseSecretRequestSchema: GenMessage<DeleteReleaseSecretRequest>;
+/**
+ * @generated from message tank.infra.v1.DeleteReleaseSecretResponse
+ */
+export type DeleteReleaseSecretResponse = Message<"tank.infra.v1.DeleteReleaseSecretResponse"> & {};
+/**
+ * Describes the message tank.infra.v1.DeleteReleaseSecretResponse.
+ * Use `create(DeleteReleaseSecretResponseSchema)` to create a new message.
+ */
+export declare const DeleteReleaseSecretResponseSchema: GenMessage<DeleteReleaseSecretResponse>;
+/**
  * @generated from enum tank.infra.v1.Provider
  */
 export declare enum Provider {
@@ -1580,5 +1710,29 @@ export declare const InfraService: GenService<{
         methodKind: "unary";
         input: typeof RevokeRelayRequestSchema;
         output: typeof RevokeRelayResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.infra.v1.InfraService.ListReleaseSecrets
+     */
+    listReleaseSecrets: {
+        methodKind: "unary";
+        input: typeof ListReleaseSecretsRequestSchema;
+        output: typeof ListReleaseSecretsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.infra.v1.InfraService.PutReleaseSecret
+     */
+    putReleaseSecret: {
+        methodKind: "unary";
+        input: typeof PutReleaseSecretRequestSchema;
+        output: typeof PutReleaseSecretResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.infra.v1.InfraService.DeleteReleaseSecret
+     */
+    deleteReleaseSecret: {
+        methodKind: "unary";
+        input: typeof DeleteReleaseSecretRequestSchema;
+        output: typeof DeleteReleaseSecretResponseSchema;
     };
 }>;
