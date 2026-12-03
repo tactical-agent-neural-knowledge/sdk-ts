@@ -805,12 +805,28 @@ export function reduce(state, action) {
             if (!liveOn(state, threadLiveStreamKey(action.channelId, action.key)))
                 return state;
             const cur = state.agentStream[action.key];
-            if (cur && cur.runId !== action.runId)
+            // No frame arrived while the tail was in flight: the server's answer is what is true now.
+            // A phone asleep through a run's END kept "Searching the code" for 34 minutes (2026-12-03):
+            // the tail it asked for on waking was empty, and an empty answer changed nothing.
+            const since = action.since;
+            const unmoved = !!cur && !!since && cur.runId === since.runId && cur.lastSeq === since.lastSeq;
+            if (action.lastSeq === 0n && action.text === "" && action.status === "") {
+                // Nothing live on the server. Only an entry for this run that did not move is dropped.
+                if (!cur || !unmoved || cur.runId !== action.runId)
+                    return state;
+                const agentStream = { ...state.agentStream };
+                delete agentStream[action.key];
+                return { ...state, agentStream };
+            }
+            if (cur && cur.runId !== action.runId && !unmoved)
                 return state;
-            if (cur && cur.lastSeq > action.lastSeq) {
+            if (cur && cur.lastSeq > action.lastSeq && !unmoved) {
                 // Newer deltas arrived while the tail was in flight: keep the live status, take the text only if we had none.
                 return state;
             }
+            // An entry the server's count has gone back under (it starts again after a run's END) or
+            // another run's entry: the lines it held are not this tail's, so they do not carry over.
+            const kept = cur && cur.runId === action.runId && cur.lastSeq <= action.lastSeq ? cur.steps : [];
             return {
                 ...state,
                 agentStream: {
@@ -820,7 +836,7 @@ export function reduce(state, action) {
                         text: action.text,
                         status: action.status,
                         // The lines seen so far are kept, ending with the one the server says is current.
-                        steps: withStep(cur?.steps ?? [], action.status),
+                        steps: withStep(kept, action.status),
                         lastSeq: action.lastSeq,
                         stale: false,
                     },
