@@ -7,7 +7,11 @@ describe("a published app's theme", () => {
     const sent = create(AppSchema, {
       id: "datum",
       name: "Datum",
-      theme: create(ThemeSchema, { accent: "#0b6e4f", accentDark: "#5fd3a6", tagline: "Tides, wind and swell" }),
+      theme: create(ThemeSchema, {
+        accent: "#0b6e4f",
+        accentDark: "#5fd3a6",
+        tagline: "Tides, wind and swell",
+      }),
     });
     const got = fromBinary(AppSchema, toBinary(AppSchema, sent));
     expect(got.theme?.accent).toBe("#0b6e4f");
