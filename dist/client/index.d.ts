@@ -3,6 +3,7 @@ export { applyReceiptsChanged, clearReceipts, deliveriesToAck, MAX_DELIVERED, me
 export { Backoff, type BackoffOptions } from "./backoff.js";
 export { type CreateChannelInput, type CreateTaskInput, createTankClient, type ListRunsInput, type ListTasksInput, type LoadChannelOptions, type LoadNotificationsInput, type LoadNotificationsResult, type NotifyPick, type RoleName, type SendMessageInput, type SetGoalInput, type SetStatusInput, TankClient, type TankClientEvents, type TankClientOptions, type ThreadLiveStreamInput, type UpdateMessageInput, type UploadFileOptions, } from "./client.js";
 export { codeFileName, codeFileType, fenceFileName } from "./codefile.js";
+export * from "./deploy.js";
 export { Emitter, type Handler } from "./emitter.js";
 export { BLOCK_WINDOW_MS, BlockGate, FRESH_FADE_MS, FRESH_MAX_RUNS, FRESH_TICK_MS, type FreshPiece, type FreshRun, FreshTail, freshAlpha, freshChars, freshPieces, MARKER_HOLD_MS, openMarker, TINT_MAX_RUNS, TINT_SETTLE_MS, } from "./fresh.js";
 export { GUIDE_WORDS, type GuideBox, type GuideSettingsChange, type GuideWorkspaceSettingsChange, getGuideSettings, getGuideWorkspaceSettings, guideBox, guideEnded, guideProgress, guideRing, INVOLVEMENT_CHOICES, involvementWords, LEVEL_CHOICES, levelChoiceLabel, pageSurface, setGuideSettings, setGuideWorkspaceSettings, TANK_APP_ID, tankSurface, } from "./guide.js";

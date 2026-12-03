@@ -1,0 +1,118 @@
+import { create } from "@bufbuild/protobuf";
+import { AwsDeployClusterSchema, AwsDeploySchema, } from "../contracts/tank/infra/v1/infra_pb.js";
+/**
+ * TANK deploys external workspaces (2026-12-03): an AWS connection's deploy access, and where
+ * TANK building and deploying another organization's repository stands. The sentences and
+ * rules live here so web and mobile cannot drift.
+ */
+export const DEPLOY_COPY = {
+    title: "Deploys",
+    intro: "Let TANK build and deploy into this account. TANK only touches what you list here.",
+    roleLabel: "Deploy role ARN",
+    roleHelp: "The tank-deploy role from the setup below. It uses the same external ID as the read role.",
+    regionLabel: "Region",
+    ecrLabel: "ECR repositories",
+    eksLabel: "EKS clusters",
+    eksHelp: "One per line: cluster, then its namespaces. For example: prod web api",
+    bucketsLabel: "S3 buckets",
+    distributionsLabel: "CloudFront distributions",
+    lambdaLabel: "Lambda functions",
+    listHelp: "Separate names with commas or new lines.",
+    save: "Save deploy access",
+    saved: "Deploy access saved.",
+    test: "Test deploy access",
+    testing: "Testing…",
+    setupTitle: "Set up the deploy role",
+    setupIntro: "Create the tank-deploy role with one of these. It grants exactly the resources listed above.",
+    setupPending: "The deploy setup is not available yet. It shows here as soon as it is.",
+    setupSaveFirst: "Save the resources first. The setup grants exactly what is listed.",
+    testUnavailable: "Deploy tests are not available yet.",
+    off: "TANK does not deploy here yet.",
+    onFor: (n) => n === 1 ? "TANK can deploy 1 resource here." : `TANK can deploy ${n} resources here.`,
+    adminsOnly: "Workspace admins on Premium set up deploys.",
+};
+export const RELEASE_COPY = {
+    needs_deploy_target: {
+        text: "TANK checks this repository. To build and deploy it, connect the cloud it deploys to.",
+        action: "Set up deploys",
+    },
+    needs_release_spec: {
+        text: "TANK needs a release definition for this repository. TANK will open a pull request that adds one.",
+        action: "Open the pull request",
+    },
+    on_tank: { text: "TANK builds and deploys this repository into your cloud.", action: "" },
+};
+/**
+ * The release state of a repository. The server's release_state when it sends one; until
+ * every control plane does, the two reasons it already gives are read for the same states.
+ */
+export function releaseState(r) {
+    if (!r)
+        return "";
+    const s = r.releaseState ?? "";
+    if (s === "needs_deploy_target" || s === "needs_release_spec" || s === "on_tank")
+        return s;
+    const reason = r.reason ?? "";
+    if (reason.includes("needs access to the cloud it deploys to"))
+        return "needs_deploy_target";
+    if (reason.includes(".tank/release.yaml"))
+        return "needs_release_spec";
+    return "";
+}
+/** Names typed into a list field: split on commas, spaces and new lines; trimmed, no repeats. */
+export function parseNames(text) {
+    const out = [];
+    for (const part of text.split(/[\s,]+/)) {
+        const p = part.trim();
+        if (p && !out.includes(p))
+            out.push(p);
+    }
+    return out;
+}
+/** EKS clusters typed one per line: the cluster, then its namespaces. */
+export function parseClusters(text) {
+    const out = [];
+    for (const line of text.split("\n")) {
+        const [name, ...namespaces] = parseNames(line);
+        if (!name)
+            continue;
+        out.push(create(AwsDeployClusterSchema, { name, namespaces }));
+    }
+    return out;
+}
+export function formatClusters(clusters) {
+    return (clusters ?? []).map((c) => [c.name, ...c.namespaces].join(" ")).join("\n");
+}
+export function deployForm(aws) {
+    const d = aws?.deploy;
+    return {
+        roleArn: aws?.deployRoleArn ?? "",
+        region: d?.region ?? "",
+        ecr: (d?.ecrRepositories ?? []).join("\n"),
+        eks: formatClusters(d?.eksClusters),
+        buckets: (d?.buckets ?? []).join("\n"),
+        distributions: (d?.distributions ?? []).join("\n"),
+        lambdas: (d?.lambdaFunctions ?? []).join("\n"),
+    };
+}
+/** The AwsDeploy a form describes, built with create() so every field is set on the wire. */
+export function deployFromForm(f) {
+    return create(AwsDeploySchema, {
+        region: f.region.trim(),
+        ecrRepositories: parseNames(f.ecr),
+        eksClusters: parseClusters(f.eks),
+        buckets: parseNames(f.buckets),
+        distributions: parseNames(f.distributions),
+        lambdaFunctions: parseNames(f.lambdas),
+    });
+}
+/** How many resources a deploy list names. */
+export function deployCount(d) {
+    if (!d)
+        return 0;
+    return (d.ecrRepositories.length +
+        d.eksClusters.length +
+        d.buckets.length +
+        d.distributions.length +
+        d.lambdaFunctions.length);
+}

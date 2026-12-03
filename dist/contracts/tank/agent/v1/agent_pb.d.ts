@@ -2649,6 +2649,22 @@ export type RepoDelivery = Message<"tank.agent.v1.RepoDelivery"> & {
      * @generated from field: tank.agent.v1.ChecksReport checks_report = 16;
      */
     checksReport?: ChecksReport;
+    /**
+     * For a repository of another organization chosen TANK (2026-12-03, TANK deploys external
+     * workspaces), where TANK building and deploying it stands:
+     *   needs_deploy_target  no infrastructure connection with deploy access covers it;
+     *   needs_release_spec   it has no .tank/release.yaml, and TANK will open a pull request
+     *                        that writes one (release_pull_request_url once it has);
+     *   on_tank              TANK builds and deploys it into the customer's cloud.
+     * Empty for every other repository.
+     *
+     * @generated from field: string release_state = 17;
+     */
+    releaseState: string;
+    /**
+     * @generated from field: string release_pull_request_url = 18;
+     */
+    releasePullRequestUrl: string;
 };
 /**
  * Describes the message tank.agent.v1.RepoDelivery.
