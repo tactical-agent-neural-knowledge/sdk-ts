@@ -32,12 +32,94 @@ export type AwsConfig = Message<"tank.infra.v1.AwsConfig"> & {
      * @generated from field: repeated string eks_clusters = 4;
      */
     eksClusters: string[];
+    /**
+     * Deploy access (2026-12-03, TANK deploys external workspaces): a second role, tank-deploy,
+     * that TANK assumes with the same external ID to build and deploy into this account. The
+     * read role above stays read only. Empty: TANK does not deploy here.
+     *
+     * @generated from field: string deploy_role_arn = 5;
+     */
+    deployRoleArn: string;
+    /**
+     * What the deploy role may touch. Every deploy session is narrowed to exactly these, and a
+     * release step naming anything else is refused before it runs.
+     *
+     * @generated from field: tank.infra.v1.AwsDeploy deploy = 6;
+     */
+    deploy?: AwsDeploy;
 };
 /**
  * Describes the message tank.infra.v1.AwsConfig.
  * Use `create(AwsConfigSchema)` to create a new message.
  */
 export declare const AwsConfigSchema: GenMessage<AwsConfig>;
+/**
+ * The resources TANK may deploy to in an AWS account. The control plane keeps it under the
+ * JSON key "deploy" with these field names.
+ *
+ * @generated from message tank.infra.v1.AwsDeploy
+ */
+export type AwsDeploy = Message<"tank.infra.v1.AwsDeploy"> & {
+    /**
+     * ECR repository names TANK may push images to.
+     *
+     * @generated from field: repeated string ecr_repositories = 1;
+     */
+    ecrRepositories: string[];
+    /**
+     * EKS clusters TANK may deploy to, each limited to namespaces.
+     *
+     * @generated from field: repeated tank.infra.v1.AwsDeployCluster eks_clusters = 2;
+     */
+    eksClusters: AwsDeployCluster[];
+    /**
+     * S3 buckets TANK may upload to.
+     *
+     * @generated from field: repeated string buckets = 3;
+     */
+    buckets: string[];
+    /**
+     * CloudFront distribution ids TANK may invalidate.
+     *
+     * @generated from field: repeated string distributions = 4;
+     */
+    distributions: string[];
+    /**
+     * Lambda function names TANK may update.
+     *
+     * @generated from field: repeated string lambda_functions = 5;
+     */
+    lambdaFunctions: string[];
+    /**
+     * The region these live in.
+     *
+     * @generated from field: string region = 6;
+     */
+    region: string;
+};
+/**
+ * Describes the message tank.infra.v1.AwsDeploy.
+ * Use `create(AwsDeploySchema)` to create a new message.
+ */
+export declare const AwsDeploySchema: GenMessage<AwsDeploy>;
+/**
+ * @generated from message tank.infra.v1.AwsDeployCluster
+ */
+export type AwsDeployCluster = Message<"tank.infra.v1.AwsDeployCluster"> & {
+    /**
+     * @generated from field: string name = 1;
+     */
+    name: string;
+    /**
+     * @generated from field: repeated string namespaces = 2;
+     */
+    namespaces: string[];
+};
+/**
+ * Describes the message tank.infra.v1.AwsDeployCluster.
+ * Use `create(AwsDeployClusterSchema)` to create a new message.
+ */
+export declare const AwsDeployClusterSchema: GenMessage<AwsDeployCluster>;
 /**
  * @generated from message tank.infra.v1.GcpConfig
  */
@@ -875,6 +957,13 @@ export type TestConnectionRequest = Message<"tank.infra.v1.TestConnectionRequest
      * @generated from field: string requested_by = 3;
      */
     requestedBy: string;
+    /**
+     * Test an AWS connection's deploy access instead of its read access: assume the deploy role
+     * and make one harmless call per listed resource.
+     *
+     * @generated from field: bool deploy = 4;
+     */
+    deploy: boolean;
 };
 /**
  * Describes the message tank.infra.v1.TestConnectionRequest.
@@ -907,6 +996,13 @@ export type TestConnectionResponse = Message<"tank.infra.v1.TestConnectionRespon
      * @generated from field: string warning = 4;
      */
     warning: string;
+    /**
+     * True when this answers a deploy test (the request's deploy); a server that does not test
+     * deploy access yet leaves it false.
+     *
+     * @generated from field: bool deploy = 5;
+     */
+    deploy: boolean;
 };
 /**
  * Describes the message tank.infra.v1.TestConnectionResponse.
@@ -925,6 +1021,13 @@ export type GetSetupGuideRequest = Message<"tank.infra.v1.GetSetupGuideRequest">
      * @generated from field: string id = 2;
      */
     id: string;
+    /**
+     * The setup for an AWS connection's deploy role (tank-deploy): a CloudFormation quick-create
+     * link and a Terraform block granting exactly the connection's deploy resources.
+     *
+     * @generated from field: bool deploy = 3;
+     */
+    deploy: boolean;
 };
 /**
  * Describes the message tank.infra.v1.GetSetupGuideRequest.
@@ -939,6 +1042,13 @@ export type GetSetupGuideResponse = Message<"tank.infra.v1.GetSetupGuideResponse
      * @generated from field: repeated tank.infra.v1.SetupStep steps = 1;
      */
     steps: SetupStep[];
+    /**
+     * True when these steps are the deploy setup (the request's deploy); a server that has no
+     * deploy setup yet leaves it false and its steps are not shown as one.
+     *
+     * @generated from field: bool deploy = 2;
+     */
+    deploy: boolean;
 };
 /**
  * Describes the message tank.infra.v1.GetSetupGuideResponse.

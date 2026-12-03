@@ -37,6 +37,7 @@ export {
   type UploadFileOptions,
 } from "./client.js";
 export { codeFileName, codeFileType, fenceFileName } from "./codefile.js";
+export * from "./deploy.js";
 export { Emitter, type Handler } from "./emitter.js";
 export {
   BLOCK_WINDOW_MS,

@@ -1083,6 +1083,769 @@ export type CancelScheduledThinkTankResponse = Message<"tank.thinktank.v1.Cancel
  */
 export declare const CancelScheduledThinkTankResponseSchema: GenMessage<CancelScheduledThinkTankResponse>;
 /**
+ * Reactions are momentary: the server fans one out to the room and stores nothing.
+ *
+ * @generated from message tank.thinktank.v1.SendReactionRequest
+ */
+export type SendReactionRequest = Message<"tank.thinktank.v1.SendReactionRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string emoji = 2;
+     */
+    emoji: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.SendReactionRequest.
+ * Use `create(SendReactionRequestSchema)` to create a new message.
+ */
+export declare const SendReactionRequestSchema: GenMessage<SendReactionRequest>;
+/**
+ * @generated from message tank.thinktank.v1.SendReactionResponse
+ */
+export type SendReactionResponse = Message<"tank.thinktank.v1.SendReactionResponse"> & {};
+/**
+ * Describes the message tank.thinktank.v1.SendReactionResponse.
+ * Use `create(SendReactionResponseSchema)` to create a new message.
+ */
+export declare const SendReactionResponseSchema: GenMessage<SendReactionResponse>;
+/**
+ * Live captions. Each caller sends what their own microphone said; the server fans it out to
+ * the room and keeps the final lines only while the meeting is being recorded.
+ *
+ * @generated from message tank.thinktank.v1.Caption
+ */
+export type Caption = Message<"tank.thinktank.v1.Caption"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string speaker_user_id = 2;
+     */
+    speakerUserId: string;
+    /**
+     * @generated from field: string text = 3;
+     */
+    text: string;
+    /**
+     * false while the line is still being revised
+     *
+     * @generated from field: bool final = 4;
+     */
+    final: boolean;
+    /**
+     * @generated from field: google.protobuf.Timestamp at = 5;
+     */
+    at?: Timestamp;
+};
+/**
+ * Describes the message tank.thinktank.v1.Caption.
+ * Use `create(CaptionSchema)` to create a new message.
+ */
+export declare const CaptionSchema: GenMessage<Caption>;
+/**
+ * @generated from message tank.thinktank.v1.SendCaptionRequest
+ */
+export type SendCaptionRequest = Message<"tank.thinktank.v1.SendCaptionRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string text = 2;
+     */
+    text: string;
+    /**
+     * @generated from field: bool final = 3;
+     */
+    final: boolean;
+    /**
+     * @generated from field: string caption_id = 4;
+     */
+    captionId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.SendCaptionRequest.
+ * Use `create(SendCaptionRequestSchema)` to create a new message.
+ */
+export declare const SendCaptionRequestSchema: GenMessage<SendCaptionRequest>;
+/**
+ * @generated from message tank.thinktank.v1.SendCaptionResponse
+ */
+export type SendCaptionResponse = Message<"tank.thinktank.v1.SendCaptionResponse"> & {};
+/**
+ * Describes the message tank.thinktank.v1.SendCaptionResponse.
+ * Use `create(SendCaptionResponseSchema)` to create a new message.
+ */
+export declare const SendCaptionResponseSchema: GenMessage<SendCaptionResponse>;
+/**
+ * Polls and Q&A. A poll is created by the host; Q&A is open to every attendee.
+ *
+ * @generated from message tank.thinktank.v1.PollOption
+ */
+export type PollOption = Message<"tank.thinktank.v1.PollOption"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string text = 2;
+     */
+    text: string;
+    /**
+     * @generated from field: int64 votes = 3;
+     */
+    votes: bigint;
+};
+/**
+ * Describes the message tank.thinktank.v1.PollOption.
+ * Use `create(PollOptionSchema)` to create a new message.
+ */
+export declare const PollOptionSchema: GenMessage<PollOption>;
+/**
+ * @generated from message tank.thinktank.v1.Poll
+ */
+export type Poll = Message<"tank.thinktank.v1.Poll"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string think_tank_id = 2;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string question = 3;
+     */
+    question: string;
+    /**
+     * @generated from field: repeated tank.thinktank.v1.PollOption options = 4;
+     */
+    options: PollOption[];
+    /**
+     * @generated from field: bool multiple = 5;
+     */
+    multiple: boolean;
+    /**
+     * @generated from field: bool closed = 6;
+     */
+    closed: boolean;
+    /**
+     * what the caller voted for
+     *
+     * @generated from field: repeated string my_option_ids = 7;
+     */
+    myOptionIds: string[];
+    /**
+     * @generated from field: google.protobuf.Timestamp created_at = 8;
+     */
+    createdAt?: Timestamp;
+};
+/**
+ * Describes the message tank.thinktank.v1.Poll.
+ * Use `create(PollSchema)` to create a new message.
+ */
+export declare const PollSchema: GenMessage<Poll>;
+/**
+ * @generated from message tank.thinktank.v1.CreatePollRequest
+ */
+export type CreatePollRequest = Message<"tank.thinktank.v1.CreatePollRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string question = 2;
+     */
+    question: string;
+    /**
+     * @generated from field: repeated string options = 3;
+     */
+    options: string[];
+    /**
+     * @generated from field: bool multiple = 4;
+     */
+    multiple: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.CreatePollRequest.
+ * Use `create(CreatePollRequestSchema)` to create a new message.
+ */
+export declare const CreatePollRequestSchema: GenMessage<CreatePollRequest>;
+/**
+ * @generated from message tank.thinktank.v1.CreatePollResponse
+ */
+export type CreatePollResponse = Message<"tank.thinktank.v1.CreatePollResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.Poll poll = 1;
+     */
+    poll?: Poll;
+};
+/**
+ * Describes the message tank.thinktank.v1.CreatePollResponse.
+ * Use `create(CreatePollResponseSchema)` to create a new message.
+ */
+export declare const CreatePollResponseSchema: GenMessage<CreatePollResponse>;
+/**
+ * @generated from message tank.thinktank.v1.VotePollRequest
+ */
+export type VotePollRequest = Message<"tank.thinktank.v1.VotePollRequest"> & {
+    /**
+     * @generated from field: string poll_id = 1;
+     */
+    pollId: string;
+    /**
+     * @generated from field: repeated string option_ids = 2;
+     */
+    optionIds: string[];
+};
+/**
+ * Describes the message tank.thinktank.v1.VotePollRequest.
+ * Use `create(VotePollRequestSchema)` to create a new message.
+ */
+export declare const VotePollRequestSchema: GenMessage<VotePollRequest>;
+/**
+ * @generated from message tank.thinktank.v1.VotePollResponse
+ */
+export type VotePollResponse = Message<"tank.thinktank.v1.VotePollResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.Poll poll = 1;
+     */
+    poll?: Poll;
+};
+/**
+ * Describes the message tank.thinktank.v1.VotePollResponse.
+ * Use `create(VotePollResponseSchema)` to create a new message.
+ */
+export declare const VotePollResponseSchema: GenMessage<VotePollResponse>;
+/**
+ * @generated from message tank.thinktank.v1.ClosePollRequest
+ */
+export type ClosePollRequest = Message<"tank.thinktank.v1.ClosePollRequest"> & {
+    /**
+     * @generated from field: string poll_id = 1;
+     */
+    pollId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.ClosePollRequest.
+ * Use `create(ClosePollRequestSchema)` to create a new message.
+ */
+export declare const ClosePollRequestSchema: GenMessage<ClosePollRequest>;
+/**
+ * @generated from message tank.thinktank.v1.ClosePollResponse
+ */
+export type ClosePollResponse = Message<"tank.thinktank.v1.ClosePollResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.Poll poll = 1;
+     */
+    poll?: Poll;
+};
+/**
+ * Describes the message tank.thinktank.v1.ClosePollResponse.
+ * Use `create(ClosePollResponseSchema)` to create a new message.
+ */
+export declare const ClosePollResponseSchema: GenMessage<ClosePollResponse>;
+/**
+ * @generated from message tank.thinktank.v1.ListPollsRequest
+ */
+export type ListPollsRequest = Message<"tank.thinktank.v1.ListPollsRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.ListPollsRequest.
+ * Use `create(ListPollsRequestSchema)` to create a new message.
+ */
+export declare const ListPollsRequestSchema: GenMessage<ListPollsRequest>;
+/**
+ * @generated from message tank.thinktank.v1.ListPollsResponse
+ */
+export type ListPollsResponse = Message<"tank.thinktank.v1.ListPollsResponse"> & {
+    /**
+     * @generated from field: repeated tank.thinktank.v1.Poll polls = 1;
+     */
+    polls: Poll[];
+};
+/**
+ * Describes the message tank.thinktank.v1.ListPollsResponse.
+ * Use `create(ListPollsResponseSchema)` to create a new message.
+ */
+export declare const ListPollsResponseSchema: GenMessage<ListPollsResponse>;
+/**
+ * @generated from message tank.thinktank.v1.Question
+ */
+export type Question = Message<"tank.thinktank.v1.Question"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string think_tank_id = 2;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string asked_by = 3;
+     */
+    askedBy: string;
+    /**
+     * @generated from field: string text = 4;
+     */
+    text: string;
+    /**
+     * @generated from field: int64 upvotes = 5;
+     */
+    upvotes: bigint;
+    /**
+     * @generated from field: bool upvoted_by_me = 6;
+     */
+    upvotedByMe: boolean;
+    /**
+     * @generated from field: bool answered = 7;
+     */
+    answered: boolean;
+    /**
+     * @generated from field: google.protobuf.Timestamp asked_at = 8;
+     */
+    askedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.thinktank.v1.Question.
+ * Use `create(QuestionSchema)` to create a new message.
+ */
+export declare const QuestionSchema: GenMessage<Question>;
+/**
+ * @generated from message tank.thinktank.v1.AskQuestionRequest
+ */
+export type AskQuestionRequest = Message<"tank.thinktank.v1.AskQuestionRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string text = 2;
+     */
+    text: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.AskQuestionRequest.
+ * Use `create(AskQuestionRequestSchema)` to create a new message.
+ */
+export declare const AskQuestionRequestSchema: GenMessage<AskQuestionRequest>;
+/**
+ * @generated from message tank.thinktank.v1.AskQuestionResponse
+ */
+export type AskQuestionResponse = Message<"tank.thinktank.v1.AskQuestionResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.Question question = 1;
+     */
+    question?: Question;
+};
+/**
+ * Describes the message tank.thinktank.v1.AskQuestionResponse.
+ * Use `create(AskQuestionResponseSchema)` to create a new message.
+ */
+export declare const AskQuestionResponseSchema: GenMessage<AskQuestionResponse>;
+/**
+ * @generated from message tank.thinktank.v1.UpvoteQuestionRequest
+ */
+export type UpvoteQuestionRequest = Message<"tank.thinktank.v1.UpvoteQuestionRequest"> & {
+    /**
+     * @generated from field: string question_id = 1;
+     */
+    questionId: string;
+    /**
+     * @generated from field: bool upvote = 2;
+     */
+    upvote: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.UpvoteQuestionRequest.
+ * Use `create(UpvoteQuestionRequestSchema)` to create a new message.
+ */
+export declare const UpvoteQuestionRequestSchema: GenMessage<UpvoteQuestionRequest>;
+/**
+ * @generated from message tank.thinktank.v1.UpvoteQuestionResponse
+ */
+export type UpvoteQuestionResponse = Message<"tank.thinktank.v1.UpvoteQuestionResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.Question question = 1;
+     */
+    question?: Question;
+};
+/**
+ * Describes the message tank.thinktank.v1.UpvoteQuestionResponse.
+ * Use `create(UpvoteQuestionResponseSchema)` to create a new message.
+ */
+export declare const UpvoteQuestionResponseSchema: GenMessage<UpvoteQuestionResponse>;
+/**
+ * @generated from message tank.thinktank.v1.MarkQuestionAnsweredRequest
+ */
+export type MarkQuestionAnsweredRequest = Message<"tank.thinktank.v1.MarkQuestionAnsweredRequest"> & {
+    /**
+     * @generated from field: string question_id = 1;
+     */
+    questionId: string;
+    /**
+     * @generated from field: bool answered = 2;
+     */
+    answered: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.MarkQuestionAnsweredRequest.
+ * Use `create(MarkQuestionAnsweredRequestSchema)` to create a new message.
+ */
+export declare const MarkQuestionAnsweredRequestSchema: GenMessage<MarkQuestionAnsweredRequest>;
+/**
+ * @generated from message tank.thinktank.v1.MarkQuestionAnsweredResponse
+ */
+export type MarkQuestionAnsweredResponse = Message<"tank.thinktank.v1.MarkQuestionAnsweredResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.Question question = 1;
+     */
+    question?: Question;
+};
+/**
+ * Describes the message tank.thinktank.v1.MarkQuestionAnsweredResponse.
+ * Use `create(MarkQuestionAnsweredResponseSchema)` to create a new message.
+ */
+export declare const MarkQuestionAnsweredResponseSchema: GenMessage<MarkQuestionAnsweredResponse>;
+/**
+ * @generated from message tank.thinktank.v1.ListQuestionsRequest
+ */
+export type ListQuestionsRequest = Message<"tank.thinktank.v1.ListQuestionsRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.ListQuestionsRequest.
+ * Use `create(ListQuestionsRequestSchema)` to create a new message.
+ */
+export declare const ListQuestionsRequestSchema: GenMessage<ListQuestionsRequest>;
+/**
+ * @generated from message tank.thinktank.v1.ListQuestionsResponse
+ */
+export type ListQuestionsResponse = Message<"tank.thinktank.v1.ListQuestionsResponse"> & {
+    /**
+     * @generated from field: repeated tank.thinktank.v1.Question questions = 1;
+     */
+    questions: Question[];
+};
+/**
+ * Describes the message tank.thinktank.v1.ListQuestionsResponse.
+ * Use `create(ListQuestionsResponseSchema)` to create a new message.
+ */
+export declare const ListQuestionsResponseSchema: GenMessage<ListQuestionsResponse>;
+/**
+ * Breakout rooms: sub-rooms of the meeting. The host assigns people; each person gets a token for
+ * their room from JoinBreakout and returns to the main room with LeaveBreakout.
+ *
+ * @generated from message tank.thinktank.v1.BreakoutRoom
+ */
+export type BreakoutRoom = Message<"tank.thinktank.v1.BreakoutRoom"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string think_tank_id = 2;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string name = 3;
+     */
+    name: string;
+    /**
+     * @generated from field: string room_name = 4;
+     */
+    roomName: string;
+    /**
+     * assigned to this room
+     *
+     * @generated from field: repeated string user_ids = 5;
+     */
+    userIds: string[];
+};
+/**
+ * Describes the message tank.thinktank.v1.BreakoutRoom.
+ * Use `create(BreakoutRoomSchema)` to create a new message.
+ */
+export declare const BreakoutRoomSchema: GenMessage<BreakoutRoom>;
+/**
+ * @generated from message tank.thinktank.v1.CreateBreakoutsRequest
+ */
+export type CreateBreakoutsRequest = Message<"tank.thinktank.v1.CreateBreakoutsRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * id and room_name are ignored; user_ids assigns people
+     *
+     * @generated from field: repeated tank.thinktank.v1.BreakoutRoom rooms = 2;
+     */
+    rooms: BreakoutRoom[];
+};
+/**
+ * Describes the message tank.thinktank.v1.CreateBreakoutsRequest.
+ * Use `create(CreateBreakoutsRequestSchema)` to create a new message.
+ */
+export declare const CreateBreakoutsRequestSchema: GenMessage<CreateBreakoutsRequest>;
+/**
+ * @generated from message tank.thinktank.v1.CreateBreakoutsResponse
+ */
+export type CreateBreakoutsResponse = Message<"tank.thinktank.v1.CreateBreakoutsResponse"> & {
+    /**
+     * @generated from field: repeated tank.thinktank.v1.BreakoutRoom rooms = 1;
+     */
+    rooms: BreakoutRoom[];
+};
+/**
+ * Describes the message tank.thinktank.v1.CreateBreakoutsResponse.
+ * Use `create(CreateBreakoutsResponseSchema)` to create a new message.
+ */
+export declare const CreateBreakoutsResponseSchema: GenMessage<CreateBreakoutsResponse>;
+/**
+ * @generated from message tank.thinktank.v1.CloseBreakoutsRequest
+ */
+export type CloseBreakoutsRequest = Message<"tank.thinktank.v1.CloseBreakoutsRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.CloseBreakoutsRequest.
+ * Use `create(CloseBreakoutsRequestSchema)` to create a new message.
+ */
+export declare const CloseBreakoutsRequestSchema: GenMessage<CloseBreakoutsRequest>;
+/**
+ * @generated from message tank.thinktank.v1.CloseBreakoutsResponse
+ */
+export type CloseBreakoutsResponse = Message<"tank.thinktank.v1.CloseBreakoutsResponse"> & {};
+/**
+ * Describes the message tank.thinktank.v1.CloseBreakoutsResponse.
+ * Use `create(CloseBreakoutsResponseSchema)` to create a new message.
+ */
+export declare const CloseBreakoutsResponseSchema: GenMessage<CloseBreakoutsResponse>;
+/**
+ * @generated from message tank.thinktank.v1.ListBreakoutsRequest
+ */
+export type ListBreakoutsRequest = Message<"tank.thinktank.v1.ListBreakoutsRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.ListBreakoutsRequest.
+ * Use `create(ListBreakoutsRequestSchema)` to create a new message.
+ */
+export declare const ListBreakoutsRequestSchema: GenMessage<ListBreakoutsRequest>;
+/**
+ * @generated from message tank.thinktank.v1.ListBreakoutsResponse
+ */
+export type ListBreakoutsResponse = Message<"tank.thinktank.v1.ListBreakoutsResponse"> & {
+    /**
+     * @generated from field: repeated tank.thinktank.v1.BreakoutRoom rooms = 1;
+     */
+    rooms: BreakoutRoom[];
+};
+/**
+ * Describes the message tank.thinktank.v1.ListBreakoutsResponse.
+ * Use `create(ListBreakoutsResponseSchema)` to create a new message.
+ */
+export declare const ListBreakoutsResponseSchema: GenMessage<ListBreakoutsResponse>;
+/**
+ * @generated from message tank.thinktank.v1.JoinBreakoutRequest
+ */
+export type JoinBreakoutRequest = Message<"tank.thinktank.v1.JoinBreakoutRequest"> & {
+    /**
+     * @generated from field: string breakout_id = 1;
+     */
+    breakoutId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.JoinBreakoutRequest.
+ * Use `create(JoinBreakoutRequestSchema)` to create a new message.
+ */
+export declare const JoinBreakoutRequestSchema: GenMessage<JoinBreakoutRequest>;
+/**
+ * @generated from message tank.thinktank.v1.JoinBreakoutResponse
+ */
+export type JoinBreakoutResponse = Message<"tank.thinktank.v1.JoinBreakoutResponse"> & {
+    /**
+     * @generated from field: string url = 1;
+     */
+    url: string;
+    /**
+     * @generated from field: string token = 2;
+     */
+    token: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp expires_at = 3;
+     */
+    expiresAt?: Timestamp;
+    /**
+     * @generated from field: tank.thinktank.v1.BreakoutRoom room = 4;
+     */
+    room?: BreakoutRoom;
+};
+/**
+ * Describes the message tank.thinktank.v1.JoinBreakoutResponse.
+ * Use `create(JoinBreakoutResponseSchema)` to create a new message.
+ */
+export declare const JoinBreakoutResponseSchema: GenMessage<JoinBreakoutResponse>;
+/**
+ * A whiteboard is a Blueprint board linked to the meeting; everyone in it can open the same one.
+ *
+ * @generated from message tank.thinktank.v1.OpenWhiteboardRequest
+ */
+export type OpenWhiteboardRequest = Message<"tank.thinktank.v1.OpenWhiteboardRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.OpenWhiteboardRequest.
+ * Use `create(OpenWhiteboardRequestSchema)` to create a new message.
+ */
+export declare const OpenWhiteboardRequestSchema: GenMessage<OpenWhiteboardRequest>;
+/**
+ * @generated from message tank.thinktank.v1.OpenWhiteboardResponse
+ */
+export type OpenWhiteboardResponse = Message<"tank.thinktank.v1.OpenWhiteboardResponse"> & {
+    /**
+     * @generated from field: string board_id = 1;
+     */
+    boardId: string;
+    /**
+     * @generated from field: string workspace_id = 2;
+     */
+    workspaceId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.OpenWhiteboardResponse.
+ * Use `create(OpenWhiteboardResponseSchema)` to create a new message.
+ */
+export declare const OpenWhiteboardResponseSchema: GenMessage<OpenWhiteboardResponse>;
+/**
+ * @generated from message tank.thinktank.v1.CalendarConnection
+ */
+export type CalendarConnection = Message<"tank.thinktank.v1.CalendarConnection"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: tank.thinktank.v1.CalendarProvider provider = 2;
+     */
+    provider: CalendarProvider;
+    /**
+     * @generated from field: string account_email = 3;
+     */
+    accountEmail: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp connected_at = 4;
+     */
+    connectedAt?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp last_synced_at = 5;
+     */
+    lastSyncedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.thinktank.v1.CalendarConnection.
+ * Use `create(CalendarConnectionSchema)` to create a new message.
+ */
+export declare const CalendarConnectionSchema: GenMessage<CalendarConnection>;
+/**
+ * @generated from message tank.thinktank.v1.StartCalendarConnectRequest
+ */
+export type StartCalendarConnectRequest = Message<"tank.thinktank.v1.StartCalendarConnectRequest"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.CalendarProvider provider = 1;
+     */
+    provider: CalendarProvider;
+    /**
+     * @generated from field: string return_to = 2;
+     */
+    returnTo: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.StartCalendarConnectRequest.
+ * Use `create(StartCalendarConnectRequestSchema)` to create a new message.
+ */
+export declare const StartCalendarConnectRequestSchema: GenMessage<StartCalendarConnectRequest>;
+/**
+ * @generated from message tank.thinktank.v1.StartCalendarConnectResponse
+ */
+export type StartCalendarConnectResponse = Message<"tank.thinktank.v1.StartCalendarConnectResponse"> & {
+    /**
+     * @generated from field: string url = 1;
+     */
+    url: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.StartCalendarConnectResponse.
+ * Use `create(StartCalendarConnectResponseSchema)` to create a new message.
+ */
+export declare const StartCalendarConnectResponseSchema: GenMessage<StartCalendarConnectResponse>;
+/**
+ * @generated from message tank.thinktank.v1.ListCalendarConnectionsRequest
+ */
+export type ListCalendarConnectionsRequest = Message<"tank.thinktank.v1.ListCalendarConnectionsRequest"> & {};
+/**
+ * Describes the message tank.thinktank.v1.ListCalendarConnectionsRequest.
+ * Use `create(ListCalendarConnectionsRequestSchema)` to create a new message.
+ */
+export declare const ListCalendarConnectionsRequestSchema: GenMessage<ListCalendarConnectionsRequest>;
+/**
+ * @generated from message tank.thinktank.v1.ListCalendarConnectionsResponse
+ */
+export type ListCalendarConnectionsResponse = Message<"tank.thinktank.v1.ListCalendarConnectionsResponse"> & {
+    /**
+     * @generated from field: repeated tank.thinktank.v1.CalendarConnection connections = 1;
+     */
+    connections: CalendarConnection[];
+};
+/**
+ * Describes the message tank.thinktank.v1.ListCalendarConnectionsResponse.
+ * Use `create(ListCalendarConnectionsResponseSchema)` to create a new message.
+ */
+export declare const ListCalendarConnectionsResponseSchema: GenMessage<ListCalendarConnectionsResponse>;
+/**
+ * @generated from message tank.thinktank.v1.DisconnectCalendarRequest
+ */
+export type DisconnectCalendarRequest = Message<"tank.thinktank.v1.DisconnectCalendarRequest"> & {
+    /**
+     * @generated from field: string connection_id = 1;
+     */
+    connectionId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.DisconnectCalendarRequest.
+ * Use `create(DisconnectCalendarRequestSchema)` to create a new message.
+ */
+export declare const DisconnectCalendarRequestSchema: GenMessage<DisconnectCalendarRequest>;
+/**
+ * @generated from message tank.thinktank.v1.DisconnectCalendarResponse
+ */
+export type DisconnectCalendarResponse = Message<"tank.thinktank.v1.DisconnectCalendarResponse"> & {};
+/**
+ * Describes the message tank.thinktank.v1.DisconnectCalendarResponse.
+ * Use `create(DisconnectCalendarResponseSchema)` to create a new message.
+ */
+export declare const DisconnectCalendarResponseSchema: GenMessage<DisconnectCalendarResponse>;
+/**
  * A Think Tank is a video meeting (LiveKit room tt-{workspace_id}-{id}) that
  * replaces Huddles. It is started from a DM or a channel ("tread") and every
  * member of that conversation is alerted.
@@ -1210,6 +1973,29 @@ export declare enum TaskCandidateDecision {
  * Describes the enum tank.thinktank.v1.TaskCandidateDecision.
  */
 export declare const TaskCandidateDecisionSchema: GenEnum<TaskCandidateDecision>;
+/**
+ * Two-way calendar sync with Google or Outlook.
+ *
+ * @generated from enum tank.thinktank.v1.CalendarProvider
+ */
+export declare enum CalendarProvider {
+    /**
+     * @generated from enum value: CALENDAR_PROVIDER_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: CALENDAR_PROVIDER_GOOGLE = 1;
+     */
+    GOOGLE = 1,
+    /**
+     * @generated from enum value: CALENDAR_PROVIDER_OUTLOOK = 2;
+     */
+    OUTLOOK = 2
+}
+/**
+ * Describes the enum tank.thinktank.v1.CalendarProvider.
+ */
+export declare const CalendarProviderSchema: GenEnum<CalendarProvider>;
 /**
  * @generated from service tank.thinktank.v1.ThinkTankService
  */
@@ -1397,5 +2183,149 @@ export declare const ThinkTankService: GenService<{
         methodKind: "unary";
         input: typeof CancelScheduledThinkTankRequestSchema;
         output: typeof CancelScheduledThinkTankResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.SendReaction
+     */
+    sendReaction: {
+        methodKind: "unary";
+        input: typeof SendReactionRequestSchema;
+        output: typeof SendReactionResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.SendCaption
+     */
+    sendCaption: {
+        methodKind: "unary";
+        input: typeof SendCaptionRequestSchema;
+        output: typeof SendCaptionResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.CreatePoll
+     */
+    createPoll: {
+        methodKind: "unary";
+        input: typeof CreatePollRequestSchema;
+        output: typeof CreatePollResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.VotePoll
+     */
+    votePoll: {
+        methodKind: "unary";
+        input: typeof VotePollRequestSchema;
+        output: typeof VotePollResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.ClosePoll
+     */
+    closePoll: {
+        methodKind: "unary";
+        input: typeof ClosePollRequestSchema;
+        output: typeof ClosePollResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.ListPolls
+     */
+    listPolls: {
+        methodKind: "unary";
+        input: typeof ListPollsRequestSchema;
+        output: typeof ListPollsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.AskQuestion
+     */
+    askQuestion: {
+        methodKind: "unary";
+        input: typeof AskQuestionRequestSchema;
+        output: typeof AskQuestionResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.UpvoteQuestion
+     */
+    upvoteQuestion: {
+        methodKind: "unary";
+        input: typeof UpvoteQuestionRequestSchema;
+        output: typeof UpvoteQuestionResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.MarkQuestionAnswered
+     */
+    markQuestionAnswered: {
+        methodKind: "unary";
+        input: typeof MarkQuestionAnsweredRequestSchema;
+        output: typeof MarkQuestionAnsweredResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.ListQuestions
+     */
+    listQuestions: {
+        methodKind: "unary";
+        input: typeof ListQuestionsRequestSchema;
+        output: typeof ListQuestionsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.CreateBreakouts
+     */
+    createBreakouts: {
+        methodKind: "unary";
+        input: typeof CreateBreakoutsRequestSchema;
+        output: typeof CreateBreakoutsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.CloseBreakouts
+     */
+    closeBreakouts: {
+        methodKind: "unary";
+        input: typeof CloseBreakoutsRequestSchema;
+        output: typeof CloseBreakoutsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.ListBreakouts
+     */
+    listBreakouts: {
+        methodKind: "unary";
+        input: typeof ListBreakoutsRequestSchema;
+        output: typeof ListBreakoutsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.JoinBreakout
+     */
+    joinBreakout: {
+        methodKind: "unary";
+        input: typeof JoinBreakoutRequestSchema;
+        output: typeof JoinBreakoutResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.OpenWhiteboard
+     */
+    openWhiteboard: {
+        methodKind: "unary";
+        input: typeof OpenWhiteboardRequestSchema;
+        output: typeof OpenWhiteboardResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.StartCalendarConnect
+     */
+    startCalendarConnect: {
+        methodKind: "unary";
+        input: typeof StartCalendarConnectRequestSchema;
+        output: typeof StartCalendarConnectResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.ListCalendarConnections
+     */
+    listCalendarConnections: {
+        methodKind: "unary";
+        input: typeof ListCalendarConnectionsRequestSchema;
+        output: typeof ListCalendarConnectionsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.DisconnectCalendar
+     */
+    disconnectCalendar: {
+        methodKind: "unary";
+        input: typeof DisconnectCalendarRequestSchema;
+        output: typeof DisconnectCalendarResponseSchema;
     };
 }>;
