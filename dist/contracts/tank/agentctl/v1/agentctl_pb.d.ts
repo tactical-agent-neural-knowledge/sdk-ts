@@ -7,7 +7,7 @@ import type { Board, RunReplay } from "../../board/v1/board_pb.js";
 import type { CashSummary, Customer, Expense, Goal, Invoice, InvoiceLine, Recurring, Report } from "../../books/v1/books_pb.js";
 import type { Answer, Canvas } from "../../canvas/v1/canvas_pb.js";
 import type { Guardrail, GuardrailKind, GuardrailScope, Rating, Verdict } from "../../guardrails/v1/guardrails_pb.js";
-import type { CreateConnectionRequest, CreateConnectionResponse, CreateRelayRequest, CreateRelayResponse, DeleteConnectionRequest, DeleteConnectionResponse, DeleteRunbookRequest, DeleteRunbookResponse, GetConnectionRequest, GetConnectionResponse, GetSetupGuideRequest, GetSetupGuideResponse, ListConnectionsRequest, ListConnectionsResponse, ListRelaysRequest, ListRelaysResponse, ListRunbooksRequest as ListRunbooksRequest$1, ListRunbooksResponse as ListRunbooksResponse$1, ListUsesRequest, ListUsesResponse, ListWorkflowCandidatesRequest, ListWorkflowCandidatesResponse, Provider, PutRunbookRequest, PutRunbookResponse, RevokeRelayRequest, RevokeRelayResponse, Runbook, TestConnectionRequest, TestConnectionResponse, UpdateConnectionRequest, UpdateConnectionResponse } from "../../infra/v1/infra_pb.js";
+import type { CreateConnectionRequest, CreateConnectionResponse, CreateRelayRequest, CreateRelayResponse, DeleteConnectionRequest, DeleteConnectionResponse, DeleteReleaseSecretRequest, DeleteReleaseSecretResponse, DeleteRunbookRequest, DeleteRunbookResponse, GetConnectionRequest, GetConnectionResponse, GetSetupGuideRequest, GetSetupGuideResponse, ListConnectionsRequest, ListConnectionsResponse, ListRelaysRequest, ListRelaysResponse, ListReleaseSecretsRequest, ListReleaseSecretsResponse, ListRunbooksRequest as ListRunbooksRequest$1, ListRunbooksResponse as ListRunbooksResponse$1, ListUsesRequest, ListUsesResponse, ListWorkflowCandidatesRequest, ListWorkflowCandidatesResponse, Provider, PutReleaseSecretRequest, PutReleaseSecretResponse, PutRunbookRequest, PutRunbookResponse, RevokeRelayRequest, RevokeRelayResponse, Runbook, TestConnectionRequest, TestConnectionResponse, UpdateConnectionRequest, UpdateConnectionResponse } from "../../infra/v1/infra_pb.js";
 import type { ApiKey, GetApiUsageResponse } from "../../neural/v1/neural_pb.js";
 import type { Account, Platform, Post } from "../../social/v1/social_pb.js";
 import type { PreparationState } from "../../workspace/v1/workspace_pb.js";
@@ -9807,6 +9807,90 @@ export type RevokeInfraRelayResponse = Message<"tank.agentctl.v1.RevokeInfraRela
  */
 export declare const RevokeInfraRelayResponseSchema: GenMessage<RevokeInfraRelayResponse>;
 /**
+ * @generated from message tank.agentctl.v1.ListInfraReleaseSecretsRequest
+ */
+export type ListInfraReleaseSecretsRequest = Message<"tank.agentctl.v1.ListInfraReleaseSecretsRequest"> & {
+    /**
+     * @generated from field: tank.infra.v1.ListReleaseSecretsRequest request = 1;
+     */
+    request?: ListReleaseSecretsRequest;
+};
+/**
+ * Describes the message tank.agentctl.v1.ListInfraReleaseSecretsRequest.
+ * Use `create(ListInfraReleaseSecretsRequestSchema)` to create a new message.
+ */
+export declare const ListInfraReleaseSecretsRequestSchema: GenMessage<ListInfraReleaseSecretsRequest>;
+/**
+ * @generated from message tank.agentctl.v1.ListInfraReleaseSecretsResponse
+ */
+export type ListInfraReleaseSecretsResponse = Message<"tank.agentctl.v1.ListInfraReleaseSecretsResponse"> & {
+    /**
+     * @generated from field: tank.infra.v1.ListReleaseSecretsResponse response = 1;
+     */
+    response?: ListReleaseSecretsResponse;
+};
+/**
+ * Describes the message tank.agentctl.v1.ListInfraReleaseSecretsResponse.
+ * Use `create(ListInfraReleaseSecretsResponseSchema)` to create a new message.
+ */
+export declare const ListInfraReleaseSecretsResponseSchema: GenMessage<ListInfraReleaseSecretsResponse>;
+/**
+ * @generated from message tank.agentctl.v1.PutInfraReleaseSecretRequest
+ */
+export type PutInfraReleaseSecretRequest = Message<"tank.agentctl.v1.PutInfraReleaseSecretRequest"> & {
+    /**
+     * @generated from field: tank.infra.v1.PutReleaseSecretRequest request = 1;
+     */
+    request?: PutReleaseSecretRequest;
+};
+/**
+ * Describes the message tank.agentctl.v1.PutInfraReleaseSecretRequest.
+ * Use `create(PutInfraReleaseSecretRequestSchema)` to create a new message.
+ */
+export declare const PutInfraReleaseSecretRequestSchema: GenMessage<PutInfraReleaseSecretRequest>;
+/**
+ * @generated from message tank.agentctl.v1.PutInfraReleaseSecretResponse
+ */
+export type PutInfraReleaseSecretResponse = Message<"tank.agentctl.v1.PutInfraReleaseSecretResponse"> & {
+    /**
+     * @generated from field: tank.infra.v1.PutReleaseSecretResponse response = 1;
+     */
+    response?: PutReleaseSecretResponse;
+};
+/**
+ * Describes the message tank.agentctl.v1.PutInfraReleaseSecretResponse.
+ * Use `create(PutInfraReleaseSecretResponseSchema)` to create a new message.
+ */
+export declare const PutInfraReleaseSecretResponseSchema: GenMessage<PutInfraReleaseSecretResponse>;
+/**
+ * @generated from message tank.agentctl.v1.DeleteInfraReleaseSecretRequest
+ */
+export type DeleteInfraReleaseSecretRequest = Message<"tank.agentctl.v1.DeleteInfraReleaseSecretRequest"> & {
+    /**
+     * @generated from field: tank.infra.v1.DeleteReleaseSecretRequest request = 1;
+     */
+    request?: DeleteReleaseSecretRequest;
+};
+/**
+ * Describes the message tank.agentctl.v1.DeleteInfraReleaseSecretRequest.
+ * Use `create(DeleteInfraReleaseSecretRequestSchema)` to create a new message.
+ */
+export declare const DeleteInfraReleaseSecretRequestSchema: GenMessage<DeleteInfraReleaseSecretRequest>;
+/**
+ * @generated from message tank.agentctl.v1.DeleteInfraReleaseSecretResponse
+ */
+export type DeleteInfraReleaseSecretResponse = Message<"tank.agentctl.v1.DeleteInfraReleaseSecretResponse"> & {
+    /**
+     * @generated from field: tank.infra.v1.DeleteReleaseSecretResponse response = 1;
+     */
+    response?: DeleteReleaseSecretResponse;
+};
+/**
+ * Describes the message tank.agentctl.v1.DeleteInfraReleaseSecretResponse.
+ * Use `create(DeleteInfraReleaseSecretResponseSchema)` to create a new message.
+ */
+export declare const DeleteInfraReleaseSecretResponseSchema: GenMessage<DeleteInfraReleaseSecretResponse>;
+/**
  * Overdrive. The api has already checked who is asking; actor_id is that person, for
  * the audit row. addon says whether the workspace has predicted work.
  *
@@ -11620,6 +11704,30 @@ export declare const ControlService: GenService<{
         methodKind: "unary";
         input: typeof RevokeInfraRelayRequestSchema;
         output: typeof RevokeInfraRelayResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.ListInfraReleaseSecrets
+     */
+    listInfraReleaseSecrets: {
+        methodKind: "unary";
+        input: typeof ListInfraReleaseSecretsRequestSchema;
+        output: typeof ListInfraReleaseSecretsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.PutInfraReleaseSecret
+     */
+    putInfraReleaseSecret: {
+        methodKind: "unary";
+        input: typeof PutInfraReleaseSecretRequestSchema;
+        output: typeof PutInfraReleaseSecretResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.DeleteInfraReleaseSecret
+     */
+    deleteInfraReleaseSecret: {
+        methodKind: "unary";
+        input: typeof DeleteInfraReleaseSecretRequestSchema;
+        output: typeof DeleteInfraReleaseSecretResponseSchema;
     };
     /**
      * @generated from rpc tank.agentctl.v1.ControlService.StartRun

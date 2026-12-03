@@ -40,6 +40,41 @@ export const DEPLOY_COPY = {
   adminsOnly: "Workspace admins on Premium set up deploys.",
 } as const;
 
+/**
+ * Release secrets: values a release into the workspace's own cloud reads by exact name (a helm
+ * step's secrets:, an eas step's Expo token and App Store Connect key). Write only.
+ */
+export const RELEASE_SECRETS_COPY = {
+  title: "Release secrets",
+  intro:
+    "Values your releases read by name, like EXPO_TOKEN. TANK keeps them in Lockbox and never shows them again.",
+  none: "No release secrets yet.",
+  nameLabel: "Name",
+  valueLabel: "Value",
+  add: "Add secret",
+  replace: "Replace",
+  remove: "Delete",
+  removeConfirm: (name: string) => `Delete ${name}? Releases that use it will stop until it is added again.`,
+  saved: "Secret saved.",
+  removed: "Secret deleted.",
+  updated: (when: string) => `Set ${when}`,
+  unavailable: "Release secrets are not available yet.",
+  adminsOnly: "Workspace admins on Premium manage release secrets.",
+} as const;
+
+/** The names releases commonly read, offered as one-tap starts. */
+export const SUGGESTED_RELEASE_SECRETS = [
+  "EXPO_TOKEN",
+  "ASC_KEY_ID",
+  "ASC_ISSUER_ID",
+  "ASC_API_KEY_P8",
+] as const;
+
+/** A release secret's name as a release.yaml can use it. Same rule as the control plane. */
+export function releaseSecretNameOk(name: string): boolean {
+  return /^[A-Za-z_][A-Za-z0-9_.-]{0,99}$/.test(name);
+}
+
 /** Where TANK building and deploying another organization's repository stands. */
 export type ReleaseState = "needs_deploy_target" | "needs_release_spec" | "on_tank" | "";
 
