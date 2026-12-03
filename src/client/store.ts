@@ -733,6 +733,13 @@ export function typingKey(channelId: string, threadRootId = ""): string {
 export const AGENT_STREAM_STEPS = 6;
 
 /** `steps` with one more line: not twice in a row, and never more than `AGENT_STREAM_STEPS`. */
+/** Whether run id `a` is `b` or a later run: run ids are snowflakes, so they grow with time. */
+function sameOrLaterRun(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (!/^\d+$/.test(a) || !/^\d+$/.test(b)) return false;
+  return BigInt(a) > BigInt(b);
+}
+
 function withStep(steps: string[], line: string): string[] {
   if (!line || steps[steps.length - 1] === line) return steps;
   return [...steps, line].slice(-AGENT_STREAM_STEPS);
@@ -1156,8 +1163,12 @@ export function reduce(state: TankState, action: Action): TankState {
       const since = action.since;
       const unmoved = !!cur && !!since && cur.runId === since.runId && cur.lastSeq === since.lastSeq;
       if (action.lastSeq === 0n && action.text === "" && action.status === "") {
-        // Nothing live on the server. Only an entry for this run that did not move is dropped.
-        if (!cur || !unmoved || cur.runId !== action.runId) return state;
+        // Nothing live on the server. An entry that did not move while the answer was in flight
+        // is dropped when the answer is about its own run or a later one: an earlier run's line is
+        // not live either (2026-12-03: a phone woke to a continuation that had just ended its turn,
+        // asked that run's tail, got nothing, and kept the first run's 27-minute-old line). An
+        // empty answer about an older run than the one held never drops it.
+        if (!cur || !unmoved || !sameOrLaterRun(action.runId, cur.runId)) return state;
         const agentStream = { ...state.agentStream };
         delete agentStream[action.key];
         return { ...state, agentStream };

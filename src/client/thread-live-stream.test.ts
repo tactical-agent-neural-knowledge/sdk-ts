@@ -112,11 +112,12 @@ function delta(
   seq: number,
   kind: AgentStreamDelta_Kind,
   text: string,
+  runId = "r1",
 ) {
   return create(AgentStreamDeltaSchema, {
     channelId,
     threadRootId,
-    runId: "r1",
+    runId,
     seq: BigInt(seq),
     kind,
     text,
@@ -214,6 +215,45 @@ describe("per-user per-thread live agent stream", () => {
 
     await c.refreshAgentStreamTail(ROOT, "r1", CH);
     expect(c.store.getState().agentStream[ROOT]).toBeUndefined();
+  });
+
+  // tank-team, 2026-12-03 17:47: a phone woke on a continuation that had just ended its turn on a
+  // question. It asked that run's tail, which was empty, and kept the first run's line of 17:20,
+  // because only an entry of the same run was dropped.
+  it("an empty tail for the thread's current run drops an earlier run's line too", async () => {
+    const s = newServer();
+    const c = makeClient(s);
+    s.on.add(`${CH}:${ROOT}`);
+    c.store.dispatch({ type: "threadLiveStream/set", channelId: CH, threadRootId: ROOT, enabled: true });
+    c.store.dispatch({
+      type: "agentStream",
+      delta: delta(
+        CH,
+        ROOT,
+        9,
+        AgentStreamDelta_Kind.TEXT,
+        "The plan is posted for approval",
+        "386929445226799344",
+      ),
+    });
+    c.store.dispatch({ type: "agentStream/stale" });
+
+    await c.refreshAgentStreamTail(ROOT, "386934292890234382", CH);
+    expect(c.store.getState().agentStream[ROOT]).toBeUndefined();
+  });
+
+  it("an empty tail for an older run never drops a later run's line", async () => {
+    const s = newServer();
+    const c = makeClient(s);
+    s.on.add(`${CH}:${ROOT}`);
+    c.store.dispatch({ type: "threadLiveStream/set", channelId: CH, threadRootId: ROOT, enabled: true });
+    c.store.dispatch({
+      type: "agentStream",
+      delta: delta(CH, ROOT, 3, AgentStreamDelta_Kind.STATUS, "Running the tests", "386934292890234382"),
+    });
+
+    await c.refreshAgentStreamTail(ROOT, "386929445226799344", CH);
+    expect(c.store.getState().agentStream[ROOT]?.status).toBe("Running the tests");
   });
 
   it("a tail whose count started again after a missed END replaces the held line", async () => {
