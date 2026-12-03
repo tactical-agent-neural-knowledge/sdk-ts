@@ -57,12 +57,53 @@ export type App = Message<"tank.apps.v1.App"> & {
      * @generated from field: tank.apps.v1.Theme theme = 8;
      */
     theme?: Theme;
+    /**
+     * The things this app lets a person connect on their own (tank.yaml
+     * neural_app.connections), e.g. "Discharge instructions". Neural offers one "Connect
+     * <app name> <thing>" entry for each. Empty: the app is connected whole, as before.
+     *
+     * @generated from field: repeated tank.apps.v1.Connection connections = 9;
+     */
+    connections: Connection[];
 };
 /**
  * Describes the message tank.apps.v1.App.
  * Use `create(AppSchema)` to create a new message.
  */
 export declare const AppSchema: GenMessage<App>;
+/**
+ * Connection is one thing a published app exposes, and the tools that read it. Connecting it
+ * to a conversation gives the model those tools of the app and no others. The control plane
+ * has already checked that every tool exists on the app's MCP server.
+ *
+ * @generated from message tank.apps.v1.Connection
+ */
+export type Connection = Message<"tank.apps.v1.Connection"> & {
+    /**
+     * What the thing is, in the app's words: "Discharge instructions". Unique within the app.
+     *
+     * @generated from field: string name = 1;
+     */
+    name: string;
+    /**
+     * One line on what it holds, shown under the entry in the attach menu.
+     *
+     * @generated from field: string description = 2;
+     */
+    description: string;
+    /**
+     * The MCP tools that read it (Tool.name); the only tools a conversation connected this way
+     * may call.
+     *
+     * @generated from field: repeated string tools = 3;
+     */
+    tools: string[];
+};
+/**
+ * Describes the message tank.apps.v1.Connection.
+ * Use `create(ConnectionSchema)` to create a new message.
+ */
+export declare const ConnectionSchema: GenMessage<Connection>;
 /**
  * Theme is the look an app publishes with itself. The control plane has already checked it
  * (hex colors, contrast against the light and dark surfaces); a client still clamps what it

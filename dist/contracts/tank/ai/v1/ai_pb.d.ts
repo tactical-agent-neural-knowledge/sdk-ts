@@ -174,6 +174,13 @@ export type AppConnection = Message$1<"tank.ai.v1.AppConnection"> & {
      * @generated from field: bool needs_login = 4;
      */
     needsLogin: boolean;
+    /**
+     * Set when only one of the app's connections was attached (tank.apps.v1.Connection.name):
+     * the conversation reads that thing's tools and no others. Empty: the whole app.
+     *
+     * @generated from field: string connection = 5;
+     */
+    connection: string;
 };
 /**
  * Describes the message tank.ai.v1.AppConnection.
@@ -2283,6 +2290,13 @@ export type ConnectAppRequest = Message$1<"tank.ai.v1.ConnectAppRequest"> & {
      * @generated from field: string app_id = 2;
      */
     appId: string;
+    /**
+     * Attach one of the app's connections (tank.apps.v1.App.connections) instead of the whole
+     * app. Empty connects the whole app. Connecting the whole app after a connection widens it.
+     *
+     * @generated from field: string connection = 3;
+     */
+    connection: string;
 };
 /**
  * Describes the message tank.ai.v1.ConnectAppRequest.
