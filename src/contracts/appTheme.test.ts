@@ -1,6 +1,6 @@
 import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
 import { describe, expect, it } from "vitest";
-import { AppSchema, ThemeSchema } from "./apps";
+import { AppSchema, ThemeSchema } from "./apps.js";
 
 describe("a published app's theme", () => {
   it("reaches the client with the app", () => {
