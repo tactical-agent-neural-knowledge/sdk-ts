@@ -50,12 +50,51 @@ export type App = Message<"tank.apps.v1.App"> & {
      * @generated from field: bool requires_login = 7;
      */
     requiresLogin: boolean;
+    /**
+     * How a conversation looks once this app is connected to it (tank.yaml neural_app.theme).
+     * Absent when the app published none: the conversation keeps Neural's own look.
+     *
+     * @generated from field: tank.apps.v1.Theme theme = 8;
+     */
+    theme?: Theme;
 };
 /**
  * Describes the message tank.apps.v1.App.
  * Use `create(AppSchema)` to create a new message.
  */
 export declare const AppSchema: GenMessage<App>;
+/**
+ * Theme is the look an app publishes with itself. The control plane has already checked it
+ * (hex colors, contrast against the light and dark surfaces); a client still clamps what it
+ * draws so an app can never make a conversation unreadable.
+ *
+ * @generated from message tank.apps.v1.Theme
+ */
+export type Theme = Message<"tank.apps.v1.Theme"> & {
+    /**
+     * Brand color as #rrggbb. Fills, links and the send button in light mode.
+     *
+     * @generated from field: string accent = 1;
+     */
+    accent: string;
+    /**
+     * The same color for dark mode as #rrggbb; empty means derive it from accent.
+     *
+     * @generated from field: string accent_dark = 2;
+     */
+    accentDark: string;
+    /**
+     * One line shown under the app's name in the conversation header, at most 60 characters.
+     *
+     * @generated from field: string tagline = 3;
+     */
+    tagline: string;
+};
+/**
+ * Describes the message tank.apps.v1.Theme.
+ * Use `create(ThemeSchema)` to create a new message.
+ */
+export declare const ThemeSchema: GenMessage<Theme>;
 /**
  * AppAccount is the person's sign-in to an app that requires one. TANK keeps the app's token
  * for them (encrypted, in the control plane); Neural never sees it.

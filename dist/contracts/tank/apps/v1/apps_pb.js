@@ -6,64 +6,69 @@ import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 /**
  * Describes the file tank/apps/v1/apps.proto.
  */
-export const file_tank_apps_v1_apps = /*@__PURE__*/ fileDesc("Chd0YW5rL2FwcHMvdjEvYXBwcy5wcm90bxIMdGFuay5hcHBzLnYxInoKA0FwcBIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhAKCGxvZ29fdXJsGAQgASgJEgsKA3VybBgFIAEoCRINCgVtYWtlchgGIAEoCRIWCg5yZXF1aXJlc19sb2dpbhgHIAEoCCJ4CgpBcHBBY2NvdW50Eg4KBmFwcF9pZBgBIAEoCRIRCglzaWduZWRfaW4YAiABKAgSFQoNYWNjb3VudF9sYWJlbBgDIAEoCRIwCgxzaWduZWRfaW5fYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wImgKBFRvb2wSDAoEbmFtZRgBIAEoCRITCgtkZXNjcmlwdGlvbhgCIAEoCRIZChFpbnB1dF9zY2hlbWFfanNvbhgDIAEoCRIiCgVvZmZlchgEIAEoCzITLnRhbmsuYXBwcy52MS5PZmZlciIzCgVPZmZlchIMCgR0ZXh0GAEgASgJEg0KBW5lZWRzGAIgAygJEg0KBXRpdGxlGAMgASgJIoMBCgRNYXJrEgwKBGtpbmQYASABKAkSDwoHYmVhcmluZxgCIAEoARINCgVsYWJlbBgDIAEoCRIOCgZkZXRhaWwYBCABKAkSEQoJZWxldmF0aW9uGAUgASgBEgkKAXgYBiABKAESCQoBeRgHIAEoARIJCgF3GAggASgBEgkKAWgYCSABKAEiJAoGU291cmNlEg0KBXRpdGxlGAEgASgJEgsKA3VybBgCIAEoCSIgCg9MaXN0QXBwc1JlcXVlc3QSDQoFcXVlcnkYASABKAkiMwoQTGlzdEFwcHNSZXNwb25zZRIfCgRhcHBzGAEgAygLMhEudGFuay5hcHBzLnYxLkFwcCIhCg9HZXRUb29sc1JlcXVlc3QSDgoGYXBwX2lkGAEgASgJIlUKEEdldFRvb2xzUmVzcG9uc2USHgoDYXBwGAEgASgLMhEudGFuay5hcHBzLnYxLkFwcBIhCgV0b29scxgCIAMoCzISLnRhbmsuYXBwcy52MS5Ub29sIlgKD0NhbGxUb29sUmVxdWVzdBIOCgZhcHBfaWQYASABKAkSDAoEdG9vbBgCIAEoCRIWCg5hcmd1bWVudHNfanNvbhgDIAEoCRIPCgd1c2VyX2lkGAQgASgJIpEBChBDYWxsVG9vbFJlc3BvbnNlEgwKBHRleHQYASABKAkSJQoHc291cmNlcxgCIAMoCzIULnRhbmsuYXBwcy52MS5Tb3VyY2USEAoIaXNfZXJyb3IYAyABKAgSIQoFbWFya3MYBCADKAsyEi50YW5rLmFwcHMudjEuTWFyaxITCgtuZWVkc19sb2dpbhgFIAEoCELAAQoQY29tLnRhbmsuYXBwcy52MUIJQXBwc1Byb3RvUAFaT2dpdGh1Yi5jb20vdGFjdGljYWwtYWdlbnQtbmV1cmFsLWtub3dsZWRnZS9jb250cmFjdHMvZ2VuL2dvL3RhbmsvYXBwcy92MTthcHBzdjGiAgNUQViqAgxUYW5rLkFwcHMuVjHKAgxUYW5rXEFwcHNcVjHiAhhUYW5rXEFwcHNcVjFcR1BCTWV0YWRhdGHqAg5UYW5rOjpBcHBzOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+export const file_tank_apps_v1_apps = /*@__PURE__*/ fileDesc("Chd0YW5rL2FwcHMvdjEvYXBwcy5wcm90bxIMdGFuay5hcHBzLnYxIp4BCgNBcHASCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgDIAEoCRIQCghsb2dvX3VybBgEIAEoCRILCgN1cmwYBSABKAkSDQoFbWFrZXIYBiABKAkSFgoOcmVxdWlyZXNfbG9naW4YByABKAgSIgoFdGhlbWUYCCABKAsyEy50YW5rLmFwcHMudjEuVGhlbWUiPQoFVGhlbWUSDgoGYWNjZW50GAEgASgJEhMKC2FjY2VudF9kYXJrGAIgASgJEg8KB3RhZ2xpbmUYAyABKAkieAoKQXBwQWNjb3VudBIOCgZhcHBfaWQYASABKAkSEQoJc2lnbmVkX2luGAIgASgIEhUKDWFjY291bnRfbGFiZWwYAyABKAkSMAoMc2lnbmVkX2luX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJoCgRUb29sEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSGQoRaW5wdXRfc2NoZW1hX2pzb24YAyABKAkSIgoFb2ZmZXIYBCABKAsyEy50YW5rLmFwcHMudjEuT2ZmZXIiMwoFT2ZmZXISDAoEdGV4dBgBIAEoCRINCgVuZWVkcxgCIAMoCRINCgV0aXRsZRgDIAEoCSKDAQoETWFyaxIMCgRraW5kGAEgASgJEg8KB2JlYXJpbmcYAiABKAESDQoFbGFiZWwYAyABKAkSDgoGZGV0YWlsGAQgASgJEhEKCWVsZXZhdGlvbhgFIAEoARIJCgF4GAYgASgBEgkKAXkYByABKAESCQoBdxgIIAEoARIJCgFoGAkgASgBIiQKBlNvdXJjZRINCgV0aXRsZRgBIAEoCRILCgN1cmwYAiABKAkiIAoPTGlzdEFwcHNSZXF1ZXN0Eg0KBXF1ZXJ5GAEgASgJIjMKEExpc3RBcHBzUmVzcG9uc2USHwoEYXBwcxgBIAMoCzIRLnRhbmsuYXBwcy52MS5BcHAiIQoPR2V0VG9vbHNSZXF1ZXN0Eg4KBmFwcF9pZBgBIAEoCSJVChBHZXRUb29sc1Jlc3BvbnNlEh4KA2FwcBgBIAEoCzIRLnRhbmsuYXBwcy52MS5BcHASIQoFdG9vbHMYAiADKAsyEi50YW5rLmFwcHMudjEuVG9vbCJYCg9DYWxsVG9vbFJlcXVlc3QSDgoGYXBwX2lkGAEgASgJEgwKBHRvb2wYAiABKAkSFgoOYXJndW1lbnRzX2pzb24YAyABKAkSDwoHdXNlcl9pZBgEIAEoCSKRAQoQQ2FsbFRvb2xSZXNwb25zZRIMCgR0ZXh0GAEgASgJEiUKB3NvdXJjZXMYAiADKAsyFC50YW5rLmFwcHMudjEuU291cmNlEhAKCGlzX2Vycm9yGAMgASgIEiEKBW1hcmtzGAQgAygLMhIudGFuay5hcHBzLnYxLk1hcmsSEwoLbmVlZHNfbG9naW4YBSABKAhCwAEKEGNvbS50YW5rLmFwcHMudjFCCUFwcHNQcm90b1ABWk9naXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL2FwcHMvdjE7YXBwc3YxogIDVEFYqgIMVGFuay5BcHBzLlYxygIMVGFua1xBcHBzXFYx4gIYVGFua1xBcHBzXFYxXEdQQk1ldGFkYXRh6gIOVGFuazo6QXBwczo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
 /**
  * Describes the message tank.apps.v1.App.
  * Use `create(AppSchema)` to create a new message.
  */
 export const AppSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 0);
 /**
+ * Describes the message tank.apps.v1.Theme.
+ * Use `create(ThemeSchema)` to create a new message.
+ */
+export const ThemeSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 1);
+/**
  * Describes the message tank.apps.v1.AppAccount.
  * Use `create(AppAccountSchema)` to create a new message.
  */
-export const AppAccountSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 1);
+export const AppAccountSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 2);
 /**
  * Describes the message tank.apps.v1.Tool.
  * Use `create(ToolSchema)` to create a new message.
  */
-export const ToolSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 2);
+export const ToolSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 3);
 /**
  * Describes the message tank.apps.v1.Offer.
  * Use `create(OfferSchema)` to create a new message.
  */
-export const OfferSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 3);
+export const OfferSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 4);
 /**
  * Describes the message tank.apps.v1.Mark.
  * Use `create(MarkSchema)` to create a new message.
  */
-export const MarkSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 4);
+export const MarkSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 5);
 /**
  * Describes the message tank.apps.v1.Source.
  * Use `create(SourceSchema)` to create a new message.
  */
-export const SourceSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 5);
+export const SourceSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 6);
 /**
  * Describes the message tank.apps.v1.ListAppsRequest.
  * Use `create(ListAppsRequestSchema)` to create a new message.
  */
-export const ListAppsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 6);
+export const ListAppsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 7);
 /**
  * Describes the message tank.apps.v1.ListAppsResponse.
  * Use `create(ListAppsResponseSchema)` to create a new message.
  */
-export const ListAppsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 7);
+export const ListAppsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 8);
 /**
  * Describes the message tank.apps.v1.GetToolsRequest.
  * Use `create(GetToolsRequestSchema)` to create a new message.
  */
-export const GetToolsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 8);
+export const GetToolsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 9);
 /**
  * Describes the message tank.apps.v1.GetToolsResponse.
  * Use `create(GetToolsResponseSchema)` to create a new message.
  */
-export const GetToolsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 9);
+export const GetToolsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 10);
 /**
  * Describes the message tank.apps.v1.CallToolRequest.
  * Use `create(CallToolRequestSchema)` to create a new message.
  */
-export const CallToolRequestSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 10);
+export const CallToolRequestSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 11);
 /**
  * Describes the message tank.apps.v1.CallToolResponse.
  * Use `create(CallToolResponseSchema)` to create a new message.
  */
-export const CallToolResponseSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 11);
+export const CallToolResponseSchema = /*@__PURE__*/ messageDesc(file_tank_apps_v1_apps, 12);
