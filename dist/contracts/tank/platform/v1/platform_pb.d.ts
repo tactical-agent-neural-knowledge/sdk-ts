@@ -3564,6 +3564,253 @@ export type GetBenchmarksResponse = Message<"tank.platform.v1.GetBenchmarksRespo
  */
 export declare const GetBenchmarksResponseSchema: GenMessage<GetBenchmarksResponse>;
 /**
+ * Workspace performance (Robby, 2026-12-03): what every workspace's agents and people
+ * did today, in the last 7 days and in the last 30 days. Every figure is the server's;
+ * the console draws what it is handed and formats durations, nothing more.
+ *
+ * "Today" is the viewer's day: the request names the browser's IANA time zone and the
+ * server cuts the day there. The 7 and 30 day windows roll back from now.
+ *
+ * @generated from message tank.platform.v1.GetWorkspacePerformanceRequest
+ */
+export type GetWorkspacePerformanceRequest = Message<"tank.platform.v1.GetWorkspacePerformanceRequest"> & {
+    /**
+     * IANA name, e.g. "America/Denver"; empty is UTC; unknown is INVALID_ARGUMENT
+     *
+     * @generated from field: string time_zone = 1;
+     */
+    timeZone: string;
+};
+/**
+ * Describes the message tank.platform.v1.GetWorkspacePerformanceRequest.
+ * Use `create(GetWorkspacePerformanceRequestSchema)` to create a new message.
+ */
+export declare const GetWorkspacePerformanceRequestSchema: GenMessage<GetWorkspacePerformanceRequest>;
+/**
+ * PerformanceWindow is one stretch of time for one workspace (or for all of them).
+ * A task is a thread with at least one run a person is behind that started in the window;
+ * a task's outcome is its last such run's. A median with nothing under it is unset, never 0.
+ *
+ * @generated from message tank.platform.v1.PerformanceWindow
+ */
+export type PerformanceWindow = Message<"tank.platform.v1.PerformanceWindow"> & {
+    /**
+     * @generated from field: google.protobuf.Timestamp from = 1;
+     */
+    from?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp to = 2;
+     */
+    to?: Timestamp;
+    /**
+     * distinct people who wrote a message
+     *
+     * @generated from field: int32 people_active = 3;
+     */
+    peopleActive: number;
+    /**
+     * @generated from field: int32 tasks = 4;
+     */
+    tasks: number;
+    /**
+     * last run done
+     *
+     * @generated from field: int32 tasks_finished = 5;
+     */
+    tasksFinished: number;
+    /**
+     * finished, and that run was the only one
+     *
+     * @generated from field: int32 tasks_finished_one_run = 6;
+     */
+    tasksFinishedOneRun: number;
+    /**
+     * last run failed
+     *
+     * @generated from field: int32 tasks_failed = 7;
+     */
+    tasksFailed: number;
+    /**
+     * last run is waiting on a person now
+     *
+     * @generated from field: int32 tasks_waiting = 8;
+     */
+    tasksWaiting: number;
+    /**
+     * finished within 60 seconds of the ask
+     *
+     * @generated from field: int32 tasks_under_minute = 9;
+     */
+    tasksUnderMinute: number;
+    /**
+     * @generated from field: int32 runs = 10;
+     */
+    runs: number;
+    /**
+     * @generated from field: int32 runs_failed = 11;
+     */
+    runsFailed: number;
+    /**
+     * ask to first reply
+     *
+     * @generated from field: optional double first_reply_median_s = 12;
+     */
+    firstReplyMedianS?: number;
+    /**
+     * @generated from field: optional double first_reply_p90_s = 13;
+     */
+    firstReplyP90S?: number;
+    /**
+     * runs the two figures above are over
+     *
+     * @generated from field: int32 first_reply_runs = 14;
+     */
+    firstReplyRuns: number;
+    /**
+     * of those, runs whose ask time was recorded (the rest count from the run's start)
+     *
+     * @generated from field: int32 first_reply_asked_runs = 15;
+     */
+    firstReplyAskedRuns: number;
+    /**
+     * ask to live
+     *
+     * @generated from field: optional double start_to_live_median_s = 16;
+     */
+    startToLiveMedianS?: number;
+    /**
+     * @generated from field: int32 start_to_live_runs = 17;
+     */
+    startToLiveRuns: number;
+    /**
+     * pull request pushed to its checks green
+     *
+     * @generated from field: optional double pr_to_green_median_s = 18;
+     */
+    prToGreenMedianS?: number;
+    /**
+     * @generated from field: int32 pr_to_green_runs = 19;
+     */
+    prToGreenRuns: number;
+    /**
+     * @generated from field: optional double merged_to_live_median_s = 20;
+     */
+    mergedToLiveMedianS?: number;
+    /**
+     * @generated from field: int32 merged_to_live_runs = 21;
+     */
+    mergedToLiveRuns: number;
+    /**
+     * an approval asked for to its decision, over approvals decided in the window
+     *
+     * @generated from field: optional double approval_wait_median_s = 22;
+     */
+    approvalWaitMedianS?: number;
+    /**
+     * @generated from field: int32 approvals_decided = 23;
+     */
+    approvalsDecided: number;
+    /**
+     * model calls at provider cost
+     *
+     * @generated from field: double spend_usd = 24;
+     */
+    spendUsd: number;
+    /**
+     * of that, on runs that ended failed
+     *
+     * @generated from field: double failed_spend_usd = 25;
+     */
+    failedSpendUsd: number;
+};
+/**
+ * Describes the message tank.platform.v1.PerformanceWindow.
+ * Use `create(PerformanceWindowSchema)` to create a new message.
+ */
+export declare const PerformanceWindowSchema: GenMessage<PerformanceWindow>;
+/**
+ * WorkspacePerformance is one workspace's three windows. In totals the identity fields
+ * are empty and each window is counted across every workspace (medians over all the runs,
+ * not a median of medians; a person active in two workspaces is one person).
+ *
+ * @generated from message tank.platform.v1.WorkspacePerformance
+ */
+export type WorkspacePerformance = Message<"tank.platform.v1.WorkspacePerformance"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string slug = 2;
+     */
+    slug: string;
+    /**
+     * @generated from field: string name = 3;
+     */
+    name: string;
+    /**
+     * venture | agenture | service | environment
+     *
+     * @generated from field: string kind = 4;
+     */
+    kind: string;
+    /**
+     * @generated from field: string plan = 5;
+     */
+    plan: string;
+    /**
+     * @generated from field: tank.platform.v1.PerformanceWindow today = 6;
+     */
+    today?: PerformanceWindow;
+    /**
+     * the last 7 days
+     *
+     * @generated from field: tank.platform.v1.PerformanceWindow week = 7;
+     */
+    week?: PerformanceWindow;
+    /**
+     * the last 30 days
+     *
+     * @generated from field: tank.platform.v1.PerformanceWindow month = 8;
+     */
+    month?: PerformanceWindow;
+};
+/**
+ * Describes the message tank.platform.v1.WorkspacePerformance.
+ * Use `create(WorkspacePerformanceSchema)` to create a new message.
+ */
+export declare const WorkspacePerformanceSchema: GenMessage<WorkspacePerformance>;
+/**
+ * @generated from message tank.platform.v1.GetWorkspacePerformanceResponse
+ */
+export type GetWorkspacePerformanceResponse = Message<"tank.platform.v1.GetWorkspacePerformanceResponse"> & {
+    /**
+     * every workspace with a run, spend or a person's message in the last 30 days; most tasks today first, then most in 7 days
+     *
+     * @generated from field: repeated tank.platform.v1.WorkspacePerformance workspaces = 1;
+     */
+    workspaces: WorkspacePerformance[];
+    /**
+     * @generated from field: tank.platform.v1.WorkspacePerformance totals = 2;
+     */
+    totals?: WorkspacePerformance;
+    /**
+     * the zone today was cut in
+     *
+     * @generated from field: string time_zone = 3;
+     */
+    timeZone: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp as_of = 4;
+     */
+    asOf?: Timestamp;
+};
+/**
+ * Describes the message tank.platform.v1.GetWorkspacePerformanceResponse.
+ * Use `create(GetWorkspacePerformanceResponseSchema)` to create a new message.
+ */
+export declare const GetWorkspacePerformanceResponseSchema: GenMessage<GetWorkspacePerformanceResponse>;
+/**
  * @generated from service tank.platform.v1.PlatformService
  */
 export declare const PlatformService: GenService<{
@@ -3806,5 +4053,13 @@ export declare const PlatformService: GenService<{
         methodKind: "unary";
         input: typeof GetBenchmarksRequestSchema;
         output: typeof GetBenchmarksResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.platform.v1.PlatformService.GetWorkspacePerformance
+     */
+    getWorkspacePerformance: {
+        methodKind: "unary";
+        input: typeof GetWorkspacePerformanceRequestSchema;
+        output: typeof GetWorkspacePerformanceResponseSchema;
     };
 }>;
