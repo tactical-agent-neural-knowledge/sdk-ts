@@ -1721,7 +1721,7 @@ export declare const SpendByDaySchema: GenMessage<SpendByDay>;
  */
 export type SpendByKind = Message<"tank.agent.v1.SpendByKind"> & {
     /**
-     * tread | crew | ops | neural | standing | warm | predicted | overdrive_fee
+     * tread | crew | ops | neural | neural_api | standing | warm | predicted | overdrive_fee
      *
      * @generated from field: string kind = 1;
      */
@@ -1855,12 +1855,45 @@ export type WorkspaceSpend = Message<"tank.agent.v1.WorkspaceSpend"> & {
      * @generated from field: double claude5_cap_month_usd = 18;
      */
     claude5CapMonthUsd: number;
+    /**
+     * This month's Neural API calls (kind neural_api) by the application each named, largest
+     * first. Owners and admins only; empty application = calls that named none.
+     *
+     * @generated from field: repeated tank.agent.v1.SpendByApplication neural_api_apps = 19;
+     */
+    neuralApiApps: SpendByApplication[];
 };
 /**
  * Describes the message tank.agent.v1.WorkspaceSpend.
  * Use `create(WorkspaceSpendSchema)` to create a new message.
  */
 export declare const WorkspaceSpendSchema: GenMessage<WorkspaceSpend>;
+/**
+ * @generated from message tank.agent.v1.SpendByApplication
+ */
+export type SpendByApplication = Message<"tank.agent.v1.SpendByApplication"> & {
+    /**
+     * @generated from field: string application = 1;
+     */
+    application: string;
+    /**
+     * @generated from field: int32 requests = 2;
+     */
+    requests: number;
+    /**
+     * @generated from field: double spend_today_usd = 3;
+     */
+    spendTodayUsd: number;
+    /**
+     * @generated from field: double spend_month_usd = 4;
+     */
+    spendMonthUsd: number;
+};
+/**
+ * Describes the message tank.agent.v1.SpendByApplication.
+ * Use `create(SpendByApplicationSchema)` to create a new message.
+ */
+export declare const SpendByApplicationSchema: GenMessage<SpendByApplication>;
 /**
  * One UTC day of agent runs (Neural chats excluded: a reply is not a run). Dollars at the
  * Tread rate. cost_per_run_usd is the day's spend over its runs, 0 on a day with none;
