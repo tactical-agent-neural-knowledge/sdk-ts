@@ -210,6 +210,12 @@ export type UsageDay = Message<"tank.neural.v1.UsageDay"> & {
      * @generated from field: double charge_usd = 6;
      */
     chargeUsd: number;
+    /**
+     * empty = calls that named none
+     *
+     * @generated from field: string application = 7;
+     */
+    application: string;
 };
 /**
  * Describes the message tank.neural.v1.UsageDay.
@@ -313,6 +319,13 @@ export type ChatRequest = Message<"tank.neural.v1.ChatRequest"> & {
      * @generated from field: bool look_up = 3;
      */
     lookUp: boolean;
+    /**
+     * The application this call comes from, for the caller's own bookkeeping: Spend shows what
+     * each application cost. Optional; at most 64 characters, printable text.
+     *
+     * @generated from field: string application = 4;
+     */
+    application: string;
 };
 /**
  * Describes the message tank.neural.v1.ChatRequest.
