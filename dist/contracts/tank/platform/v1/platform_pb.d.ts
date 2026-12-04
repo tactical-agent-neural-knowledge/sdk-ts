@@ -3722,12 +3722,143 @@ export type PerformanceWindow = Message<"tank.platform.v1.PerformanceWindow"> & 
      * @generated from field: double failed_spend_usd = 25;
      */
     failedSpendUsd: number;
+    /**
+     * The bar: first try, and something to look at within 60 seconds. Counted by the control
+     * plane, one row per ask (agent.task_bar); an ask is the run that answered a person's
+     * message and the runs that carried it on. Asks still running are counted apart and are
+     * in none of the other figures.
+     *
+     * asks judged
+     *
+     * @generated from field: int32 bar_tasks = 26;
+     */
+    barTasks: number;
+    /**
+     * asks still running or waiting, not judged yet
+     *
+     * @generated from field: int32 bar_open = 27;
+     */
+    barOpen: number;
+    /**
+     * reached their end state with nothing failed, retried, corrected or red on the record
+     *
+     * @generated from field: int32 bar_first_try = 28;
+     */
+    barFirstTry: number;
+    /**
+     * the person had something to look at within 60 seconds of the ask
+     *
+     * @generated from field: int32 bar_under_minute = 29;
+     */
+    barUnderMinute: number;
+    /**
+     * both
+     *
+     * @generated from field: int32 bar_met = 30;
+     */
+    barMet: number;
+    /**
+     * ask to the first preview, pull request or answer
+     *
+     * @generated from field: optional double seen_median_s = 31;
+     */
+    seenMedianS?: number;
+    /**
+     * @generated from field: optional double seen_p90_s = 32;
+     */
+    seenP90S?: number;
+    /**
+     * asks the two figures above are over
+     *
+     * @generated from field: int32 seen_tasks = 33;
+     */
+    seenTasks: number;
+    /**
+     * asks that missed the bar by cause, most first
+     *
+     * @generated from field: repeated tank.platform.v1.BarMiss bar_misses = 34;
+     */
+    barMisses: BarMiss[];
 };
 /**
  * Describes the message tank.platform.v1.PerformanceWindow.
  * Use `create(PerformanceWindowSchema)` to create a new message.
  */
 export declare const PerformanceWindowSchema: GenMessage<PerformanceWindow>;
+/**
+ * BarMiss is the asks of a window that missed the bar for one cause.
+ *
+ * @generated from message tank.platform.v1.BarMiss
+ */
+export type BarMiss = Message<"tank.platform.v1.BarMiss"> & {
+    /**
+     * one of the control plane's closed list, e.g. "checks_red"
+     *
+     * @generated from field: string cause = 1;
+     */
+    cause: string;
+    /**
+     * tank | person
+     *
+     * @generated from field: string owner = 2;
+     */
+    owner: string;
+    /**
+     * @generated from field: int32 tasks = 3;
+     */
+    tasks: number;
+    /**
+     * the newest of them, at most ten
+     *
+     * @generated from field: repeated tank.platform.v1.BarTask examples = 4;
+     */
+    examples: BarTask[];
+};
+/**
+ * Describes the message tank.platform.v1.BarMiss.
+ * Use `create(BarMissSchema)` to create a new message.
+ */
+export declare const BarMissSchema: GenMessage<BarMiss>;
+/**
+ * BarTask names one ask so the console can link to its thread. No words of it.
+ *
+ * @generated from message tank.platform.v1.BarTask
+ */
+export type BarTask = Message<"tank.platform.v1.BarTask"> & {
+    /**
+     * @generated from field: string ask_run_id = 1;
+     */
+    askRunId: string;
+    /**
+     * @generated from field: string workspace_id = 2;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string workspace_slug = 3;
+     */
+    workspaceSlug: string;
+    /**
+     * @generated from field: string channel_id = 4;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string thread_root_id = 5;
+     */
+    threadRootId: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp asked_at = 6;
+     */
+    askedAt?: Timestamp;
+    /**
+     * @generated from field: optional double seen_s = 7;
+     */
+    seenS?: number;
+};
+/**
+ * Describes the message tank.platform.v1.BarTask.
+ * Use `create(BarTaskSchema)` to create a new message.
+ */
+export declare const BarTaskSchema: GenMessage<BarTask>;
 /**
  * WorkspacePerformance is one workspace's three windows. In totals the identity fields
  * are empty and each window is counted across every workspace (medians over all the runs,
