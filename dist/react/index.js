@@ -3,8 +3,10 @@ import { create } from "@bufbuild/protobuf";
 import { Code, ConnectError } from "@connectrpc/connect";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, } from "react";
 import { isTerminalRunState } from "../blocks/runTone.js";
+import { createGroup, deleteGroup, EMPTY_SIDEBAR_LAYOUT, mergeGroups, moveChannel, renameGroup, toggleCollapsed, } from "../client/sidebarLayout.js";
 import { notificationPagingKey, } from "../client/store.js";
 import { effectiveView, readyToCheckCount } from "../client/tasks.js";
+import { cryptoRandomBytes, uuidv7 } from "../client/uuidv7.js";
 import { PreferencesSchema, PreparationState, TopoPreferencesSchema, } from "../contracts/tank/workspace/v1/workspace_pb.js";
 import { visibleMarkTypes } from "../topo/visibility.js";
 import { recentOwn } from "./history.js";
@@ -62,6 +64,53 @@ function useCtx() {
 }
 export function useTank() {
     return useCtx().client;
+}
+/**
+ * How the person arranged their sidebar: channel groups and which sections are folded. Saved to
+ * their account, so the phone and the laptop agree. Edits show at once and go back if the server
+ * refuses; every edit is a read of the current layout, so two quick edits do not overwrite each other.
+ */
+export function useSidebarLayout(workspaceId) {
+    const client = useTank();
+    const subscribe = useCallback((fn) => client.onSidebarLayout(fn), [client]);
+    const get = useCallback(() => client.sidebarLayout(workspaceId), [client, workspaceId]);
+    const saved = useSyncExternalStore(subscribe, get, get);
+    const [loaded, setLoaded] = useState(false);
+    useEffect(() => {
+        if (!workspaceId)
+            return;
+        let live = true;
+        setLoaded(false);
+        client
+            .loadSidebarLayout(workspaceId)
+            .catch(() => {
+            // The sidebar still draws, ungrouped and unfolded.
+        })
+            .finally(() => {
+            if (live)
+                setLoaded(true);
+        });
+        return () => {
+            live = false;
+        };
+    }, [client, workspaceId]);
+    const layout = saved ?? EMPTY_SIDEBAR_LAYOUT;
+    const edit = useCallback((fn) => client.editSidebarLayout(workspaceId, fn), [client, workspaceId]);
+    return useMemo(() => ({
+        layout,
+        loading: !loaded && !saved,
+        isCollapsed: (key) => layout.collapsed.includes(key),
+        toggle: (key, collapsed) => edit((l) => toggleCollapsed(l, key, collapsed)),
+        createGroup: async (name, channelIds = []) => {
+            const id = uuidv7(Date.now(), cryptoRandomBytes);
+            await edit((l) => createGroup(l, id, name, channelIds));
+            return id;
+        },
+        renameGroup: (id, name) => edit((l) => renameGroup(l, id, name)),
+        deleteGroup: (id) => edit((l) => deleteGroup(l, id)),
+        mergeGroups: (fromId, intoId) => edit((l) => mergeGroups(l, fromId, intoId)),
+        moveChannel: (channelId, groupId) => edit((l) => moveChannel(l, channelId, groupId)),
+    }), [layout, loaded, saved, edit]);
 }
 /** Subscribe to a memoized slice of the store. `select` must return a stable reference for unchanged input. */
 export function useTankSelector(select) {

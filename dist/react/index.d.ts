@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 import type { TankClient } from "../client/client.js";
+import { type SidebarLayoutData } from "../client/sidebarLayout.js";
 import { type AgentStreamEntry, type ChannelPaging, type ConnectionState, type NotificationPaging, type OfferEntry, type PendingMessage, type TankState, type TankStore, type ThreadView, type Unreads } from "../client/store.js";
 import type { Run, TreadPlan } from "../contracts/tank/agent/v1/agent_pb.js";
 import type { Channel, ChannelView } from "../contracts/tank/channel/v1/channel_pb.js";
@@ -21,6 +22,28 @@ export interface TankProviderProps {
 }
 export declare function TankProvider({ client, autoStart, children }: TankProviderProps): import("react").JSX.Element;
 export declare function useTank(): TankClient;
+export interface SidebarLayoutApi {
+    layout: SidebarLayoutData;
+    /** True until the saved layout has been read (if that fails, the sidebar shows the default). */
+    loading: boolean;
+    isCollapsed: (key: string) => boolean;
+    toggle: (key: string, collapsed?: boolean) => Promise<void>;
+    /** Makes a group (optionally holding channels) and resolves to its id. */
+    createGroup: (name: string, channelIds?: readonly string[]) => Promise<string>;
+    renameGroup: (id: string, name: string) => Promise<void>;
+    /** Its channels go back to being ungrouped. */
+    deleteGroup: (id: string) => Promise<void>;
+    /** Every channel of `fromId` joins `intoId`; `fromId` goes away. */
+    mergeGroups: (fromId: string, intoId: string) => Promise<void>;
+    /** `null` takes the channel out of its group. */
+    moveChannel: (channelId: string, groupId: string | null) => Promise<void>;
+}
+/**
+ * How the person arranged their sidebar: channel groups and which sections are folded. Saved to
+ * their account, so the phone and the laptop agree. Edits show at once and go back if the server
+ * refuses; every edit is a read of the current layout, so two quick edits do not overwrite each other.
+ */
+export declare function useSidebarLayout(workspaceId: string): SidebarLayoutApi;
 /** Subscribe to a memoized slice of the store. `select` must return a stable reference for unchanged input. */
 export declare function useTankSelector<T>(select: (store: TankStore) => T): T;
 export declare function useConnectionState(): ConnectionState;

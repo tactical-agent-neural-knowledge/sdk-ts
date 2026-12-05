@@ -14,6 +14,16 @@ import {
 import { isTerminalRunState } from "../blocks/runTone.js";
 import type { TankClient } from "../client/client.js";
 import {
+  createGroup,
+  deleteGroup,
+  EMPTY_SIDEBAR_LAYOUT,
+  mergeGroups,
+  moveChannel,
+  renameGroup,
+  type SidebarLayoutData,
+  toggleCollapsed,
+} from "../client/sidebarLayout.js";
+import {
   type AgentStreamEntry,
   type ChannelPaging,
   type ConnectionState,
@@ -27,6 +37,7 @@ import {
   type Unreads,
 } from "../client/store.js";
 import { effectiveView, readyToCheckCount } from "../client/tasks.js";
+import { cryptoRandomBytes, uuidv7 } from "../client/uuidv7.js";
 import type { Run, TreadPlan } from "../contracts/tank/agent/v1/agent_pb.js";
 import type { Channel, ChannelView } from "../contracts/tank/channel/v1/channel_pb.js";
 import type { AgentStatus } from "../contracts/tank/events/v1/events_pb.js";
@@ -110,6 +121,78 @@ function useCtx(): TankContextValue {
 
 export function useTank(): TankClient {
   return useCtx().client;
+}
+
+export interface SidebarLayoutApi {
+  layout: SidebarLayoutData;
+  /** True until the saved layout has been read (if that fails, the sidebar shows the default). */
+  loading: boolean;
+  isCollapsed: (key: string) => boolean;
+  toggle: (key: string, collapsed?: boolean) => Promise<void>;
+  /** Makes a group (optionally holding channels) and resolves to its id. */
+  createGroup: (name: string, channelIds?: readonly string[]) => Promise<string>;
+  renameGroup: (id: string, name: string) => Promise<void>;
+  /** Its channels go back to being ungrouped. */
+  deleteGroup: (id: string) => Promise<void>;
+  /** Every channel of `fromId` joins `intoId`; `fromId` goes away. */
+  mergeGroups: (fromId: string, intoId: string) => Promise<void>;
+  /** `null` takes the channel out of its group. */
+  moveChannel: (channelId: string, groupId: string | null) => Promise<void>;
+}
+
+/**
+ * How the person arranged their sidebar: channel groups and which sections are folded. Saved to
+ * their account, so the phone and the laptop agree. Edits show at once and go back if the server
+ * refuses; every edit is a read of the current layout, so two quick edits do not overwrite each other.
+ */
+export function useSidebarLayout(workspaceId: string): SidebarLayoutApi {
+  const client = useTank();
+  const subscribe = useCallback((fn: () => void) => client.onSidebarLayout(fn), [client]);
+  const get = useCallback(() => client.sidebarLayout(workspaceId), [client, workspaceId]);
+  const saved = useSyncExternalStore(subscribe, get, get);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (!workspaceId) return;
+    let live = true;
+    setLoaded(false);
+    client
+      .loadSidebarLayout(workspaceId)
+      .catch(() => {
+        // The sidebar still draws, ungrouped and unfolded.
+      })
+      .finally(() => {
+        if (live) setLoaded(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, [client, workspaceId]);
+
+  const layout = saved ?? EMPTY_SIDEBAR_LAYOUT;
+  const edit = useCallback(
+    (fn: (l: SidebarLayoutData) => SidebarLayoutData) => client.editSidebarLayout(workspaceId, fn),
+    [client, workspaceId],
+  );
+
+  return useMemo<SidebarLayoutApi>(
+    () => ({
+      layout,
+      loading: !loaded && !saved,
+      isCollapsed: (key) => layout.collapsed.includes(key),
+      toggle: (key, collapsed) => edit((l) => toggleCollapsed(l, key, collapsed)),
+      createGroup: async (name, channelIds = []) => {
+        const id = uuidv7(Date.now(), cryptoRandomBytes);
+        await edit((l) => createGroup(l, id, name, channelIds));
+        return id;
+      },
+      renameGroup: (id, name) => edit((l) => renameGroup(l, id, name)),
+      deleteGroup: (id) => edit((l) => deleteGroup(l, id)),
+      mergeGroups: (fromId, intoId) => edit((l) => mergeGroups(l, fromId, intoId)),
+      moveChannel: (channelId, groupId) => edit((l) => moveChannel(l, channelId, groupId)),
+    }),
+    [layout, loaded, saved, edit],
+  );
 }
 
 /** Subscribe to a memoized slice of the store. `select` must return a stable reference for unchanged input. */
