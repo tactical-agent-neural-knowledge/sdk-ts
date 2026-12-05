@@ -2026,12 +2026,108 @@ export type Derivation = Message<"tank.board.v1.Derivation"> & {
      * @generated from field: string moved_to_sha = 8;
      */
     movedToSha: string;
+    /**
+     * Read from the repository's own files by DeriveDiagramFromRepo rather than from
+     * something its CI reported: `source` is then owner/name and `sha` the commit read.
+     *
+     * @generated from field: bool from_repo = 9;
+     */
+    fromRepo: boolean;
 };
 /**
  * Describes the message tank.board.v1.Derivation.
  * Use `create(DerivationSchema)` to create a new message.
  */
 export declare const DerivationSchema: GenMessage<Derivation>;
+/**
+ * Draw a diagram of a repository without its CI having to report anything: TANK reads
+ * the repository's own migrations (kind "erd") or infrastructure files ("architecture")
+ * through the GitHub connection the workspace already granted. Still never a database
+ * connection; only files that are in the repository.
+ *
+ * @generated from message tank.board.v1.DeriveDiagramFromRepoRequest
+ */
+export type DeriveDiagramFromRepoRequest = Message<"tank.board.v1.DeriveDiagramFromRepoRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string board_id = 2;
+     */
+    boardId: string;
+    /**
+     * "erd" | "architecture" | "" to draw whichever the repository has (schema first).
+     *
+     * @generated from field: string kind = 3;
+     */
+    kind: string;
+    /**
+     * owner/name, granted to the workspace
+     *
+     * @generated from field: string repo = 4;
+     */
+    repo: string;
+    /**
+     * branch or commit; "" is the default branch
+     *
+     * @generated from field: string ref = 5;
+     */
+    ref: string;
+    /**
+     * Redraw a frame drawn this way earlier; repo, ref and kind come from the frame.
+     *
+     * @generated from field: string frame_id = 6;
+     */
+    frameId: string;
+    /**
+     * @generated from field: double x = 7;
+     */
+    x: number;
+    /**
+     * @generated from field: double y = 8;
+     */
+    y: number;
+};
+/**
+ * Describes the message tank.board.v1.DeriveDiagramFromRepoRequest.
+ * Use `create(DeriveDiagramFromRepoRequestSchema)` to create a new message.
+ */
+export declare const DeriveDiagramFromRepoRequestSchema: GenMessage<DeriveDiagramFromRepoRequest>;
+/**
+ * @generated from message tank.board.v1.DeriveDiagramFromRepoResponse
+ */
+export type DeriveDiagramFromRepoResponse = Message<"tank.board.v1.DeriveDiagramFromRepoResponse"> & {
+    /**
+     * @generated from field: string frame_id = 1;
+     */
+    frameId: string;
+    /**
+     * @generated from field: tank.board.v1.Board board = 2;
+     */
+    board?: Board;
+    /**
+     * @generated from field: tank.board.v1.Derivation derivation = 3;
+     */
+    derivation?: Derivation;
+    /**
+     * What the files did not say, and what was read: "Read 14 migration files."
+     *
+     * @generated from field: repeated string notes = 4;
+     */
+    notes: string[];
+    /**
+     * The kind that was drawn, which matters when the request left it empty.
+     *
+     * @generated from field: string kind = 5;
+     */
+    kind: string;
+};
+/**
+ * Describes the message tank.board.v1.DeriveDiagramFromRepoResponse.
+ * Use `create(DeriveDiagramFromRepoResponseSchema)` to create a new message.
+ */
+export declare const DeriveDiagramFromRepoResponseSchema: GenMessage<DeriveDiagramFromRepoResponse>;
 /**
  * @generated from message tank.board.v1.DeriveDiagramRequest
  */
@@ -3397,6 +3493,14 @@ export declare const BoardService: GenService<{
         methodKind: "unary";
         input: typeof DeriveDiagramRequestSchema;
         output: typeof DeriveDiagramResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.board.v1.BoardService.DeriveDiagramFromRepo
+     */
+    deriveDiagramFromRepo: {
+        methodKind: "unary";
+        input: typeof DeriveDiagramFromRepoRequestSchema;
+        output: typeof DeriveDiagramFromRepoResponseSchema;
     };
     /**
      * @generated from rpc tank.board.v1.BoardService.ListRepoEnvironments

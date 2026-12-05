@@ -40,6 +40,12 @@ export type ApiKey = Message<"tank.neural.v1.ApiKey"> & {
      * @generated from field: string created_by = 6;
      */
     createdBy: string;
+    /**
+     * Calls a minute this key may make. 0 = the default (60).
+     *
+     * @generated from field: int32 calls_per_minute = 7;
+     */
+    callsPerMinute: number;
 };
 /**
  * Describes the message tank.neural.v1.ApiKey.
@@ -86,6 +92,12 @@ export type CreateApiKeyRequest = Message<"tank.neural.v1.CreateApiKeyRequest"> 
      * @generated from field: string name = 2;
      */
     name: string;
+    /**
+     * Calls a minute the key may make; 0 = the default (60). For a caller that runs an agent loop.
+     *
+     * @generated from field: int32 calls_per_minute = 3;
+     */
+    callsPerMinute: number;
 };
 /**
  * Describes the message tank.neural.v1.CreateApiKeyRequest.
@@ -275,7 +287,7 @@ export declare const GetApiUsageResponseSchema: GenMessage<GetApiUsageResponse>;
  */
 export type ChatMessage = Message<"tank.neural.v1.ChatMessage"> & {
     /**
-     * "user" or "assistant"
+     * "user", "assistant" or "tool" (the result of a tool call the assistant made).
      *
      * @generated from field: string role = 1;
      */
@@ -291,12 +303,98 @@ export type ChatMessage = Message<"tank.neural.v1.ChatMessage"> & {
      * @generated from field: repeated tank.ai.v1.Attachment attachments = 3;
      */
     attachments: Attachment[];
+    /**
+     * On an assistant turn: the tool calls it made, so the caller can send the history back.
+     *
+     * @generated from field: repeated tank.neural.v1.ToolCall tool_calls = 4;
+     */
+    toolCalls: ToolCall[];
+    /**
+     * On a "tool" turn: the id of the ToolCall this text is the result of.
+     *
+     * @generated from field: string tool_call_id = 5;
+     */
+    toolCallId: string;
 };
 /**
  * Describes the message tank.neural.v1.ChatMessage.
  * Use `create(ChatMessageSchema)` to create a new message.
  */
 export declare const ChatMessageSchema: GenMessage<ChatMessage>;
+/**
+ * A tool the caller offers the model. The caller runs it; Neural only asks for it.
+ *
+ * @generated from message tank.neural.v1.ToolSpec
+ */
+export type ToolSpec = Message<"tank.neural.v1.ToolSpec"> & {
+    /**
+     * letters, digits, _ and -, at most 64
+     *
+     * @generated from field: string name = 1;
+     */
+    name: string;
+    /**
+     * @generated from field: string description = 2;
+     */
+    description: string;
+    /**
+     * A JSON Schema (an object) for the arguments, as JSON text.
+     *
+     * @generated from field: string input_schema = 3;
+     */
+    inputSchema: string;
+};
+/**
+ * Describes the message tank.neural.v1.ToolSpec.
+ * Use `create(ToolSpecSchema)` to create a new message.
+ */
+export declare const ToolSpecSchema: GenMessage<ToolSpec>;
+/**
+ * One call the model asks the caller to make.
+ *
+ * @generated from message tank.neural.v1.ToolCall
+ */
+export type ToolCall = Message<"tank.neural.v1.ToolCall"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * JSON text, valid against the tool's input_schema
+     *
+     * @generated from field: string arguments = 3;
+     */
+    arguments: string;
+};
+/**
+ * Describes the message tank.neural.v1.ToolCall.
+ * Use `create(ToolCallSchema)` to create a new message.
+ */
+export declare const ToolCallSchema: GenMessage<ToolCall>;
+/**
+ * @generated from message tank.neural.v1.ToolChoice
+ */
+export type ToolChoice = Message<"tank.neural.v1.ToolChoice"> & {
+    /**
+     * "auto" (default), "any" (some tool must be called), "none" or "tool" (the one named).
+     *
+     * @generated from field: string mode = 1;
+     */
+    mode: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+};
+/**
+ * Describes the message tank.neural.v1.ToolChoice.
+ * Use `create(ToolChoiceSchema)` to create a new message.
+ */
+export declare const ToolChoiceSchema: GenMessage<ToolChoice>;
 /**
  * @generated from message tank.neural.v1.ChatRequest
  */
@@ -326,6 +424,44 @@ export type ChatRequest = Message<"tank.neural.v1.ChatRequest"> & {
      * @generated from field: string application = 4;
      */
     application: string;
+    /**
+     * Tools the model may call. Their schemas count as input tokens.
+     *
+     * @generated from field: repeated tank.neural.v1.ToolSpec tools = 5;
+     */
+    tools: ToolSpec[];
+    /**
+     * @generated from field: tank.neural.v1.ToolChoice tool_choice = 6;
+     */
+    toolChoice?: ToolChoice;
+    /**
+     * At most this many output tokens; 0 = the server's own limit.
+     *
+     * @generated from field: int32 max_tokens = 7;
+     */
+    maxTokens: number;
+    /**
+     * 0 to 1; unset = the server's own.
+     *
+     * @generated from field: optional double temperature = 8;
+     */
+    temperature?: number;
+    /**
+     * @generated from field: repeated string stop_sequences = 9;
+     */
+    stopSequences: string[];
+    /**
+     * A JSON Schema the reply must follow, as JSON text; the reply is then one JSON object.
+     *
+     * @generated from field: string response_schema = 10;
+     */
+    responseSchema: string;
+    /**
+     * HTTP route only: false answers with one JSON object instead of a stream. Unset = stream.
+     *
+     * @generated from field: optional bool stream = 11;
+     */
+    stream?: boolean;
 };
 /**
  * Describes the message tank.neural.v1.ChatRequest.
@@ -343,6 +479,8 @@ export type ChatDone = Message<"tank.neural.v1.ChatDone"> & {
      */
     id: string;
     /**
+     * "end_turn", "tool_use" (the reply is tool calls to run), "max_tokens" or "stop_sequence".
+     *
      * @generated from field: string stop_reason = 2;
      */
     stopReason: string;
@@ -388,6 +526,14 @@ export type ChatResponse = Message<"tank.neural.v1.ChatResponse"> & {
         value: ChatDone;
         case: "done";
     } | {
+        /**
+         * the model asks for a tool; done follows with stop_reason "tool_use"
+         *
+         * @generated from field: tank.neural.v1.ToolCall tool_call = 3;
+         */
+        value: ToolCall;
+        case: "toolCall";
+    } | {
         case: undefined;
         value?: undefined;
     };
@@ -397,6 +543,30 @@ export type ChatResponse = Message<"tank.neural.v1.ChatResponse"> & {
  * Use `create(ChatResponseSchema)` to create a new message.
  */
 export declare const ChatResponseSchema: GenMessage<ChatResponse>;
+/**
+ * The whole reply when a call asked for stream: false (HTTP route only).
+ *
+ * @generated from message tank.neural.v1.ChatResult
+ */
+export type ChatResult = Message<"tank.neural.v1.ChatResult"> & {
+    /**
+     * @generated from field: string text = 1;
+     */
+    text: string;
+    /**
+     * @generated from field: repeated tank.neural.v1.ToolCall tool_calls = 2;
+     */
+    toolCalls: ToolCall[];
+    /**
+     * @generated from field: tank.neural.v1.ChatDone done = 3;
+     */
+    done?: ChatDone;
+};
+/**
+ * Describes the message tank.neural.v1.ChatResult.
+ * Use `create(ChatResultSchema)` to create a new message.
+ */
+export declare const ChatResultSchema: GenMessage<ChatResult>;
 /**
  * Managing keys: a workspace's owners and admins, signed in, or a run of the tank agent whose
  * requester is one (checked at every call).
