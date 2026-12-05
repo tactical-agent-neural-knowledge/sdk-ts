@@ -933,6 +933,18 @@ export type WorkspaceRow = Message<"tank.platform.v1.WorkspaceRow"> & {
      * @generated from field: int64 agent_time_available_cents = 22;
      */
     agentTimeAvailableCents: bigint;
+    /**
+     * customer | trial | internal | test | unclassified
+     *
+     * @generated from field: string segment = 23;
+     */
+    segment: string;
+    /**
+     * auto | manual
+     *
+     * @generated from field: string segment_source = 24;
+     */
+    segmentSource: string;
 };
 /**
  * Describes the message tank.platform.v1.WorkspaceRow.
@@ -3942,6 +3954,546 @@ export type GetWorkspacePerformanceResponse = Message<"tank.platform.v1.GetWorks
  */
 export declare const GetWorkspacePerformanceResponseSchema: GenMessage<GetWorkspacePerformanceResponse>;
 /**
+ * Margin Radar (Robby, 2026-12-05): one row per workspace of what its agents cost TANK, what
+ * the workspace was charged, and whether it is worth keeping an eye on. Super admins only,
+ * figures only (no message, title or file), across every workspace. Every figure is the
+ * server's. Values read from before the run facts were captured are estimates; a row says
+ * how many of its runs those are in estimated_runs.
+ *
+ * @generated from message tank.platform.v1.GetRadarRequest
+ */
+export type GetRadarRequest = Message<"tank.platform.v1.GetRadarRequest"> & {
+    /**
+     * customer | trial | internal | test | unclassified; empty is all but test
+     *
+     * @generated from field: repeated string segments = 1;
+     */
+    segments: string[];
+    /**
+     * 7 or 30; 0 is 7. The prior window of the same length is what a jump is judged against
+     *
+     * @generated from field: int32 window_days = 2;
+     */
+    windowDays: number;
+    /**
+     * rebuild the rollups first instead of reading the daily ones
+     *
+     * @generated from field: bool refresh = 3;
+     */
+    refresh: boolean;
+};
+/**
+ * Describes the message tank.platform.v1.GetRadarRequest.
+ * Use `create(GetRadarRequestSchema)` to create a new message.
+ */
+export declare const GetRadarRequestSchema: GenMessage<GetRadarRequest>;
+/**
+ * @generated from message tank.platform.v1.RadarModelTokens
+ */
+export type RadarModelTokens = Message<"tank.platform.v1.RadarModelTokens"> & {
+    /**
+     * @generated from field: string model = 1;
+     */
+    model: string;
+    /**
+     * @generated from field: int64 input_tokens = 2;
+     */
+    inputTokens: bigint;
+    /**
+     * @generated from field: int64 output_tokens = 3;
+     */
+    outputTokens: bigint;
+    /**
+     * @generated from field: int64 cache_read_tokens = 4;
+     */
+    cacheReadTokens: bigint;
+    /**
+     * @generated from field: int64 cache_write_tokens = 5;
+     */
+    cacheWriteTokens: bigint;
+    /**
+     * @generated from field: double cost_usd = 6;
+     */
+    costUsd: number;
+};
+/**
+ * Describes the message tank.platform.v1.RadarModelTokens.
+ * Use `create(RadarModelTokensSchema)` to create a new message.
+ */
+export declare const RadarModelTokensSchema: GenMessage<RadarModelTokens>;
+/**
+ * @generated from message tank.platform.v1.RadarRow
+ */
+export type RadarRow = Message<"tank.platform.v1.RadarRow"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string slug = 2;
+     */
+    slug: string;
+    /**
+     * @generated from field: string name = 3;
+     */
+    name: string;
+    /**
+     * @generated from field: string kind = 4;
+     */
+    kind: string;
+    /**
+     * @generated from field: string plan = 5;
+     */
+    plan: string;
+    /**
+     * customer | trial | internal | test | unclassified
+     *
+     * @generated from field: string segment = 6;
+     */
+    segment: string;
+    /**
+     * auto | manual
+     *
+     * @generated from field: string segment_source = 7;
+     */
+    segmentSource: string;
+    /**
+     * @generated from field: string owner_email = 8;
+     */
+    ownerEmail: string;
+    /**
+     * @generated from field: int32 runs = 9;
+     */
+    runs: number;
+    /**
+     * @generated from field: int32 completed_runs = 10;
+     */
+    completedRuns: number;
+    /**
+     * failed, expired and abandoned
+     *
+     * @generated from field: int32 failed_runs = 11;
+     */
+    failedRuns: number;
+    /**
+     * @generated from field: int32 tasks = 12;
+     */
+    tasks: number;
+    /**
+     * completed over runs that reached an end; unset with none
+     *
+     * @generated from field: optional double success_rate = 13;
+     */
+    successRate?: number;
+    /**
+     * @generated from field: optional double runs_per_task = 14;
+     */
+    runsPerTask?: number;
+    /**
+     * @generated from field: double cost_usd = 15;
+     */
+    costUsd: number;
+    /**
+     * @generated from field: double charge_usd = 16;
+     */
+    chargeUsd: number;
+    /**
+     * @generated from field: double margin_usd = 17;
+     */
+    marginUsd: number;
+    /**
+     * unset when nothing was charged
+     *
+     * @generated from field: optional double margin_pct = 18;
+     */
+    marginPct?: number;
+    /**
+     * @generated from field: int64 input_tokens = 19;
+     */
+    inputTokens: bigint;
+    /**
+     * @generated from field: int64 output_tokens = 20;
+     */
+    outputTokens: bigint;
+    /**
+     * @generated from field: int64 cache_read_tokens = 21;
+     */
+    cacheReadTokens: bigint;
+    /**
+     * @generated from field: int64 cache_write_tokens = 22;
+     */
+    cacheWriteTokens: bigint;
+    /**
+     * @generated from field: repeated tank.platform.v1.RadarModelTokens models = 23;
+     */
+    models: RadarModelTokens[];
+    /**
+     * @generated from field: optional double cost_per_completed_run_usd = 24;
+     */
+    costPerCompletedRunUsd?: number;
+    /**
+     * cost of runs that failed, expired or were abandoned
+     *
+     * @generated from field: double sunk_cost_usd = 25;
+     */
+    sunkCostUsd: number;
+    /**
+     * @generated from field: bool prepaid = 26;
+     */
+    prepaid: boolean;
+    /**
+     * @generated from field: double credit_balance_usd = 27;
+     */
+    creditBalanceUsd: number;
+    /**
+     * charge per day over the trailing 7 days
+     *
+     * @generated from field: optional double burn_per_day_usd = 28;
+     */
+    burnPerDayUsd?: number;
+    /**
+     * balance over that burn; unset when not prepaid or nothing burnt
+     *
+     * @generated from field: optional double runway_days = 29;
+     */
+    runwayDays?: number;
+    /**
+     * @generated from field: google.protobuf.Timestamp last_run_at = 30;
+     */
+    lastRunAt?: Timestamp;
+    /**
+     * the same figure for the window before
+     *
+     * @generated from field: double prior_cost_usd = 31;
+     */
+    priorCostUsd: number;
+    /**
+     * @generated from field: int32 estimated_runs = 32;
+     */
+    estimatedRuns: number;
+    /**
+     * inactive_7d | spend_jump | no_credit_or_invoice | low_margin | low_runway
+     *
+     * @generated from field: repeated string flags = 33;
+     */
+    flags: string[];
+    /**
+     * Neural API use, from ai_usage
+     *
+     * @generated from field: int64 neural_input_tokens = 34;
+     */
+    neuralInputTokens: bigint;
+    /**
+     * @generated from field: int64 neural_output_tokens = 35;
+     */
+    neuralOutputTokens: bigint;
+    /**
+     * @generated from field: double neural_cost_usd = 36;
+     */
+    neuralCostUsd: number;
+    /**
+     * @generated from field: double neural_charge_usd = 37;
+     */
+    neuralChargeUsd: number;
+    /**
+     * the monthly GPU figure allocated by token share
+     *
+     * @generated from field: double neural_gpu_share_usd = 38;
+     */
+    neuralGpuShareUsd: number;
+};
+/**
+ * Describes the message tank.platform.v1.RadarRow.
+ * Use `create(RadarRowSchema)` to create a new message.
+ */
+export declare const RadarRowSchema: GenMessage<RadarRow>;
+/**
+ * @generated from message tank.platform.v1.RadarTotals
+ */
+export type RadarTotals = Message<"tank.platform.v1.RadarTotals"> & {
+    /**
+     * @generated from field: int32 runs = 1;
+     */
+    runs: number;
+    /**
+     * @generated from field: int32 completed_runs = 2;
+     */
+    completedRuns: number;
+    /**
+     * @generated from field: int32 failed_runs = 3;
+     */
+    failedRuns: number;
+    /**
+     * @generated from field: double cost_usd = 4;
+     */
+    costUsd: number;
+    /**
+     * @generated from field: double charge_usd = 5;
+     */
+    chargeUsd: number;
+    /**
+     * @generated from field: double margin_usd = 6;
+     */
+    marginUsd: number;
+    /**
+     * @generated from field: optional double margin_pct = 7;
+     */
+    marginPct?: number;
+    /**
+     * @generated from field: double sunk_cost_usd = 8;
+     */
+    sunkCostUsd: number;
+    /**
+     * @generated from field: optional double cost_per_completed_run_usd = 9;
+     */
+    costPerCompletedRunUsd?: number;
+    /**
+     * @generated from field: int64 input_tokens = 10;
+     */
+    inputTokens: bigint;
+    /**
+     * @generated from field: int64 output_tokens = 11;
+     */
+    outputTokens: bigint;
+    /**
+     * @generated from field: repeated tank.platform.v1.RadarModelTokens models = 12;
+     */
+    models: RadarModelTokens[];
+    /**
+     * @generated from field: int64 neural_tokens = 13;
+     */
+    neuralTokens: bigint;
+    /**
+     * @generated from field: double neural_cost_usd = 14;
+     */
+    neuralCostUsd: number;
+    /**
+     * @generated from field: double neural_charge_usd = 15;
+     */
+    neuralChargeUsd: number;
+};
+/**
+ * Describes the message tank.platform.v1.RadarTotals.
+ * Use `create(RadarTotalsSchema)` to create a new message.
+ */
+export declare const RadarTotalsSchema: GenMessage<RadarTotals>;
+/**
+ * RadarWeek is one week of the platform trend, Monday to Sunday UTC, oldest first.
+ *
+ * @generated from message tank.platform.v1.RadarWeek
+ */
+export type RadarWeek = Message<"tank.platform.v1.RadarWeek"> & {
+    /**
+     * @generated from field: google.protobuf.Timestamp week_start = 1;
+     */
+    weekStart?: Timestamp;
+    /**
+     * @generated from field: int32 runs = 2;
+     */
+    runs: number;
+    /**
+     * @generated from field: int32 completed_runs = 3;
+     */
+    completedRuns: number;
+    /**
+     * @generated from field: double cost_usd = 4;
+     */
+    costUsd: number;
+    /**
+     * @generated from field: double charge_usd = 5;
+     */
+    chargeUsd: number;
+    /**
+     * @generated from field: optional double cost_per_completed_run_usd = 6;
+     */
+    costPerCompletedRunUsd?: number;
+};
+/**
+ * Describes the message tank.platform.v1.RadarWeek.
+ * Use `create(RadarWeekSchema)` to create a new message.
+ */
+export declare const RadarWeekSchema: GenMessage<RadarWeek>;
+/**
+ * @generated from message tank.platform.v1.RadarAlert
+ */
+export type RadarAlert = Message<"tank.platform.v1.RadarAlert"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string slug = 2;
+     */
+    slug: string;
+    /**
+     * no_credit_or_invoice | low_margin | low_runway
+     *
+     * @generated from field: string kind = 3;
+     */
+    kind: string;
+    /**
+     * @generated from field: string message = 4;
+     */
+    message: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp fired_at = 5;
+     */
+    firedAt?: Timestamp;
+    /**
+     * unset while it still holds
+     *
+     * @generated from field: google.protobuf.Timestamp cleared_at = 6;
+     */
+    clearedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.platform.v1.RadarAlert.
+ * Use `create(RadarAlertSchema)` to create a new message.
+ */
+export declare const RadarAlertSchema: GenMessage<RadarAlert>;
+/**
+ * @generated from message tank.platform.v1.GetRadarResponse
+ */
+export type GetRadarResponse = Message<"tank.platform.v1.GetRadarResponse"> & {
+    /**
+     * most cost first
+     *
+     * @generated from field: repeated tank.platform.v1.RadarRow rows = 1;
+     */
+    rows: RadarRow[];
+    /**
+     * over the rows shown
+     *
+     * @generated from field: tank.platform.v1.RadarTotals totals = 2;
+     */
+    totals?: RadarTotals;
+    /**
+     * the last 12 weeks, over the rows shown
+     *
+     * @generated from field: repeated tank.platform.v1.RadarWeek trend = 3;
+     */
+    trend: RadarWeek[];
+    /**
+     * those that hold now
+     *
+     * @generated from field: repeated tank.platform.v1.RadarAlert alerts = 4;
+     */
+    alerts: RadarAlert[];
+    /**
+     * @generated from field: int32 window_days = 5;
+     */
+    windowDays: number;
+    /**
+     * when the rollups were last built
+     *
+     * @generated from field: google.protobuf.Timestamp as_of = 6;
+     */
+    asOf?: Timestamp;
+    /**
+     * the operator's figure for the Neural GPUs; 0 is not set
+     *
+     * @generated from field: double gpu_monthly_usd = 7;
+     */
+    gpuMonthlyUsd: number;
+    /**
+     * that figure over the month's Neural tokens
+     *
+     * @generated from field: optional double neural_internal_per_mtok_usd = 8;
+     */
+    neuralInternalPerMtokUsd?: number;
+};
+/**
+ * Describes the message tank.platform.v1.GetRadarResponse.
+ * Use `create(GetRadarResponseSchema)` to create a new message.
+ */
+export declare const GetRadarResponseSchema: GenMessage<GetRadarResponse>;
+/**
+ * @generated from message tank.platform.v1.SetWorkspaceSegmentRequest
+ */
+export type SetWorkspaceSegmentRequest = Message<"tank.platform.v1.SetWorkspaceSegmentRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * customer | trial | internal | test | unclassified
+     *
+     * @generated from field: string segment = 2;
+     */
+    segment: string;
+    /**
+     * kept in the audit log
+     *
+     * @generated from field: string reason = 3;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.platform.v1.SetWorkspaceSegmentRequest.
+ * Use `create(SetWorkspaceSegmentRequestSchema)` to create a new message.
+ */
+export declare const SetWorkspaceSegmentRequestSchema: GenMessage<SetWorkspaceSegmentRequest>;
+/**
+ * @generated from message tank.platform.v1.SetWorkspaceSegmentResponse
+ */
+export type SetWorkspaceSegmentResponse = Message<"tank.platform.v1.SetWorkspaceSegmentResponse"> & {
+    /**
+     * @generated from field: string segment = 1;
+     */
+    segment: string;
+    /**
+     * manual after this
+     *
+     * @generated from field: string segment_source = 2;
+     */
+    segmentSource: string;
+};
+/**
+ * Describes the message tank.platform.v1.SetWorkspaceSegmentResponse.
+ * Use `create(SetWorkspaceSegmentResponseSchema)` to create a new message.
+ */
+export declare const SetWorkspaceSegmentResponseSchema: GenMessage<SetWorkspaceSegmentResponse>;
+/**
+ * @generated from message tank.platform.v1.SetRadarSettingsRequest
+ */
+export type SetRadarSettingsRequest = Message<"tank.platform.v1.SetRadarSettingsRequest"> & {
+    /**
+     * unset leaves it
+     *
+     * @generated from field: optional double neural_gpu_monthly_usd = 1;
+     */
+    neuralGpuMonthlyUsd?: number;
+    /**
+     * the thread alerts are posted in; empty turns them off
+     *
+     * @generated from field: optional string alert_channel_id = 2;
+     */
+    alertChannelId?: string;
+};
+/**
+ * Describes the message tank.platform.v1.SetRadarSettingsRequest.
+ * Use `create(SetRadarSettingsRequestSchema)` to create a new message.
+ */
+export declare const SetRadarSettingsRequestSchema: GenMessage<SetRadarSettingsRequest>;
+/**
+ * @generated from message tank.platform.v1.SetRadarSettingsResponse
+ */
+export type SetRadarSettingsResponse = Message<"tank.platform.v1.SetRadarSettingsResponse"> & {
+    /**
+     * @generated from field: double neural_gpu_monthly_usd = 1;
+     */
+    neuralGpuMonthlyUsd: number;
+    /**
+     * @generated from field: string alert_channel_id = 2;
+     */
+    alertChannelId: string;
+};
+/**
+ * Describes the message tank.platform.v1.SetRadarSettingsResponse.
+ * Use `create(SetRadarSettingsResponseSchema)` to create a new message.
+ */
+export declare const SetRadarSettingsResponseSchema: GenMessage<SetRadarSettingsResponse>;
+/**
  * @generated from service tank.platform.v1.PlatformService
  */
 export declare const PlatformService: GenService<{
@@ -4192,5 +4744,29 @@ export declare const PlatformService: GenService<{
         methodKind: "unary";
         input: typeof GetWorkspacePerformanceRequestSchema;
         output: typeof GetWorkspacePerformanceResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.platform.v1.PlatformService.GetRadar
+     */
+    getRadar: {
+        methodKind: "unary";
+        input: typeof GetRadarRequestSchema;
+        output: typeof GetRadarResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.platform.v1.PlatformService.SetWorkspaceSegment
+     */
+    setWorkspaceSegment: {
+        methodKind: "unary";
+        input: typeof SetWorkspaceSegmentRequestSchema;
+        output: typeof SetWorkspaceSegmentResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.platform.v1.PlatformService.SetRadarSettings
+     */
+    setRadarSettings: {
+        methodKind: "unary";
+        input: typeof SetRadarSettingsRequestSchema;
+        output: typeof SetRadarSettingsResponseSchema;
     };
 }>;
