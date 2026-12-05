@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/apps/v1/apps.proto.
  */
 export const file_tank_apps_v1_apps: GenFile = /*@__PURE__*/
-  fileDesc("Chd0YW5rL2FwcHMvdjEvYXBwcy5wcm90bxIMdGFuay5hcHBzLnYxIs0BCgNBcHASCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgDIAEoCRIQCghsb2dvX3VybBgEIAEoCRILCgN1cmwYBSABKAkSDQoFbWFrZXIYBiABKAkSFgoOcmVxdWlyZXNfbG9naW4YByABKAgSIgoFdGhlbWUYCCABKAsyEy50YW5rLmFwcHMudjEuVGhlbWUSLQoLY29ubmVjdGlvbnMYCSADKAsyGC50YW5rLmFwcHMudjEuQ29ubmVjdGlvbiI+CgpDb25uZWN0aW9uEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSDQoFdG9vbHMYAyADKAkiPQoFVGhlbWUSDgoGYWNjZW50GAEgASgJEhMKC2FjY2VudF9kYXJrGAIgASgJEg8KB3RhZ2xpbmUYAyABKAkieAoKQXBwQWNjb3VudBIOCgZhcHBfaWQYASABKAkSEQoJc2lnbmVkX2luGAIgASgIEhUKDWFjY291bnRfbGFiZWwYAyABKAkSMAoMc2lnbmVkX2luX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJoCgRUb29sEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSGQoRaW5wdXRfc2NoZW1hX2pzb24YAyABKAkSIgoFb2ZmZXIYBCABKAsyEy50YW5rLmFwcHMudjEuT2ZmZXIiMwoFT2ZmZXISDAoEdGV4dBgBIAEoCRINCgVuZWVkcxgCIAMoCRINCgV0aXRsZRgDIAEoCSKDAQoETWFyaxIMCgRraW5kGAEgASgJEg8KB2JlYXJpbmcYAiABKAESDQoFbGFiZWwYAyABKAkSDgoGZGV0YWlsGAQgASgJEhEKCWVsZXZhdGlvbhgFIAEoARIJCgF4GAYgASgBEgkKAXkYByABKAESCQoBdxgIIAEoARIJCgFoGAkgASgBIiQKBlNvdXJjZRINCgV0aXRsZRgBIAEoCRILCgN1cmwYAiABKAkiIAoPTGlzdEFwcHNSZXF1ZXN0Eg0KBXF1ZXJ5GAEgASgJIjMKEExpc3RBcHBzUmVzcG9uc2USHwoEYXBwcxgBIAMoCzIRLnRhbmsuYXBwcy52MS5BcHAiIQoPR2V0VG9vbHNSZXF1ZXN0Eg4KBmFwcF9pZBgBIAEoCSJVChBHZXRUb29sc1Jlc3BvbnNlEh4KA2FwcBgBIAEoCzIRLnRhbmsuYXBwcy52MS5BcHASIQoFdG9vbHMYAiADKAsyEi50YW5rLmFwcHMudjEuVG9vbCJYCg9DYWxsVG9vbFJlcXVlc3QSDgoGYXBwX2lkGAEgASgJEgwKBHRvb2wYAiABKAkSFgoOYXJndW1lbnRzX2pzb24YAyABKAkSDwoHdXNlcl9pZBgEIAEoCSKRAQoQQ2FsbFRvb2xSZXNwb25zZRIMCgR0ZXh0GAEgASgJEiUKB3NvdXJjZXMYAiADKAsyFC50YW5rLmFwcHMudjEuU291cmNlEhAKCGlzX2Vycm9yGAMgASgIEiEKBW1hcmtzGAQgAygLMhIudGFuay5hcHBzLnYxLk1hcmsSEwoLbmVlZHNfbG9naW4YBSABKAhCwAEKEGNvbS50YW5rLmFwcHMudjFCCUFwcHNQcm90b1ABWk9naXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL2FwcHMvdjE7YXBwc3YxogIDVEFYqgIMVGFuay5BcHBzLlYxygIMVGFua1xBcHBzXFYx4gIYVGFua1xBcHBzXFYxXEdQQk1ldGFkYXRh6gIOVGFuazo6QXBwczo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+  fileDesc("Chd0YW5rL2FwcHMvdjEvYXBwcy5wcm90bxIMdGFuay5hcHBzLnYxIs0BCgNBcHASCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgDIAEoCRIQCghsb2dvX3VybBgEIAEoCRILCgN1cmwYBSABKAkSDQoFbWFrZXIYBiABKAkSFgoOcmVxdWlyZXNfbG9naW4YByABKAgSIgoFdGhlbWUYCCABKAsyEy50YW5rLmFwcHMudjEuVGhlbWUSLQoLY29ubmVjdGlvbnMYCSADKAsyGC50YW5rLmFwcHMudjEuQ29ubmVjdGlvbiI+CgpDb25uZWN0aW9uEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSDQoFdG9vbHMYAyADKAkiPQoFVGhlbWUSDgoGYWNjZW50GAEgASgJEhMKC2FjY2VudF9kYXJrGAIgASgJEg8KB3RhZ2xpbmUYAyABKAkieAoKQXBwQWNjb3VudBIOCgZhcHBfaWQYASABKAkSEQoJc2lnbmVkX2luGAIgASgIEhUKDWFjY291bnRfbGFiZWwYAyABKAkSMAoMc2lnbmVkX2luX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJoCgRUb29sEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSGQoRaW5wdXRfc2NoZW1hX2pzb24YAyABKAkSIgoFb2ZmZXIYBCABKAsyEy50YW5rLmFwcHMudjEuT2ZmZXIiMwoFT2ZmZXISDAoEdGV4dBgBIAEoCRINCgVuZWVkcxgCIAMoCRINCgV0aXRsZRgDIAEoCSKDAQoETWFyaxIMCgRraW5kGAEgASgJEg8KB2JlYXJpbmcYAiABKAESDQoFbGFiZWwYAyABKAkSDgoGZGV0YWlsGAQgASgJEhEKCWVsZXZhdGlvbhgFIAEoARIJCgF4GAYgASgBEgkKAXkYByABKAESCQoBdxgIIAEoARIJCgFoGAkgASgBIiQKBlNvdXJjZRINCgV0aXRsZRgBIAEoCRILCgN1cmwYAiABKAkiIAoPTGlzdEFwcHNSZXF1ZXN0Eg0KBXF1ZXJ5GAEgASgJIjMKEExpc3RBcHBzUmVzcG9uc2USHwoEYXBwcxgBIAMoCzIRLnRhbmsuYXBwcy52MS5BcHAiIQoPR2V0VG9vbHNSZXF1ZXN0Eg4KBmFwcF9pZBgBIAEoCSJVChBHZXRUb29sc1Jlc3BvbnNlEh4KA2FwcBgBIAEoCzIRLnRhbmsuYXBwcy52MS5BcHASIQoFdG9vbHMYAiADKAsyEi50YW5rLmFwcHMudjEuVG9vbCJYCg9DYWxsVG9vbFJlcXVlc3QSDgoGYXBwX2lkGAEgASgJEgwKBHRvb2wYAiABKAkSFgoOYXJndW1lbnRzX2pzb24YAyABKAkSDwoHdXNlcl9pZBgEIAEoCSK0AQoQQ2FsbFRvb2xSZXNwb25zZRIMCgR0ZXh0GAEgASgJEiUKB3NvdXJjZXMYAiADKAsyFC50YW5rLmFwcHMudjEuU291cmNlEhAKCGlzX2Vycm9yGAMgASgIEiEKBW1hcmtzGAQgAygLMhIudGFuay5hcHBzLnYxLk1hcmsSEwoLbmVlZHNfbG9naW4YBSABKAgSIQoFcGFydHMYBiADKAsyEi50YW5rLmFwcHMudjEuUGFydCK6AQoEUGFydBIMCgR0eXBlGAEgASgJEg0KBXRpdGxlGAIgASgJEg8KB3N1bW1hcnkYAyABKAkSCwoDdXJsGAQgASgJEhEKCW1pbWVfdHlwZRgFIAEoCRIMCgRibG9iGAYgASgMEgwKBGRhdGEYByABKAkSKQoHYWN0aW9ucxgIIAMoCzIYLnRhbmsuYXBwcy52MS5QYXJ0QWN0aW9uEg0KBXRvb2xzGAkgAygJEg4KBmhlaWdodBgKIAEoBSJSCgpQYXJ0QWN0aW9uEg0KBWxhYmVsGAEgASgJEgwKBHRvb2wYAiABKAkSFgoOYXJndW1lbnRzX2pzb24YAyABKAkSDwoHY29uZmlybRgEIAEoCELAAQoQY29tLnRhbmsuYXBwcy52MUIJQXBwc1Byb3RvUAFaT2dpdGh1Yi5jb20vdGFjdGljYWwtYWdlbnQtbmV1cmFsLWtub3dsZWRnZS9jb250cmFjdHMvZ2VuL2dvL3RhbmsvYXBwcy92MTthcHBzdjGiAgNUQViqAgxUYW5rLkFwcHMuVjHKAgxUYW5rXEFwcHNcVjHiAhhUYW5rXEFwcHNcVjFcR1BCTWV0YWRhdGHqAg5UYW5rOjpBcHBzOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message tank.apps.v1.App
@@ -526,6 +526,15 @@ export type CallToolResponse = Message<"tank.apps.v1.CallToolResponse"> & {
    * @generated from field: bool needs_login = 5;
    */
   needsLogin: boolean;
+
+  /**
+   * What the result shows in the conversation besides its text (the kit's _meta
+   * "chat.tank/parts" and MCP image parts), at most 6. The text stays the model's summary of
+   * them; a client draws each part under the app's name and treats it as untrusted.
+   *
+   * @generated from field: repeated tank.apps.v1.Part parts = 6;
+   */
+  parts: Part[];
 };
 
 /**
@@ -534,4 +543,124 @@ export type CallToolResponse = Message<"tank.apps.v1.CallToolResponse"> & {
  */
 export const CallToolResponseSchema: GenMessage<CallToolResponse> = /*@__PURE__*/
   messageDesc(file_tank_apps_v1_apps, 13);
+
+/**
+ * Part is one visual an app returns: media, a chart, SVG, a sandboxed interactive page, actions
+ * or a map. TANK checks every part before it is stored (types, sizes, https addresses only) and
+ * the client draws it in the app's theme; nothing in a part is ever an instruction to Neural.
+ * An MCP image content part (base64 data and a mime type) becomes an image part with blob set.
+ *
+ * @generated from message tank.apps.v1.Part
+ */
+export type Part = Message<"tank.apps.v1.Part"> & {
+  /**
+   * "image", "video", "audio", "file", "chart", "svg", "html", "actions" or "map".
+   *
+   * @generated from field: string type = 1;
+   */
+  type: string;
+
+  /**
+   * @generated from field: string title = 2;
+   */
+  title: string;
+
+  /**
+   * What the part shows, in words: given to the model and shown as the alternative text.
+   *
+   * @generated from field: string summary = 3;
+   */
+  summary: string;
+
+  /**
+   * image, video, audio, file: an https address the client loads.
+   *
+   * @generated from field: string url = 4;
+   */
+  url: string;
+
+  /**
+   * @generated from field: string mime_type = 5;
+   */
+  mimeType: string;
+
+  /**
+   * image: the bytes, when the app sends them inline (at most 512 KiB).
+   *
+   * @generated from field: bytes blob = 6;
+   */
+  blob: Uint8Array;
+
+  /**
+   * svg: the markup (sanitised by the client). html: one HTML document, run in a sandbox with
+   * no network. chart: a JSON spec {"kind":"line|bar|pie","x":[..],"series":[{"name","values"}]}.
+   * map: a JSON list {"pins":[{"lat","lon","label"}]}.
+   *
+   * @generated from field: string data = 7;
+   */
+  data: string;
+
+  /**
+   * actions: buttons that call one of the app's tools when tapped. html and actions parts may
+   * also call the tools named in tools through CallAppPartTool.
+   *
+   * @generated from field: repeated tank.apps.v1.PartAction actions = 8;
+   */
+  actions: PartAction[];
+
+  /**
+   * @generated from field: repeated string tools = 9;
+   */
+  tools: string[];
+
+  /**
+   * html and svg: the height the part asks for, in pixels (clamped by the client).
+   *
+   * @generated from field: int32 height = 10;
+   */
+  height: number;
+};
+
+/**
+ * Describes the message tank.apps.v1.Part.
+ * Use `create(PartSchema)` to create a new message.
+ */
+export const PartSchema: GenMessage<Part> = /*@__PURE__*/
+  messageDesc(file_tank_apps_v1_apps, 14);
+
+/**
+ * @generated from message tank.apps.v1.PartAction
+ */
+export type PartAction = Message<"tank.apps.v1.PartAction"> & {
+  /**
+   * @generated from field: string label = 1;
+   */
+  label: string;
+
+  /**
+   * The app's tool this button calls, and its arguments as JSON.
+   *
+   * @generated from field: string tool = 2;
+   */
+  tool: string;
+
+  /**
+   * @generated from field: string arguments_json = 3;
+   */
+  argumentsJson: string;
+
+  /**
+   * Ask the person to confirm before it runs.
+   *
+   * @generated from field: bool confirm = 4;
+   */
+  confirm: boolean;
+};
+
+/**
+ * Describes the message tank.apps.v1.PartAction.
+ * Use `create(PartActionSchema)` to create a new message.
+ */
+export const PartActionSchema: GenMessage<PartAction> = /*@__PURE__*/
+  messageDesc(file_tank_apps_v1_apps, 15);
 
