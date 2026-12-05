@@ -441,9 +441,119 @@ export type CallToolResponse = Message<"tank.apps.v1.CallToolResponse"> & {
      * @generated from field: bool needs_login = 5;
      */
     needsLogin: boolean;
+    /**
+     * What the result shows in the conversation besides its text (the kit's _meta
+     * "chat.tank/parts" and MCP image parts), at most 6. The text stays the model's summary of
+     * them; a client draws each part under the app's name and treats it as untrusted.
+     *
+     * @generated from field: repeated tank.apps.v1.Part parts = 6;
+     */
+    parts: Part[];
 };
 /**
  * Describes the message tank.apps.v1.CallToolResponse.
  * Use `create(CallToolResponseSchema)` to create a new message.
  */
 export declare const CallToolResponseSchema: GenMessage<CallToolResponse>;
+/**
+ * Part is one visual an app returns: media, a chart, SVG, a sandboxed interactive page, actions
+ * or a map. TANK checks every part before it is stored (types, sizes, https addresses only) and
+ * the client draws it in the app's theme; nothing in a part is ever an instruction to Neural.
+ * An MCP image content part (base64 data and a mime type) becomes an image part with blob set.
+ *
+ * @generated from message tank.apps.v1.Part
+ */
+export type Part = Message<"tank.apps.v1.Part"> & {
+    /**
+     * "image", "video", "audio", "file", "chart", "svg", "html", "actions" or "map".
+     *
+     * @generated from field: string type = 1;
+     */
+    type: string;
+    /**
+     * @generated from field: string title = 2;
+     */
+    title: string;
+    /**
+     * What the part shows, in words: given to the model and shown as the alternative text.
+     *
+     * @generated from field: string summary = 3;
+     */
+    summary: string;
+    /**
+     * image, video, audio, file: an https address the client loads.
+     *
+     * @generated from field: string url = 4;
+     */
+    url: string;
+    /**
+     * @generated from field: string mime_type = 5;
+     */
+    mimeType: string;
+    /**
+     * image: the bytes, when the app sends them inline (at most 512 KiB).
+     *
+     * @generated from field: bytes blob = 6;
+     */
+    blob: Uint8Array;
+    /**
+     * svg: the markup (sanitised by the client). html: one HTML document, run in a sandbox with
+     * no network. chart: a JSON spec {"kind":"line|bar|pie","x":[..],"series":[{"name","values"}]}.
+     * map: a JSON list {"pins":[{"lat","lon","label"}]}.
+     *
+     * @generated from field: string data = 7;
+     */
+    data: string;
+    /**
+     * actions: buttons that call one of the app's tools when tapped. html and actions parts may
+     * also call the tools named in tools through CallAppPartTool.
+     *
+     * @generated from field: repeated tank.apps.v1.PartAction actions = 8;
+     */
+    actions: PartAction[];
+    /**
+     * @generated from field: repeated string tools = 9;
+     */
+    tools: string[];
+    /**
+     * html and svg: the height the part asks for, in pixels (clamped by the client).
+     *
+     * @generated from field: int32 height = 10;
+     */
+    height: number;
+};
+/**
+ * Describes the message tank.apps.v1.Part.
+ * Use `create(PartSchema)` to create a new message.
+ */
+export declare const PartSchema: GenMessage<Part>;
+/**
+ * @generated from message tank.apps.v1.PartAction
+ */
+export type PartAction = Message<"tank.apps.v1.PartAction"> & {
+    /**
+     * @generated from field: string label = 1;
+     */
+    label: string;
+    /**
+     * The app's tool this button calls, and its arguments as JSON.
+     *
+     * @generated from field: string tool = 2;
+     */
+    tool: string;
+    /**
+     * @generated from field: string arguments_json = 3;
+     */
+    argumentsJson: string;
+    /**
+     * Ask the person to confirm before it runs.
+     *
+     * @generated from field: bool confirm = 4;
+     */
+    confirm: boolean;
+};
+/**
+ * Describes the message tank.apps.v1.PartAction.
+ * Use `create(PartActionSchema)` to create a new message.
+ */
+export declare const PartActionSchema: GenMessage<PartAction>;

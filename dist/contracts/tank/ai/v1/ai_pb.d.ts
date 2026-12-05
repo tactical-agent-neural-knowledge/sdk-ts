@@ -1,6 +1,6 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv1";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import type { App, AppAccount, Mark } from "../../apps/v1/apps_pb.js";
+import type { App, AppAccount, Mark, Part } from "../../apps/v1/apps_pb.js";
 import type { Message as Message$1 } from "@bufbuild/protobuf";
 /**
  * Describes the file tank/ai/v1/ai.proto.
@@ -537,12 +537,47 @@ export type Message = Message$1<"tank.ai.v1.Message"> & {
      * @generated from field: tank.ai.v1.Receipts receipts = 18;
      */
     receipts?: Receipts;
+    /**
+     * Visuals an app returned for this answer, drawn under the text. Assistant turns only.
+     *
+     * @generated from field: repeated tank.ai.v1.MessagePart parts = 19;
+     */
+    parts: MessagePart[];
 };
 /**
  * Describes the message tank.ai.v1.Message.
  * Use `create(MessageSchema)` to create a new message.
  */
 export declare const MessageSchema: GenMessage<Message>;
+/**
+ * MessagePart is one visual from a connected app, with who it came from so the client can show
+ * the app's name and logo on it.
+ *
+ * @generated from message tank.ai.v1.MessagePart
+ */
+export type MessagePart = Message$1<"tank.ai.v1.MessagePart"> & {
+    /**
+     * @generated from field: string app_id = 1;
+     */
+    appId: string;
+    /**
+     * @generated from field: string app_name = 2;
+     */
+    appName: string;
+    /**
+     * @generated from field: string app_logo_url = 3;
+     */
+    appLogoUrl: string;
+    /**
+     * @generated from field: tank.apps.v1.Part part = 4;
+     */
+    part?: Part;
+};
+/**
+ * Describes the message tank.ai.v1.MessagePart.
+ * Use `create(MessagePartSchema)` to create a new message.
+ */
+export declare const MessagePartSchema: GenMessage<MessagePart>;
 /**
  * Receipts is how far one of the caller's messages has got, worked out by the server.
  *
@@ -2304,6 +2339,62 @@ export type ConnectAppRequest = Message$1<"tank.ai.v1.ConnectAppRequest"> & {
  */
 export declare const ConnectAppRequestSchema: GenMessage<ConnectAppRequest>;
 /**
+ * @generated from message tank.ai.v1.CallAppPartToolRequest
+ */
+export type CallAppPartToolRequest = Message$1<"tank.ai.v1.CallAppPartToolRequest"> & {
+    /**
+     * @generated from field: string conversation_id = 1;
+     */
+    conversationId: string;
+    /**
+     * @generated from field: string message_id = 2;
+     */
+    messageId: string;
+    /**
+     * Index into Message.parts; the tool must be one that part names (an action's tool or tools).
+     *
+     * @generated from field: int32 part_index = 3;
+     */
+    partIndex: number;
+    /**
+     * @generated from field: string tool = 4;
+     */
+    tool: string;
+    /**
+     * @generated from field: string arguments_json = 5;
+     */
+    argumentsJson: string;
+};
+/**
+ * Describes the message tank.ai.v1.CallAppPartToolRequest.
+ * Use `create(CallAppPartToolRequestSchema)` to create a new message.
+ */
+export declare const CallAppPartToolRequestSchema: GenMessage<CallAppPartToolRequest>;
+/**
+ * @generated from message tank.ai.v1.CallAppPartToolResponse
+ */
+export type CallAppPartToolResponse = Message$1<"tank.ai.v1.CallAppPartToolResponse"> & {
+    /**
+     * @generated from field: string text = 1;
+     */
+    text: string;
+    /**
+     * @generated from field: bool is_error = 2;
+     */
+    isError: boolean;
+    /**
+     * Parts the tool returned, to show in place of the part that asked.
+     *
+     * @generated from field: repeated tank.apps.v1.Part parts = 3;
+     */
+    parts: Part[];
+};
+/**
+ * Describes the message tank.ai.v1.CallAppPartToolResponse.
+ * Use `create(CallAppPartToolResponseSchema)` to create a new message.
+ */
+export declare const CallAppPartToolResponseSchema: GenMessage<CallAppPartToolResponse>;
+/**
  * @generated from message tank.ai.v1.ConnectAppResponse
  */
 export type ConnectAppResponse = Message$1<"tank.ai.v1.ConnectAppResponse"> & {
@@ -3067,6 +3158,17 @@ export declare const AiService: GenService<{
         methodKind: "unary";
         input: typeof DisconnectAppRequestSchema;
         output: typeof DisconnectAppResponseSchema;
+    };
+    /**
+     * A tap or a call from an app's part: runs one tool the part named, as the caller, and says
+     * what it answered (and any new parts).
+     *
+     * @generated from rpc tank.ai.v1.AiService.CallAppPartTool
+     */
+    callAppPartTool: {
+        methodKind: "unary";
+        input: typeof CallAppPartToolRequestSchema;
+        output: typeof CallAppPartToolResponseSchema;
     };
     /**
      * Signing in to an app that requires it: the address of the app's own sign-in page, which
