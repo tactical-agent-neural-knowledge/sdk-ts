@@ -970,12 +970,70 @@ export type Preferences = Message<"tank.workspace.v1.Preferences"> & {
      * @deprecated
      */
     liveAgentStream: boolean;
+    /**
+     * How this person arranges their sidebar: channel groups and collapsed sections. Written
+     * only by SetSidebarLayout; UpdatePreferences keeps the stored value.
+     *
+     * @generated from field: tank.workspace.v1.SidebarLayout sidebar = 15;
+     */
+    sidebar?: SidebarLayout;
 };
 /**
  * Describes the message tank.workspace.v1.Preferences.
  * Use `create(PreferencesSchema)` to create a new message.
  */
 export declare const PreferencesSchema: GenMessage<Preferences>;
+/**
+ * A person's own grouping of channels in the sidebar, and what they collapsed.
+ *
+ * @generated from message tank.workspace.v1.SidebarLayout
+ */
+export type SidebarLayout = Message<"tank.workspace.v1.SidebarLayout"> & {
+    /**
+     * In display order. A channel is in at most one group; a channel in none is ungrouped.
+     *
+     * @generated from field: repeated tank.workspace.v1.ChannelGroup groups = 1;
+     */
+    groups: ChannelGroup[];
+    /**
+     * Collapsed sidebar sections ("starred", "radar", "channels", "threads", "dms", "neural",
+     * "automation", "armor", "quick") and collapsed group ids.
+     *
+     * @generated from field: repeated string collapsed = 2;
+     */
+    collapsed: string[];
+};
+/**
+ * Describes the message tank.workspace.v1.SidebarLayout.
+ * Use `create(SidebarLayoutSchema)` to create a new message.
+ */
+export declare const SidebarLayoutSchema: GenMessage<SidebarLayout>;
+/**
+ * @generated from message tank.workspace.v1.ChannelGroup
+ */
+export type ChannelGroup = Message<"tank.workspace.v1.ChannelGroup"> & {
+    /**
+     * chosen by the client (a UUID); stable across renames and merges
+     *
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * in display order
+     *
+     * @generated from field: repeated string channel_ids = 3;
+     */
+    channelIds: string[];
+};
+/**
+ * Describes the message tank.workspace.v1.ChannelGroup.
+ * Use `create(ChannelGroupSchema)` to create a new message.
+ */
+export declare const ChannelGroupSchema: GenMessage<ChannelGroup>;
 /**
  * A notification sound set, chosen from TANK's packs by a vibe. Each field names
  * a sound id the clients ship ("arcade-mention"); empty means silent for that event.
@@ -1303,6 +1361,40 @@ export type UpdatePreferencesResponse = Message<"tank.workspace.v1.UpdatePrefere
  * Use `create(UpdatePreferencesResponseSchema)` to create a new message.
  */
 export declare const UpdatePreferencesResponseSchema: GenMessage<UpdatePreferencesResponse>;
+/**
+ * @generated from message tank.workspace.v1.SetSidebarLayoutRequest
+ */
+export type SetSidebarLayoutRequest = Message<"tank.workspace.v1.SetSidebarLayoutRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * replaces the stored layout; nothing else in Preferences changes
+     *
+     * @generated from field: tank.workspace.v1.SidebarLayout sidebar = 2;
+     */
+    sidebar?: SidebarLayout;
+};
+/**
+ * Describes the message tank.workspace.v1.SetSidebarLayoutRequest.
+ * Use `create(SetSidebarLayoutRequestSchema)` to create a new message.
+ */
+export declare const SetSidebarLayoutRequestSchema: GenMessage<SetSidebarLayoutRequest>;
+/**
+ * @generated from message tank.workspace.v1.SetSidebarLayoutResponse
+ */
+export type SetSidebarLayoutResponse = Message<"tank.workspace.v1.SetSidebarLayoutResponse"> & {
+    /**
+     * @generated from field: tank.workspace.v1.Preferences preferences = 1;
+     */
+    preferences?: Preferences;
+};
+/**
+ * Describes the message tank.workspace.v1.SetSidebarLayoutResponse.
+ * Use `create(SetSidebarLayoutResponseSchema)` to create a new message.
+ */
+export declare const SetSidebarLayoutResponseSchema: GenMessage<SetSidebarLayoutResponse>;
 /**
  * The image is a normal uploaded file readable by every workspace member.
  *
@@ -3242,6 +3334,14 @@ export declare const WorkspaceService: GenService<{
         methodKind: "unary";
         input: typeof UpdatePreferencesRequestSchema;
         output: typeof UpdatePreferencesResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.workspace.v1.WorkspaceService.SetSidebarLayout
+     */
+    setSidebarLayout: {
+        methodKind: "unary";
+        input: typeof SetSidebarLayoutRequestSchema;
+        output: typeof SetSidebarLayoutResponseSchema;
     };
     /**
      * Deprecated: the workspace-wide switch, ignored for fan-out. Use SetThreadLiveStream.

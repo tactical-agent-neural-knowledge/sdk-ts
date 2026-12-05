@@ -19,10 +19,11 @@ import { NotificationService } from "../contracts/tank/notification/v1/notificat
 import { PresenceSchema, PresenceService, } from "../contracts/tank/presence/v1/presence_pb.js";
 import { TaskSort as TaskListSort, TaskNotifySchema, TaskService, } from "../contracts/tank/task/v1/task_pb.js";
 import { TopoService } from "../contracts/tank/topo/v1/topo_pb.js";
-import { GetBootstrapResponseSchema, Role, WorkspaceService, } from "../contracts/tank/workspace/v1/workspace_pb.js";
+import { GetBootstrapResponseSchema, Role, SidebarLayoutSchema, WorkspaceService, } from "../contracts/tank/workspace/v1/workspace_pb.js";
 import { Backoff } from "./backoff.js";
 import { Emitter } from "./emitter.js";
 import { RealtimeClient } from "./realtime.js";
+import { sameLayout } from "./sidebarLayout.js";
 import { MemoryStorage, storageKeys } from "./storage.js";
 import { TankStore, unpackEnvelope } from "./store.js";
 import { createTankTransport } from "./transport.js";
@@ -59,6 +60,18 @@ const LIST_TIMEOUT_MS = 20_000;
 const STALE_LOAD_MS = 30_000;
 /** How many of a thread's newest replies are read again whenever it is loaded. */
 const REREAD_REPLIES = 50n;
+function sidebarFromProto(sidebar) {
+    return {
+        groups: (sidebar?.groups ?? []).map((g) => ({ id: g.id, name: g.name, channelIds: [...g.channelIds] })),
+        collapsed: [...(sidebar?.collapsed ?? [])],
+    };
+}
+function sidebarToProto(layout) {
+    return create(SidebarLayoutSchema, {
+        groups: layout.groups.map((g) => ({ id: g.id, name: g.name, channelIds: g.channelIds })),
+        collapsed: layout.collapsed,
+    });
+}
 export class TankClient {
     transport;
     auth;
@@ -114,6 +127,11 @@ export class TankClient {
     sendBackoff = new Backoff({ minMs: 500, maxMs: 15_000 });
     downloadUrls = new Map();
     markListeners = new Set();
+    sidebarLayouts = new Map();
+    sidebarListeners = new Set();
+    /** Saves of the sidebar layout, one at a time so the last edit is the last write. */
+    sidebarSaves = Promise.resolve();
+    sidebarPending = 0;
     widgetListeners = new Set();
     downloadUrlInFlight = new Map();
     constructor(opts) {
@@ -341,6 +359,8 @@ export class TankClient {
             .filter((c) => c.workspaceId === workspaceId)
             .map((c) => c.id);
         const res = await this.workspaces.getBootstrap({ workspaceId });
+        if (res.preferences?.sidebar)
+            this.applySidebarLayout(workspaceId, res.preferences.sidebar);
         if (res.workspace) {
             const listed = new Set(res.channels.map((c) => c.id));
             this.store.dispatch({
@@ -915,6 +935,78 @@ export class TankClient {
             this.widgetListeners.delete(fn);
         };
     }
+    /** How this person arranged the sidebar in a workspace; undefined until it has been loaded. */
+    sidebarLayout(workspaceId) {
+        return this.sidebarLayouts.get(workspaceId);
+    }
+    onSidebarLayout(fn) {
+        this.sidebarListeners.add(fn);
+        return () => {
+            this.sidebarListeners.delete(fn);
+        };
+    }
+    /** Reads the layout from the server (it also arrives with the bootstrap and in live events). */
+    async loadSidebarLayout(workspaceId) {
+        const res = await this.workspaces.getPreferences({ workspaceId });
+        this.applySidebarLayout(workspaceId, res.preferences?.sidebar);
+        return this.sidebarLayouts.get(workspaceId) ?? { groups: [], collapsed: [] };
+    }
+    /**
+     * Saves a layout, optimistically: the store shows it at once and goes back if the server
+     * refuses. SetSidebarLayout writes only this field, so a stale preferences save elsewhere
+     * cannot undo it.
+     */
+    async setSidebarLayout(workspaceId, next) {
+        const prev = this.sidebarLayouts.get(workspaceId);
+        if (prev && sameLayout(prev, next))
+            return;
+        this.sidebarLayouts.set(workspaceId, next);
+        this.notifySidebar();
+        this.sidebarPending++;
+        const run = async () => {
+            try {
+                const res = await this.workspaces.setSidebarLayout({ workspaceId, sidebar: sidebarToProto(next) });
+                if (this.sidebarPending === 1 && res.preferences?.sidebar)
+                    this.applySidebarLayout(workspaceId, res.preferences.sidebar);
+            }
+            catch (err) {
+                if (this.sidebarLayouts.get(workspaceId) === next) {
+                    if (prev)
+                        this.sidebarLayouts.set(workspaceId, prev);
+                    else
+                        this.sidebarLayouts.delete(workspaceId);
+                    this.notifySidebar();
+                }
+                throw err;
+            }
+            finally {
+                this.sidebarPending--;
+            }
+        };
+        const saved = this.sidebarSaves.then(run, run);
+        this.sidebarSaves = saved.catch(() => undefined);
+        await saved;
+    }
+    /** Applies a change to the current layout and saves it: `client.editSidebarLayout(ws, (l) => moveChannel(l, id, g))`. */
+    editSidebarLayout(workspaceId, edit) {
+        const current = this.sidebarLayouts.get(workspaceId) ?? { groups: [], collapsed: [] };
+        return this.setSidebarLayout(workspaceId, edit(current));
+    }
+    applySidebarLayout(workspaceId, sidebar) {
+        // An answer older than an edit in flight would put the edit back.
+        if (this.sidebarPending > 0)
+            return;
+        const next = sidebarFromProto(sidebar);
+        const prev = this.sidebarLayouts.get(workspaceId);
+        if (prev && sameLayout(prev, next))
+            return;
+        this.sidebarLayouts.set(workspaceId, next);
+        this.notifySidebar();
+    }
+    notifySidebar() {
+        for (const fn of this.sidebarListeners)
+            fn();
+    }
     onMarkUpdated(fn) {
         this.markListeners.add(fn);
         return () => {
@@ -1341,6 +1433,13 @@ export class TankClient {
                 const ch = channelOfSubject(env.subject);
                 if (ch)
                     this.ensureChannel(ch);
+            }
+            if (payload?.$typeName === "tank.events.v1.PreferencesUpdated" &&
+                payload.preferences?.sidebar &&
+                env.workspaceId) {
+                const mine = !payload.userId || payload.userId === this.store.getState().me?.id;
+                if (mine)
+                    this.applySidebarLayout(env.workspaceId, payload.preferences.sidebar);
             }
             if (payload?.$typeName === "tank.events.v1.ChannelUpdated")
                 void this.refreshChannel(payload.channelId);

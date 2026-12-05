@@ -18,6 +18,7 @@ export { browserOnlineSignal, isServerId, type OnlineSignal, RealtimeClient, typ
 export { benchAt, frameAtFraction, liveAt, replayClock, replayEnding } from "./replay.js";
 export { nextReveal, REVEAL_TICK_MS, revealSteps } from "./reveal.js";
 export { expandShortcodes } from "./shortcodes.js";
+export * from "./sidebarLayout.js";
 export { NEURAL_STARTERS, type PickStartersOptions, pickStarters, type Starter, type StarterNeed, } from "./starters.js";
 export { type ReplyStep, replyWord, STATUS_WORDS, type StatusPlace, type StatusWord, treadWord, typingWord, } from "./statusWords.js";
 export { MemoryStorage, storageKeys, type TankStorage } from "./storage.js";

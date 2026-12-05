@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/neural/v1/neural.proto.
  */
 export const file_tank_neural_v1_neural: GenFile = /*@__PURE__*/
-  fileDesc("Cht0YW5rL25ldXJhbC92MS9uZXVyYWwucHJvdG8SDnRhbmsubmV1cmFsLnYxIqcBCgZBcGlLZXkSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVsYXN0NBgDIAEoCRIuCgpjcmVhdGVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgxsYXN0X3VzZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmNyZWF0ZWRfYnkYBiABKAkiKgoSTGlzdEFwaUtleXNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCSI7ChNMaXN0QXBpS2V5c1Jlc3BvbnNlEiQKBGtleXMYASADKAsyFi50YW5rLm5ldXJhbC52MS5BcGlLZXkiOQoTQ3JlYXRlQXBpS2V5UmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSDAoEbmFtZRgCIAEoCSJeChRDcmVhdGVBcGlLZXlSZXNwb25zZRIjCgNrZXkYASABKAsyFi50YW5rLm5ldXJhbC52MS5BcGlLZXkSDgoGc2VjcmV0GAIgASgJEhEKCXJldmVhbF9pZBgDIAEoCSIoChNSZXZlYWxBcGlLZXlSZXF1ZXN0EhEKCXJldmVhbF9pZBgBIAEoCSImChRSZXZlYWxBcGlLZXlSZXNwb25zZRIOCgZzZWNyZXQYASABKAkiOwoTUmV2b2tlQXBpS2V5UmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSDgoGa2V5X2lkGAIgASgJIhYKFFJldm9rZUFwaUtleVJlc3BvbnNlIo8BCghVc2FnZURheRILCgNkYXkYASABKAkSDgoGa2V5X2lkGAIgASgJEhAKCHJlcXVlc3RzGAMgASgDEhQKDGlucHV0X3Rva2VucxgEIAEoAxIVCg1vdXRwdXRfdG9rZW5zGAUgASgDEhIKCmNoYXJnZV91c2QYBiABKAESEwoLYXBwbGljYXRpb24YByABKAkiKgoSR2V0QXBpVXNhZ2VSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCSKQAQoTR2V0QXBpVXNhZ2VSZXNwb25zZRImCgRkYXlzGAEgAygLMhgudGFuay5uZXVyYWwudjEuVXNhZ2VEYXkSEAoIcmVxdWVzdHMYAiABKAMSFAoMaW5wdXRfdG9rZW5zGAMgASgDEhUKDW91dHB1dF90b2tlbnMYBCABKAMSEgoKY2hhcmdlX3VzZBgFIAEoASJWCgtDaGF0TWVzc2FnZRIMCgRyb2xlGAEgASgJEgwKBHRleHQYAiABKAkSKwoLYXR0YWNobWVudHMYAyADKAsyFi50YW5rLmFpLnYxLkF0dGFjaG1lbnQieAoLQ2hhdFJlcXVlc3QSLQoIbWVzc2FnZXMYASADKAsyGy50YW5rLm5ldXJhbC52MS5DaGF0TWVzc2FnZRIUCgxpbnN0cnVjdGlvbnMYAiABKAkSDwoHbG9va191cBgDIAEoCBITCgthcHBsaWNhdGlvbhgEIAEoCSJsCghDaGF0RG9uZRIKCgJpZBgBIAEoCRITCgtzdG9wX3JlYXNvbhgCIAEoCRIUCgxpbnB1dF90b2tlbnMYAyABKAUSFQoNb3V0cHV0X3Rva2VucxgEIAEoBRISCgpjaGFyZ2VfdXNkGAUgASgBIlIKDENoYXRSZXNwb25zZRIPCgVkZWx0YRgBIAEoCUgAEigKBGRvbmUYAiABKAsyGC50YW5rLm5ldXJhbC52MS5DaGF0RG9uZUgAQgcKBWV2ZW50MtMDChBOZXVyYWxLZXlTZXJ2aWNlElYKC0xpc3RBcGlLZXlzEiIudGFuay5uZXVyYWwudjEuTGlzdEFwaUtleXNSZXF1ZXN0GiMudGFuay5uZXVyYWwudjEuTGlzdEFwaUtleXNSZXNwb25zZRJZCgxDcmVhdGVBcGlLZXkSIy50YW5rLm5ldXJhbC52MS5DcmVhdGVBcGlLZXlSZXF1ZXN0GiQudGFuay5uZXVyYWwudjEuQ3JlYXRlQXBpS2V5UmVzcG9uc2USWQoMUmV2b2tlQXBpS2V5EiMudGFuay5uZXVyYWwudjEuUmV2b2tlQXBpS2V5UmVxdWVzdBokLnRhbmsubmV1cmFsLnYxLlJldm9rZUFwaUtleVJlc3BvbnNlElYKC0dldEFwaVVzYWdlEiIudGFuay5uZXVyYWwudjEuR2V0QXBpVXNhZ2VSZXF1ZXN0GiMudGFuay5uZXVyYWwudjEuR2V0QXBpVXNhZ2VSZXNwb25zZRJZCgxSZXZlYWxBcGlLZXkSIy50YW5rLm5ldXJhbC52MS5SZXZlYWxBcGlLZXlSZXF1ZXN0GiQudGFuay5uZXVyYWwudjEuUmV2ZWFsQXBpS2V5UmVzcG9uc2UyVAoNTmV1cmFsU2VydmljZRJDCgRDaGF0EhsudGFuay5uZXVyYWwudjEuQ2hhdFJlcXVlc3QaHC50YW5rLm5ldXJhbC52MS5DaGF0UmVzcG9uc2UwAULQAQoSY29tLnRhbmsubmV1cmFsLnYxQgtOZXVyYWxQcm90b1ABWlNnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL25ldXJhbC92MTtuZXVyYWx2MaICA1ROWKoCDlRhbmsuTmV1cmFsLlYxygIOVGFua1xOZXVyYWxcVjHiAhpUYW5rXE5ldXJhbFxWMVxHUEJNZXRhZGF0YeoCEFRhbms6Ok5ldXJhbDo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp, file_tank_ai_v1_ai]);
+  fileDesc("Cht0YW5rL25ldXJhbC92MS9uZXVyYWwucHJvdG8SDnRhbmsubmV1cmFsLnYxIsEBCgZBcGlLZXkSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVsYXN0NBgDIAEoCRIuCgpjcmVhdGVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgxsYXN0X3VzZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmNyZWF0ZWRfYnkYBiABKAkSGAoQY2FsbHNfcGVyX21pbnV0ZRgHIAEoBSIqChJMaXN0QXBpS2V5c1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIjsKE0xpc3RBcGlLZXlzUmVzcG9uc2USJAoEa2V5cxgBIAMoCzIWLnRhbmsubmV1cmFsLnYxLkFwaUtleSJTChNDcmVhdGVBcGlLZXlSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIMCgRuYW1lGAIgASgJEhgKEGNhbGxzX3Blcl9taW51dGUYAyABKAUiXgoUQ3JlYXRlQXBpS2V5UmVzcG9uc2USIwoDa2V5GAEgASgLMhYudGFuay5uZXVyYWwudjEuQXBpS2V5Eg4KBnNlY3JldBgCIAEoCRIRCglyZXZlYWxfaWQYAyABKAkiKAoTUmV2ZWFsQXBpS2V5UmVxdWVzdBIRCglyZXZlYWxfaWQYASABKAkiJgoUUmV2ZWFsQXBpS2V5UmVzcG9uc2USDgoGc2VjcmV0GAEgASgJIjsKE1Jldm9rZUFwaUtleVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg4KBmtleV9pZBgCIAEoCSIWChRSZXZva2VBcGlLZXlSZXNwb25zZSKPAQoIVXNhZ2VEYXkSCwoDZGF5GAEgASgJEg4KBmtleV9pZBgCIAEoCRIQCghyZXF1ZXN0cxgDIAEoAxIUCgxpbnB1dF90b2tlbnMYBCABKAMSFQoNb3V0cHV0X3Rva2VucxgFIAEoAxISCgpjaGFyZ2VfdXNkGAYgASgBEhMKC2FwcGxpY2F0aW9uGAcgASgJIioKEkdldEFwaVVzYWdlUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkikAEKE0dldEFwaVVzYWdlUmVzcG9uc2USJgoEZGF5cxgBIAMoCzIYLnRhbmsubmV1cmFsLnYxLlVzYWdlRGF5EhAKCHJlcXVlc3RzGAIgASgDEhQKDGlucHV0X3Rva2VucxgDIAEoAxIVCg1vdXRwdXRfdG9rZW5zGAQgASgDEhIKCmNoYXJnZV91c2QYBSABKAEimgEKC0NoYXRNZXNzYWdlEgwKBHJvbGUYASABKAkSDAoEdGV4dBgCIAEoCRIrCgthdHRhY2htZW50cxgDIAMoCzIWLnRhbmsuYWkudjEuQXR0YWNobWVudBIsCgp0b29sX2NhbGxzGAQgAygLMhgudGFuay5uZXVyYWwudjEuVG9vbENhbGwSFAoMdG9vbF9jYWxsX2lkGAUgASgJIkMKCFRvb2xTcGVjEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSFAoMaW5wdXRfc2NoZW1hGAMgASgJIjcKCFRvb2xDYWxsEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEQoJYXJndW1lbnRzGAMgASgJIigKClRvb2xDaG9pY2USDAoEbW9kZRgBIAEoCRIMCgRuYW1lGAIgASgJIuECCgtDaGF0UmVxdWVzdBItCghtZXNzYWdlcxgBIAMoCzIbLnRhbmsubmV1cmFsLnYxLkNoYXRNZXNzYWdlEhQKDGluc3RydWN0aW9ucxgCIAEoCRIPCgdsb29rX3VwGAMgASgIEhMKC2FwcGxpY2F0aW9uGAQgASgJEicKBXRvb2xzGAUgAygLMhgudGFuay5uZXVyYWwudjEuVG9vbFNwZWMSLwoLdG9vbF9jaG9pY2UYBiABKAsyGi50YW5rLm5ldXJhbC52MS5Ub29sQ2hvaWNlEhIKCm1heF90b2tlbnMYByABKAUSGAoLdGVtcGVyYXR1cmUYCCABKAFIAIgBARIWCg5zdG9wX3NlcXVlbmNlcxgJIAMoCRIXCg9yZXNwb25zZV9zY2hlbWEYCiABKAkSEwoGc3RyZWFtGAsgASgISAGIAQFCDgoMX3RlbXBlcmF0dXJlQgkKB19zdHJlYW0ibAoIQ2hhdERvbmUSCgoCaWQYASABKAkSEwoLc3RvcF9yZWFzb24YAiABKAkSFAoMaW5wdXRfdG9rZW5zGAMgASgFEhUKDW91dHB1dF90b2tlbnMYBCABKAUSEgoKY2hhcmdlX3VzZBgFIAEoASKBAQoMQ2hhdFJlc3BvbnNlEg8KBWRlbHRhGAEgASgJSAASKAoEZG9uZRgCIAEoCzIYLnRhbmsubmV1cmFsLnYxLkNoYXREb25lSAASLQoJdG9vbF9jYWxsGAMgASgLMhgudGFuay5uZXVyYWwudjEuVG9vbENhbGxIAEIHCgVldmVudCJwCgpDaGF0UmVzdWx0EgwKBHRleHQYASABKAkSLAoKdG9vbF9jYWxscxgCIAMoCzIYLnRhbmsubmV1cmFsLnYxLlRvb2xDYWxsEiYKBGRvbmUYAyABKAsyGC50YW5rLm5ldXJhbC52MS5DaGF0RG9uZTLTAwoQTmV1cmFsS2V5U2VydmljZRJWCgtMaXN0QXBpS2V5cxIiLnRhbmsubmV1cmFsLnYxLkxpc3RBcGlLZXlzUmVxdWVzdBojLnRhbmsubmV1cmFsLnYxLkxpc3RBcGlLZXlzUmVzcG9uc2USWQoMQ3JlYXRlQXBpS2V5EiMudGFuay5uZXVyYWwudjEuQ3JlYXRlQXBpS2V5UmVxdWVzdBokLnRhbmsubmV1cmFsLnYxLkNyZWF0ZUFwaUtleVJlc3BvbnNlElkKDFJldm9rZUFwaUtleRIjLnRhbmsubmV1cmFsLnYxLlJldm9rZUFwaUtleVJlcXVlc3QaJC50YW5rLm5ldXJhbC52MS5SZXZva2VBcGlLZXlSZXNwb25zZRJWCgtHZXRBcGlVc2FnZRIiLnRhbmsubmV1cmFsLnYxLkdldEFwaVVzYWdlUmVxdWVzdBojLnRhbmsubmV1cmFsLnYxLkdldEFwaVVzYWdlUmVzcG9uc2USWQoMUmV2ZWFsQXBpS2V5EiMudGFuay5uZXVyYWwudjEuUmV2ZWFsQXBpS2V5UmVxdWVzdBokLnRhbmsubmV1cmFsLnYxLlJldmVhbEFwaUtleVJlc3BvbnNlMlQKDU5ldXJhbFNlcnZpY2USQwoEQ2hhdBIbLnRhbmsubmV1cmFsLnYxLkNoYXRSZXF1ZXN0GhwudGFuay5uZXVyYWwudjEuQ2hhdFJlc3BvbnNlMAFC0AEKEmNvbS50YW5rLm5ldXJhbC52MUILTmV1cmFsUHJvdG9QAVpTZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay9uZXVyYWwvdjE7bmV1cmFsdjGiAgNUTliqAg5UYW5rLk5ldXJhbC5WMcoCDlRhbmtcTmV1cmFsXFYx4gIaVGFua1xOZXVyYWxcVjFcR1BCTWV0YWRhdGHqAhBUYW5rOjpOZXVyYWw6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp, file_tank_ai_v1_ai]);
 
 /**
  * An API key as its workspace sees it. The secret is shown once, when it is made.
@@ -55,6 +55,13 @@ export type ApiKey = Message<"tank.neural.v1.ApiKey"> & {
    * @generated from field: string created_by = 6;
    */
   createdBy: string;
+
+  /**
+   * Calls a minute this key may make. 0 = the default (60).
+   *
+   * @generated from field: int32 calls_per_minute = 7;
+   */
+  callsPerMinute: number;
 };
 
 /**
@@ -111,6 +118,13 @@ export type CreateApiKeyRequest = Message<"tank.neural.v1.CreateApiKeyRequest"> 
    * @generated from field: string name = 2;
    */
   name: string;
+
+  /**
+   * Calls a minute the key may make; 0 = the default (60). For a caller that runs an agent loop.
+   *
+   * @generated from field: int32 calls_per_minute = 3;
+   */
+  callsPerMinute: number;
 };
 
 /**
@@ -341,7 +355,7 @@ export const GetApiUsageResponseSchema: GenMessage<GetApiUsageResponse> = /*@__P
  */
 export type ChatMessage = Message<"tank.neural.v1.ChatMessage"> & {
   /**
-   * "user" or "assistant"
+   * "user", "assistant" or "tool" (the result of a tool call the assistant made).
    *
    * @generated from field: string role = 1;
    */
@@ -359,6 +373,20 @@ export type ChatMessage = Message<"tank.neural.v1.ChatMessage"> & {
    * @generated from field: repeated tank.ai.v1.Attachment attachments = 3;
    */
   attachments: Attachment[];
+
+  /**
+   * On an assistant turn: the tool calls it made, so the caller can send the history back.
+   *
+   * @generated from field: repeated tank.neural.v1.ToolCall tool_calls = 4;
+   */
+  toolCalls: ToolCall[];
+
+  /**
+   * On a "tool" turn: the id of the ToolCall this text is the result of.
+   *
+   * @generated from field: string tool_call_id = 5;
+   */
+  toolCallId: string;
 };
 
 /**
@@ -367,6 +395,94 @@ export type ChatMessage = Message<"tank.neural.v1.ChatMessage"> & {
  */
 export const ChatMessageSchema: GenMessage<ChatMessage> = /*@__PURE__*/
   messageDesc(file_tank_neural_v1_neural, 12);
+
+/**
+ * A tool the caller offers the model. The caller runs it; Neural only asks for it.
+ *
+ * @generated from message tank.neural.v1.ToolSpec
+ */
+export type ToolSpec = Message<"tank.neural.v1.ToolSpec"> & {
+  /**
+   * letters, digits, _ and -, at most 64
+   *
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string description = 2;
+   */
+  description: string;
+
+  /**
+   * A JSON Schema (an object) for the arguments, as JSON text.
+   *
+   * @generated from field: string input_schema = 3;
+   */
+  inputSchema: string;
+};
+
+/**
+ * Describes the message tank.neural.v1.ToolSpec.
+ * Use `create(ToolSpecSchema)` to create a new message.
+ */
+export const ToolSpecSchema: GenMessage<ToolSpec> = /*@__PURE__*/
+  messageDesc(file_tank_neural_v1_neural, 13);
+
+/**
+ * One call the model asks the caller to make.
+ *
+ * @generated from message tank.neural.v1.ToolCall
+ */
+export type ToolCall = Message<"tank.neural.v1.ToolCall"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * JSON text, valid against the tool's input_schema
+   *
+   * @generated from field: string arguments = 3;
+   */
+  arguments: string;
+};
+
+/**
+ * Describes the message tank.neural.v1.ToolCall.
+ * Use `create(ToolCallSchema)` to create a new message.
+ */
+export const ToolCallSchema: GenMessage<ToolCall> = /*@__PURE__*/
+  messageDesc(file_tank_neural_v1_neural, 14);
+
+/**
+ * @generated from message tank.neural.v1.ToolChoice
+ */
+export type ToolChoice = Message<"tank.neural.v1.ToolChoice"> & {
+  /**
+   * "auto" (default), "any" (some tool must be called), "none" or "tool" (the one named).
+   *
+   * @generated from field: string mode = 1;
+   */
+  mode: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message tank.neural.v1.ToolChoice.
+ * Use `create(ToolChoiceSchema)` to create a new message.
+ */
+export const ToolChoiceSchema: GenMessage<ToolChoice> = /*@__PURE__*/
+  messageDesc(file_tank_neural_v1_neural, 15);
 
 /**
  * @generated from message tank.neural.v1.ChatRequest
@@ -400,6 +516,51 @@ export type ChatRequest = Message<"tank.neural.v1.ChatRequest"> & {
    * @generated from field: string application = 4;
    */
   application: string;
+
+  /**
+   * Tools the model may call. Their schemas count as input tokens.
+   *
+   * @generated from field: repeated tank.neural.v1.ToolSpec tools = 5;
+   */
+  tools: ToolSpec[];
+
+  /**
+   * @generated from field: tank.neural.v1.ToolChoice tool_choice = 6;
+   */
+  toolChoice?: ToolChoice;
+
+  /**
+   * At most this many output tokens; 0 = the server's own limit.
+   *
+   * @generated from field: int32 max_tokens = 7;
+   */
+  maxTokens: number;
+
+  /**
+   * 0 to 1; unset = the server's own.
+   *
+   * @generated from field: optional double temperature = 8;
+   */
+  temperature?: number;
+
+  /**
+   * @generated from field: repeated string stop_sequences = 9;
+   */
+  stopSequences: string[];
+
+  /**
+   * A JSON Schema the reply must follow, as JSON text; the reply is then one JSON object.
+   *
+   * @generated from field: string response_schema = 10;
+   */
+  responseSchema: string;
+
+  /**
+   * HTTP route only: false answers with one JSON object instead of a stream. Unset = stream.
+   *
+   * @generated from field: optional bool stream = 11;
+   */
+  stream?: boolean;
 };
 
 /**
@@ -407,7 +568,7 @@ export type ChatRequest = Message<"tank.neural.v1.ChatRequest"> & {
  * Use `create(ChatRequestSchema)` to create a new message.
  */
 export const ChatRequestSchema: GenMessage<ChatRequest> = /*@__PURE__*/
-  messageDesc(file_tank_neural_v1_neural, 13);
+  messageDesc(file_tank_neural_v1_neural, 16);
 
 /**
  * @generated from message tank.neural.v1.ChatDone
@@ -421,6 +582,8 @@ export type ChatDone = Message<"tank.neural.v1.ChatDone"> & {
   id: string;
 
   /**
+   * "end_turn", "tool_use" (the reply is tool calls to run), "max_tokens" or "stop_sequence".
+   *
    * @generated from field: string stop_reason = 2;
    */
   stopReason: string;
@@ -446,7 +609,7 @@ export type ChatDone = Message<"tank.neural.v1.ChatDone"> & {
  * Use `create(ChatDoneSchema)` to create a new message.
  */
 export const ChatDoneSchema: GenMessage<ChatDone> = /*@__PURE__*/
-  messageDesc(file_tank_neural_v1_neural, 14);
+  messageDesc(file_tank_neural_v1_neural, 17);
 
 /**
  * @generated from message tank.neural.v1.ChatResponse
@@ -471,6 +634,14 @@ export type ChatResponse = Message<"tank.neural.v1.ChatResponse"> & {
      */
     value: ChatDone;
     case: "done";
+  } | {
+    /**
+     * the model asks for a tool; done follows with stop_reason "tool_use"
+     *
+     * @generated from field: tank.neural.v1.ToolCall tool_call = 3;
+     */
+    value: ToolCall;
+    case: "toolCall";
   } | { case: undefined; value?: undefined };
 };
 
@@ -479,7 +650,36 @@ export type ChatResponse = Message<"tank.neural.v1.ChatResponse"> & {
  * Use `create(ChatResponseSchema)` to create a new message.
  */
 export const ChatResponseSchema: GenMessage<ChatResponse> = /*@__PURE__*/
-  messageDesc(file_tank_neural_v1_neural, 15);
+  messageDesc(file_tank_neural_v1_neural, 18);
+
+/**
+ * The whole reply when a call asked for stream: false (HTTP route only).
+ *
+ * @generated from message tank.neural.v1.ChatResult
+ */
+export type ChatResult = Message<"tank.neural.v1.ChatResult"> & {
+  /**
+   * @generated from field: string text = 1;
+   */
+  text: string;
+
+  /**
+   * @generated from field: repeated tank.neural.v1.ToolCall tool_calls = 2;
+   */
+  toolCalls: ToolCall[];
+
+  /**
+   * @generated from field: tank.neural.v1.ChatDone done = 3;
+   */
+  done?: ChatDone;
+};
+
+/**
+ * Describes the message tank.neural.v1.ChatResult.
+ * Use `create(ChatResultSchema)` to create a new message.
+ */
+export const ChatResultSchema: GenMessage<ChatResult> = /*@__PURE__*/
+  messageDesc(file_tank_neural_v1_neural, 19);
 
 /**
  * Managing keys: a workspace's owners and admins, signed in, or a run of the tank agent whose

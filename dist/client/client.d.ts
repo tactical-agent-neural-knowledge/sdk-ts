@@ -20,6 +20,7 @@ import { type Mark, type MarkType, TopoService } from "../contracts/tank/topo/v1
 import { type Draft, type GetBootstrapResponse, type Invite, type Member, type PendingInvite, Role, type Workspace, WorkspaceService } from "../contracts/tank/workspace/v1/workspace_pb.js";
 import { Emitter } from "./emitter.js";
 import { RealtimeClient, type RealtimeOptions, type WebSocketCtor } from "./realtime.js";
+import { type SidebarLayoutData } from "./sidebarLayout.js";
 import { type TankStorage } from "./storage.js";
 import { TankStore } from "./store.js";
 import { type TankAuth } from "./transport.js";
@@ -241,6 +242,11 @@ export declare class TankClient {
     private sendBackoff;
     private downloadUrls;
     private markListeners;
+    private readonly sidebarLayouts;
+    private readonly sidebarListeners;
+    /** Saves of the sidebar layout, one at a time so the last edit is the last write. */
+    private sidebarSaves;
+    private sidebarPending;
     private widgetListeners;
     private downloadUrlInFlight;
     constructor(opts: TankClientOptions);
@@ -420,6 +426,21 @@ export declare class TankClient {
      */
     /** A Radar widget got a new point or health (monitor.widget.updated on a subscribed channel). */
     onWidgetUpdated(fn: (widget: Widget) => void): () => void;
+    /** How this person arranged the sidebar in a workspace; undefined until it has been loaded. */
+    sidebarLayout(workspaceId: string): SidebarLayoutData | undefined;
+    onSidebarLayout(fn: () => void): () => void;
+    /** Reads the layout from the server (it also arrives with the bootstrap and in live events). */
+    loadSidebarLayout(workspaceId: string): Promise<SidebarLayoutData>;
+    /**
+     * Saves a layout, optimistically: the store shows it at once and goes back if the server
+     * refuses. SetSidebarLayout writes only this field, so a stale preferences save elsewhere
+     * cannot undo it.
+     */
+    setSidebarLayout(workspaceId: string, next: SidebarLayoutData): Promise<void>;
+    /** Applies a change to the current layout and saves it: `client.editSidebarLayout(ws, (l) => moveChannel(l, id, g))`. */
+    editSidebarLayout(workspaceId: string, edit: (layout: SidebarLayoutData) => SidebarLayoutData): Promise<void>;
+    private applySidebarLayout;
+    private notifySidebar;
     onMarkUpdated(fn: (mark: Mark) => void): () => void;
     listMarks(channelId: string, types?: MarkType[]): Promise<{
         marks: Mark[];
