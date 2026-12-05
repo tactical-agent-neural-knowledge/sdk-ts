@@ -18,6 +18,7 @@ export { browserOnlineSignal, isServerId, RealtimeClient, } from "./realtime.js"
 export { benchAt, frameAtFraction, liveAt, replayClock, replayEnding } from "./replay.js";
 export { nextReveal, REVEAL_TICK_MS, revealSteps } from "./reveal.js";
 export { expandShortcodes } from "./shortcodes.js";
+export * from "./sidebarLayout.js";
 export { NEURAL_STARTERS, pickStarters, } from "./starters.js";
 export { replyWord, STATUS_WORDS, treadWord, typingWord, } from "./statusWords.js";
 export { MemoryStorage, storageKeys } from "./storage.js";

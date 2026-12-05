@@ -66,12 +66,15 @@ import {
   type Member,
   type PendingInvite,
   Role,
+  type SidebarLayout,
+  SidebarLayoutSchema,
   type Workspace,
   WorkspaceService,
 } from "../contracts/tank/workspace/v1/workspace_pb.js";
 import { Backoff } from "./backoff.js";
 import { Emitter } from "./emitter.js";
 import { RealtimeClient, type RealtimeOptions, type WebSocketCtor } from "./realtime.js";
+import { type SidebarLayoutData, sameLayout } from "./sidebarLayout.js";
 import { MemoryStorage, storageKeys, type TankStorage } from "./storage.js";
 import { type Action, type NotificationMode, TankStore, unpackEnvelope } from "./store.js";
 import { createTankTransport, type TankAuth } from "./transport.js";
@@ -314,6 +317,20 @@ export interface ThreadLiveStreamInput {
 /** How many of a thread's newest replies are read again whenever it is loaded. */
 const REREAD_REPLIES = 50n;
 
+function sidebarFromProto(sidebar: SidebarLayout | undefined): SidebarLayoutData {
+  return {
+    groups: (sidebar?.groups ?? []).map((g) => ({ id: g.id, name: g.name, channelIds: [...g.channelIds] })),
+    collapsed: [...(sidebar?.collapsed ?? [])],
+  };
+}
+
+function sidebarToProto(layout: SidebarLayoutData): SidebarLayout {
+  return create(SidebarLayoutSchema, {
+    groups: layout.groups.map((g) => ({ id: g.id, name: g.name, channelIds: g.channelIds })),
+    collapsed: layout.collapsed,
+  });
+}
+
 export class TankClient {
   readonly transport: Transport;
   readonly auth: Client<typeof AuthService>;
@@ -370,6 +387,11 @@ export class TankClient {
   private sendBackoff = new Backoff({ minMs: 500, maxMs: 15_000 });
   private downloadUrls = new Map<string, { url: string; expiresAt: number }>();
   private markListeners = new Set<(mark: Mark) => void>();
+  private readonly sidebarLayouts = new Map<string, SidebarLayoutData>();
+  private readonly sidebarListeners = new Set<() => void>();
+  /** Saves of the sidebar layout, one at a time so the last edit is the last write. */
+  private sidebarSaves: Promise<unknown> = Promise.resolve();
+  private sidebarPending = 0;
   private widgetListeners = new Set<(widget: Widget) => void>();
   private downloadUrlInFlight = new Map<string, Promise<string>>();
 
@@ -599,6 +621,7 @@ export class TankClient {
       .filter((c) => c.workspaceId === workspaceId)
       .map((c) => c.id);
     const res = await this.workspaces.getBootstrap({ workspaceId });
+    if (res.preferences?.sidebar) this.applySidebarLayout(workspaceId, res.preferences.sidebar);
     if (res.workspace) {
       const listed = new Set(res.channels.map((c) => c.id));
       this.store.dispatch({
@@ -1189,6 +1212,80 @@ export class TankClient {
     };
   }
 
+  /** How this person arranged the sidebar in a workspace; undefined until it has been loaded. */
+  sidebarLayout(workspaceId: string): SidebarLayoutData | undefined {
+    return this.sidebarLayouts.get(workspaceId);
+  }
+
+  onSidebarLayout(fn: () => void): () => void {
+    this.sidebarListeners.add(fn);
+    return () => {
+      this.sidebarListeners.delete(fn);
+    };
+  }
+
+  /** Reads the layout from the server (it also arrives with the bootstrap and in live events). */
+  async loadSidebarLayout(workspaceId: string): Promise<SidebarLayoutData> {
+    const res = await this.workspaces.getPreferences({ workspaceId });
+    this.applySidebarLayout(workspaceId, res.preferences?.sidebar);
+    return this.sidebarLayouts.get(workspaceId) ?? { groups: [], collapsed: [] };
+  }
+
+  /**
+   * Saves a layout, optimistically: the store shows it at once and goes back if the server
+   * refuses. SetSidebarLayout writes only this field, so a stale preferences save elsewhere
+   * cannot undo it.
+   */
+  async setSidebarLayout(workspaceId: string, next: SidebarLayoutData): Promise<void> {
+    const prev = this.sidebarLayouts.get(workspaceId);
+    if (prev && sameLayout(prev, next)) return;
+    this.sidebarLayouts.set(workspaceId, next);
+    this.notifySidebar();
+    this.sidebarPending++;
+    const run = async () => {
+      try {
+        const res = await this.workspaces.setSidebarLayout({ workspaceId, sidebar: sidebarToProto(next) });
+        if (this.sidebarPending === 1 && res.preferences?.sidebar)
+          this.applySidebarLayout(workspaceId, res.preferences.sidebar);
+      } catch (err) {
+        if (this.sidebarLayouts.get(workspaceId) === next) {
+          if (prev) this.sidebarLayouts.set(workspaceId, prev);
+          else this.sidebarLayouts.delete(workspaceId);
+          this.notifySidebar();
+        }
+        throw err;
+      } finally {
+        this.sidebarPending--;
+      }
+    };
+    const saved = this.sidebarSaves.then(run, run);
+    this.sidebarSaves = saved.catch(() => undefined);
+    await saved;
+  }
+
+  /** Applies a change to the current layout and saves it: `client.editSidebarLayout(ws, (l) => moveChannel(l, id, g))`. */
+  editSidebarLayout(
+    workspaceId: string,
+    edit: (layout: SidebarLayoutData) => SidebarLayoutData,
+  ): Promise<void> {
+    const current = this.sidebarLayouts.get(workspaceId) ?? { groups: [], collapsed: [] };
+    return this.setSidebarLayout(workspaceId, edit(current));
+  }
+
+  private applySidebarLayout(workspaceId: string, sidebar: SidebarLayout | undefined): void {
+    // An answer older than an edit in flight would put the edit back.
+    if (this.sidebarPending > 0) return;
+    const next = sidebarFromProto(sidebar);
+    const prev = this.sidebarLayouts.get(workspaceId);
+    if (prev && sameLayout(prev, next)) return;
+    this.sidebarLayouts.set(workspaceId, next);
+    this.notifySidebar();
+  }
+
+  private notifySidebar(): void {
+    for (const fn of this.sidebarListeners) fn();
+  }
+
   onMarkUpdated(fn: (mark: Mark) => void): () => void {
     this.markListeners.add(fn);
     return () => {
@@ -1638,6 +1735,14 @@ export class TankClient {
       } else {
         const ch = channelOfSubject(env.subject);
         if (ch) this.ensureChannel(ch);
+      }
+      if (
+        payload?.$typeName === "tank.events.v1.PreferencesUpdated" &&
+        payload.preferences?.sidebar &&
+        env.workspaceId
+      ) {
+        const mine = !payload.userId || payload.userId === this.store.getState().me?.id;
+        if (mine) this.applySidebarLayout(env.workspaceId, payload.preferences.sidebar);
       }
       if (payload?.$typeName === "tank.events.v1.ChannelUpdated") void this.refreshChannel(payload.channelId);
       if (payload?.$typeName === "tank.events.v1.ChannelDeleted")
