@@ -501,7 +501,7 @@ export declare enum EventKind {
      */
     UNSPECIFIED = 0,
     /**
-     * a meeting or appointment
+     * an appointment: a doctor, a call, a block with others or not
      *
      * @generated from enum value: EVENT_KIND_APPOINTMENT = 1;
      */
@@ -515,7 +515,13 @@ export declare enum EventKind {
      *
      * @generated from enum value: EVENT_KIND_REMINDER = 3;
      */
-    REMINDER = 3
+    REMINDER = 3,
+    /**
+     * a meeting with invitees (a channel or people), a Think Tank by default
+     *
+     * @generated from enum value: EVENT_KIND_MEETING = 4;
+     */
+    MEETING = 4
 }
 /**
  * Describes the enum tank.calendar.v1.EventKind.
