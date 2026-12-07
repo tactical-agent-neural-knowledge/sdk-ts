@@ -971,6 +971,74 @@ export type TestConnectionRequest = Message<"tank.infra.v1.TestConnectionRequest
  */
 export declare const TestConnectionRequestSchema: GenMessage<TestConnectionRequest>;
 /**
+ * A Blueprint frame of TANK's own app signed in as a test login's account (2026-12-07,
+ * Robby: "a preview of app.tank.chat logged in with the test login that I can open in
+ * blueprint"). The frame shares app.tank.chat's cookie with the person looking at it, so it
+ * holds the test account's bearer credentials in memory instead: that frame acts as the
+ * test account and every other tab stays the person. The password and one-time code never
+ * leave the server; only an account test_accounts marks as a test account signs in this way.
+ *
+ * @generated from message tank.infra.v1.SignInTestLoginRequest
+ */
+export type SignInTestLoginRequest = Message<"tank.infra.v1.SignInTestLoginRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * The test login connection, by id or by name.
+     *
+     * @generated from field: string id = 2;
+     */
+    id: string;
+    /**
+     * The Tread the board belongs to, when known: a test login kept for some Treads is refused
+     * in the others.
+     *
+     * @generated from field: string channel_id = 3;
+     */
+    channelId: string;
+    /**
+     * Set by api: the member asking.
+     *
+     * @generated from field: string requested_by = 4;
+     */
+    requestedBy: string;
+};
+/**
+ * Describes the message tank.infra.v1.SignInTestLoginRequest.
+ * Use `create(SignInTestLoginRequestSchema)` to create a new message.
+ */
+export declare const SignInTestLoginRequestSchema: GenMessage<SignInTestLoginRequest>;
+/**
+ * @generated from message tank.infra.v1.SignInTestLoginResponse
+ */
+export type SignInTestLoginResponse = Message<"tank.infra.v1.SignInTestLoginResponse"> & {
+    /**
+     * @generated from field: string access_token = 1;
+     */
+    accessToken: string;
+    /**
+     * @generated from field: string refresh_token = 2;
+     */
+    refreshToken: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp access_expires_at = 3;
+     */
+    accessExpiresAt?: Timestamp;
+    /**
+     * The test account the credentials are for.
+     *
+     * @generated from field: string user_id = 4;
+     */
+    userId: string;
+};
+/**
+ * Describes the message tank.infra.v1.SignInTestLoginResponse.
+ * Use `create(SignInTestLoginResponseSchema)` to create a new message.
+ */
+export declare const SignInTestLoginResponseSchema: GenMessage<SignInTestLoginResponse>;
+/**
  * @generated from message tank.infra.v1.TestConnectionResponse
  */
 export type TestConnectionResponse = Message<"tank.infra.v1.TestConnectionResponse"> & {
@@ -1638,6 +1706,14 @@ export declare const InfraService: GenService<{
         methodKind: "unary";
         input: typeof TestConnectionRequestSchema;
         output: typeof TestConnectionResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.infra.v1.InfraService.SignInTestLogin
+     */
+    signInTestLogin: {
+        methodKind: "unary";
+        input: typeof SignInTestLoginRequestSchema;
+        output: typeof SignInTestLoginResponseSchema;
     };
     /**
      * @generated from rpc tank.infra.v1.InfraService.GetSetupGuide
