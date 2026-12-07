@@ -6,6 +6,7 @@ import {
   RUN_TONE_PAPER_COLOR,
   type RunTone,
   runStateLabel,
+  runStatusLine,
   runStatusPhrase,
   runTone,
 } from "./index.js";
@@ -24,6 +25,7 @@ describe("runTone", () => {
         RunState.PR_OPEN,
         RunState.MERGED,
         RunState.VERIFYING_DEPLOY,
+        RunState.QUEUED,
       ],
       awaiting: [
         RunState.AWAITING_PLAN_APPROVAL,
@@ -78,6 +80,8 @@ describe("runTone", () => {
     expect(isTerminalRunState(RunState.CANCELLED)).toBe(true);
     expect(isTerminalRunState(RunState.PR_OPEN)).toBe(false);
     expect(isTerminalRunState(RunState.AWAITING_MERGE_APPROVAL)).toBe(false);
+    expect(runStateLabel(RunState.QUEUED)).toBe("queued");
+    expect(isTerminalRunState(RunState.QUEUED)).toBe(false);
   });
 });
 
@@ -98,5 +102,23 @@ describe("runStatusPhrase", () => {
     for (const v of Object.values(RunState)) {
       if (typeof v === "number") expect(runStatusPhrase(v)).not.toBe("");
     }
+  });
+});
+
+describe("runStatusLine", () => {
+  it("shows the server's sentence for a queued run and never builds one", () => {
+    const line = "Queued: 2 ahead of this in your workspace.";
+    expect(runStatusLine({ state: RunState.QUEUED, status: line })).toBe(line);
+    expect(runStatusPhrase(RunState.QUEUED)).toBe("Queued");
+    expect(runStatusLine({ state: RunState.QUEUED, status: "" })).toBe("Queued");
+    expect(runStatusLine({ state: RunState.QUEUED, status: "   " })).toBe("Queued");
+    expect(runStatusLine({ state: RunState.QUEUED })).toBe("Queued");
+  });
+
+  it("uses the state's phrase for every other state, even with a status set", () => {
+    expect(runStatusLine({ state: RunState.IMPLEMENTING, status: "anything" })).toBe("Working on it");
+    expect(runStatusLine({ state: RunState.AWAITING_MERGE_APPROVAL })).toBe(
+      "Ready to check. Waiting for your go to merge",
+    );
   });
 });

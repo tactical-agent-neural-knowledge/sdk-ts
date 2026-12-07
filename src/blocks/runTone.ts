@@ -1,4 +1,4 @@
-import { RunState } from "../contracts/tank/agent/v1/agent_pb.js";
+import { type Run, RunState } from "../contracts/tank/agent/v1/agent_pb.js";
 
 /**
  * Colour family for an agent run's state, shared by web and mobile chips:
@@ -60,6 +60,7 @@ const RUN_STATE_LABEL: Record<RunState, string> = {
   [RunState.APPROVAL_EXPIRED]: "no yes in time",
   [RunState.BLOCKED]: "at a guardrail",
   [RunState.AWAITING_ANSWER]: "waiting for you",
+  [RunState.QUEUED]: "queued",
 };
 
 /** Plain label for a run state ("ready to check", "checking it live", …). */
@@ -114,6 +115,9 @@ const RUN_STATE_PHRASE: Record<RunState, string> = {
   // waiting. Until the control plane reported this state, such a run arrived as
   // AWAITING_PLAN_APPROVAL and the strip said the plan was waiting under the question card.
   [RunState.AWAITING_ANSWER]: "Waiting for an answer to the agent's question",
+  // Waiting for the workspace's turn. The sentence with how many asks are ahead is the
+  // server's (Run.status); this is only what shows when it has not arrived.
+  [RunState.QUEUED]: "Queued",
 };
 
 /**
@@ -122,4 +126,16 @@ const RUN_STATE_PHRASE: Record<RunState, string> = {
  */
 export function runStatusPhrase(state: RunState): string {
   return RUN_STATE_PHRASE[state] ?? "Starting up";
+}
+
+/**
+ * The line for one run: the control plane's own sentence for a queued run
+ * ("Queued: 2 ahead of this in your workspace.", Run.status, which the server computes and
+ * keeps current), otherwise `runStatusPhrase(run.state)`. Clients never build the queue
+ * sentence or count what is ahead themselves.
+ */
+export function runStatusLine(run: Pick<Run, "state"> & { status?: string }): string {
+  const status = run.status?.trim();
+  if (run.state === RunState.QUEUED && status) return status;
+  return runStatusPhrase(run.state);
 }

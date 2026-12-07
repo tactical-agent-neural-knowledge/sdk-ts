@@ -70,6 +70,7 @@ export {
   RUN_TONE_PAPER_COLOR,
   type RunTone,
   runStateLabel,
+  runStatusLine,
   runStatusPhrase,
   runTone,
 } from "./runTone.js";

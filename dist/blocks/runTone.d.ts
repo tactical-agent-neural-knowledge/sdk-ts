@@ -1,4 +1,4 @@
-import { RunState } from "../contracts/tank/agent/v1/agent_pb.js";
+import { type Run, RunState } from "../contracts/tank/agent/v1/agent_pb.js";
 /**
  * Colour family for an agent run's state, shared by web and mobile chips:
  * `running` Cybernetic Purple, `awaiting` Industrial Amber (a human is needed), `done` green,
@@ -19,3 +19,12 @@ export declare const RUN_TONE_PAPER_COLOR: Record<RunTone, "secondary" | "tertia
  * meaning in a person's words rather than its name ("Waiting for your go to merge").
  */
 export declare function runStatusPhrase(state: RunState): string;
+/**
+ * The line for one run: the control plane's own sentence for a queued run
+ * ("Queued: 2 ahead of this in your workspace.", Run.status, which the server computes and
+ * keeps current), otherwise `runStatusPhrase(run.state)`. Clients never build the queue
+ * sentence or count what is ahead themselves.
+ */
+export declare function runStatusLine(run: Pick<Run, "state"> & {
+    status?: string;
+}): string;
