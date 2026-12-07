@@ -6,5 +6,5 @@ export { type BlockIssue, LIMITS, normalizeBlocks, normalizeRichText, truncate, 
 export { type PlanFile, type PlanFileActions, type PlanSource, planFileName, planGlance, planItemEmoji, planMarkdown, planProgress, planTitle, stepEmoji, } from "./plan.js";
 export { ACTION_REVEAL_KEY, REVEAL_COPIED, REVEAL_GONE } from "./reveal.js";
 export { broadcastRange, broadcastWord, codeBlock, elementToPlain, type RichTextInput, richText, richTextToPlain, rt, type TextStyle, } from "./richtext.js";
-export { isTerminalRunState, RUN_TONE_MUI_COLOR, RUN_TONE_PAPER_COLOR, type RunTone, runStateLabel, runStatusPhrase, runTone, } from "./runTone.js";
+export { isTerminalRunState, RUN_TONE_MUI_COLOR, RUN_TONE_PAPER_COLOR, type RunTone, runStateLabel, runStatusLine, runStatusPhrase, runTone, } from "./runTone.js";
 export * from "./types.js";

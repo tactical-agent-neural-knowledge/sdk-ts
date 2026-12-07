@@ -178,6 +178,14 @@ export type Run = Message<"tank.agent.v1.Run"> & {
      * @generated from field: google.protobuf.Timestamp state_changed_at = 20;
      */
     stateChangedAt?: Timestamp;
+    /**
+     * The line the control plane wrote for people about where the run is (SetStatus.status),
+     * empty once the run has ended. Clients show it for RUN_STATE_QUEUED, where it says how
+     * many asks are ahead ("Queued: 2 ahead of this in your workspace.").
+     *
+     * @generated from field: string status = 21;
+     */
+    status: string;
 };
 /**
  * Describes the message tank.agent.v1.Run.
@@ -3434,7 +3442,15 @@ export declare enum RunState {
      *
      * @generated from enum value: RUN_STATE_AWAITING_ANSWER = 20;
      */
-    AWAITING_ANSWER = 20
+    AWAITING_ANSWER = 20,
+    /**
+     * Waiting for a turn: the workspace already has as many runs holding a sandbox as its
+     * plan allows. Not terminal. Run.status carries the line people see, with how many asks
+     * are ahead of this one in the workspace (a count only, never what they are).
+     *
+     * @generated from enum value: RUN_STATE_QUEUED = 21;
+     */
+    QUEUED = 21
 }
 /**
  * Describes the enum tank.agent.v1.RunState.
