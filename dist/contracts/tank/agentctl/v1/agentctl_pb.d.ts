@@ -7,7 +7,7 @@ import type { Board, RunReplay } from "../../board/v1/board_pb.js";
 import type { CashSummary, Customer, Expense, Goal, Invoice, InvoiceLine, Recurring, Report } from "../../books/v1/books_pb.js";
 import type { Answer, Canvas } from "../../canvas/v1/canvas_pb.js";
 import type { Guardrail, GuardrailKind, GuardrailScope, Rating, Verdict } from "../../guardrails/v1/guardrails_pb.js";
-import type { CreateConnectionRequest, CreateConnectionResponse, CreateRelayRequest, CreateRelayResponse, DeleteConnectionRequest, DeleteConnectionResponse, DeleteReleaseSecretRequest, DeleteReleaseSecretResponse, DeleteRunbookRequest, DeleteRunbookResponse, GetConnectionRequest, GetConnectionResponse, GetSetupGuideRequest, GetSetupGuideResponse, ListConnectionsRequest, ListConnectionsResponse, ListRelaysRequest, ListRelaysResponse, ListReleaseSecretsRequest, ListReleaseSecretsResponse, ListRunbooksRequest as ListRunbooksRequest$1, ListRunbooksResponse as ListRunbooksResponse$1, ListUsesRequest, ListUsesResponse, ListWorkflowCandidatesRequest, ListWorkflowCandidatesResponse, Provider, PutReleaseSecretRequest, PutReleaseSecretResponse, PutRunbookRequest, PutRunbookResponse, RevokeRelayRequest, RevokeRelayResponse, Runbook, TestConnectionRequest, TestConnectionResponse, UpdateConnectionRequest, UpdateConnectionResponse } from "../../infra/v1/infra_pb.js";
+import type { CreateConnectionRequest, CreateConnectionResponse, CreateRelayRequest, CreateRelayResponse, DeleteConnectionRequest, DeleteConnectionResponse, DeleteReleaseSecretRequest, DeleteReleaseSecretResponse, DeleteRunbookRequest, DeleteRunbookResponse, GetConnectionRequest, GetConnectionResponse, GetSetupGuideRequest, GetSetupGuideResponse, ListConnectionsRequest, ListConnectionsResponse, ListRelaysRequest, ListRelaysResponse, ListReleaseSecretsRequest, ListReleaseSecretsResponse, ListRunbooksRequest as ListRunbooksRequest$1, ListRunbooksResponse as ListRunbooksResponse$1, ListUsesRequest, ListUsesResponse, ListWorkflowCandidatesRequest, ListWorkflowCandidatesResponse, Provider, PutReleaseSecretRequest, PutReleaseSecretResponse, PutRunbookRequest, PutRunbookResponse, RevokeRelayRequest, RevokeRelayResponse, Runbook, SignInTestLoginRequest, TestConnectionRequest, TestConnectionResponse, UpdateConnectionRequest, UpdateConnectionResponse } from "../../infra/v1/infra_pb.js";
 import type { ApiKey, GetApiUsageResponse } from "../../neural/v1/neural_pb.js";
 import type { Account, Platform, Post } from "../../social/v1/social_pb.js";
 import type { PreparationState } from "../../workspace/v1/workspace_pb.js";
@@ -9555,6 +9555,52 @@ export type TestInfraConnectionResponse = Message<"tank.agentctl.v1.TestInfraCon
  */
 export declare const TestInfraConnectionResponseSchema: GenMessage<TestInfraConnectionResponse>;
 /**
+ * @generated from message tank.agentctl.v1.OpenTestLoginCredentialsRequest
+ */
+export type OpenTestLoginCredentialsRequest = Message<"tank.agentctl.v1.OpenTestLoginCredentialsRequest"> & {
+    /**
+     * @generated from field: tank.infra.v1.SignInTestLoginRequest request = 1;
+     */
+    request?: SignInTestLoginRequest;
+};
+/**
+ * Describes the message tank.agentctl.v1.OpenTestLoginCredentialsRequest.
+ * Use `create(OpenTestLoginCredentialsRequestSchema)` to create a new message.
+ */
+export declare const OpenTestLoginCredentialsRequestSchema: GenMessage<OpenTestLoginCredentialsRequest>;
+/**
+ * @generated from message tank.agentctl.v1.OpenTestLoginCredentialsResponse
+ */
+export type OpenTestLoginCredentialsResponse = Message<"tank.agentctl.v1.OpenTestLoginCredentialsResponse"> & {
+    /**
+     * Empty with refused set when the member may not use the login.
+     *
+     * @generated from field: string username = 1;
+     */
+    username: string;
+    /**
+     * @generated from field: string password = 2;
+     */
+    password: string;
+    /**
+     * The one-time codes for now and the next window; empty when the login has no seed.
+     *
+     * @generated from field: repeated string codes = 3;
+     */
+    codes: string[];
+    /**
+     * One sentence a person reads when the login cannot be used.
+     *
+     * @generated from field: string refused = 4;
+     */
+    refused: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.OpenTestLoginCredentialsResponse.
+ * Use `create(OpenTestLoginCredentialsResponseSchema)` to create a new message.
+ */
+export declare const OpenTestLoginCredentialsResponseSchema: GenMessage<OpenTestLoginCredentialsResponse>;
+/**
  * @generated from message tank.agentctl.v1.GetInfraSetupGuideRequest
  */
 export type GetInfraSetupGuideRequest = Message<"tank.agentctl.v1.GetInfraSetupGuideRequest"> & {
@@ -11632,6 +11678,18 @@ export declare const ControlService: GenService<{
         methodKind: "unary";
         input: typeof TestInfraConnectionRequestSchema;
         output: typeof TestInfraConnectionResponseSchema;
+    };
+    /**
+     * What api needs to sign a board frame in as a test login (infra.v1 SignInTestLogin): the
+     * control plane checks the member may use the login and opens its Lockbox item; api checks
+     * the password and code against the test account and issues the frame's credentials.
+     *
+     * @generated from rpc tank.agentctl.v1.ControlService.OpenTestLoginCredentials
+     */
+    openTestLoginCredentials: {
+        methodKind: "unary";
+        input: typeof OpenTestLoginCredentialsRequestSchema;
+        output: typeof OpenTestLoginCredentialsResponseSchema;
     };
     /**
      * @generated from rpc tank.agentctl.v1.ControlService.GetInfraSetupGuide
