@@ -1,15 +1,14 @@
 # Neurons · src/blocks-native
 
-refreshed 2026-11-30 · 054de3c1e91d
+refreshed 2026-12-07 · c971fc643eb1
 
-- This folder is the only place `react-native` and `react-native-paper` may be imported; `src/exports.test.ts` enforces it (`CLAUDE.md`, hard prohibitions).
-- Entry point is `BlocksViewNative` (`BlocksViewNative.tsx` line 62); `BlockViewNative` (line 24) switches on `block.kind.case`, so a new kind is added there and in `src/blocks-web` in the same change.
-- Options flow through `BlockContext` in `context.ts` (line 31); `DEFAULT_CODE_FONT` (line 35) is the code font fallback.
-- Every block component lives in `blocks.tsx` (about 1,100 lines); tones come from `RUN_TONE_PAPER_COLOR` in `src/blocks/runTone.ts`, not a local map.
-- Trap: `planConflicts` is defined twice, here at `blocks.tsx` line 565 and in `src/blocks-web/blocks.tsx` line 560; a change to the guardrail rule must be made in both files.
-- `RichTextViewNative.tsx` renders rich text through `ElementViewNative`; `StatusLine.tsx` and `Mark.tsx` sit beside it.
-- Snapshot tests: `BlocksViewNative.test.tsx` renders the `FIXTURE_NAMES` entries and matches `__snapshots__/BlocksViewNative.test.tsx.snap`; update only on a deliberate visual change (`pnpm vitest run -u src/blocks-native`).
-- Real `react-native` is a dev dependency for types only; tests run against the stand-ins in `src/test/mocks/` (`CLAUDE.md`, decided list).
+- `src/blocks-native/blocks.tsx` is the react-native-paper renderer; it applies the same gate and ended-run rules as web, through `endedRunButton()`, `gateView()` and `withGitHubLinks()` in `src/blocks/gate.ts`.
+- `src/blocks-native/context.ts` holds the renderer context (run-ended lookup and card run id); `BlocksViewNative.tsx` is the entry component.
+- This folder is the only place `react-native` may be imported; `src/exports.test.ts` scans `src/` and `dist/` for it.
+- Tests run against the Vitest stand-ins in `src/test/mocks/`; real `react-native` is a dev dependency for types only.
+- Trap: the stand-ins accept props the real `react-native-paper` may reject, so a passing test here does not prove a screen on a phone; check that part on a device.
+- Snapshots live in `src/blocks-native/__snapshots__/`; update only with a deliberate visual change: `pnpm vitest run -u src/blocks-native`.
+- `RichTextViewNative.tsx`, `StatusLine.tsx` and `Mark.tsx` are the leaf renderers; `LocalTimeNative.test.tsx` covers the time rendering.
 
 ## Verified
-- At 054de3c1e91d on node v22.23.5: `pnpm vitest run` 470 of 470 passed (whole repo, includes the blocks-native tests and snapshots); `pnpm typecheck` exit 0.
+- At c971fc643eb1 on node v22.23.5: `pnpm lint` exit 0; `pnpm typecheck` exit 0; `pnpm vitest run` 544 of 544 passed.
