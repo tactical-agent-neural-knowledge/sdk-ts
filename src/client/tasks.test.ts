@@ -131,6 +131,7 @@ describe("task rules", () => {
     expect(TASK_STAGES.map(taskStageKey)).toEqual([
       "queued",
       "in_progress",
+      "waiting_on_you",
       "ready_to_check",
       "waiting_deploy",
       "done",
@@ -173,8 +174,14 @@ describe("task rules", () => {
     expect(taskStageKey(TaskStage.CANCELLED)).toBe("cancelled");
     const can = (stage: TaskStage) => canCancelTask({ stage });
     expect(
-      [TaskStage.QUEUED, TaskStage.IN_PROGRESS, TaskStage.READY_TO_CHECK, TaskStage.STUCK].map(can),
-    ).toEqual([true, true, true, true]);
+      [
+        TaskStage.QUEUED,
+        TaskStage.IN_PROGRESS,
+        TaskStage.WAITING_ON_YOU,
+        TaskStage.READY_TO_CHECK,
+        TaskStage.STUCK,
+      ].map(can),
+    ).toEqual([true, true, true, true, true]);
     expect([TaskStage.DONE, TaskStage.CANCELLED].map(can)).toEqual([false, false]);
   });
 
