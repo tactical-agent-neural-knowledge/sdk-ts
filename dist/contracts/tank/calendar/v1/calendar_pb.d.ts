@@ -167,6 +167,13 @@ export type CalendarEvent = Message<"tank.calendar.v1.CalendarEvent"> & {
      * @generated from field: bool cancelled = 23;
      */
     cancelled: boolean;
+    /**
+     * Notifications to the event's channel or conversation, each in minutes before the start
+     * (0 = when it starts), ascending. Not for out-of-office or reminders.
+     *
+     * @generated from field: repeated int32 reminder_minutes = 24;
+     */
+    reminderMinutes: number[];
 };
 /**
  * Describes the message tank.calendar.v1.CalendarEvent.
@@ -249,6 +256,12 @@ export type CreateEventRequest = Message<"tank.calendar.v1.CreateEventRequest"> 
      * @generated from field: string time_zone = 16;
      */
     timeZone: string;
+    /**
+     * at most 10, each 0..40320 (4 weeks), no repeats
+     *
+     * @generated from field: repeated int32 reminder_minutes = 17;
+     */
+    reminderMinutes: number[];
 };
 /**
  * Describes the message tank.calendar.v1.CreateEventRequest.
@@ -340,6 +353,12 @@ export type UpdateEventRequest = Message<"tank.calendar.v1.UpdateEventRequest"> 
      * @generated from field: string time_zone = 16;
      */
     timeZone: string;
+    /**
+     * replaces the whole list
+     *
+     * @generated from field: repeated int32 reminder_minutes = 17;
+     */
+    reminderMinutes: number[];
 };
 /**
  * Describes the message tank.calendar.v1.UpdateEventRequest.
