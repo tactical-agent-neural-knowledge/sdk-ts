@@ -492,6 +492,25 @@ export type RunContext = Message<"tank.agentctl.v1.RunContext"> & {
      * @generated from field: string reproduce_first = 46;
      */
     reproduceFirst: string;
+    /**
+     * Thread memory: what TANK's records hold about the earlier runs in this thread (files
+     * that mattered, checks that passed and failed, the thread's constraints verbatim, pull
+     * requests and their state, what is left). Built by the control plane once per run and
+     * the same on every phase of it, so a runner places it after its cached prefix, at the
+     * end of the prompt. Empty when the thread has no earlier run or the workspace is off.
+     *
+     * @generated from field: string thread_memory = 47;
+     */
+    threadMemory: string;
+    /**
+     * Acceptance first: the control plane's rule for this run, shown as it is. Before it
+     * implements, the run states with set_acceptance_check how done will be proven (test
+     * commands, URLs that must answer 200 with a marker); report_completion is refused until
+     * TANK has run that check on the pushed commit, or on the live URLs after the deploy.
+     *
+     * @generated from field: string acceptance_first = 48;
+     */
+    acceptanceFirst: string;
 };
 /**
  * Describes the message tank.agentctl.v1.RunContext.
@@ -10493,6 +10512,83 @@ export type ProveFixResponse = Message<"tank.agentctl.v1.ProveFixResponse"> & {
  */
 export declare const ProveFixResponseSchema: GenMessage<ProveFixResponse>;
 /**
+ * One URL an acceptance check fetches: it must answer 200, and its body must hold marker
+ * when one is given.
+ *
+ * @generated from message tank.agentctl.v1.AcceptanceUrl
+ */
+export type AcceptanceUrl = Message<"tank.agentctl.v1.AcceptanceUrl"> & {
+    /**
+     * @generated from field: string url = 1;
+     */
+    url: string;
+    /**
+     * @generated from field: string marker = 2;
+     */
+    marker: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.AcceptanceUrl.
+ * Use `create(AcceptanceUrlSchema)` to create a new message.
+ */
+export declare const AcceptanceUrlSchema: GenMessage<AcceptanceUrl>;
+/**
+ * @generated from message tank.agentctl.v1.SetAcceptanceCheckRequest
+ */
+export type SetAcceptanceCheckRequest = Message<"tank.agentctl.v1.SetAcceptanceCheckRequest"> & {
+    /**
+     * A short name for what the check proves.
+     *
+     * @generated from field: string name = 1;
+     */
+    name: string;
+    /**
+     * Shell lines run from the repository's root on the pushed commit; each must exit 0.
+     *
+     * @generated from field: repeated string commands = 2;
+     */
+    commands: string[];
+    /**
+     * URLs that must answer 200 (with the marker) once the change is live.
+     *
+     * @generated from field: repeated tank.agentctl.v1.AcceptanceUrl urls = 3;
+     */
+    urls: AcceptanceUrl[];
+    /**
+     * The repository the commands run in; empty is the run's own.
+     *
+     * @generated from field: string repo = 4;
+     */
+    repo: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.SetAcceptanceCheckRequest.
+ * Use `create(SetAcceptanceCheckRequestSchema)` to create a new message.
+ */
+export declare const SetAcceptanceCheckRequestSchema: GenMessage<SetAcceptanceCheckRequest>;
+/**
+ * @generated from message tank.agentctl.v1.SetAcceptanceCheckResponse
+ */
+export type SetAcceptanceCheckResponse = Message<"tank.agentctl.v1.SetAcceptanceCheckResponse"> & {
+    /**
+     * What TANK recorded and when it will run the check, for the agent.
+     *
+     * @generated from field: string message = 1;
+     */
+    message: string;
+    /**
+     * How many times this run has stated its check (1 the first time).
+     *
+     * @generated from field: int32 revision = 2;
+     */
+    revision: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.SetAcceptanceCheckResponse.
+ * Use `create(SetAcceptanceCheckResponseSchema)` to create a new message.
+ */
+export declare const SetAcceptanceCheckResponseSchema: GenMessage<SetAcceptanceCheckResponse>;
+/**
  * Phase the runner is being started for. The control plane decides; the runner
  * picks its permission mode from it (planning -> "plan", implementing ->
  * "acceptEdits").
@@ -11404,6 +11500,18 @@ export declare const RunnerService: GenService<{
         methodKind: "unary";
         input: typeof ProveFixRequestSchema;
         output: typeof ProveFixResponseSchema;
+    };
+    /**
+     * Acceptance first: the run states how done is proven, as checks TANK runs itself (test
+     * commands on the pushed commit in a check job, URLs that must answer 200 with a marker).
+     * Stating it again replaces it. The run's completion waits for those checks to pass.
+     *
+     * @generated from rpc tank.agentctl.v1.RunnerService.SetAcceptanceCheck
+     */
+    setAcceptanceCheck: {
+        methodKind: "unary";
+        input: typeof SetAcceptanceCheckRequestSchema;
+        output: typeof SetAcceptanceCheckResponseSchema;
     };
     /**
      * Client-streaming transcript: assistant_delta, tool_call, tool_result,

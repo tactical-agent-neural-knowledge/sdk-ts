@@ -240,7 +240,7 @@ export type Task = Message<"tank.task.v1.Task"> & {
      */
     checkedAt?: Timestamp;
     /**
-     * STUCK: one sentence
+     * STUCK: one sentence; WAITING_ON_YOU: what it waits for
      *
      * @generated from field: string stuck_reason = 17;
      */
@@ -993,7 +993,15 @@ export declare enum TaskStage {
      *
      * @generated from enum value: TASK_STAGE_WAITING_DEPLOY = 7;
      */
-    WAITING_DEPLOY = 7
+    WAITING_DEPLOY = 7,
+    /**
+     * The task's agent asked a person something and is waiting for the answer (2026-12-08).
+     * Not stuck: nothing failed. Task.stuck_reason carries what it waits for ("Waiting for
+     * your answer: …"). Moves back to IN_PROGRESS when the run carries on.
+     *
+     * @generated from enum value: TASK_STAGE_WAITING_ON_YOU = 8;
+     */
+    WAITING_ON_YOU = 8
 }
 /**
  * Describes the enum tank.task.v1.TaskStage.
@@ -1181,7 +1189,14 @@ export declare enum TaskRunEvent {
      *
      * @generated from enum value: TASK_RUN_EVENT_SURFACES = 7;
      */
-    SURFACES = 7
+    SURFACES = 7,
+    /**
+     * The run is held on a person's answer (a question it asked, 2026-12-08). → WAITING_ON_YOU,
+     * with RecordTaskRunRequest.reason saying what it waits for.
+     *
+     * @generated from enum value: TASK_RUN_EVENT_WAITING_ON_YOU = 8;
+     */
+    WAITING_ON_YOU = 8
 }
 /**
  * Describes the enum tank.task.v1.TaskRunEvent.

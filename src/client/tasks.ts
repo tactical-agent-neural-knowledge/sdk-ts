@@ -12,6 +12,7 @@ import { tsMs } from "./store.js";
 export const TASK_STAGES: readonly TaskStage[] = [
   TaskStage.QUEUED,
   TaskStage.IN_PROGRESS,
+  TaskStage.WAITING_ON_YOU,
   TaskStage.READY_TO_CHECK,
   TaskStage.WAITING_DEPLOY,
   TaskStage.DONE,
@@ -22,10 +23,20 @@ export const TASK_STAGES: readonly TaskStage[] = [
 /** A stable key per stage, for test ids, routes and analytics-free CSS hooks. */
 export function taskStageKey(
   stage: TaskStage,
-): "queued" | "in_progress" | "ready_to_check" | "waiting_deploy" | "done" | "stuck" | "cancelled" {
+):
+  | "queued"
+  | "in_progress"
+  | "waiting_on_you"
+  | "ready_to_check"
+  | "waiting_deploy"
+  | "done"
+  | "stuck"
+  | "cancelled" {
   switch (stage) {
     case TaskStage.IN_PROGRESS:
       return "in_progress";
+    case TaskStage.WAITING_ON_YOU:
+      return "waiting_on_you";
     case TaskStage.READY_TO_CHECK:
       return "ready_to_check";
     case TaskStage.WAITING_DEPLOY:

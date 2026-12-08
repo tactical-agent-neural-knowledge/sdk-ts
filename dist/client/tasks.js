@@ -9,6 +9,7 @@ import { tsMs } from "./store.js";
 export const TASK_STAGES = [
     TaskStage.QUEUED,
     TaskStage.IN_PROGRESS,
+    TaskStage.WAITING_ON_YOU,
     TaskStage.READY_TO_CHECK,
     TaskStage.WAITING_DEPLOY,
     TaskStage.DONE,
@@ -20,6 +21,8 @@ export function taskStageKey(stage) {
     switch (stage) {
         case TaskStage.IN_PROGRESS:
             return "in_progress";
+        case TaskStage.WAITING_ON_YOU:
+            return "waiting_on_you";
         case TaskStage.READY_TO_CHECK:
             return "ready_to_check";
         case TaskStage.WAITING_DEPLOY:
