@@ -2885,6 +2885,296 @@ export type ConnectAppResponse = Message<"tank.board.v1.ConnectAppResponse"> & {
  */
 export declare const ConnectAppResponseSchema: GenMessage<ConnectAppResponse>;
 /**
+ * The community library: pieces of board somebody published for anybody on TANK to use,
+ * in any workspace. The workspace-scoped template above is a starting point for one
+ * team; an item here is public on purpose, so the server strips everything that means
+ * something only where it was made (app frames and their repositories, code frames,
+ * file ids, revisions, derivations) before it is stored, and renumbers the ids.
+ *
+ * @generated from message tank.board.v1.LibraryItem
+ */
+export type LibraryItem = Message<"tank.board.v1.LibraryItem"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * one sentence: what it is for
+     *
+     * @generated from field: string about = 3;
+     */
+    about: string;
+    /**
+     * who made it, as the publisher wants it said
+     *
+     * @generated from field: string credit = 4;
+     */
+    credit: string;
+    /**
+     * @generated from field: repeated string tags = 5;
+     */
+    tags: string[];
+    /**
+     * sitting at the origin
+     *
+     * @generated from field: repeated tank.board.v1.BoardObject objects = 6;
+     */
+    objects: BoardObject[];
+    /**
+     * @generated from field: tank.board.v1.Rect viewbox = 7;
+     */
+    viewbox?: Rect;
+    /**
+     * filled only when ListLibraryItemsRequest asked
+     *
+     * @generated from field: string thumbnail_svg = 8;
+     */
+    thumbnailSvg: string;
+    /**
+     * user id
+     *
+     * @generated from field: string published_by = 9;
+     */
+    publishedBy: string;
+    /**
+     * @generated from field: string publisher_name = 10;
+     */
+    publisherName: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp published_at = 11;
+     */
+    publishedAt?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp updated_at = 12;
+     */
+    updatedAt?: Timestamp;
+    /**
+     * how many times somebody placed it
+     *
+     * @generated from field: int32 uses = 13;
+     */
+    uses: number;
+    /**
+     * bumped each time it is published again
+     *
+     * @generated from field: int32 version = 14;
+     */
+    version: number;
+    /**
+     * the caller published it, so may change or remove it
+     *
+     * @generated from field: bool mine = 15;
+     */
+    mine: boolean;
+};
+/**
+ * Describes the message tank.board.v1.LibraryItem.
+ * Use `create(LibraryItemSchema)` to create a new message.
+ */
+export declare const LibraryItemSchema: GenMessage<LibraryItem>;
+/**
+ * @generated from message tank.board.v1.PublishLibraryItemRequest
+ */
+export type PublishLibraryItemRequest = Message<"tank.board.v1.PublishLibraryItemRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string board_id = 2;
+     */
+    boardId: string;
+    /**
+     * the selection; empty refuses rather than publishing a board
+     *
+     * @generated from field: repeated string object_ids = 3;
+     */
+    objectIds: string[];
+    /**
+     * @generated from field: string name = 4;
+     */
+    name: string;
+    /**
+     * @generated from field: string about = 5;
+     */
+    about: string;
+    /**
+     * @generated from field: string credit = 6;
+     */
+    credit: string;
+    /**
+     * @generated from field: repeated string tags = 7;
+     */
+    tags: string[];
+    /**
+     * Publish a new version of one of the caller's own items instead of a new item.
+     *
+     * @generated from field: string replace_id = 8;
+     */
+    replaceId: string;
+};
+/**
+ * Describes the message tank.board.v1.PublishLibraryItemRequest.
+ * Use `create(PublishLibraryItemRequestSchema)` to create a new message.
+ */
+export declare const PublishLibraryItemRequestSchema: GenMessage<PublishLibraryItemRequest>;
+/**
+ * @generated from message tank.board.v1.PublishLibraryItemResponse
+ */
+export type PublishLibraryItemResponse = Message<"tank.board.v1.PublishLibraryItemResponse"> & {
+    /**
+     * @generated from field: tank.board.v1.LibraryItem item = 1;
+     */
+    item?: LibraryItem;
+};
+/**
+ * Describes the message tank.board.v1.PublishLibraryItemResponse.
+ * Use `create(PublishLibraryItemResponseSchema)` to create a new message.
+ */
+export declare const PublishLibraryItemResponseSchema: GenMessage<PublishLibraryItemResponse>;
+/**
+ * @generated from message tank.board.v1.ListLibraryItemsRequest
+ */
+export type ListLibraryItemsRequest = Message<"tank.board.v1.ListLibraryItemsRequest"> & {
+    /**
+     * who is asking; the library itself is not a workspace's
+     *
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * matches name, about, credit and tags
+     *
+     * @generated from field: string query = 2;
+     */
+    query: string;
+    /**
+     * @generated from field: string tag = 3;
+     */
+    tag: string;
+    /**
+     * "popular" (default) | "new"
+     *
+     * @generated from field: string sort = 4;
+     */
+    sort: string;
+    /**
+     * only what the caller published
+     *
+     * @generated from field: bool mine = 5;
+     */
+    mine: boolean;
+    /**
+     * @generated from field: bool thumbnails = 6;
+     */
+    thumbnails: boolean;
+    /**
+     * 30 when 0, at most 100
+     *
+     * @generated from field: int32 limit = 7;
+     */
+    limit: number;
+    /**
+     * @generated from field: string cursor = 8;
+     */
+    cursor: string;
+};
+/**
+ * Describes the message tank.board.v1.ListLibraryItemsRequest.
+ * Use `create(ListLibraryItemsRequestSchema)` to create a new message.
+ */
+export declare const ListLibraryItemsRequestSchema: GenMessage<ListLibraryItemsRequest>;
+/**
+ * @generated from message tank.board.v1.ListLibraryItemsResponse
+ */
+export type ListLibraryItemsResponse = Message<"tank.board.v1.ListLibraryItemsResponse"> & {
+    /**
+     * @generated from field: repeated tank.board.v1.LibraryItem items = 1;
+     */
+    items: LibraryItem[];
+    /**
+     * @generated from field: string next_cursor = 2;
+     */
+    nextCursor: string;
+    /**
+     * the most used tags, for the filter row
+     *
+     * @generated from field: repeated string tags = 3;
+     */
+    tags: string[];
+};
+/**
+ * Describes the message tank.board.v1.ListLibraryItemsResponse.
+ * Use `create(ListLibraryItemsResponseSchema)` to create a new message.
+ */
+export declare const ListLibraryItemsResponseSchema: GenMessage<ListLibraryItemsResponse>;
+/**
+ * Placing an item counts a use and answers with fresh ids, so two places it lands never
+ * share object ids.
+ *
+ * @generated from message tank.board.v1.UseLibraryItemRequest
+ */
+export type UseLibraryItemRequest = Message<"tank.board.v1.UseLibraryItemRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string id = 2;
+     */
+    id: string;
+};
+/**
+ * Describes the message tank.board.v1.UseLibraryItemRequest.
+ * Use `create(UseLibraryItemRequestSchema)` to create a new message.
+ */
+export declare const UseLibraryItemRequestSchema: GenMessage<UseLibraryItemRequest>;
+/**
+ * @generated from message tank.board.v1.UseLibraryItemResponse
+ */
+export type UseLibraryItemResponse = Message<"tank.board.v1.UseLibraryItemResponse"> & {
+    /**
+     * @generated from field: tank.board.v1.LibraryItem item = 1;
+     */
+    item?: LibraryItem;
+};
+/**
+ * Describes the message tank.board.v1.UseLibraryItemResponse.
+ * Use `create(UseLibraryItemResponseSchema)` to create a new message.
+ */
+export declare const UseLibraryItemResponseSchema: GenMessage<UseLibraryItemResponse>;
+/**
+ * @generated from message tank.board.v1.UnpublishLibraryItemRequest
+ */
+export type UnpublishLibraryItemRequest = Message<"tank.board.v1.UnpublishLibraryItemRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string id = 2;
+     */
+    id: string;
+};
+/**
+ * Describes the message tank.board.v1.UnpublishLibraryItemRequest.
+ * Use `create(UnpublishLibraryItemRequestSchema)` to create a new message.
+ */
+export declare const UnpublishLibraryItemRequestSchema: GenMessage<UnpublishLibraryItemRequest>;
+/**
+ * @generated from message tank.board.v1.UnpublishLibraryItemResponse
+ */
+export type UnpublishLibraryItemResponse = Message<"tank.board.v1.UnpublishLibraryItemResponse"> & {};
+/**
+ * Describes the message tank.board.v1.UnpublishLibraryItemResponse.
+ * Use `create(UnpublishLibraryItemResponseSchema)` to create a new message.
+ */
+export declare const UnpublishLibraryItemResponseSchema: GenMessage<UnpublishLibraryItemResponse>;
+/**
  * @generated from message tank.board.v1.ListBoardAccessRequest
  */
 export type ListBoardAccessRequest = Message<"tank.board.v1.ListBoardAccessRequest"> & {
@@ -3627,6 +3917,38 @@ export declare const BoardService: GenService<{
         methodKind: "unary";
         input: typeof ApproveChangeRequestSchema;
         output: typeof ApproveChangeResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.board.v1.BoardService.PublishLibraryItem
+     */
+    publishLibraryItem: {
+        methodKind: "unary";
+        input: typeof PublishLibraryItemRequestSchema;
+        output: typeof PublishLibraryItemResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.board.v1.BoardService.ListLibraryItems
+     */
+    listLibraryItems: {
+        methodKind: "unary";
+        input: typeof ListLibraryItemsRequestSchema;
+        output: typeof ListLibraryItemsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.board.v1.BoardService.UseLibraryItem
+     */
+    useLibraryItem: {
+        methodKind: "unary";
+        input: typeof UseLibraryItemRequestSchema;
+        output: typeof UseLibraryItemResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.board.v1.BoardService.UnpublishLibraryItem
+     */
+    unpublishLibraryItem: {
+        methodKind: "unary";
+        input: typeof UnpublishLibraryItemRequestSchema;
+        output: typeof UnpublishLibraryItemResponseSchema;
     };
 }>;
 /**
