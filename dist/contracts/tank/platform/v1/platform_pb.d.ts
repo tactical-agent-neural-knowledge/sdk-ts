@@ -1,5 +1,6 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv1";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import type { Rule, SearchResponse } from "../../gallery/v1/gallery_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file tank/platform/v1/platform.proto.
@@ -4494,6 +4495,220 @@ export type SetRadarSettingsResponse = Message<"tank.platform.v1.SetRadarSetting
  */
 export declare const SetRadarSettingsResponseSchema: GenMessage<SetRadarSettingsResponse>;
 /**
+ * Gallery: the design library behind Neural and the Blueprint tools. Super-admin only;
+ * the console is the only place its name appears.
+ *
+ * @generated from message tank.platform.v1.GallerySource
+ */
+export type GallerySource = Message<"tank.platform.v1.GallerySource"> & {
+    /**
+     * @generated from field: string key = 1;
+     */
+    key: string;
+    /**
+     * @generated from field: string title = 2;
+     */
+    title: string;
+    /**
+     * @generated from field: string author = 3;
+     */
+    author: string;
+    /**
+     * @generated from field: string license = 4;
+     */
+    license: string;
+    /**
+     * @generated from field: string url = 5;
+     */
+    url: string;
+    /**
+     * false: retrieval only, never in a Neural training set
+     *
+     * @generated from field: bool train_allowed = 6;
+     */
+    trainAllowed: boolean;
+    /**
+     * @generated from field: int32 documents = 7;
+     */
+    documents: number;
+    /**
+     * @generated from field: int32 passages = 8;
+     */
+    passages: number;
+    /**
+     * @generated from field: int32 images = 9;
+     */
+    images: number;
+    /**
+     * @generated from field: google.protobuf.Timestamp ingested_at = 10;
+     */
+    ingestedAt?: Timestamp;
+    /**
+     * the copy of record (sha or archive id)
+     *
+     * @generated from field: string revision = 11;
+     */
+    revision: string;
+    /**
+     * why train_allowed is false, licensing notes
+     *
+     * @generated from field: string note = 12;
+     */
+    note: string;
+};
+/**
+ * Describes the message tank.platform.v1.GallerySource.
+ * Use `create(GallerySourceSchema)` to create a new message.
+ */
+export declare const GallerySourceSchema: GenMessage<GallerySource>;
+/**
+ * @generated from message tank.platform.v1.GetGalleryRequest
+ */
+export type GetGalleryRequest = Message<"tank.platform.v1.GetGalleryRequest"> & {};
+/**
+ * Describes the message tank.platform.v1.GetGalleryRequest.
+ * Use `create(GetGalleryRequestSchema)` to create a new message.
+ */
+export declare const GetGalleryRequestSchema: GenMessage<GetGalleryRequest>;
+/**
+ * @generated from message tank.platform.v1.GetGalleryResponse
+ */
+export type GetGalleryResponse = Message<"tank.platform.v1.GetGalleryResponse"> & {
+    /**
+     * @generated from field: repeated tank.platform.v1.GallerySource sources = 1;
+     */
+    sources: GallerySource[];
+    /**
+     * @generated from field: int32 rules_proposed = 2;
+     */
+    rulesProposed: number;
+    /**
+     * @generated from field: int32 rules_approved = 3;
+     */
+    rulesApproved: number;
+    /**
+     * @generated from field: int32 rules_rejected = 4;
+     */
+    rulesRejected: number;
+    /**
+     * @generated from field: int32 passages = 5;
+     */
+    passages: number;
+    /**
+     * @generated from field: int32 images = 6;
+     */
+    images: number;
+    /**
+     * passages with an embedding
+     *
+     * @generated from field: int32 embedded = 7;
+     */
+    embedded: number;
+};
+/**
+ * Describes the message tank.platform.v1.GetGalleryResponse.
+ * Use `create(GetGalleryResponseSchema)` to create a new message.
+ */
+export declare const GetGalleryResponseSchema: GenMessage<GetGalleryResponse>;
+/**
+ * @generated from message tank.platform.v1.ListGalleryRulesRequest
+ */
+export type ListGalleryRulesRequest = Message<"tank.platform.v1.ListGalleryRulesRequest"> & {
+    /**
+     * @generated from field: string status = 1;
+     */
+    status: string;
+};
+/**
+ * Describes the message tank.platform.v1.ListGalleryRulesRequest.
+ * Use `create(ListGalleryRulesRequestSchema)` to create a new message.
+ */
+export declare const ListGalleryRulesRequestSchema: GenMessage<ListGalleryRulesRequest>;
+/**
+ * @generated from message tank.platform.v1.ListGalleryRulesResponse
+ */
+export type ListGalleryRulesResponse = Message<"tank.platform.v1.ListGalleryRulesResponse"> & {
+    /**
+     * @generated from field: repeated tank.gallery.v1.Rule rules = 1;
+     */
+    rules: Rule[];
+};
+/**
+ * Describes the message tank.platform.v1.ListGalleryRulesResponse.
+ * Use `create(ListGalleryRulesResponseSchema)` to create a new message.
+ */
+export declare const ListGalleryRulesResponseSchema: GenMessage<ListGalleryRulesResponse>;
+/**
+ * @generated from message tank.platform.v1.ReviewGalleryRulesRequest
+ */
+export type ReviewGalleryRulesRequest = Message<"tank.platform.v1.ReviewGalleryRulesRequest"> & {
+    /**
+     * @generated from field: repeated string rule_ids = 1;
+     */
+    ruleIds: string[];
+    /**
+     * approve | reject | propose (undo)
+     *
+     * @generated from field: string decision = 2;
+     */
+    decision: string;
+    /**
+     * @generated from field: string note = 3;
+     */
+    note: string;
+};
+/**
+ * Describes the message tank.platform.v1.ReviewGalleryRulesRequest.
+ * Use `create(ReviewGalleryRulesRequestSchema)` to create a new message.
+ */
+export declare const ReviewGalleryRulesRequestSchema: GenMessage<ReviewGalleryRulesRequest>;
+/**
+ * @generated from message tank.platform.v1.ReviewGalleryRulesResponse
+ */
+export type ReviewGalleryRulesResponse = Message<"tank.platform.v1.ReviewGalleryRulesResponse"> & {
+    /**
+     * @generated from field: int32 changed = 1;
+     */
+    changed: number;
+};
+/**
+ * Describes the message tank.platform.v1.ReviewGalleryRulesResponse.
+ * Use `create(ReviewGalleryRulesResponseSchema)` to create a new message.
+ */
+export declare const ReviewGalleryRulesResponseSchema: GenMessage<ReviewGalleryRulesResponse>;
+/**
+ * @generated from message tank.platform.v1.SearchGalleryRequest
+ */
+export type SearchGalleryRequest = Message<"tank.platform.v1.SearchGalleryRequest"> & {
+    /**
+     * @generated from field: string query = 1;
+     */
+    query: string;
+    /**
+     * @generated from field: int32 limit = 2;
+     */
+    limit: number;
+};
+/**
+ * Describes the message tank.platform.v1.SearchGalleryRequest.
+ * Use `create(SearchGalleryRequestSchema)` to create a new message.
+ */
+export declare const SearchGalleryRequestSchema: GenMessage<SearchGalleryRequest>;
+/**
+ * @generated from message tank.platform.v1.SearchGalleryResponse
+ */
+export type SearchGalleryResponse = Message<"tank.platform.v1.SearchGalleryResponse"> & {
+    /**
+     * @generated from field: tank.gallery.v1.SearchResponse result = 1;
+     */
+    result?: SearchResponse;
+};
+/**
+ * Describes the message tank.platform.v1.SearchGalleryResponse.
+ * Use `create(SearchGalleryResponseSchema)` to create a new message.
+ */
+export declare const SearchGalleryResponseSchema: GenMessage<SearchGalleryResponse>;
+/**
  * @generated from service tank.platform.v1.PlatformService
  */
 export declare const PlatformService: GenService<{
@@ -4768,5 +4983,37 @@ export declare const PlatformService: GenService<{
         methodKind: "unary";
         input: typeof SetRadarSettingsRequestSchema;
         output: typeof SetRadarSettingsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.platform.v1.PlatformService.GetGallery
+     */
+    getGallery: {
+        methodKind: "unary";
+        input: typeof GetGalleryRequestSchema;
+        output: typeof GetGalleryResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.platform.v1.PlatformService.ListGalleryRules
+     */
+    listGalleryRules: {
+        methodKind: "unary";
+        input: typeof ListGalleryRulesRequestSchema;
+        output: typeof ListGalleryRulesResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.platform.v1.PlatformService.ReviewGalleryRules
+     */
+    reviewGalleryRules: {
+        methodKind: "unary";
+        input: typeof ReviewGalleryRulesRequestSchema;
+        output: typeof ReviewGalleryRulesResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.platform.v1.PlatformService.SearchGallery
+     */
+    searchGallery: {
+        methodKind: "unary";
+        input: typeof SearchGalleryRequestSchema;
+        output: typeof SearchGalleryResponseSchema;
     };
 }>;
