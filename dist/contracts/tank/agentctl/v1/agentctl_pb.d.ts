@@ -6,6 +6,7 @@ import type { Blocks, Check, GateKind, PlanStep, StepStatus } from "../../blocks
 import type { Board, RunReplay } from "../../board/v1/board_pb.js";
 import type { CashSummary, Customer, Expense, Goal, Invoice, InvoiceLine, Recurring, Report } from "../../books/v1/books_pb.js";
 import type { Answer, Canvas } from "../../canvas/v1/canvas_pb.js";
+import type { CritiqueResponse, Rule, SearchResponse } from "../../gallery/v1/gallery_pb.js";
 import type { Guardrail, GuardrailKind, GuardrailScope, Rating, Verdict } from "../../guardrails/v1/guardrails_pb.js";
 import type { CreateConnectionRequest, CreateConnectionResponse, CreateRelayRequest, CreateRelayResponse, DeleteConnectionRequest, DeleteConnectionResponse, DeleteReleaseSecretRequest, DeleteReleaseSecretResponse, DeleteRunbookRequest, DeleteRunbookResponse, GetConnectionRequest, GetConnectionResponse, GetSetupGuideRequest, GetSetupGuideResponse, ListConnectionsRequest, ListConnectionsResponse, ListRelaysRequest, ListRelaysResponse, ListReleaseSecretsRequest, ListReleaseSecretsResponse, ListRunbooksRequest as ListRunbooksRequest$1, ListRunbooksResponse as ListRunbooksResponse$1, ListUsesRequest, ListUsesResponse, ListWorkflowCandidatesRequest, ListWorkflowCandidatesResponse, Provider, PutReleaseSecretRequest, PutReleaseSecretResponse, PutRunbookRequest, PutRunbookResponse, RevokeRelayRequest, RevokeRelayResponse, Runbook, SignInTestLoginRequest, TestConnectionRequest, TestConnectionResponse, UpdateConnectionRequest, UpdateConnectionResponse } from "../../infra/v1/infra_pb.js";
 import type { ApiKey, GetApiUsageResponse } from "../../neural/v1/neural_pb.js";
@@ -3515,6 +3516,109 @@ export type ListBoardsResponse = Message<"tank.agentctl.v1.ListBoardsResponse"> 
  * Use `create(ListBoardsResponseSchema)` to create a new message.
  */
 export declare const ListBoardsResponseSchema: GenMessage<ListBoardsResponse>;
+/**
+ * Design knowledge for board work: cited passages, approved design rules, and a
+ * critique of a board against those rules. Read-only; runs as the run's principal.
+ *
+ * @generated from message tank.agentctl.v1.DesignSearchRequest
+ */
+export type DesignSearchRequest = Message<"tank.agentctl.v1.DesignSearchRequest"> & {
+    /**
+     * @generated from field: string query = 1;
+     */
+    query: string;
+    /**
+     * @generated from field: int32 limit = 2;
+     */
+    limit: number;
+    /**
+     * @generated from field: bool images = 3;
+     */
+    images: boolean;
+};
+/**
+ * Describes the message tank.agentctl.v1.DesignSearchRequest.
+ * Use `create(DesignSearchRequestSchema)` to create a new message.
+ */
+export declare const DesignSearchRequestSchema: GenMessage<DesignSearchRequest>;
+/**
+ * @generated from message tank.agentctl.v1.DesignSearchResponse
+ */
+export type DesignSearchResponse = Message<"tank.agentctl.v1.DesignSearchResponse"> & {
+    /**
+     * @generated from field: tank.gallery.v1.SearchResponse result = 1;
+     */
+    result?: SearchResponse;
+};
+/**
+ * Describes the message tank.agentctl.v1.DesignSearchResponse.
+ * Use `create(DesignSearchResponseSchema)` to create a new message.
+ */
+export declare const DesignSearchResponseSchema: GenMessage<DesignSearchResponse>;
+/**
+ * @generated from message tank.agentctl.v1.DesignRulesRequest
+ */
+export type DesignRulesRequest = Message<"tank.agentctl.v1.DesignRulesRequest"> & {
+    /**
+     * @generated from field: string category = 1;
+     */
+    category: string;
+    /**
+     * @generated from field: string query = 2;
+     */
+    query: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.DesignRulesRequest.
+ * Use `create(DesignRulesRequestSchema)` to create a new message.
+ */
+export declare const DesignRulesRequestSchema: GenMessage<DesignRulesRequest>;
+/**
+ * @generated from message tank.agentctl.v1.DesignRulesResponse
+ */
+export type DesignRulesResponse = Message<"tank.agentctl.v1.DesignRulesResponse"> & {
+    /**
+     * @generated from field: repeated tank.gallery.v1.Rule rules = 1;
+     */
+    rules: Rule[];
+};
+/**
+ * Describes the message tank.agentctl.v1.DesignRulesResponse.
+ * Use `create(DesignRulesResponseSchema)` to create a new message.
+ */
+export declare const DesignRulesResponseSchema: GenMessage<DesignRulesResponse>;
+/**
+ * @generated from message tank.agentctl.v1.DesignCritiqueRequest
+ */
+export type DesignCritiqueRequest = Message<"tank.agentctl.v1.DesignCritiqueRequest"> & {
+    /**
+     * @generated from field: string board_id = 1;
+     */
+    boardId: string;
+    /**
+     * @generated from field: string frame_id = 2;
+     */
+    frameId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.DesignCritiqueRequest.
+ * Use `create(DesignCritiqueRequestSchema)` to create a new message.
+ */
+export declare const DesignCritiqueRequestSchema: GenMessage<DesignCritiqueRequest>;
+/**
+ * @generated from message tank.agentctl.v1.DesignCritiqueResponse
+ */
+export type DesignCritiqueResponse = Message<"tank.agentctl.v1.DesignCritiqueResponse"> & {
+    /**
+     * @generated from field: tank.gallery.v1.CritiqueResponse result = 1;
+     */
+    result?: CritiqueResponse;
+};
+/**
+ * Describes the message tank.agentctl.v1.DesignCritiqueResponse.
+ * Use `create(DesignCritiqueResponseSchema)` to create a new message.
+ */
+export declare const DesignCritiqueResponseSchema: GenMessage<DesignCritiqueResponse>;
 /**
  * @generated from message tank.agentctl.v1.ReadBoardRequest
  */
@@ -11358,6 +11462,30 @@ export declare const RunnerService: GenService<{
         methodKind: "unary";
         input: typeof ReadBoardRequestSchema;
         output: typeof ReadBoardResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.DesignSearch
+     */
+    designSearch: {
+        methodKind: "unary";
+        input: typeof DesignSearchRequestSchema;
+        output: typeof DesignSearchResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.DesignRules
+     */
+    designRules: {
+        methodKind: "unary";
+        input: typeof DesignRulesRequestSchema;
+        output: typeof DesignRulesResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.DesignCritique
+     */
+    designCritique: {
+        methodKind: "unary";
+        input: typeof DesignCritiqueRequestSchema;
+        output: typeof DesignCritiqueResponseSchema;
     };
     /**
      * @generated from rpc tank.agentctl.v1.RunnerService.DrawOnBoard

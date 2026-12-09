@@ -2720,6 +2720,92 @@ export type GenerateArtResponse = Message<"tank.workspace.v1.GenerateArtResponse
  */
 export declare const GenerateArtResponseSchema: GenMessage<GenerateArtResponse>;
 /**
+ * "A misty pine forest at dawn" → a PNG, stored as a file the caller owns.
+ *
+ * @generated from message tank.workspace.v1.GenerateImageRequest
+ */
+export type GenerateImageRequest = Message<"tank.workspace.v1.GenerateImageRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: tank.workspace.v1.ImageTask task = 2;
+     */
+    task: ImageTask;
+    /**
+     * what to paint, at most 1,000 characters
+     *
+     * @generated from field: string prompt = 3;
+     */
+    prompt: string;
+    /**
+     * what to leave out, at most 1,000 characters
+     *
+     * @generated from field: string negative_prompt = 4;
+     */
+    negativePrompt: string;
+    /**
+     * Text to image only: each 320 to 4096 and a multiple of 16; 1024 when zero.
+     *
+     * @generated from field: int32 width = 5;
+     */
+    width: number;
+    /**
+     * @generated from field: int32 height = 6;
+     */
+    height: number;
+    /**
+     * Fill and expand: the picture as PNG or JPEG, each side 320 to 4096.
+     *
+     * @generated from field: bytes image = 7;
+     */
+    image: Uint8Array;
+    /**
+     * Fill and expand: a PNG the size of image, black where it paints and white where it keeps.
+     *
+     * @generated from field: bytes mask = 8;
+     */
+    mask: Uint8Array;
+    /**
+     * The same seed and prompt give the same picture; zero picks one.
+     *
+     * @generated from field: int32 seed = 9;
+     */
+    seed: number;
+};
+/**
+ * Describes the message tank.workspace.v1.GenerateImageRequest.
+ * Use `create(GenerateImageRequestSchema)` to create a new message.
+ */
+export declare const GenerateImageRequestSchema: GenMessage<GenerateImageRequest>;
+/**
+ * @generated from message tank.workspace.v1.GenerateImageResponse
+ */
+export type GenerateImageResponse = Message<"tank.workspace.v1.GenerateImageResponse"> & {
+    /**
+     * @generated from field: string file_id = 1;
+     */
+    fileId: string;
+    /**
+     * @generated from field: bytes png = 2;
+     */
+    png: Uint8Array;
+    /**
+     * @generated from field: int32 width = 3;
+     */
+    width: number;
+    /**
+     * @generated from field: int32 height = 4;
+     */
+    height: number;
+};
+/**
+ * Describes the message tank.workspace.v1.GenerateImageResponse.
+ * Use `create(GenerateImageResponseSchema)` to create a new message.
+ */
+export declare const GenerateImageResponseSchema: GenMessage<GenerateImageResponse>;
+/**
  * Admins only: the workspace icon, or a reset when file_id is empty.
  *
  * @generated from message tank.workspace.v1.SetWorkspaceIconRequest
@@ -3184,6 +3270,37 @@ export declare enum ArtKind {
  */
 export declare const ArtKindSchema: GenEnum<ArtKind>;
 /**
+ * @generated from enum tank.workspace.v1.ImageTask
+ */
+export declare enum ImageTask {
+    /**
+     * @generated from enum value: IMAGE_TASK_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * a new picture of width x height
+     *
+     * @generated from enum value: IMAGE_TASK_TEXT_TO_IMAGE = 1;
+     */
+    TEXT_TO_IMAGE = 1,
+    /**
+     * paint the masked part of image from the prompt
+     *
+     * @generated from enum value: IMAGE_TASK_FILL = 2;
+     */
+    FILL = 2,
+    /**
+     * image already padded to its new size; paint the masked border
+     *
+     * @generated from enum value: IMAGE_TASK_EXPAND = 3;
+     */
+    EXPAND = 3
+}
+/**
+ * Describes the enum tank.workspace.v1.ImageTask.
+ */
+export declare const ImageTaskSchema: GenEnum<ImageTask>;
+/**
  * @generated from service tank.workspace.v1.WorkspaceService
  */
 export declare const WorkspaceService: GenService<{
@@ -3442,6 +3559,17 @@ export declare const WorkspaceService: GenService<{
         methodKind: "unary";
         input: typeof GenerateArtRequestSchema;
         output: typeof GenerateArtResponseSchema;
+    };
+    /**
+     * A photo-style picture from a written prompt (Amazon Nova Canvas): new, or a fill or an
+     * expansion of a picture the caller sends. The file is saved; nothing is placed.
+     *
+     * @generated from rpc tank.workspace.v1.WorkspaceService.GenerateImage
+     */
+    generateImage: {
+        methodKind: "unary";
+        input: typeof GenerateImageRequestSchema;
+        output: typeof GenerateImageResponseSchema;
     };
     /**
      * Admins only: the workspace icon, or a reset when file_id is empty.
