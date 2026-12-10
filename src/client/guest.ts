@@ -8,7 +8,10 @@ import { GuestService, GuestState } from "../contracts/tank/thinktank/v1/thinkta
  * account and no session: every call carries the token from their emailed link, so this
  * transport sends no cookie and no Authorization header.
  */
-export function createGuestClient(opts: { baseUrl: string; fetch?: typeof globalThis.fetch }): Client<typeof GuestService> {
+export function createGuestClient(opts: {
+  baseUrl: string;
+  fetch?: typeof globalThis.fetch;
+}): Client<typeof GuestService> {
   const baseFetch = opts.fetch ?? globalThis.fetch;
   return createClient(
     GuestService,
