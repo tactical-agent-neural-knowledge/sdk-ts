@@ -43,6 +43,18 @@ export type ThinkTankParticipant = Message<"tank.thinktank.v1.ThinkTankParticipa
      * @generated from field: bool is_host = 7;
      */
     isHost: boolean;
+    /**
+     * a guest from outside the workspace (user_id empty)
+     *
+     * @generated from field: string guest_id = 8;
+     */
+    guestId: string;
+    /**
+     * a guest's name as they gave it
+     *
+     * @generated from field: string name = 9;
+     */
+    name: string;
 };
 /**
  * Describes the message tank.thinktank.v1.ThinkTankParticipant.
@@ -62,7 +74,7 @@ export type ThinkTank = Message<"tank.thinktank.v1.ThinkTank"> & {
      */
     workspaceId: string;
     /**
-     * the DM or channel it was started from
+     * the DM or channel it was started from; empty for a meeting with guests
      *
      * @generated from field: string channel_id = 3;
      */
@@ -123,12 +135,96 @@ export type ThinkTank = Message<"tank.thinktank.v1.ThinkTank"> & {
      * @generated from field: string scheduled_id = 14;
      */
     scheduledId: string;
+    /**
+     * the calendar event it runs for, when it has guests
+     *
+     * @generated from field: string calendar_event_id = 15;
+     */
+    calendarEventId: string;
+    /**
+     * for hosts: guests waiting to be let in
+     *
+     * @generated from field: repeated tank.thinktank.v1.LobbyGuest lobby = 16;
+     */
+    lobby: LobbyGuest[];
 };
 /**
  * Describes the message tank.thinktank.v1.ThinkTank.
  * Use `create(ThinkTankSchema)` to create a new message.
  */
 export declare const ThinkTankSchema: GenMessage<ThinkTank>;
+/**
+ * @generated from message tank.thinktank.v1.LobbyGuest
+ */
+export type LobbyGuest = Message<"tank.thinktank.v1.LobbyGuest"> & {
+    /**
+     * @generated from field: string guest_id = 1;
+     */
+    guestId: string;
+    /**
+     * the name they gave at the door
+     *
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * the address they were invited at
+     *
+     * @generated from field: string email = 3;
+     */
+    email: string;
+    /**
+     * @generated from field: tank.thinktank.v1.GuestState state = 4;
+     */
+    state: GuestState;
+    /**
+     * @generated from field: google.protobuf.Timestamp asked_at = 5;
+     */
+    askedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.thinktank.v1.LobbyGuest.
+ * Use `create(LobbyGuestSchema)` to create a new message.
+ */
+export declare const LobbyGuestSchema: GenMessage<LobbyGuest>;
+/**
+ * Host only. Lets a waiting guest in, or turns them away.
+ *
+ * @generated from message tank.thinktank.v1.AdmitGuestRequest
+ */
+export type AdmitGuestRequest = Message<"tank.thinktank.v1.AdmitGuestRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string guest_id = 2;
+     */
+    guestId: string;
+    /**
+     * @generated from field: bool admit = 3;
+     */
+    admit: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.AdmitGuestRequest.
+ * Use `create(AdmitGuestRequestSchema)` to create a new message.
+ */
+export declare const AdmitGuestRequestSchema: GenMessage<AdmitGuestRequest>;
+/**
+ * @generated from message tank.thinktank.v1.AdmitGuestResponse
+ */
+export type AdmitGuestResponse = Message<"tank.thinktank.v1.AdmitGuestResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.LobbyGuest guest = 1;
+     */
+    guest?: LobbyGuest;
+};
+/**
+ * Describes the message tank.thinktank.v1.AdmitGuestResponse.
+ * Use `create(AdmitGuestResponseSchema)` to create a new message.
+ */
+export declare const AdmitGuestResponseSchema: GenMessage<AdmitGuestResponse>;
 /**
  * @generated from message tank.thinktank.v1.StartThinkTankRequest
  */
@@ -620,7 +716,9 @@ export type Recording = Message<"tank.thinktank.v1.Recording"> & {
     failureReason: string;
     /**
      * The Atlas page the meeting's notes were written to once the recording was processed:
-     * in the think tank's channel, or the participants' conversation when it has none.
+     * in the think tank's channel, or the participants' conversation when it has none. A
+     * meeting with guests has neither: its page belongs to its calendar event, shared with its
+     * workspace attendees only.
      *
      * @generated from field: string canvas_id = 8;
      */
@@ -681,7 +779,7 @@ export type TranscriptSegment = Message<"tank.thinktank.v1.TranscriptSegment"> &
      */
     id: string;
     /**
-     * empty when the speaker could not be matched to a participant
+     * empty when the speaker could not be matched to a participant, or is a guest
      *
      * @generated from field: string speaker_user_id = 2;
      */
@@ -704,6 +802,12 @@ export type TranscriptSegment = Message<"tank.thinktank.v1.TranscriptSegment"> &
      * @generated from field: string text = 6;
      */
     text: string;
+    /**
+     * the guest who spoke, for a guest from outside the workspace
+     *
+     * @generated from field: string speaker_guest_id = 7;
+     */
+    speakerGuestId: string;
 };
 /**
  * Describes the message tank.thinktank.v1.TranscriptSegment.
@@ -1901,6 +2005,206 @@ export type StartCalendarConnectResponse = Message<"tank.thinktank.v1.StartCalen
  */
 export declare const StartCalendarConnectResponseSchema: GenMessage<StartCalendarConnectResponse>;
 /**
+ * What a guest's link opens, with no sign-in: the token in the link is the only credential,
+ * good for one meeting until a day after it ends.
+ *
+ * @generated from message tank.thinktank.v1.GetGuestInviteRequest
+ */
+export type GetGuestInviteRequest = Message<"tank.thinktank.v1.GetGuestInviteRequest"> & {
+    /**
+     * @generated from field: string token = 1;
+     */
+    token: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.GetGuestInviteRequest.
+ * Use `create(GetGuestInviteRequestSchema)` to create a new message.
+ */
+export declare const GetGuestInviteRequestSchema: GenMessage<GetGuestInviteRequest>;
+/**
+ * @generated from message tank.thinktank.v1.GetGuestInviteResponse
+ */
+export type GetGuestInviteResponse = Message<"tank.thinktank.v1.GetGuestInviteResponse"> & {
+    /**
+     * @generated from field: string title = 1;
+     */
+    title: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp starts_at = 2;
+     */
+    startsAt?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp ends_at = 3;
+     */
+    endsAt?: Timestamp;
+    /**
+     * @generated from field: string organizer_name = 4;
+     */
+    organizerName: string;
+    /**
+     * @generated from field: string workspace_name = 5;
+     */
+    workspaceName: string;
+    /**
+     * a host is in the room
+     *
+     * @generated from field: bool started = 6;
+     */
+    started: boolean;
+    /**
+     * @generated from field: bool ended = 7;
+     */
+    ended: boolean;
+    /**
+     * the name the guest was invited under, to fill the form
+     *
+     * @generated from field: string name = 8;
+     */
+    name: string;
+    /**
+     * @generated from field: tank.thinktank.v1.GuestState state = 9;
+     */
+    state: GuestState;
+};
+/**
+ * Describes the message tank.thinktank.v1.GetGuestInviteResponse.
+ * Use `create(GetGuestInviteResponseSchema)` to create a new message.
+ */
+export declare const GetGuestInviteResponseSchema: GenMessage<GetGuestInviteResponse>;
+/**
+ * The guest gives a name and waits in the lobby.
+ *
+ * @generated from message tank.thinktank.v1.AskToJoinRequest
+ */
+export type AskToJoinRequest = Message<"tank.thinktank.v1.AskToJoinRequest"> & {
+    /**
+     * @generated from field: string token = 1;
+     */
+    token: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.AskToJoinRequest.
+ * Use `create(AskToJoinRequestSchema)` to create a new message.
+ */
+export declare const AskToJoinRequestSchema: GenMessage<AskToJoinRequest>;
+/**
+ * @generated from message tank.thinktank.v1.AskToJoinResponse
+ */
+export type AskToJoinResponse = Message<"tank.thinktank.v1.AskToJoinResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.GuestState state = 1;
+     */
+    state: GuestState;
+};
+/**
+ * Describes the message tank.thinktank.v1.AskToJoinResponse.
+ * Use `create(AskToJoinResponseSchema)` to create a new message.
+ */
+export declare const AskToJoinResponseSchema: GenMessage<AskToJoinResponse>;
+/**
+ * Polled by a waiting guest. Once admitted, carries the room token.
+ *
+ * @generated from message tank.thinktank.v1.GetAdmissionRequest
+ */
+export type GetAdmissionRequest = Message<"tank.thinktank.v1.GetAdmissionRequest"> & {
+    /**
+     * @generated from field: string token = 1;
+     */
+    token: string;
+    /**
+     * @generated from field: bool audio_only = 2;
+     */
+    audioOnly: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.GetAdmissionRequest.
+ * Use `create(GetAdmissionRequestSchema)` to create a new message.
+ */
+export declare const GetAdmissionRequestSchema: GenMessage<GetAdmissionRequest>;
+/**
+ * @generated from message tank.thinktank.v1.GetAdmissionResponse
+ */
+export type GetAdmissionResponse = Message<"tank.thinktank.v1.GetAdmissionResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.GuestState state = 1;
+     */
+    state: GuestState;
+    /**
+     * @generated from field: string url = 2;
+     */
+    url: string;
+    /**
+     * @generated from field: string token = 3;
+     */
+    token: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp expires_at = 4;
+     */
+    expiresAt?: Timestamp;
+    /**
+     * @generated from field: string think_tank_id = 5;
+     */
+    thinkTankId: string;
+    /**
+     * the meeting is being recorded: an admitted guest sends its audio for the live transcript
+     *
+     * @generated from field: bool recording = 6;
+     */
+    recording: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.GetAdmissionResponse.
+ * Use `create(GetAdmissionResponseSchema)` to create a new message.
+ */
+export declare const GetAdmissionResponseSchema: GenMessage<GetAdmissionResponse>;
+/**
+ * An admitted guest's microphone while the meeting is recorded, for the live transcript,
+ * as SendLiveAudio is for people in the workspace.
+ *
+ * @generated from message tank.thinktank.v1.SendGuestLiveAudioRequest
+ */
+export type SendGuestLiveAudioRequest = Message<"tank.thinktank.v1.SendGuestLiveAudioRequest"> & {
+    /**
+     * @generated from field: string token = 1;
+     */
+    token: string;
+    /**
+     * @generated from field: bytes audio = 2;
+     */
+    audio: Uint8Array;
+    /**
+     * @generated from field: string mime_type = 3;
+     */
+    mimeType: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp started_at = 4;
+     */
+    startedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.thinktank.v1.SendGuestLiveAudioRequest.
+ * Use `create(SendGuestLiveAudioRequestSchema)` to create a new message.
+ */
+export declare const SendGuestLiveAudioRequestSchema: GenMessage<SendGuestLiveAudioRequest>;
+/**
+ * @generated from message tank.thinktank.v1.SendGuestLiveAudioResponse
+ */
+export type SendGuestLiveAudioResponse = Message<"tank.thinktank.v1.SendGuestLiveAudioResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.TranscriptSegment segment = 1;
+     */
+    segment?: TranscriptSegment;
+};
+/**
+ * Describes the message tank.thinktank.v1.SendGuestLiveAudioResponse.
+ * Use `create(SendGuestLiveAudioResponseSchema)` to create a new message.
+ */
+export declare const SendGuestLiveAudioResponseSchema: GenMessage<SendGuestLiveAudioResponse>;
+/**
  * @generated from message tank.thinktank.v1.ListCalendarConnectionsRequest
  */
 export type ListCalendarConnectionsRequest = Message<"tank.thinktank.v1.ListCalendarConnectionsRequest"> & {};
@@ -1971,6 +2275,45 @@ export declare enum ThinkTankState {
  * Describes the enum tank.thinktank.v1.ThinkTankState.
  */
 export declare const ThinkTankStateSchema: GenEnum<ThinkTankState>;
+/**
+ * A guest's place at the door of a meeting.
+ *
+ * @generated from enum tank.thinktank.v1.GuestState
+ */
+export declare enum GuestState {
+    /**
+     * @generated from enum value: GUEST_STATE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * has the link, has not asked to come in
+     *
+     * @generated from enum value: GUEST_STATE_INVITED = 1;
+     */
+    INVITED = 1,
+    /**
+     * in the lobby
+     *
+     * @generated from enum value: GUEST_STATE_WAITING = 2;
+     */
+    WAITING = 2,
+    /**
+     * the host let them in
+     *
+     * @generated from enum value: GUEST_STATE_ADMITTED = 3;
+     */
+    ADMITTED = 3,
+    /**
+     * the host turned them away
+     *
+     * @generated from enum value: GUEST_STATE_DENIED = 4;
+     */
+    DENIED = 4
+}
+/**
+ * Describes the enum tank.thinktank.v1.GuestState.
+ */
+export declare const GuestStateSchema: GenEnum<GuestState>;
 /**
  * Recording lifecycle of a think tank. Only a recorded meeting is ever transcribed.
  *
@@ -2196,6 +2539,14 @@ export declare const ThinkTankService: GenService<{
         methodKind: "unary";
         input: typeof PromoteHostRequestSchema;
         output: typeof PromoteHostResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.AdmitGuest
+     */
+    admitGuest: {
+        methodKind: "unary";
+        input: typeof AdmitGuestRequestSchema;
+        output: typeof AdmitGuestResponseSchema;
     };
     /**
      * @generated from rpc tank.thinktank.v1.ThinkTankService.GetEntitlement
@@ -2436,5 +2787,45 @@ export declare const ThinkTankService: GenService<{
         methodKind: "unary";
         input: typeof DisconnectCalendarRequestSchema;
         output: typeof DisconnectCalendarResponseSchema;
+    };
+}>;
+/**
+ * For guests from outside the workspace, who have no account and no session: every call
+ * takes the token from their emailed link.
+ *
+ * @generated from service tank.thinktank.v1.GuestService
+ */
+export declare const GuestService: GenService<{
+    /**
+     * @generated from rpc tank.thinktank.v1.GuestService.GetGuestInvite
+     */
+    getGuestInvite: {
+        methodKind: "unary";
+        input: typeof GetGuestInviteRequestSchema;
+        output: typeof GetGuestInviteResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.GuestService.AskToJoin
+     */
+    askToJoin: {
+        methodKind: "unary";
+        input: typeof AskToJoinRequestSchema;
+        output: typeof AskToJoinResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.GuestService.GetAdmission
+     */
+    getAdmission: {
+        methodKind: "unary";
+        input: typeof GetAdmissionRequestSchema;
+        output: typeof GetAdmissionResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.GuestService.SendGuestLiveAudio
+     */
+    sendGuestLiveAudio: {
+        methodKind: "unary";
+        input: typeof SendGuestLiveAudioRequestSchema;
+        output: typeof SendGuestLiveAudioResponseSchema;
     };
 }>;
