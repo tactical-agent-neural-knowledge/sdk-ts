@@ -50,6 +50,51 @@ export type Attendee = Message<"tank.calendar.v1.Attendee"> & {
  */
 export declare const AttendeeSchema: GenMessage<Attendee>;
 /**
+ * A guest outside the workspace, invited by email. Guests have no account: each gets a link
+ * to the think tank (tank.thinktank.v1.GuestService) and waits in its lobby for the host.
+ *
+ * @generated from message tank.calendar.v1.Guest
+ */
+export type Guest = Message<"tank.calendar.v1.Guest"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string email = 2;
+     */
+    email: string;
+    /**
+     * as the organizer typed it; may be empty
+     *
+     * @generated from field: string name = 3;
+     */
+    name: string;
+};
+/**
+ * Describes the message tank.calendar.v1.Guest.
+ * Use `create(GuestSchema)` to create a new message.
+ */
+export declare const GuestSchema: GenMessage<Guest>;
+/**
+ * @generated from message tank.calendar.v1.GuestInvite
+ */
+export type GuestInvite = Message<"tank.calendar.v1.GuestInvite"> & {
+    /**
+     * @generated from field: string email = 1;
+     */
+    email: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+};
+/**
+ * Describes the message tank.calendar.v1.GuestInvite.
+ * Use `create(GuestInviteSchema)` to create a new message.
+ */
+export declare const GuestInviteSchema: GenMessage<GuestInvite>;
+/**
  * @generated from message tank.calendar.v1.CalendarEvent
  */
 export type CalendarEvent = Message<"tank.calendar.v1.CalendarEvent"> & {
@@ -174,6 +219,18 @@ export type CalendarEvent = Message<"tank.calendar.v1.CalendarEvent"> & {
      * @generated from field: repeated int32 reminder_minutes = 24;
      */
     reminderMinutes: number[];
+    /**
+     * guests outside the workspace; the event then has no channel
+     *
+     * @generated from field: repeated tank.calendar.v1.Guest guests = 25;
+     */
+    guests: Guest[];
+    /**
+     * a guest meeting's Atlas notes page, once written
+     *
+     * @generated from field: string notes_canvas_id = 26;
+     */
+    notesCanvasId: string;
 };
 /**
  * Describes the message tank.calendar.v1.CalendarEvent.
@@ -262,6 +319,13 @@ export type CreateEventRequest = Message<"tank.calendar.v1.CreateEventRequest"> 
      * @generated from field: repeated int32 reminder_minutes = 17;
      */
     reminderMinutes: number[];
+    /**
+     * Meetings only, with a think tank, at most 20. Any guest makes the audience AUDIENCE_PEOPLE
+     * with no channel: channel_id must be empty.
+     *
+     * @generated from field: repeated tank.calendar.v1.GuestInvite guests = 18;
+     */
+    guests: GuestInvite[];
 };
 /**
  * Describes the message tank.calendar.v1.CreateEventRequest.
@@ -359,6 +423,12 @@ export type UpdateEventRequest = Message<"tank.calendar.v1.UpdateEventRequest"> 
      * @generated from field: repeated int32 reminder_minutes = 17;
      */
     reminderMinutes: number[];
+    /**
+     * replaces the whole list; guests newly added are emailed
+     *
+     * @generated from field: repeated tank.calendar.v1.GuestInvite guests = 18;
+     */
+    guests: GuestInvite[];
 };
 /**
  * Describes the message tank.calendar.v1.UpdateEventRequest.
@@ -511,6 +581,11 @@ export declare const RespondToEventResponseSchema: GenMessage<RespondToEventResp
  *
  * An event is invited either to a channel (everyone in it) or to people directly, never
  * a mix. Invitees answer with RespondToEvent.
+ *
+ * A meeting may also invite guests: people outside the workspace, by email. A meeting with
+ * a guest belongs to no channel and no DM (AUDIENCE_PEOPLE, channel_id empty): its people
+ * are told through their calendars and the guests by email, and its think tank's notes go
+ * to one Atlas page that only its workspace attendees may open (notes_canvas_id).
  *
  * @generated from enum tank.calendar.v1.EventKind
  */

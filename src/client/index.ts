@@ -190,6 +190,14 @@ export {
   taskStageKey,
   tasksByStage,
 } from "./tasks.js";
+export {
+  createGuestClient,
+  GUEST_ADMISSION_POLL_MS,
+  guestInvites,
+  guestStateText,
+  guestTokenFromPath,
+  parseGuestEmails,
+} from "./guest.js";
 export { createTankTransport, type TankAuth, type TransportOptions } from "./transport.js";
 export {
   type NativeFileInput,
