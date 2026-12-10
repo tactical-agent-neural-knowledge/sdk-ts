@@ -737,7 +737,13 @@ export declare enum Frequency {
     /**
      * @generated from enum value: FREQUENCY_YEARLY = 4;
      */
-    YEARLY = 4
+    YEARLY = 4,
+    /**
+     * every Monday to Friday; interval is always 1
+     *
+     * @generated from enum value: FREQUENCY_WEEKDAYS = 5;
+     */
+    WEEKDAYS = 5
 }
 /**
  * Describes the enum tank.calendar.v1.Frequency.
