@@ -59,6 +59,7 @@ import {
 } from "../contracts/tank/task/v1/task_pb.js";
 import { type Mark, type MarkType, TopoService } from "../contracts/tank/topo/v1/topo_pb.js";
 import {
+  type ChannelGroup,
   type Draft,
   type GetBootstrapResponse,
   GetBootstrapResponseSchema,
@@ -74,7 +75,7 @@ import {
 import { Backoff } from "./backoff.js";
 import { Emitter } from "./emitter.js";
 import { RealtimeClient, type RealtimeOptions, type WebSocketCtor } from "./realtime.js";
-import { type SidebarLayoutData, sameLayout } from "./sidebarLayout.js";
+import { type SidebarGroup, type SidebarLayoutData, sameLayout } from "./sidebarLayout.js";
 import { MemoryStorage, storageKeys, type TankStorage } from "./storage.js";
 import { type Action, type NotificationMode, TankStore, unpackEnvelope } from "./store.js";
 import { createTankTransport, type TankAuth } from "./transport.js";
@@ -324,6 +325,10 @@ function sidebarFromProto(sidebar: SidebarLayout | undefined): SidebarLayoutData
   };
 }
 
+function groupsFromProto(groups: readonly ChannelGroup[] | undefined): SidebarGroup[] {
+  return (groups ?? []).map((g) => ({ id: g.id, name: g.name, channelIds: [...g.channelIds] }));
+}
+
 function sidebarToProto(layout: SidebarLayoutData): SidebarLayout {
   return create(SidebarLayoutSchema, {
     groups: layout.groups.map((g) => ({ id: g.id, name: g.name, channelIds: g.channelIds })),
@@ -392,6 +397,10 @@ export class TankClient {
   /** Saves of the sidebar layout, one at a time so the last edit is the last write. */
   private sidebarSaves: Promise<unknown> = Promise.resolve();
   private sidebarPending = 0;
+  /** The workspace's own channel groups (set by owners and admins), as this person may see them. */
+  private readonly workspaceGroups = new Map<string, SidebarGroup[]>();
+  private workspaceGroupSaves: Promise<unknown> = Promise.resolve();
+  private workspaceGroupsPending = 0;
   private widgetListeners = new Set<(widget: Widget) => void>();
   private downloadUrlInFlight = new Map<string, Promise<string>>();
 
@@ -1272,6 +1281,73 @@ export class TankClient {
     return this.setSidebarLayout(workspaceId, edit(current));
   }
 
+  /** The workspace's channel groups, shown to everyone above their own; undefined until loaded. */
+  workspaceChannelGroups(workspaceId: string): SidebarGroup[] | undefined {
+    return this.workspaceGroups.get(workspaceId);
+  }
+
+  /** Reads the workspace's groups; the server leaves out channels this person cannot see. */
+  async loadWorkspaceChannelGroups(workspaceId: string): Promise<SidebarGroup[]> {
+    const res = await this.workspaces.getWorkspaceChannelGroups({ workspaceId });
+    this.applyWorkspaceGroups(workspaceId, res.groups?.groups);
+    return this.workspaceGroups.get(workspaceId) ?? [];
+  }
+
+  /**
+   * Saves the workspace's groups (owners and admins only), optimistically like the personal
+   * layout: shown at once, put back if the server refuses.
+   */
+  async setWorkspaceChannelGroups(workspaceId: string, next: SidebarGroup[]): Promise<void> {
+    const prev = this.workspaceGroups.get(workspaceId);
+    if (prev && JSON.stringify(prev) === JSON.stringify(next)) return;
+    this.workspaceGroups.set(workspaceId, next);
+    this.notifySidebar();
+    this.workspaceGroupsPending++;
+    const run = async () => {
+      try {
+        const res = await this.workspaces.setWorkspaceChannelGroups({
+          workspaceId,
+          groups: next.map((g) => ({ id: g.id, name: g.name, channelIds: g.channelIds })),
+        });
+        if (this.workspaceGroupsPending === 1)
+          this.applyWorkspaceGroups(workspaceId, res.groups?.groups, true);
+      } catch (err) {
+        if (this.workspaceGroups.get(workspaceId) === next) {
+          if (prev) this.workspaceGroups.set(workspaceId, prev);
+          else this.workspaceGroups.delete(workspaceId);
+          this.notifySidebar();
+        }
+        throw err;
+      } finally {
+        this.workspaceGroupsPending--;
+      }
+    };
+    const saved = this.workspaceGroupSaves.then(run, run);
+    this.workspaceGroupSaves = saved.catch(() => undefined);
+    await saved;
+  }
+
+  /** Applies a change to the workspace's groups and saves it. */
+  editWorkspaceChannelGroups(
+    workspaceId: string,
+    edit: (groups: SidebarGroup[]) => SidebarGroup[],
+  ): Promise<void> {
+    return this.setWorkspaceChannelGroups(workspaceId, edit(this.workspaceGroups.get(workspaceId) ?? []));
+  }
+
+  private applyWorkspaceGroups(
+    workspaceId: string,
+    groups: readonly ChannelGroup[] | undefined,
+    force = false,
+  ): void {
+    if (this.workspaceGroupsPending > (force ? 1 : 0)) return;
+    const next = groupsFromProto(groups);
+    const prev = this.workspaceGroups.get(workspaceId);
+    if (prev && JSON.stringify(prev) === JSON.stringify(next)) return;
+    this.workspaceGroups.set(workspaceId, next);
+    this.notifySidebar();
+  }
+
   private applySidebarLayout(workspaceId: string, sidebar: SidebarLayout | undefined): void {
     // An answer older than an edit in flight would put the edit back.
     if (this.sidebarPending > 0) return;
@@ -1743,6 +1819,11 @@ export class TankClient {
       ) {
         const mine = !payload.userId || payload.userId === this.store.getState().me?.id;
         if (mine) this.applySidebarLayout(env.workspaceId, payload.preferences.sidebar);
+      }
+      if (payload?.$typeName === "tank.events.v1.WorkspaceChannelGroupsUpdated" && env.workspaceId) {
+        // Refetched rather than carried: each member is sent only the channels they can see.
+        if (this.workspaceGroupsPending === 0)
+          void this.loadWorkspaceChannelGroups(env.workspaceId).catch(() => undefined);
       }
       if (payload?.$typeName === "tank.events.v1.ChannelUpdated") void this.refreshChannel(payload.channelId);
       if (payload?.$typeName === "tank.events.v1.ChannelDeleted")

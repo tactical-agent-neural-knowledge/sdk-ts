@@ -624,6 +624,24 @@ export type EmojiChanged = Message<"tank.events.v1.EmojiChanged"> & {
  */
 export declare const EmojiChangedSchema: GenMessage<EmojiChanged>;
 /**
+ * workspace_channel_groups.updated on evt.{ws}.ws: an admin changed the workspace's channel
+ * groups. No payload beyond the workspace: each member refetches GetWorkspaceChannelGroups,
+ * which leaves out the channels they cannot see.
+ *
+ * @generated from message tank.events.v1.WorkspaceChannelGroupsUpdated
+ */
+export type WorkspaceChannelGroupsUpdated = Message<"tank.events.v1.WorkspaceChannelGroupsUpdated"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+};
+/**
+ * Describes the message tank.events.v1.WorkspaceChannelGroupsUpdated.
+ * Use `create(WorkspaceChannelGroupsUpdatedSchema)` to create a new message.
+ */
+export declare const WorkspaceChannelGroupsUpdatedSchema: GenMessage<WorkspaceChannelGroupsUpdated>;
+/**
  * preferences.updated on evt.{ws}.user.{uid}: cross-device sync.
  *
  * @generated from message tank.events.v1.PreferencesUpdated
