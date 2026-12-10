@@ -55,6 +55,7 @@ import {
   type TopoMarkUpdated,
   type Typing,
   type UserGroupUpdated,
+  type WorkspaceChannelGroupsUpdated,
 } from "../contracts/tank/events/v1/events_pb.js";
 import type { File } from "../contracts/tank/files/v1/files_pb.js";
 import type { Message, Reaction, ReadPosition } from "../contracts/tank/message/v1/message_pb.js";
@@ -1476,6 +1477,7 @@ export type KnownEventPayload =
   | PreferencesUpdated
   | ScheduledMessageSent
   | UserGroupUpdated
+  | WorkspaceChannelGroupsUpdated
   | HuddleStarted
   | HuddleParticipantsChanged
   | HuddleEnded

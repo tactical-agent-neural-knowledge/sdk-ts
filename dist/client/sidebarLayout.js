@@ -105,7 +105,9 @@ export function toggleCollapsed(layout, key, collapsed) {
     };
 }
 /** Forgets channels that no longer exist, and folded keys that name nothing. */
-export function pruneLayout(layout, existingChannelIds) {
+export function pruneLayout(layout, existingChannelIds, 
+/** Other foldable keys to keep, such as the ids of the workspace's groups. */
+otherKeys = []) {
     let changed = false;
     const groups = layout.groups.map((g) => {
         const kept = g.channelIds.filter((c) => existingChannelIds.has(c));
@@ -114,11 +116,24 @@ export function pruneLayout(layout, existingChannelIds) {
         changed = true;
         return { ...g, channelIds: kept };
     });
-    const known = new Set([...SIDEBAR_SECTIONS, ...groups.map((g) => g.id)]);
+    const known = new Set([...SIDEBAR_SECTIONS, ...groups.map((g) => g.id), ...otherKeys]);
     const collapsed = layout.collapsed.filter((k) => known.has(k));
     if (collapsed.length !== layout.collapsed.length)
         changed = true;
     return changed ? { groups, collapsed } : layout;
+}
+/**
+ * A person's own groups as they show below the workspace's groups: a channel the workspace
+ * already groups is shown there, so it leaves the personal group it is in. Empty personal
+ * groups stay, so they can still be renamed or removed.
+ */
+export function personalGroupsBeside(personal, workspace) {
+    const taken = new Set(workspace.flatMap((g) => g.channelIds));
+    if (taken.size === 0)
+        return [...personal];
+    return personal.map((g) => g.channelIds.some((c) => taken.has(c))
+        ? { ...g, channelIds: g.channelIds.filter((c) => !taken.has(c)) }
+        : g);
 }
 /** Whether two layouts say the same thing, for skipping a save that would change nothing. */
 export function sameLayout(a, b) {

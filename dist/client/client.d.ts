@@ -20,7 +20,7 @@ import { type Mark, type MarkType, TopoService } from "../contracts/tank/topo/v1
 import { type Draft, type GetBootstrapResponse, type Invite, type Member, type PendingInvite, Role, type Workspace, WorkspaceService } from "../contracts/tank/workspace/v1/workspace_pb.js";
 import { Emitter } from "./emitter.js";
 import { RealtimeClient, type RealtimeOptions, type WebSocketCtor } from "./realtime.js";
-import { type SidebarLayoutData } from "./sidebarLayout.js";
+import { type SidebarGroup, type SidebarLayoutData } from "./sidebarLayout.js";
 import { type TankStorage } from "./storage.js";
 import { TankStore } from "./store.js";
 import { type TankAuth } from "./transport.js";
@@ -247,6 +247,10 @@ export declare class TankClient {
     /** Saves of the sidebar layout, one at a time so the last edit is the last write. */
     private sidebarSaves;
     private sidebarPending;
+    /** The workspace's own channel groups (set by owners and admins), as this person may see them. */
+    private readonly workspaceGroups;
+    private workspaceGroupSaves;
+    private workspaceGroupsPending;
     private widgetListeners;
     private downloadUrlInFlight;
     constructor(opts: TankClientOptions);
@@ -439,6 +443,18 @@ export declare class TankClient {
     setSidebarLayout(workspaceId: string, next: SidebarLayoutData): Promise<void>;
     /** Applies a change to the current layout and saves it: `client.editSidebarLayout(ws, (l) => moveChannel(l, id, g))`. */
     editSidebarLayout(workspaceId: string, edit: (layout: SidebarLayoutData) => SidebarLayoutData): Promise<void>;
+    /** The workspace's channel groups, shown to everyone above their own; undefined until loaded. */
+    workspaceChannelGroups(workspaceId: string): SidebarGroup[] | undefined;
+    /** Reads the workspace's groups; the server leaves out channels this person cannot see. */
+    loadWorkspaceChannelGroups(workspaceId: string): Promise<SidebarGroup[]>;
+    /**
+     * Saves the workspace's groups (owners and admins only), optimistically like the personal
+     * layout: shown at once, put back if the server refuses.
+     */
+    setWorkspaceChannelGroups(workspaceId: string, next: SidebarGroup[]): Promise<void>;
+    /** Applies a change to the workspace's groups and saves it. */
+    editWorkspaceChannelGroups(workspaceId: string, edit: (groups: SidebarGroup[]) => SidebarGroup[]): Promise<void>;
+    private applyWorkspaceGroups;
     private applySidebarLayout;
     private notifySidebar;
     onMarkUpdated(fn: (mark: Mark) => void): () => void;

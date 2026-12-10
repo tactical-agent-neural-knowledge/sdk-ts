@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import type { TankClient } from "../client/client.js";
-import { type SidebarLayoutData } from "../client/sidebarLayout.js";
+import { type SidebarGroup, type SidebarLayoutData } from "../client/sidebarLayout.js";
 import { type AgentStreamEntry, type ChannelPaging, type ConnectionState, type NotificationPaging, type OfferEntry, type PendingMessage, type TankState, type TankStore, type ThreadView, type Unreads } from "../client/store.js";
 import type { Run, TreadPlan } from "../contracts/tank/agent/v1/agent_pb.js";
 import type { Channel, ChannelView } from "../contracts/tank/channel/v1/channel_pb.js";
@@ -44,6 +44,25 @@ export interface SidebarLayoutApi {
  * refuses; every edit is a read of the current layout, so two quick edits do not overwrite each other.
  */
 export declare function useSidebarLayout(workspaceId: string): SidebarLayoutApi;
+export interface WorkspaceGroupsApi {
+    /** The workspace's own groups, shown to everyone above their personal groups. */
+    groups: SidebarGroup[];
+    loading: boolean;
+    /** Owners and admins only; the server refuses anyone else. Resolves to the new group's id. */
+    createGroup: (name: string, channelIds?: readonly string[]) => Promise<string>;
+    renameGroup: (id: string, name: string) => Promise<void>;
+    deleteGroup: (id: string) => Promise<void>;
+    mergeGroups: (fromId: string, intoId: string) => Promise<void>;
+    /** `null` takes the channel out of the workspace's groups. */
+    moveChannel: (channelId: string, groupId: string | null) => Promise<void>;
+}
+/**
+ * The workspace's channel groups: arranged by its owners and admins, the same for everyone (each
+ * sees only the channels they can see), and refreshed live when an admin changes them. Personal
+ * groups (useSidebarLayout) show below them; folding a workspace group is personal and goes
+ * through useSidebarLayout's toggle with the group's id.
+ */
+export declare function useWorkspaceChannelGroups(workspaceId: string): WorkspaceGroupsApi;
 /** Subscribe to a memoized slice of the store. `select` must return a stable reference for unchanged input. */
 export declare function useTankSelector<T>(select: (store: TankStore) => T): T;
 export declare function useConnectionState(): ConnectionState;

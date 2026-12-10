@@ -20,6 +20,7 @@ import {
   mergeGroups,
   moveChannel,
   renameGroup,
+  type SidebarGroup,
   type SidebarLayoutData,
   toggleCollapsed,
 } from "../client/sidebarLayout.js";
@@ -192,6 +193,76 @@ export function useSidebarLayout(workspaceId: string): SidebarLayoutApi {
       moveChannel: (channelId, groupId) => edit((l) => moveChannel(l, channelId, groupId)),
     }),
     [layout, loaded, saved, edit],
+  );
+}
+
+export interface WorkspaceGroupsApi {
+  /** The workspace's own groups, shown to everyone above their personal groups. */
+  groups: SidebarGroup[];
+  loading: boolean;
+  /** Owners and admins only; the server refuses anyone else. Resolves to the new group's id. */
+  createGroup: (name: string, channelIds?: readonly string[]) => Promise<string>;
+  renameGroup: (id: string, name: string) => Promise<void>;
+  deleteGroup: (id: string) => Promise<void>;
+  mergeGroups: (fromId: string, intoId: string) => Promise<void>;
+  /** `null` takes the channel out of the workspace's groups. */
+  moveChannel: (channelId: string, groupId: string | null) => Promise<void>;
+}
+
+const NO_GROUPS: SidebarGroup[] = [];
+
+/**
+ * The workspace's channel groups: arranged by its owners and admins, the same for everyone (each
+ * sees only the channels they can see), and refreshed live when an admin changes them. Personal
+ * groups (useSidebarLayout) show below them; folding a workspace group is personal and goes
+ * through useSidebarLayout's toggle with the group's id.
+ */
+export function useWorkspaceChannelGroups(workspaceId: string): WorkspaceGroupsApi {
+  const client = useTank();
+  const subscribe = useCallback((fn: () => void) => client.onSidebarLayout(fn), [client]);
+  const get = useCallback(() => client.workspaceChannelGroups(workspaceId), [client, workspaceId]);
+  const saved = useSyncExternalStore(subscribe, get, get);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (!workspaceId) return;
+    let live = true;
+    setLoaded(false);
+    client
+      .loadWorkspaceChannelGroups(workspaceId)
+      .catch(() => {
+        // The sidebar still draws, with personal groups only.
+      })
+      .finally(() => {
+        if (live) setLoaded(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, [client, workspaceId]);
+
+  const groups = saved ?? NO_GROUPS;
+  const edit = useCallback(
+    (fn: (l: SidebarLayoutData) => SidebarLayoutData) =>
+      client.editWorkspaceChannelGroups(workspaceId, (g) => fn({ groups: g, collapsed: [] }).groups),
+    [client, workspaceId],
+  );
+
+  return useMemo<WorkspaceGroupsApi>(
+    () => ({
+      groups,
+      loading: !loaded && !saved,
+      createGroup: async (name, channelIds = []) => {
+        const id = uuidv7(Date.now(), cryptoRandomBytes);
+        await edit((l) => createGroup(l, id, name, channelIds));
+        return id;
+      },
+      renameGroup: (id, name) => edit((l) => renameGroup(l, id, name)),
+      deleteGroup: (id) => edit((l) => deleteGroup(l, id)),
+      mergeGroups: (fromId, intoId) => edit((l) => mergeGroups(l, fromId, intoId)),
+      moveChannel: (channelId, groupId) => edit((l) => moveChannel(l, channelId, groupId)),
+    }),
+    [groups, loaded, saved, edit],
   );
 }
 

@@ -625,12 +625,53 @@ export type Recording = Message<"tank.thinktank.v1.Recording"> & {
      * @generated from field: string canvas_id = 8;
      */
     canvasId: string;
+    /**
+     * Neural's summary of the meeting, a few short lines, once the transcript is processed.
+     *
+     * @generated from field: repeated string summary = 9;
+     */
+    summary: string[];
+    /**
+     * The follow-ups the people in the meeting took on themselves, once the transcript is
+     * processed. Unlike task candidates, these are not work for an agent and need no approval.
+     *
+     * @generated from field: repeated tank.thinktank.v1.MeetingTodo todos = 10;
+     */
+    todos: MeetingTodo[];
 };
 /**
  * Describes the message tank.thinktank.v1.Recording.
  * Use `create(RecordingSchema)` to create a new message.
  */
 export declare const RecordingSchema: GenMessage<Recording>;
+/**
+ * MeetingTodo is one thing a person in the meeting said they would do.
+ *
+ * @generated from message tank.thinktank.v1.MeetingTodo
+ */
+export type MeetingTodo = Message<"tank.thinktank.v1.MeetingTodo"> & {
+    /**
+     * @generated from field: string text = 1;
+     */
+    text: string;
+    /**
+     * empty when the owner could not be matched to a participant
+     *
+     * @generated from field: string owner_user_id = 2;
+     */
+    ownerUserId: string;
+    /**
+     * as the transcript names them; empty when nobody was named
+     *
+     * @generated from field: string owner_name = 3;
+     */
+    ownerName: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.MeetingTodo.
+ * Use `create(MeetingTodoSchema)` to create a new message.
+ */
+export declare const MeetingTodoSchema: GenMessage<MeetingTodo>;
 /**
  * @generated from message tank.thinktank.v1.TranscriptSegment
  */
