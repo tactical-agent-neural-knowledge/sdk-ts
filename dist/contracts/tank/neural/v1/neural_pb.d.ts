@@ -568,6 +568,236 @@ export type ChatResult = Message<"tank.neural.v1.ChatResult"> & {
  */
 export declare const ChatResultSchema: GenMessage<ChatResult>;
 /**
+ * A recorded call (Robby, 2026-12-10): a voice or video call a developer's own project already
+ * records, uploaded with the same key (FilesService CreateUpload / CompleteUpload) and named by
+ * file_id. TANK's own hearing model writes it out, and Neural writes a summary and the todos the
+ * people in it agreed to. Hearing up to three hours takes minutes, so StartCall answers at once
+ * and GetCall is asked until the call is "done" or "failed". Every stage is charged to the
+ * workspace at the Neural API's rate: the transcript as input tokens, and the summary and todos
+ * by their tokens, each recorded under the key and the application.
+ *
+ * @generated from message tank.neural.v1.StartCallRequest
+ */
+export type StartCallRequest = Message<"tank.neural.v1.StartCallRequest"> & {
+    /**
+     * An uploaded audio or video file: mp3, m4a, wav, ogg, webm or mp4, up to 150 MB and 3 hours.
+     *
+     * @generated from field: string file_id = 1;
+     */
+    fileId: string;
+    /**
+     * A hint for the hearing model ("en", "es"); empty = it works it out.
+     *
+     * @generated from field: string language = 2;
+     */
+    language: string;
+    /**
+     * As on ChatRequest: Spend shows what each application cost. At most 64 characters.
+     *
+     * @generated from field: string application = 3;
+     */
+    application: string;
+    /**
+     * What the call was about, the names of the people in it: read with the transcript. Optional.
+     *
+     * @generated from field: string instructions = 4;
+     */
+    instructions: string;
+    /**
+     * Only the transcript: no summary and no todos are written (and none are charged).
+     *
+     * @generated from field: bool transcript_only = 5;
+     */
+    transcriptOnly: boolean;
+};
+/**
+ * Describes the message tank.neural.v1.StartCallRequest.
+ * Use `create(StartCallRequestSchema)` to create a new message.
+ */
+export declare const StartCallRequestSchema: GenMessage<StartCallRequest>;
+/**
+ * @generated from message tank.neural.v1.StartCallResponse
+ */
+export type StartCallResponse = Message<"tank.neural.v1.StartCallResponse"> & {
+    /**
+     * @generated from field: tank.neural.v1.Call call = 1;
+     */
+    call?: Call;
+};
+/**
+ * Describes the message tank.neural.v1.StartCallResponse.
+ * Use `create(StartCallResponseSchema)` to create a new message.
+ */
+export declare const StartCallResponseSchema: GenMessage<StartCallResponse>;
+/**
+ * @generated from message tank.neural.v1.GetCallRequest
+ */
+export type GetCallRequest = Message<"tank.neural.v1.GetCallRequest"> & {
+    /**
+     * @generated from field: string call_id = 1;
+     */
+    callId: string;
+};
+/**
+ * Describes the message tank.neural.v1.GetCallRequest.
+ * Use `create(GetCallRequestSchema)` to create a new message.
+ */
+export declare const GetCallRequestSchema: GenMessage<GetCallRequest>;
+/**
+ * @generated from message tank.neural.v1.GetCallResponse
+ */
+export type GetCallResponse = Message<"tank.neural.v1.GetCallResponse"> & {
+    /**
+     * @generated from field: tank.neural.v1.Call call = 1;
+     */
+    call?: Call;
+};
+/**
+ * Describes the message tank.neural.v1.GetCallResponse.
+ * Use `create(GetCallResponseSchema)` to create a new message.
+ */
+export declare const GetCallResponseSchema: GenMessage<GetCallResponse>;
+/**
+ * One stretch of the call and what was said in it.
+ *
+ * @generated from message tank.neural.v1.CallSegment
+ */
+export type CallSegment = Message<"tank.neural.v1.CallSegment"> & {
+    /**
+     * @generated from field: double start_seconds = 1;
+     */
+    startSeconds: number;
+    /**
+     * @generated from field: double end_seconds = 2;
+     */
+    endSeconds: number;
+    /**
+     * @generated from field: string text = 3;
+     */
+    text: string;
+};
+/**
+ * Describes the message tank.neural.v1.CallSegment.
+ * Use `create(CallSegmentSchema)` to create a new message.
+ */
+export declare const CallSegmentSchema: GenMessage<CallSegment>;
+/**
+ * One thing somebody in the call agreed to do.
+ *
+ * @generated from message tank.neural.v1.CallTodo
+ */
+export type CallTodo = Message<"tank.neural.v1.CallTodo"> & {
+    /**
+     * @generated from field: string text = 1;
+     */
+    text: string;
+    /**
+     * Who agreed to it, as the call names them; empty when it does not say.
+     *
+     * @generated from field: string owner = 2;
+     */
+    owner: string;
+    /**
+     * When it is due, as the call says it ("Friday", "by the 12th"); empty when it does not say.
+     *
+     * @generated from field: string due = 3;
+     */
+    due: string;
+    /**
+     * Copied word for word from the transcript: a todo without one is dropped.
+     *
+     * @generated from field: string quote = 4;
+     */
+    quote: string;
+};
+/**
+ * Describes the message tank.neural.v1.CallTodo.
+ * Use `create(CallTodoSchema)` to create a new message.
+ */
+export declare const CallTodoSchema: GenMessage<CallTodo>;
+/**
+ * @generated from message tank.neural.v1.Call
+ */
+export type Call = Message<"tank.neural.v1.Call"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * "hearing", "summarizing", "done" or "failed".
+     *
+     * @generated from field: string status = 2;
+     */
+    status: string;
+    /**
+     * Why it failed, in a sentence for the developer; set only when status is "failed".
+     *
+     * @generated from field: string error = 3;
+     */
+    error: string;
+    /**
+     * @generated from field: string file_id = 4;
+     */
+    fileId: string;
+    /**
+     * @generated from field: string application = 5;
+     */
+    application: string;
+    /**
+     * @generated from field: double duration_seconds = 6;
+     */
+    durationSeconds: number;
+    /**
+     * The whole transcript, then the same words in timed pieces.
+     *
+     * @generated from field: string transcript = 7;
+     */
+    transcript: string;
+    /**
+     * @generated from field: repeated tank.neural.v1.CallSegment segments = 8;
+     */
+    segments: CallSegment[];
+    /**
+     * A few lines on what was discussed and agreed.
+     *
+     * @generated from field: string summary = 9;
+     */
+    summary: string;
+    /**
+     * @generated from field: repeated tank.neural.v1.CallTodo todos = 10;
+     */
+    todos: CallTodo[];
+    /**
+     * What the call has cost so far, every stage together.
+     *
+     * @generated from field: int32 input_tokens = 11;
+     */
+    inputTokens: number;
+    /**
+     * @generated from field: int32 output_tokens = 12;
+     */
+    outputTokens: number;
+    /**
+     * @generated from field: double charge_usd = 13;
+     */
+    chargeUsd: number;
+    /**
+     * @generated from field: google.protobuf.Timestamp created_at = 14;
+     */
+    createdAt?: Timestamp;
+    /**
+     * Unset until the call is done or failed.
+     *
+     * @generated from field: google.protobuf.Timestamp finished_at = 15;
+     */
+    finishedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.neural.v1.Call.
+ * Use `create(CallSchema)` to create a new message.
+ */
+export declare const CallSchema: GenMessage<Call>;
+/**
  * Managing keys: a workspace's owners and admins, signed in, or a run of the tank agent whose
  * requester is one (checked at every call).
  *
@@ -628,5 +858,23 @@ export declare const NeuralService: GenService<{
         methodKind: "server_streaming";
         input: typeof ChatRequestSchema;
         output: typeof ChatResponseSchema;
+    };
+    /**
+     * A recorded call: its transcript, a summary and todos (StartCall, then GetCall until done).
+     *
+     * @generated from rpc tank.neural.v1.NeuralService.StartCall
+     */
+    startCall: {
+        methodKind: "unary";
+        input: typeof StartCallRequestSchema;
+        output: typeof StartCallResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.neural.v1.NeuralService.GetCall
+     */
+    getCall: {
+        methodKind: "unary";
+        input: typeof GetCallRequestSchema;
+        output: typeof GetCallResponseSchema;
     };
 }>;
