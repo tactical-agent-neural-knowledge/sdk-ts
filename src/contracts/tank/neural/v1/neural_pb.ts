@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/neural/v1/neural.proto.
  */
 export const file_tank_neural_v1_neural: GenFile = /*@__PURE__*/
-  fileDesc("Cht0YW5rL25ldXJhbC92MS9uZXVyYWwucHJvdG8SDnRhbmsubmV1cmFsLnYxIsEBCgZBcGlLZXkSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVsYXN0NBgDIAEoCRIuCgpjcmVhdGVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgxsYXN0X3VzZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmNyZWF0ZWRfYnkYBiABKAkSGAoQY2FsbHNfcGVyX21pbnV0ZRgHIAEoBSIqChJMaXN0QXBpS2V5c1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIjsKE0xpc3RBcGlLZXlzUmVzcG9uc2USJAoEa2V5cxgBIAMoCzIWLnRhbmsubmV1cmFsLnYxLkFwaUtleSJTChNDcmVhdGVBcGlLZXlSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIMCgRuYW1lGAIgASgJEhgKEGNhbGxzX3Blcl9taW51dGUYAyABKAUiXgoUQ3JlYXRlQXBpS2V5UmVzcG9uc2USIwoDa2V5GAEgASgLMhYudGFuay5uZXVyYWwudjEuQXBpS2V5Eg4KBnNlY3JldBgCIAEoCRIRCglyZXZlYWxfaWQYAyABKAkiKAoTUmV2ZWFsQXBpS2V5UmVxdWVzdBIRCglyZXZlYWxfaWQYASABKAkiJgoUUmV2ZWFsQXBpS2V5UmVzcG9uc2USDgoGc2VjcmV0GAEgASgJIjsKE1Jldm9rZUFwaUtleVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg4KBmtleV9pZBgCIAEoCSIWChRSZXZva2VBcGlLZXlSZXNwb25zZSKPAQoIVXNhZ2VEYXkSCwoDZGF5GAEgASgJEg4KBmtleV9pZBgCIAEoCRIQCghyZXF1ZXN0cxgDIAEoAxIUCgxpbnB1dF90b2tlbnMYBCABKAMSFQoNb3V0cHV0X3Rva2VucxgFIAEoAxISCgpjaGFyZ2VfdXNkGAYgASgBEhMKC2FwcGxpY2F0aW9uGAcgASgJIioKEkdldEFwaVVzYWdlUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkikAEKE0dldEFwaVVzYWdlUmVzcG9uc2USJgoEZGF5cxgBIAMoCzIYLnRhbmsubmV1cmFsLnYxLlVzYWdlRGF5EhAKCHJlcXVlc3RzGAIgASgDEhQKDGlucHV0X3Rva2VucxgDIAEoAxIVCg1vdXRwdXRfdG9rZW5zGAQgASgDEhIKCmNoYXJnZV91c2QYBSABKAEimgEKC0NoYXRNZXNzYWdlEgwKBHJvbGUYASABKAkSDAoEdGV4dBgCIAEoCRIrCgthdHRhY2htZW50cxgDIAMoCzIWLnRhbmsuYWkudjEuQXR0YWNobWVudBIsCgp0b29sX2NhbGxzGAQgAygLMhgudGFuay5uZXVyYWwudjEuVG9vbENhbGwSFAoMdG9vbF9jYWxsX2lkGAUgASgJIkMKCFRvb2xTcGVjEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSFAoMaW5wdXRfc2NoZW1hGAMgASgJIjcKCFRvb2xDYWxsEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEQoJYXJndW1lbnRzGAMgASgJIigKClRvb2xDaG9pY2USDAoEbW9kZRgBIAEoCRIMCgRuYW1lGAIgASgJIuECCgtDaGF0UmVxdWVzdBItCghtZXNzYWdlcxgBIAMoCzIbLnRhbmsubmV1cmFsLnYxLkNoYXRNZXNzYWdlEhQKDGluc3RydWN0aW9ucxgCIAEoCRIPCgdsb29rX3VwGAMgASgIEhMKC2FwcGxpY2F0aW9uGAQgASgJEicKBXRvb2xzGAUgAygLMhgudGFuay5uZXVyYWwudjEuVG9vbFNwZWMSLwoLdG9vbF9jaG9pY2UYBiABKAsyGi50YW5rLm5ldXJhbC52MS5Ub29sQ2hvaWNlEhIKCm1heF90b2tlbnMYByABKAUSGAoLdGVtcGVyYXR1cmUYCCABKAFIAIgBARIWCg5zdG9wX3NlcXVlbmNlcxgJIAMoCRIXCg9yZXNwb25zZV9zY2hlbWEYCiABKAkSEwoGc3RyZWFtGAsgASgISAGIAQFCDgoMX3RlbXBlcmF0dXJlQgkKB19zdHJlYW0ibAoIQ2hhdERvbmUSCgoCaWQYASABKAkSEwoLc3RvcF9yZWFzb24YAiABKAkSFAoMaW5wdXRfdG9rZW5zGAMgASgFEhUKDW91dHB1dF90b2tlbnMYBCABKAUSEgoKY2hhcmdlX3VzZBgFIAEoASKBAQoMQ2hhdFJlc3BvbnNlEg8KBWRlbHRhGAEgASgJSAASKAoEZG9uZRgCIAEoCzIYLnRhbmsubmV1cmFsLnYxLkNoYXREb25lSAASLQoJdG9vbF9jYWxsGAMgASgLMhgudGFuay5uZXVyYWwudjEuVG9vbENhbGxIAEIHCgVldmVudCJwCgpDaGF0UmVzdWx0EgwKBHRleHQYASABKAkSLAoKdG9vbF9jYWxscxgCIAMoCzIYLnRhbmsubmV1cmFsLnYxLlRvb2xDYWxsEiYKBGRvbmUYAyABKAsyGC50YW5rLm5ldXJhbC52MS5DaGF0RG9uZTLTAwoQTmV1cmFsS2V5U2VydmljZRJWCgtMaXN0QXBpS2V5cxIiLnRhbmsubmV1cmFsLnYxLkxpc3RBcGlLZXlzUmVxdWVzdBojLnRhbmsubmV1cmFsLnYxLkxpc3RBcGlLZXlzUmVzcG9uc2USWQoMQ3JlYXRlQXBpS2V5EiMudGFuay5uZXVyYWwudjEuQ3JlYXRlQXBpS2V5UmVxdWVzdBokLnRhbmsubmV1cmFsLnYxLkNyZWF0ZUFwaUtleVJlc3BvbnNlElkKDFJldm9rZUFwaUtleRIjLnRhbmsubmV1cmFsLnYxLlJldm9rZUFwaUtleVJlcXVlc3QaJC50YW5rLm5ldXJhbC52MS5SZXZva2VBcGlLZXlSZXNwb25zZRJWCgtHZXRBcGlVc2FnZRIiLnRhbmsubmV1cmFsLnYxLkdldEFwaVVzYWdlUmVxdWVzdBojLnRhbmsubmV1cmFsLnYxLkdldEFwaVVzYWdlUmVzcG9uc2USWQoMUmV2ZWFsQXBpS2V5EiMudGFuay5uZXVyYWwudjEuUmV2ZWFsQXBpS2V5UmVxdWVzdBokLnRhbmsubmV1cmFsLnYxLlJldmVhbEFwaUtleVJlc3BvbnNlMlQKDU5ldXJhbFNlcnZpY2USQwoEQ2hhdBIbLnRhbmsubmV1cmFsLnYxLkNoYXRSZXF1ZXN0GhwudGFuay5uZXVyYWwudjEuQ2hhdFJlc3BvbnNlMAFC0AEKEmNvbS50YW5rLm5ldXJhbC52MUILTmV1cmFsUHJvdG9QAVpTZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay9uZXVyYWwvdjE7bmV1cmFsdjGiAgNUTliqAg5UYW5rLk5ldXJhbC5WMcoCDlRhbmtcTmV1cmFsXFYx4gIaVGFua1xOZXVyYWxcVjFcR1BCTWV0YWRhdGHqAhBUYW5rOjpOZXVyYWw6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp, file_tank_ai_v1_ai]);
+  fileDesc("Cht0YW5rL25ldXJhbC92MS9uZXVyYWwucHJvdG8SDnRhbmsubmV1cmFsLnYxIsEBCgZBcGlLZXkSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVsYXN0NBgDIAEoCRIuCgpjcmVhdGVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgxsYXN0X3VzZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmNyZWF0ZWRfYnkYBiABKAkSGAoQY2FsbHNfcGVyX21pbnV0ZRgHIAEoBSIqChJMaXN0QXBpS2V5c1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIjsKE0xpc3RBcGlLZXlzUmVzcG9uc2USJAoEa2V5cxgBIAMoCzIWLnRhbmsubmV1cmFsLnYxLkFwaUtleSJTChNDcmVhdGVBcGlLZXlSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIMCgRuYW1lGAIgASgJEhgKEGNhbGxzX3Blcl9taW51dGUYAyABKAUiXgoUQ3JlYXRlQXBpS2V5UmVzcG9uc2USIwoDa2V5GAEgASgLMhYudGFuay5uZXVyYWwudjEuQXBpS2V5Eg4KBnNlY3JldBgCIAEoCRIRCglyZXZlYWxfaWQYAyABKAkiKAoTUmV2ZWFsQXBpS2V5UmVxdWVzdBIRCglyZXZlYWxfaWQYASABKAkiJgoUUmV2ZWFsQXBpS2V5UmVzcG9uc2USDgoGc2VjcmV0GAEgASgJIjsKE1Jldm9rZUFwaUtleVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg4KBmtleV9pZBgCIAEoCSIWChRSZXZva2VBcGlLZXlSZXNwb25zZSKPAQoIVXNhZ2VEYXkSCwoDZGF5GAEgASgJEg4KBmtleV9pZBgCIAEoCRIQCghyZXF1ZXN0cxgDIAEoAxIUCgxpbnB1dF90b2tlbnMYBCABKAMSFQoNb3V0cHV0X3Rva2VucxgFIAEoAxISCgpjaGFyZ2VfdXNkGAYgASgBEhMKC2FwcGxpY2F0aW9uGAcgASgJIioKEkdldEFwaVVzYWdlUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkikAEKE0dldEFwaVVzYWdlUmVzcG9uc2USJgoEZGF5cxgBIAMoCzIYLnRhbmsubmV1cmFsLnYxLlVzYWdlRGF5EhAKCHJlcXVlc3RzGAIgASgDEhQKDGlucHV0X3Rva2VucxgDIAEoAxIVCg1vdXRwdXRfdG9rZW5zGAQgASgDEhIKCmNoYXJnZV91c2QYBSABKAEimgEKC0NoYXRNZXNzYWdlEgwKBHJvbGUYASABKAkSDAoEdGV4dBgCIAEoCRIrCgthdHRhY2htZW50cxgDIAMoCzIWLnRhbmsuYWkudjEuQXR0YWNobWVudBIsCgp0b29sX2NhbGxzGAQgAygLMhgudGFuay5uZXVyYWwudjEuVG9vbENhbGwSFAoMdG9vbF9jYWxsX2lkGAUgASgJIkMKCFRvb2xTcGVjEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSFAoMaW5wdXRfc2NoZW1hGAMgASgJIjcKCFRvb2xDYWxsEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEQoJYXJndW1lbnRzGAMgASgJIigKClRvb2xDaG9pY2USDAoEbW9kZRgBIAEoCRIMCgRuYW1lGAIgASgJIuECCgtDaGF0UmVxdWVzdBItCghtZXNzYWdlcxgBIAMoCzIbLnRhbmsubmV1cmFsLnYxLkNoYXRNZXNzYWdlEhQKDGluc3RydWN0aW9ucxgCIAEoCRIPCgdsb29rX3VwGAMgASgIEhMKC2FwcGxpY2F0aW9uGAQgASgJEicKBXRvb2xzGAUgAygLMhgudGFuay5uZXVyYWwudjEuVG9vbFNwZWMSLwoLdG9vbF9jaG9pY2UYBiABKAsyGi50YW5rLm5ldXJhbC52MS5Ub29sQ2hvaWNlEhIKCm1heF90b2tlbnMYByABKAUSGAoLdGVtcGVyYXR1cmUYCCABKAFIAIgBARIWCg5zdG9wX3NlcXVlbmNlcxgJIAMoCRIXCg9yZXNwb25zZV9zY2hlbWEYCiABKAkSEwoGc3RyZWFtGAsgASgISAGIAQFCDgoMX3RlbXBlcmF0dXJlQgkKB19zdHJlYW0ibAoIQ2hhdERvbmUSCgoCaWQYASABKAkSEwoLc3RvcF9yZWFzb24YAiABKAkSFAoMaW5wdXRfdG9rZW5zGAMgASgFEhUKDW91dHB1dF90b2tlbnMYBCABKAUSEgoKY2hhcmdlX3VzZBgFIAEoASKBAQoMQ2hhdFJlc3BvbnNlEg8KBWRlbHRhGAEgASgJSAASKAoEZG9uZRgCIAEoCzIYLnRhbmsubmV1cmFsLnYxLkNoYXREb25lSAASLQoJdG9vbF9jYWxsGAMgASgLMhgudGFuay5uZXVyYWwudjEuVG9vbENhbGxIAEIHCgVldmVudCJwCgpDaGF0UmVzdWx0EgwKBHRleHQYASABKAkSLAoKdG9vbF9jYWxscxgCIAMoCzIYLnRhbmsubmV1cmFsLnYxLlRvb2xDYWxsEiYKBGRvbmUYAyABKAsyGC50YW5rLm5ldXJhbC52MS5DaGF0RG9uZSJ5ChBTdGFydENhbGxSZXF1ZXN0Eg8KB2ZpbGVfaWQYASABKAkSEAoIbGFuZ3VhZ2UYAiABKAkSEwoLYXBwbGljYXRpb24YAyABKAkSFAoMaW5zdHJ1Y3Rpb25zGAQgASgJEhcKD3RyYW5zY3JpcHRfb25seRgFIAEoCCI3ChFTdGFydENhbGxSZXNwb25zZRIiCgRjYWxsGAEgASgLMhQudGFuay5uZXVyYWwudjEuQ2FsbCIhCg5HZXRDYWxsUmVxdWVzdBIPCgdjYWxsX2lkGAEgASgJIjUKD0dldENhbGxSZXNwb25zZRIiCgRjYWxsGAEgASgLMhQudGFuay5uZXVyYWwudjEuQ2FsbCJHCgtDYWxsU2VnbWVudBIVCg1zdGFydF9zZWNvbmRzGAEgASgBEhMKC2VuZF9zZWNvbmRzGAIgASgBEgwKBHRleHQYAyABKAkiQwoIQ2FsbFRvZG8SDAoEdGV4dBgBIAEoCRINCgVvd25lchgCIAEoCRILCgNkdWUYAyABKAkSDQoFcXVvdGUYBCABKAkikAMKBENhbGwSCgoCaWQYASABKAkSDgoGc3RhdHVzGAIgASgJEg0KBWVycm9yGAMgASgJEg8KB2ZpbGVfaWQYBCABKAkSEwoLYXBwbGljYXRpb24YBSABKAkSGAoQZHVyYXRpb25fc2Vjb25kcxgGIAEoARISCgp0cmFuc2NyaXB0GAcgASgJEi0KCHNlZ21lbnRzGAggAygLMhsudGFuay5uZXVyYWwudjEuQ2FsbFNlZ21lbnQSDwoHc3VtbWFyeRgJIAEoCRInCgV0b2RvcxgKIAMoCzIYLnRhbmsubmV1cmFsLnYxLkNhbGxUb2RvEhQKDGlucHV0X3Rva2VucxgLIAEoBRIVCg1vdXRwdXRfdG9rZW5zGAwgASgFEhIKCmNoYXJnZV91c2QYDSABKAESLgoKY3JlYXRlZF9hdBgOIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoLZmluaXNoZWRfYXQYDyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wMtMDChBOZXVyYWxLZXlTZXJ2aWNlElYKC0xpc3RBcGlLZXlzEiIudGFuay5uZXVyYWwudjEuTGlzdEFwaUtleXNSZXF1ZXN0GiMudGFuay5uZXVyYWwudjEuTGlzdEFwaUtleXNSZXNwb25zZRJZCgxDcmVhdGVBcGlLZXkSIy50YW5rLm5ldXJhbC52MS5DcmVhdGVBcGlLZXlSZXF1ZXN0GiQudGFuay5uZXVyYWwudjEuQ3JlYXRlQXBpS2V5UmVzcG9uc2USWQoMUmV2b2tlQXBpS2V5EiMudGFuay5uZXVyYWwudjEuUmV2b2tlQXBpS2V5UmVxdWVzdBokLnRhbmsubmV1cmFsLnYxLlJldm9rZUFwaUtleVJlc3BvbnNlElYKC0dldEFwaVVzYWdlEiIudGFuay5uZXVyYWwudjEuR2V0QXBpVXNhZ2VSZXF1ZXN0GiMudGFuay5uZXVyYWwudjEuR2V0QXBpVXNhZ2VSZXNwb25zZRJZCgxSZXZlYWxBcGlLZXkSIy50YW5rLm5ldXJhbC52MS5SZXZlYWxBcGlLZXlSZXF1ZXN0GiQudGFuay5uZXVyYWwudjEuUmV2ZWFsQXBpS2V5UmVzcG9uc2Uy8gEKDU5ldXJhbFNlcnZpY2USQwoEQ2hhdBIbLnRhbmsubmV1cmFsLnYxLkNoYXRSZXF1ZXN0GhwudGFuay5uZXVyYWwudjEuQ2hhdFJlc3BvbnNlMAESUAoJU3RhcnRDYWxsEiAudGFuay5uZXVyYWwudjEuU3RhcnRDYWxsUmVxdWVzdBohLnRhbmsubmV1cmFsLnYxLlN0YXJ0Q2FsbFJlc3BvbnNlEkoKB0dldENhbGwSHi50YW5rLm5ldXJhbC52MS5HZXRDYWxsUmVxdWVzdBofLnRhbmsubmV1cmFsLnYxLkdldENhbGxSZXNwb25zZULQAQoSY29tLnRhbmsubmV1cmFsLnYxQgtOZXVyYWxQcm90b1ABWlNnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL25ldXJhbC92MTtuZXVyYWx2MaICA1ROWKoCDlRhbmsuTmV1cmFsLlYxygIOVGFua1xOZXVyYWxcVjHiAhpUYW5rXE5ldXJhbFxWMVxHUEJNZXRhZGF0YeoCEFRhbms6Ok5ldXJhbDo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp, file_tank_ai_v1_ai]);
 
 /**
  * An API key as its workspace sees it. The secret is shown once, when it is made.
@@ -682,6 +682,280 @@ export const ChatResultSchema: GenMessage<ChatResult> = /*@__PURE__*/
   messageDesc(file_tank_neural_v1_neural, 19);
 
 /**
+ * A recorded call (Robby, 2026-12-10): a voice or video call a developer's own project already
+ * records, uploaded with the same key (FilesService CreateUpload / CompleteUpload) and named by
+ * file_id. TANK's own hearing model writes it out, and Neural writes a summary and the todos the
+ * people in it agreed to. Hearing up to three hours takes minutes, so StartCall answers at once
+ * and GetCall is asked until the call is "done" or "failed". Every stage is charged to the
+ * workspace at the Neural API's rate: the transcript as input tokens, and the summary and todos
+ * by their tokens, each recorded under the key and the application.
+ *
+ * @generated from message tank.neural.v1.StartCallRequest
+ */
+export type StartCallRequest = Message<"tank.neural.v1.StartCallRequest"> & {
+  /**
+   * An uploaded audio or video file: mp3, m4a, wav, ogg, webm or mp4, up to 150 MB and 3 hours.
+   *
+   * @generated from field: string file_id = 1;
+   */
+  fileId: string;
+
+  /**
+   * A hint for the hearing model ("en", "es"); empty = it works it out.
+   *
+   * @generated from field: string language = 2;
+   */
+  language: string;
+
+  /**
+   * As on ChatRequest: Spend shows what each application cost. At most 64 characters.
+   *
+   * @generated from field: string application = 3;
+   */
+  application: string;
+
+  /**
+   * What the call was about, the names of the people in it: read with the transcript. Optional.
+   *
+   * @generated from field: string instructions = 4;
+   */
+  instructions: string;
+
+  /**
+   * Only the transcript: no summary and no todos are written (and none are charged).
+   *
+   * @generated from field: bool transcript_only = 5;
+   */
+  transcriptOnly: boolean;
+};
+
+/**
+ * Describes the message tank.neural.v1.StartCallRequest.
+ * Use `create(StartCallRequestSchema)` to create a new message.
+ */
+export const StartCallRequestSchema: GenMessage<StartCallRequest> = /*@__PURE__*/
+  messageDesc(file_tank_neural_v1_neural, 20);
+
+/**
+ * @generated from message tank.neural.v1.StartCallResponse
+ */
+export type StartCallResponse = Message<"tank.neural.v1.StartCallResponse"> & {
+  /**
+   * @generated from field: tank.neural.v1.Call call = 1;
+   */
+  call?: Call;
+};
+
+/**
+ * Describes the message tank.neural.v1.StartCallResponse.
+ * Use `create(StartCallResponseSchema)` to create a new message.
+ */
+export const StartCallResponseSchema: GenMessage<StartCallResponse> = /*@__PURE__*/
+  messageDesc(file_tank_neural_v1_neural, 21);
+
+/**
+ * @generated from message tank.neural.v1.GetCallRequest
+ */
+export type GetCallRequest = Message<"tank.neural.v1.GetCallRequest"> & {
+  /**
+   * @generated from field: string call_id = 1;
+   */
+  callId: string;
+};
+
+/**
+ * Describes the message tank.neural.v1.GetCallRequest.
+ * Use `create(GetCallRequestSchema)` to create a new message.
+ */
+export const GetCallRequestSchema: GenMessage<GetCallRequest> = /*@__PURE__*/
+  messageDesc(file_tank_neural_v1_neural, 22);
+
+/**
+ * @generated from message tank.neural.v1.GetCallResponse
+ */
+export type GetCallResponse = Message<"tank.neural.v1.GetCallResponse"> & {
+  /**
+   * @generated from field: tank.neural.v1.Call call = 1;
+   */
+  call?: Call;
+};
+
+/**
+ * Describes the message tank.neural.v1.GetCallResponse.
+ * Use `create(GetCallResponseSchema)` to create a new message.
+ */
+export const GetCallResponseSchema: GenMessage<GetCallResponse> = /*@__PURE__*/
+  messageDesc(file_tank_neural_v1_neural, 23);
+
+/**
+ * One stretch of the call and what was said in it.
+ *
+ * @generated from message tank.neural.v1.CallSegment
+ */
+export type CallSegment = Message<"tank.neural.v1.CallSegment"> & {
+  /**
+   * @generated from field: double start_seconds = 1;
+   */
+  startSeconds: number;
+
+  /**
+   * @generated from field: double end_seconds = 2;
+   */
+  endSeconds: number;
+
+  /**
+   * @generated from field: string text = 3;
+   */
+  text: string;
+};
+
+/**
+ * Describes the message tank.neural.v1.CallSegment.
+ * Use `create(CallSegmentSchema)` to create a new message.
+ */
+export const CallSegmentSchema: GenMessage<CallSegment> = /*@__PURE__*/
+  messageDesc(file_tank_neural_v1_neural, 24);
+
+/**
+ * One thing somebody in the call agreed to do.
+ *
+ * @generated from message tank.neural.v1.CallTodo
+ */
+export type CallTodo = Message<"tank.neural.v1.CallTodo"> & {
+  /**
+   * @generated from field: string text = 1;
+   */
+  text: string;
+
+  /**
+   * Who agreed to it, as the call names them; empty when it does not say.
+   *
+   * @generated from field: string owner = 2;
+   */
+  owner: string;
+
+  /**
+   * When it is due, as the call says it ("Friday", "by the 12th"); empty when it does not say.
+   *
+   * @generated from field: string due = 3;
+   */
+  due: string;
+
+  /**
+   * Copied word for word from the transcript: a todo without one is dropped.
+   *
+   * @generated from field: string quote = 4;
+   */
+  quote: string;
+};
+
+/**
+ * Describes the message tank.neural.v1.CallTodo.
+ * Use `create(CallTodoSchema)` to create a new message.
+ */
+export const CallTodoSchema: GenMessage<CallTodo> = /*@__PURE__*/
+  messageDesc(file_tank_neural_v1_neural, 25);
+
+/**
+ * @generated from message tank.neural.v1.Call
+ */
+export type Call = Message<"tank.neural.v1.Call"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * "hearing", "summarizing", "done" or "failed".
+   *
+   * @generated from field: string status = 2;
+   */
+  status: string;
+
+  /**
+   * Why it failed, in a sentence for the developer; set only when status is "failed".
+   *
+   * @generated from field: string error = 3;
+   */
+  error: string;
+
+  /**
+   * @generated from field: string file_id = 4;
+   */
+  fileId: string;
+
+  /**
+   * @generated from field: string application = 5;
+   */
+  application: string;
+
+  /**
+   * @generated from field: double duration_seconds = 6;
+   */
+  durationSeconds: number;
+
+  /**
+   * The whole transcript, then the same words in timed pieces.
+   *
+   * @generated from field: string transcript = 7;
+   */
+  transcript: string;
+
+  /**
+   * @generated from field: repeated tank.neural.v1.CallSegment segments = 8;
+   */
+  segments: CallSegment[];
+
+  /**
+   * A few lines on what was discussed and agreed.
+   *
+   * @generated from field: string summary = 9;
+   */
+  summary: string;
+
+  /**
+   * @generated from field: repeated tank.neural.v1.CallTodo todos = 10;
+   */
+  todos: CallTodo[];
+
+  /**
+   * What the call has cost so far, every stage together.
+   *
+   * @generated from field: int32 input_tokens = 11;
+   */
+  inputTokens: number;
+
+  /**
+   * @generated from field: int32 output_tokens = 12;
+   */
+  outputTokens: number;
+
+  /**
+   * @generated from field: double charge_usd = 13;
+   */
+  chargeUsd: number;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp created_at = 14;
+   */
+  createdAt?: Timestamp;
+
+  /**
+   * Unset until the call is done or failed.
+   *
+   * @generated from field: google.protobuf.Timestamp finished_at = 15;
+   */
+  finishedAt?: Timestamp;
+};
+
+/**
+ * Describes the message tank.neural.v1.Call.
+ * Use `create(CallSchema)` to create a new message.
+ */
+export const CallSchema: GenMessage<Call> = /*@__PURE__*/
+  messageDesc(file_tank_neural_v1_neural, 26);
+
+/**
  * Managing keys: a workspace's owners and admins, signed in, or a run of the tank agent whose
  * requester is one (checked at every call).
  *
@@ -744,6 +1018,24 @@ export const NeuralService: GenService<{
     methodKind: "server_streaming";
     input: typeof ChatRequestSchema;
     output: typeof ChatResponseSchema;
+  },
+  /**
+   * A recorded call: its transcript, a summary and todos (StartCall, then GetCall until done).
+   *
+   * @generated from rpc tank.neural.v1.NeuralService.StartCall
+   */
+  startCall: {
+    methodKind: "unary";
+    input: typeof StartCallRequestSchema;
+    output: typeof StartCallResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.neural.v1.NeuralService.GetCall
+   */
+  getCall: {
+    methodKind: "unary";
+    input: typeof GetCallRequestSchema;
+    output: typeof GetCallResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_tank_neural_v1_neural, 1);
