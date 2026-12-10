@@ -12,7 +12,7 @@ import type { Message as Message$1 } from "../../message/v1/message_pb.js";
 import type { Health, Widget } from "../../monitor/v1/monitor_pb.js";
 import type { Presence } from "../../presence/v1/presence_pb.js";
 import type { Task } from "../../task/v1/task_pb.js";
-import type { Recording, ThinkTank } from "../../thinktank/v1/thinktank_pb.js";
+import type { Recording, TaskCandidate, ThinkTank, TranscriptSegment } from "../../thinktank/v1/thinktank_pb.js";
 import type { Mark } from "../../topo/v1/topo_pb.js";
 import type { ChannelBookmark, CustomEmoji, Draft, Member, Preferences, PreparationState, Role, ScheduledMessage, ThreadLiveStream, UserGroup } from "../../workspace/v1/workspace_pb.js";
 import type { Message } from "@bufbuild/protobuf";
@@ -998,6 +998,48 @@ export type ThinkTankRecordingChanged = Message<"tank.events.v1.ThinkTankRecordi
  * Use `create(ThinkTankRecordingChangedSchema)` to create a new message.
  */
 export declare const ThinkTankRecordingChangedSchema: GenMessage<ThinkTankRecordingChanged>;
+/**
+ * think_tank.transcript.appended on the same subjects as think_tank.started: a live
+ * line, transcribed from one caller's microphone while the meeting is recorded.
+ *
+ * @generated from message tank.events.v1.ThinkTankTranscriptAppended
+ */
+export type ThinkTankTranscriptAppended = Message<"tank.events.v1.ThinkTankTranscriptAppended"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: tank.thinktank.v1.TranscriptSegment segment = 2;
+     */
+    segment?: TranscriptSegment;
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankTranscriptAppended.
+ * Use `create(ThinkTankTranscriptAppendedSchema)` to create a new message.
+ */
+export declare const ThinkTankTranscriptAppendedSchema: GenMessage<ThinkTankTranscriptAppended>;
+/**
+ * think_tank.candidates.changed on the same subjects: Neural proposed tasks during or
+ * after the meeting, or an attendee approved or declined one. candidates is every one.
+ *
+ * @generated from message tank.events.v1.ThinkTankCandidatesChanged
+ */
+export type ThinkTankCandidatesChanged = Message<"tank.events.v1.ThinkTankCandidatesChanged"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: repeated tank.thinktank.v1.TaskCandidate candidates = 2;
+     */
+    candidates: TaskCandidate[];
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankCandidatesChanged.
+ * Use `create(ThinkTankCandidatesChangedSchema)` to create a new message.
+ */
+export declare const ThinkTankCandidatesChangedSchema: GenMessage<ThinkTankCandidatesChanged>;
 /**
  * member.role_changed on evt.{ws}.ws and on the member's user subject.
  *

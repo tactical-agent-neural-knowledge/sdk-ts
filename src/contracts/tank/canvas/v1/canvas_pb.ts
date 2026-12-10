@@ -14,7 +14,72 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/canvas/v1/canvas.proto.
  */
 export const file_tank_canvas_v1_canvas: GenFile = /*@__PURE__*/
-  fileDesc("Cht0YW5rL2NhbnZhcy92MS9jYW52YXMucHJvdG8SDnRhbmsuY2FudmFzLnYxIhkKCFRhYmxlUm93Eg0KBWNlbGxzGAEgAygJIkAKBVRhYmxlEg8KB2hlYWRlcnMYASADKAkSJgoEcm93cxgCIAMoCzIYLnRhbmsuY2FudmFzLnYxLlRhYmxlUm93ItIBCghEZWNpc2lvbhIMCgR3aGF0GAEgASgJEhIKCmRlY2lkZWRfYnkYAiADKAkSLgoKZGVjaWRlZF9hdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDwoHYmVjYXVzZRgEIAEoCRIbChNzdXBlcnNlZGVzX2Jsb2NrX2lkGAUgASgJEhYKDnRocmVhZF9yb290X2lkGAYgASgJEhgKEG5lZWRzX3JldmlzaXRpbmcYByABKAgSFAoMcmV2aXNpdF9ub3RlGAggASgJIokBCgRMaXZlEgwKBGtpbmQYASABKAkSCwoDcmVmGAIgASgJEg0KBWxhYmVsGAMgASgJEg0KBXZhbHVlGAQgASgJEg4KBmRldGFpbBgFIAEoCRIpCgVhc19vZhgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDQoFZXJyb3IYByABKAki4gIKBUJsb2NrEgoKAmlkGAEgASgJEicKBGtpbmQYAiABKA4yGS50YW5rLmNhbnZhcy52MS5CbG9ja0tpbmQSDAoEdGV4dBgDIAEoCRINCgVkZXB0aBgEIAEoBRIPCgdjaGVja2VkGAUgASgIEgwKBGxhbmcYBiABKAkSKgoIZGVjaXNpb24YByABKAsyGC50YW5rLmNhbnZhcy52MS5EZWNpc2lvbhIiCgRsaXZlGAggASgLMhQudGFuay5jYW52YXMudjEuTGl2ZRISCgptZXNzYWdlX2lkGAkgASgJEg8KB2ZpbGVfaWQYCiABKAkSJAoFdGFibGUYCyABKAsyFS50YW5rLmNhbnZhcy52MS5UYWJsZRIQCghmaWxlX3VybBgMIAEoCRILCgNyZXYYDSABKAUSLgoIbWVudGlvbnMYDiADKAsyHC50YW5rLmNhbnZhcy52MS5CbG9ja01lbnRpb24iLgoMQmxvY2tNZW50aW9uEg8KB3VzZXJfaWQYASABKAkSDQoFbGFiZWwYAiABKAkihgEKBlNvdXJjZRIMCgRraW5kGAEgASgJEgsKA3JlZhgCIAEoCRINCgVsYWJlbBgDIAEoCRIrCgdzZWVuX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIPCgdjaGFuZ2VkGAUgASgIEhQKDGNoYW5nZWRfbm90ZRgGIAEoCSKFBAoGQ2FudmFzEgoKAmlkGAEgASgJEhQKDHdvcmtzcGFjZV9pZBgCIAEoCRISCgpjaGFubmVsX2lkGAMgASgJEg0KBXRpdGxlGAQgASgJEgwKBGljb24YBSABKAkSJQoGYmxvY2tzGAYgAygLMhUudGFuay5jYW52YXMudjEuQmxvY2sSJwoHc291cmNlcxgHIAMoCzIWLnRhbmsuY2FudmFzLnYxLlNvdXJjZRIRCglzdGFsZW5lc3MYCCABKAUSFgoOc3RhbGVuZXNzX25vdGUYCSABKAkSEgoKY3JlYXRlZF9ieRgKIAEoCRIuCgpjcmVhdGVkX2F0GAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBISCgp1cGRhdGVkX2J5GAwgASgJEi4KCnVwZGF0ZWRfYXQYDSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB3ZlcnNpb24YDiABKAUSGAoQd3JpdHRlbl9ieV9hZ2VudBgPIAEoCBIPCgdzdW1tYXJ5GBAgASgJEhEKCXBhcmVudF9pZBgRIAEoCRIvCghjaGlsZHJlbhgSIAMoCzIdLnRhbmsuY2FudmFzLnYxLkNhbnZhc1N1bW1hcnkSJQoHbXlfcm9sZRgTIAEoDjIULnRhbmsuYWNjZXNzLnYxLlJvbGUiyAIKDUNhbnZhc1N1bW1hcnkSCgoCaWQYASABKAkSDQoFdGl0bGUYAiABKAkSDAoEaWNvbhgDIAEoCRISCgpjaGFubmVsX2lkGAQgASgJEg8KB3N1bW1hcnkYBSABKAkSEQoJc3RhbGVuZXNzGAYgASgFEhYKDnN0YWxlbmVzc19ub3RlGAcgASgJEi4KCnVwZGF0ZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCnVwZGF0ZWRfYnkYCSABKAkSGAoQd3JpdHRlbl9ieV9hZ2VudBgKIAEoCBIRCglkZWNpc2lvbnMYCyABKAUSEQoJcGFyZW50X2lkGAwgASgJEhMKC2NoaWxkX2NvdW50GA0gASgFEiUKB215X3JvbGUYDiABKA4yFC50YW5rLmFjY2Vzcy52MS5Sb2xlInkKE0xpc3RDYW52YXNlc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSEgoKc3RhbGVfb25seRgDIAEoCBIRCglwYXJlbnRfaWQYBCABKAkSEQoJdG9wX2xldmVsGAUgASgIIkcKFExpc3RDYW52YXNlc1Jlc3BvbnNlEi8KCGNhbnZhc2VzGAEgAygLMh0udGFuay5jYW52YXMudjEuQ2FudmFzU3VtbWFyeSI0ChBHZXRDYW52YXNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIKCgJpZBgCIAEoCSI7ChFHZXRDYW52YXNSZXNwb25zZRImCgZjYW52YXMYASABKAsyFi50YW5rLmNhbnZhcy52MS5DYW52YXMiWAobQ3JlYXRlQ2FudmFzRnJvbUZpbGVSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRISCgpjaGFubmVsX2lkGAIgASgJEg8KB2ZpbGVfaWQYAyABKAkiRgocQ3JlYXRlQ2FudmFzRnJvbUZpbGVSZXNwb25zZRImCgZjYW52YXMYASABKAsyFi50YW5rLmNhbnZhcy52MS5DYW52YXMijAIKE0NyZWF0ZUNhbnZhc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSDAoEaWNvbhgEIAEoCRIlCgZibG9ja3MYBSADKAsyFS50YW5rLmNhbnZhcy52MS5CbG9jaxInCgdzb3VyY2VzGAYgAygLMhYudGFuay5jYW52YXMudjEuU291cmNlEhEKCXBhcmVudF9pZBgHIAEoCRIQCgh0ZW1wbGF0ZRgIIAEoCRInCgdpbnZpdGVzGAkgAygLMhYudGFuay5hY2Nlc3MudjEuSW52aXRlEhAKCG1hcmtkb3duGAogASgJIj4KFENyZWF0ZUNhbnZhc1Jlc3BvbnNlEiYKBmNhbnZhcxgBIAEoCzIWLnRhbmsuY2FudmFzLnYxLkNhbnZhcyKMAgoTVXBkYXRlQ2FudmFzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSCgoCaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSDAoEaWNvbhgEIAEoCRIlCgZibG9ja3MYBSADKAsyFS50YW5rLmNhbnZhcy52MS5CbG9jaxISCgpzZXRfYmxvY2tzGAYgASgIEicKB3NvdXJjZXMYByADKAsyFi50YW5rLmNhbnZhcy52MS5Tb3VyY2USEwoLc2V0X3NvdXJjZXMYCCABKAgSFAoMYmFzZV92ZXJzaW9uGAkgASgFEhIKCmNoYW5uZWxfaWQYCiABKAkSEwoLc2V0X2NoYW5uZWwYCyABKAgicAoUVXBkYXRlQ2FudmFzUmVzcG9uc2USJgoGY2FudmFzGAEgASgLMhYudGFuay5jYW52YXMudjEuQ2FudmFzEjAKCG1lbnRpb25zGAIgASgLMh4udGFuay5jYW52YXMudjEuTWVudGlvbk91dGNvbWUiaQoUV3JpdGVNYXJrZG93blJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIQCghtYXJrZG93bhgDIAEoCRIWCg5hZnRlcl9ibG9ja19pZBgEIAEoCSJQChVXcml0ZU1hcmtkb3duUmVzcG9uc2USJgoGY2FudmFzGAEgASgLMhYudGFuay5jYW52YXMudjEuQ2FudmFzEg8KB3dyaXR0ZW4YAiABKAUieQoOTWVudGlvbk91dGNvbWUSMQoLY2Fubm90X29wZW4YASADKAsyHC50YW5rLmNhbnZhcy52MS5CbG9ja01lbnRpb24SGwoTYXNrZWRfaW5fY2hhbm5lbF9pZBgCIAEoCRIXCg9hc2tfbmVlZHNfdHJlYWQYAyABKAgiNwoTRGVsZXRlQ2FudmFzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSCgoCaWQYAiABKAkiFgoURGVsZXRlQ2FudmFzUmVzcG9uc2UinQEKElVwZGF0ZUJsb2NrUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEQoJY2FudmFzX2lkGAIgASgJEiQKBWJsb2NrGAMgASgLMhUudGFuay5jYW52YXMudjEuQmxvY2sSDgoGZGVsZXRlGAQgASgIEhYKDmFmdGVyX2Jsb2NrX2lkGAUgASgJEhAKCGJhc2VfcmV2GAYgASgFIr8BChNVcGRhdGVCbG9ja1Jlc3BvbnNlEiYKBmNhbnZhcxgBIAEoCzIWLnRhbmsuY2FudmFzLnYxLkNhbnZhcxIQCghjb25mbGljdBgCIAEoCBIlCgZ0aGVpcnMYAyABKAsyFS50YW5rLmNhbnZhcy52MS5CbG9jaxIVCg1jb25mbGljdF9ub3RlGAQgASgJEjAKCG1lbnRpb25zGAUgASgLMh4udGFuay5jYW52YXMudjEuTWVudGlvbk91dGNvbWUiqwMKDkRlY2lzaW9uUmVjb3JkEhAKCGJsb2NrX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIUCgxjYW52YXNfdGl0bGUYAyABKAkSEwoLY2FudmFzX2ljb24YBCABKAkSDAoEd2hhdBgFIAEoCRISCgpkZWNpZGVkX2J5GAYgAygJEi4KCmRlY2lkZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB2JlY2F1c2UYCCABKAkSGwoTc3VwZXJzZWRlc19ibG9ja19pZBgJIAEoCRIWCg50aHJlYWRfcm9vdF9pZBgKIAEoCRIYChBuZWVkc19yZXZpc2l0aW5nGAsgASgIEhQKDHJldmlzaXRfbm90ZRgMIAEoCRISCgpzdXBlcnNlZGVkGA0gASgIEh4KFnN1cGVyc2VkZWRfYnlfYmxvY2tfaWQYDiABKAkSGgoSc3VwZXJzZWRlZF9ieV93aGF0GA8gASgJEjEKDXN1cGVyc2VkZWRfYXQYECABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wInkKFExpc3REZWNpc2lvbnNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRINCgVxdWVyeRgCIAEoCRIaChJpbmNsdWRlX3N1cGVyc2VkZWQYAyABKAgSEQoJY2FudmFzX2lkGAQgASgJEg0KBWxpbWl0GAUgASgFIkoKFUxpc3REZWNpc2lvbnNSZXNwb25zZRIxCglkZWNpc2lvbnMYASADKAsyHi50YW5rLmNhbnZhcy52MS5EZWNpc2lvblJlY29yZCJECghUZW1wbGF0ZRIMCgRuYW1lGAEgASgJEg0KBXRpdGxlGAIgASgJEgwKBGljb24YAyABKAkSDQoFYWJvdXQYBCABKAkiFgoUTGlzdFRlbXBsYXRlc1JlcXVlc3QiRAoVTGlzdFRlbXBsYXRlc1Jlc3BvbnNlEisKCXRlbXBsYXRlcxgBIAMoCzIYLnRhbmsuY2FudmFzLnYxLlRlbXBsYXRlIlUKFldyaXRlRnJvbVRocmVhZFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhYKDnRocmVhZF9yb290X2lkGAIgASgJEg0KBXRpdGxlGAMgASgJIkEKF1dyaXRlRnJvbVRocmVhZFJlc3BvbnNlEiYKBmNhbnZhcxgBIAEoCzIWLnRhbmsuY2FudmFzLnYxLkNhbnZhcyJDCgpBc2tSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIQCghxdWVzdGlvbhgCIAEoCRINCgVsaW1pdBgDIAEoBSJ7CgZBbnN3ZXISEQoJY2FudmFzX2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEgwKBGljb24YAyABKAkSDwoHcGFzc2FnZRgEIAEoCRIQCghibG9ja19pZBgFIAEoCRINCgVzY29yZRgGIAEoARIPCgdtYXRjaGVkGAcgASgJIlkKC0Fza1Jlc3BvbnNlEicKB2Fuc3dlcnMYASADKAsyFi50YW5rLmNhbnZhcy52MS5BbnN3ZXISDwoHc3VtbWFyeRgCIAEoCRIQCghzZW1hbnRpYxgDIAEoCCJCChdMaXN0Q2FudmFzQWNjZXNzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEQoJY2FudmFzX2lkGAIgASgJIlUKGExpc3RDYW52YXNBY2Nlc3NSZXNwb25zZRIlCgZncmFudHMYASADKAsyFS50YW5rLmFjY2Vzcy52MS5HcmFudBISCgpjaGFubmVsX2lkGAIgASgJInYKFlNldENhbnZhc0FjY2Vzc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIPCgd1c2VyX2lkGAMgASgJEiIKBHJvbGUYBCABKA4yFC50YW5rLmFjY2Vzcy52MS5Sb2xlIkAKF1NldENhbnZhc0FjY2Vzc1Jlc3BvbnNlEiUKBmdyYW50cxgBIAMoCzIVLnRhbmsuYWNjZXNzLnYxLkdyYW50IlUKGVJlbW92ZUNhbnZhc0FjY2Vzc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIPCgd1c2VyX2lkGAMgASgJIkMKGlJlbW92ZUNhbnZhc0FjY2Vzc1Jlc3BvbnNlEiUKBmdyYW50cxgBIAMoCzIVLnRhbmsuYWNjZXNzLnYxLkdyYW50KswCCglCbG9ja0tpbmQSGgoWQkxPQ0tfS0lORF9VTlNQRUNJRklFRBAAEhYKEkJMT0NLX0tJTkRfSEVBRElORxABEhMKD0JMT0NLX0tJTkRfVEVYVBACEhUKEUJMT0NLX0tJTkRfQlVMTEVUEAMSFQoRQkxPQ0tfS0lORF9OVU1CRVIQBBIUChBCTE9DS19LSU5EX1FVT1RFEAUSEwoPQkxPQ0tfS0lORF9DT0RFEAYSFgoSQkxPQ0tfS0lORF9ESVZJREVSEAcSEwoPQkxPQ0tfS0lORF9UT0RPEAgSFwoTQkxPQ0tfS0lORF9ERUNJU0lPThAJEhMKD0JMT0NLX0tJTkRfTElWRRAKEhYKEkJMT0NLX0tJTkRfTUVTU0FHRRALEhQKEEJMT0NLX0tJTkRfSU1BR0UQDBIUChBCTE9DS19LSU5EX1RBQkxFEA0yjgsKDUNhbnZhc1NlcnZpY2USWQoMTGlzdENhbnZhc2VzEiMudGFuay5jYW52YXMudjEuTGlzdENhbnZhc2VzUmVxdWVzdBokLnRhbmsuY2FudmFzLnYxLkxpc3RDYW52YXNlc1Jlc3BvbnNlElAKCUdldENhbnZhcxIgLnRhbmsuY2FudmFzLnYxLkdldENhbnZhc1JlcXVlc3QaIS50YW5rLmNhbnZhcy52MS5HZXRDYW52YXNSZXNwb25zZRJZCgxDcmVhdGVDYW52YXMSIy50YW5rLmNhbnZhcy52MS5DcmVhdGVDYW52YXNSZXF1ZXN0GiQudGFuay5jYW52YXMudjEuQ3JlYXRlQ2FudmFzUmVzcG9uc2UScQoUQ3JlYXRlQ2FudmFzRnJvbUZpbGUSKy50YW5rLmNhbnZhcy52MS5DcmVhdGVDYW52YXNGcm9tRmlsZVJlcXVlc3QaLC50YW5rLmNhbnZhcy52MS5DcmVhdGVDYW52YXNGcm9tRmlsZVJlc3BvbnNlElkKDFVwZGF0ZUNhbnZhcxIjLnRhbmsuY2FudmFzLnYxLlVwZGF0ZUNhbnZhc1JlcXVlc3QaJC50YW5rLmNhbnZhcy52MS5VcGRhdGVDYW52YXNSZXNwb25zZRJZCgxEZWxldGVDYW52YXMSIy50YW5rLmNhbnZhcy52MS5EZWxldGVDYW52YXNSZXF1ZXN0GiQudGFuay5jYW52YXMudjEuRGVsZXRlQ2FudmFzUmVzcG9uc2USYgoPV3JpdGVGcm9tVGhyZWFkEiYudGFuay5jYW52YXMudjEuV3JpdGVGcm9tVGhyZWFkUmVxdWVzdBonLnRhbmsuY2FudmFzLnYxLldyaXRlRnJvbVRocmVhZFJlc3BvbnNlEj4KA0FzaxIaLnRhbmsuY2FudmFzLnYxLkFza1JlcXVlc3QaGy50YW5rLmNhbnZhcy52MS5Bc2tSZXNwb25zZRJWCgtVcGRhdGVCbG9jaxIiLnRhbmsuY2FudmFzLnYxLlVwZGF0ZUJsb2NrUmVxdWVzdBojLnRhbmsuY2FudmFzLnYxLlVwZGF0ZUJsb2NrUmVzcG9uc2USXAoNV3JpdGVNYXJrZG93bhIkLnRhbmsuY2FudmFzLnYxLldyaXRlTWFya2Rvd25SZXF1ZXN0GiUudGFuay5jYW52YXMudjEuV3JpdGVNYXJrZG93blJlc3BvbnNlElwKDUxpc3RUZW1wbGF0ZXMSJC50YW5rLmNhbnZhcy52MS5MaXN0VGVtcGxhdGVzUmVxdWVzdBolLnRhbmsuY2FudmFzLnYxLkxpc3RUZW1wbGF0ZXNSZXNwb25zZRJcCg1MaXN0RGVjaXNpb25zEiQudGFuay5jYW52YXMudjEuTGlzdERlY2lzaW9uc1JlcXVlc3QaJS50YW5rLmNhbnZhcy52MS5MaXN0RGVjaXNpb25zUmVzcG9uc2USZQoQTGlzdENhbnZhc0FjY2VzcxInLnRhbmsuY2FudmFzLnYxLkxpc3RDYW52YXNBY2Nlc3NSZXF1ZXN0GigudGFuay5jYW52YXMudjEuTGlzdENhbnZhc0FjY2Vzc1Jlc3BvbnNlEmIKD1NldENhbnZhc0FjY2VzcxImLnRhbmsuY2FudmFzLnYxLlNldENhbnZhc0FjY2Vzc1JlcXVlc3QaJy50YW5rLmNhbnZhcy52MS5TZXRDYW52YXNBY2Nlc3NSZXNwb25zZRJrChJSZW1vdmVDYW52YXNBY2Nlc3MSKS50YW5rLmNhbnZhcy52MS5SZW1vdmVDYW52YXNBY2Nlc3NSZXF1ZXN0GioudGFuay5jYW52YXMudjEuUmVtb3ZlQ2FudmFzQWNjZXNzUmVzcG9uc2VC0AEKEmNvbS50YW5rLmNhbnZhcy52MUILQ2FudmFzUHJvdG9QAVpTZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay9jYW52YXMvdjE7Y2FudmFzdjGiAgNUQ1iqAg5UYW5rLkNhbnZhcy5WMcoCDlRhbmtcQ2FudmFzXFYx4gIaVGFua1xDYW52YXNcVjFcR1BCTWV0YWRhdGHqAhBUYW5rOjpDYW52YXM6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp, file_tank_access_v1_access]);
+  fileDesc("Cht0YW5rL2NhbnZhcy92MS9jYW52YXMucHJvdG8SDnRhbmsuY2FudmFzLnYxIuIBCgxUYXNrUHJvcG9zYWwSFAoMY2FuZGlkYXRlX2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEg4KBmRldGFpbBgDIAEoCRIUCgxzb3VyY2VfcXVvdGUYBCABKAkSMgoGc3RhdHVzGAUgASgOMiIudGFuay5jYW52YXMudjEuVGFza1Byb3Bvc2FsU3RhdHVzEhgKEGRlY2lkZXJfdXNlcl9pZHMYBiADKAkSEwoLYXBwcm92ZWRfYnkYByADKAkSEwoLZGVjbGluZWRfYnkYCCADKAkSDwoHdGFza19pZBgJIAEoCSIZCghUYWJsZVJvdxINCgVjZWxscxgBIAMoCSJACgVUYWJsZRIPCgdoZWFkZXJzGAEgAygJEiYKBHJvd3MYAiADKAsyGC50YW5rLmNhbnZhcy52MS5UYWJsZVJvdyLSAQoIRGVjaXNpb24SDAoEd2hhdBgBIAEoCRISCgpkZWNpZGVkX2J5GAIgAygJEi4KCmRlY2lkZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB2JlY2F1c2UYBCABKAkSGwoTc3VwZXJzZWRlc19ibG9ja19pZBgFIAEoCRIWCg50aHJlYWRfcm9vdF9pZBgGIAEoCRIYChBuZWVkc19yZXZpc2l0aW5nGAcgASgIEhQKDHJldmlzaXRfbm90ZRgIIAEoCSKJAQoETGl2ZRIMCgRraW5kGAEgASgJEgsKA3JlZhgCIAEoCRINCgVsYWJlbBgDIAEoCRINCgV2YWx1ZRgEIAEoCRIOCgZkZXRhaWwYBSABKAkSKQoFYXNfb2YYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBWVycm9yGAcgASgJIo4DCgVCbG9jaxIKCgJpZBgBIAEoCRInCgRraW5kGAIgASgOMhkudGFuay5jYW52YXMudjEuQmxvY2tLaW5kEgwKBHRleHQYAyABKAkSDQoFZGVwdGgYBCABKAUSDwoHY2hlY2tlZBgFIAEoCBIMCgRsYW5nGAYgASgJEioKCGRlY2lzaW9uGAcgASgLMhgudGFuay5jYW52YXMudjEuRGVjaXNpb24SIgoEbGl2ZRgIIAEoCzIULnRhbmsuY2FudmFzLnYxLkxpdmUSEgoKbWVzc2FnZV9pZBgJIAEoCRIPCgdmaWxlX2lkGAogASgJEiQKBXRhYmxlGAsgASgLMhUudGFuay5jYW52YXMudjEuVGFibGUSEAoIZmlsZV91cmwYDCABKAkSCwoDcmV2GA0gASgFEi4KCG1lbnRpb25zGA4gAygLMhwudGFuay5jYW52YXMudjEuQmxvY2tNZW50aW9uEioKBHRhc2sYDyABKAsyHC50YW5rLmNhbnZhcy52MS5UYXNrUHJvcG9zYWwiLgoMQmxvY2tNZW50aW9uEg8KB3VzZXJfaWQYASABKAkSDQoFbGFiZWwYAiABKAkihgEKBlNvdXJjZRIMCgRraW5kGAEgASgJEgsKA3JlZhgCIAEoCRINCgVsYWJlbBgDIAEoCRIrCgdzZWVuX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIPCgdjaGFuZ2VkGAUgASgIEhQKDGNoYW5nZWRfbm90ZRgGIAEoCSKFBAoGQ2FudmFzEgoKAmlkGAEgASgJEhQKDHdvcmtzcGFjZV9pZBgCIAEoCRISCgpjaGFubmVsX2lkGAMgASgJEg0KBXRpdGxlGAQgASgJEgwKBGljb24YBSABKAkSJQoGYmxvY2tzGAYgAygLMhUudGFuay5jYW52YXMudjEuQmxvY2sSJwoHc291cmNlcxgHIAMoCzIWLnRhbmsuY2FudmFzLnYxLlNvdXJjZRIRCglzdGFsZW5lc3MYCCABKAUSFgoOc3RhbGVuZXNzX25vdGUYCSABKAkSEgoKY3JlYXRlZF9ieRgKIAEoCRIuCgpjcmVhdGVkX2F0GAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBISCgp1cGRhdGVkX2J5GAwgASgJEi4KCnVwZGF0ZWRfYXQYDSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB3ZlcnNpb24YDiABKAUSGAoQd3JpdHRlbl9ieV9hZ2VudBgPIAEoCBIPCgdzdW1tYXJ5GBAgASgJEhEKCXBhcmVudF9pZBgRIAEoCRIvCghjaGlsZHJlbhgSIAMoCzIdLnRhbmsuY2FudmFzLnYxLkNhbnZhc1N1bW1hcnkSJQoHbXlfcm9sZRgTIAEoDjIULnRhbmsuYWNjZXNzLnYxLlJvbGUiyAIKDUNhbnZhc1N1bW1hcnkSCgoCaWQYASABKAkSDQoFdGl0bGUYAiABKAkSDAoEaWNvbhgDIAEoCRISCgpjaGFubmVsX2lkGAQgASgJEg8KB3N1bW1hcnkYBSABKAkSEQoJc3RhbGVuZXNzGAYgASgFEhYKDnN0YWxlbmVzc19ub3RlGAcgASgJEi4KCnVwZGF0ZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCnVwZGF0ZWRfYnkYCSABKAkSGAoQd3JpdHRlbl9ieV9hZ2VudBgKIAEoCBIRCglkZWNpc2lvbnMYCyABKAUSEQoJcGFyZW50X2lkGAwgASgJEhMKC2NoaWxkX2NvdW50GA0gASgFEiUKB215X3JvbGUYDiABKA4yFC50YW5rLmFjY2Vzcy52MS5Sb2xlInkKE0xpc3RDYW52YXNlc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSEgoKc3RhbGVfb25seRgDIAEoCBIRCglwYXJlbnRfaWQYBCABKAkSEQoJdG9wX2xldmVsGAUgASgIIkcKFExpc3RDYW52YXNlc1Jlc3BvbnNlEi8KCGNhbnZhc2VzGAEgAygLMh0udGFuay5jYW52YXMudjEuQ2FudmFzU3VtbWFyeSI0ChBHZXRDYW52YXNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIKCgJpZBgCIAEoCSI7ChFHZXRDYW52YXNSZXNwb25zZRImCgZjYW52YXMYASABKAsyFi50YW5rLmNhbnZhcy52MS5DYW52YXMiWAobQ3JlYXRlQ2FudmFzRnJvbUZpbGVSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRISCgpjaGFubmVsX2lkGAIgASgJEg8KB2ZpbGVfaWQYAyABKAkiRgocQ3JlYXRlQ2FudmFzRnJvbUZpbGVSZXNwb25zZRImCgZjYW52YXMYASABKAsyFi50YW5rLmNhbnZhcy52MS5DYW52YXMijAIKE0NyZWF0ZUNhbnZhc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSDAoEaWNvbhgEIAEoCRIlCgZibG9ja3MYBSADKAsyFS50YW5rLmNhbnZhcy52MS5CbG9jaxInCgdzb3VyY2VzGAYgAygLMhYudGFuay5jYW52YXMudjEuU291cmNlEhEKCXBhcmVudF9pZBgHIAEoCRIQCgh0ZW1wbGF0ZRgIIAEoCRInCgdpbnZpdGVzGAkgAygLMhYudGFuay5hY2Nlc3MudjEuSW52aXRlEhAKCG1hcmtkb3duGAogASgJIj4KFENyZWF0ZUNhbnZhc1Jlc3BvbnNlEiYKBmNhbnZhcxgBIAEoCzIWLnRhbmsuY2FudmFzLnYxLkNhbnZhcyKMAgoTVXBkYXRlQ2FudmFzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSCgoCaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSDAoEaWNvbhgEIAEoCRIlCgZibG9ja3MYBSADKAsyFS50YW5rLmNhbnZhcy52MS5CbG9jaxISCgpzZXRfYmxvY2tzGAYgASgIEicKB3NvdXJjZXMYByADKAsyFi50YW5rLmNhbnZhcy52MS5Tb3VyY2USEwoLc2V0X3NvdXJjZXMYCCABKAgSFAoMYmFzZV92ZXJzaW9uGAkgASgFEhIKCmNoYW5uZWxfaWQYCiABKAkSEwoLc2V0X2NoYW5uZWwYCyABKAgicAoUVXBkYXRlQ2FudmFzUmVzcG9uc2USJgoGY2FudmFzGAEgASgLMhYudGFuay5jYW52YXMudjEuQ2FudmFzEjAKCG1lbnRpb25zGAIgASgLMh4udGFuay5jYW52YXMudjEuTWVudGlvbk91dGNvbWUiaQoUV3JpdGVNYXJrZG93blJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIQCghtYXJrZG93bhgDIAEoCRIWCg5hZnRlcl9ibG9ja19pZBgEIAEoCSJQChVXcml0ZU1hcmtkb3duUmVzcG9uc2USJgoGY2FudmFzGAEgASgLMhYudGFuay5jYW52YXMudjEuQ2FudmFzEg8KB3dyaXR0ZW4YAiABKAUieQoOTWVudGlvbk91dGNvbWUSMQoLY2Fubm90X29wZW4YASADKAsyHC50YW5rLmNhbnZhcy52MS5CbG9ja01lbnRpb24SGwoTYXNrZWRfaW5fY2hhbm5lbF9pZBgCIAEoCRIXCg9hc2tfbmVlZHNfdHJlYWQYAyABKAgiNwoTRGVsZXRlQ2FudmFzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSCgoCaWQYAiABKAkiFgoURGVsZXRlQ2FudmFzUmVzcG9uc2UinQEKElVwZGF0ZUJsb2NrUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEQoJY2FudmFzX2lkGAIgASgJEiQKBWJsb2NrGAMgASgLMhUudGFuay5jYW52YXMudjEuQmxvY2sSDgoGZGVsZXRlGAQgASgIEhYKDmFmdGVyX2Jsb2NrX2lkGAUgASgJEhAKCGJhc2VfcmV2GAYgASgFIr8BChNVcGRhdGVCbG9ja1Jlc3BvbnNlEiYKBmNhbnZhcxgBIAEoCzIWLnRhbmsuY2FudmFzLnYxLkNhbnZhcxIQCghjb25mbGljdBgCIAEoCBIlCgZ0aGVpcnMYAyABKAsyFS50YW5rLmNhbnZhcy52MS5CbG9jaxIVCg1jb25mbGljdF9ub3RlGAQgASgJEjAKCG1lbnRpb25zGAUgASgLMh4udGFuay5jYW52YXMudjEuTWVudGlvbk91dGNvbWUiqwMKDkRlY2lzaW9uUmVjb3JkEhAKCGJsb2NrX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIUCgxjYW52YXNfdGl0bGUYAyABKAkSEwoLY2FudmFzX2ljb24YBCABKAkSDAoEd2hhdBgFIAEoCRISCgpkZWNpZGVkX2J5GAYgAygJEi4KCmRlY2lkZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB2JlY2F1c2UYCCABKAkSGwoTc3VwZXJzZWRlc19ibG9ja19pZBgJIAEoCRIWCg50aHJlYWRfcm9vdF9pZBgKIAEoCRIYChBuZWVkc19yZXZpc2l0aW5nGAsgASgIEhQKDHJldmlzaXRfbm90ZRgMIAEoCRISCgpzdXBlcnNlZGVkGA0gASgIEh4KFnN1cGVyc2VkZWRfYnlfYmxvY2tfaWQYDiABKAkSGgoSc3VwZXJzZWRlZF9ieV93aGF0GA8gASgJEjEKDXN1cGVyc2VkZWRfYXQYECABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wInkKFExpc3REZWNpc2lvbnNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRINCgVxdWVyeRgCIAEoCRIaChJpbmNsdWRlX3N1cGVyc2VkZWQYAyABKAgSEQoJY2FudmFzX2lkGAQgASgJEg0KBWxpbWl0GAUgASgFIkoKFUxpc3REZWNpc2lvbnNSZXNwb25zZRIxCglkZWNpc2lvbnMYASADKAsyHi50YW5rLmNhbnZhcy52MS5EZWNpc2lvblJlY29yZCJECghUZW1wbGF0ZRIMCgRuYW1lGAEgASgJEg0KBXRpdGxlGAIgASgJEgwKBGljb24YAyABKAkSDQoFYWJvdXQYBCABKAkiFgoUTGlzdFRlbXBsYXRlc1JlcXVlc3QiRAoVTGlzdFRlbXBsYXRlc1Jlc3BvbnNlEisKCXRlbXBsYXRlcxgBIAMoCzIYLnRhbmsuY2FudmFzLnYxLlRlbXBsYXRlIlUKFldyaXRlRnJvbVRocmVhZFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhYKDnRocmVhZF9yb290X2lkGAIgASgJEg0KBXRpdGxlGAMgASgJIkEKF1dyaXRlRnJvbVRocmVhZFJlc3BvbnNlEiYKBmNhbnZhcxgBIAEoCzIWLnRhbmsuY2FudmFzLnYxLkNhbnZhcyJDCgpBc2tSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIQCghxdWVzdGlvbhgCIAEoCRINCgVsaW1pdBgDIAEoBSJ7CgZBbnN3ZXISEQoJY2FudmFzX2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEgwKBGljb24YAyABKAkSDwoHcGFzc2FnZRgEIAEoCRIQCghibG9ja19pZBgFIAEoCRINCgVzY29yZRgGIAEoARIPCgdtYXRjaGVkGAcgASgJIlkKC0Fza1Jlc3BvbnNlEicKB2Fuc3dlcnMYASADKAsyFi50YW5rLmNhbnZhcy52MS5BbnN3ZXISDwoHc3VtbWFyeRgCIAEoCRIQCghzZW1hbnRpYxgDIAEoCCJCChdMaXN0Q2FudmFzQWNjZXNzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEQoJY2FudmFzX2lkGAIgASgJIlUKGExpc3RDYW52YXNBY2Nlc3NSZXNwb25zZRIlCgZncmFudHMYASADKAsyFS50YW5rLmFjY2Vzcy52MS5HcmFudBISCgpjaGFubmVsX2lkGAIgASgJInYKFlNldENhbnZhc0FjY2Vzc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIPCgd1c2VyX2lkGAMgASgJEiIKBHJvbGUYBCABKA4yFC50YW5rLmFjY2Vzcy52MS5Sb2xlIkAKF1NldENhbnZhc0FjY2Vzc1Jlc3BvbnNlEiUKBmdyYW50cxgBIAMoCzIVLnRhbmsuYWNjZXNzLnYxLkdyYW50IlUKGVJlbW92ZUNhbnZhc0FjY2Vzc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIPCgd1c2VyX2lkGAMgASgJIkMKGlJlbW92ZUNhbnZhc0FjY2Vzc1Jlc3BvbnNlEiUKBmdyYW50cxgBIAMoCzIVLnRhbmsuYWNjZXNzLnYxLkdyYW50KuECCglCbG9ja0tpbmQSGgoWQkxPQ0tfS0lORF9VTlNQRUNJRklFRBAAEhYKEkJMT0NLX0tJTkRfSEVBRElORxABEhMKD0JMT0NLX0tJTkRfVEVYVBACEhUKEUJMT0NLX0tJTkRfQlVMTEVUEAMSFQoRQkxPQ0tfS0lORF9OVU1CRVIQBBIUChBCTE9DS19LSU5EX1FVT1RFEAUSEwoPQkxPQ0tfS0lORF9DT0RFEAYSFgoSQkxPQ0tfS0lORF9ESVZJREVSEAcSEwoPQkxPQ0tfS0lORF9UT0RPEAgSFwoTQkxPQ0tfS0lORF9ERUNJU0lPThAJEhMKD0JMT0NLX0tJTkRfTElWRRAKEhYKEkJMT0NLX0tJTkRfTUVTU0FHRRALEhQKEEJMT0NLX0tJTkRfSU1BR0UQDBIUChBCTE9DS19LSU5EX1RBQkxFEA0SEwoPQkxPQ0tfS0lORF9UQVNLEA4qxQEKElRhc2tQcm9wb3NhbFN0YXR1cxIkCiBUQVNLX1BST1BPU0FMX1NUQVRVU19VTlNQRUNJRklFRBAAEiEKHVRBU0tfUFJPUE9TQUxfU1RBVFVTX1BST1BPU0VEEAESIQodVEFTS19QUk9QT1NBTF9TVEFUVVNfQVBQUk9WRUQQAhIhCh1UQVNLX1BST1BPU0FMX1NUQVRVU19ERUNMSU5FRBADEiAKHFRBU0tfUFJPUE9TQUxfU1RBVFVTX0NSRUFURUQQBDKOCwoNQ2FudmFzU2VydmljZRJZCgxMaXN0Q2FudmFzZXMSIy50YW5rLmNhbnZhcy52MS5MaXN0Q2FudmFzZXNSZXF1ZXN0GiQudGFuay5jYW52YXMudjEuTGlzdENhbnZhc2VzUmVzcG9uc2USUAoJR2V0Q2FudmFzEiAudGFuay5jYW52YXMudjEuR2V0Q2FudmFzUmVxdWVzdBohLnRhbmsuY2FudmFzLnYxLkdldENhbnZhc1Jlc3BvbnNlElkKDENyZWF0ZUNhbnZhcxIjLnRhbmsuY2FudmFzLnYxLkNyZWF0ZUNhbnZhc1JlcXVlc3QaJC50YW5rLmNhbnZhcy52MS5DcmVhdGVDYW52YXNSZXNwb25zZRJxChRDcmVhdGVDYW52YXNGcm9tRmlsZRIrLnRhbmsuY2FudmFzLnYxLkNyZWF0ZUNhbnZhc0Zyb21GaWxlUmVxdWVzdBosLnRhbmsuY2FudmFzLnYxLkNyZWF0ZUNhbnZhc0Zyb21GaWxlUmVzcG9uc2USWQoMVXBkYXRlQ2FudmFzEiMudGFuay5jYW52YXMudjEuVXBkYXRlQ2FudmFzUmVxdWVzdBokLnRhbmsuY2FudmFzLnYxLlVwZGF0ZUNhbnZhc1Jlc3BvbnNlElkKDERlbGV0ZUNhbnZhcxIjLnRhbmsuY2FudmFzLnYxLkRlbGV0ZUNhbnZhc1JlcXVlc3QaJC50YW5rLmNhbnZhcy52MS5EZWxldGVDYW52YXNSZXNwb25zZRJiCg9Xcml0ZUZyb21UaHJlYWQSJi50YW5rLmNhbnZhcy52MS5Xcml0ZUZyb21UaHJlYWRSZXF1ZXN0GicudGFuay5jYW52YXMudjEuV3JpdGVGcm9tVGhyZWFkUmVzcG9uc2USPgoDQXNrEhoudGFuay5jYW52YXMudjEuQXNrUmVxdWVzdBobLnRhbmsuY2FudmFzLnYxLkFza1Jlc3BvbnNlElYKC1VwZGF0ZUJsb2NrEiIudGFuay5jYW52YXMudjEuVXBkYXRlQmxvY2tSZXF1ZXN0GiMudGFuay5jYW52YXMudjEuVXBkYXRlQmxvY2tSZXNwb25zZRJcCg1Xcml0ZU1hcmtkb3duEiQudGFuay5jYW52YXMudjEuV3JpdGVNYXJrZG93blJlcXVlc3QaJS50YW5rLmNhbnZhcy52MS5Xcml0ZU1hcmtkb3duUmVzcG9uc2USXAoNTGlzdFRlbXBsYXRlcxIkLnRhbmsuY2FudmFzLnYxLkxpc3RUZW1wbGF0ZXNSZXF1ZXN0GiUudGFuay5jYW52YXMudjEuTGlzdFRlbXBsYXRlc1Jlc3BvbnNlElwKDUxpc3REZWNpc2lvbnMSJC50YW5rLmNhbnZhcy52MS5MaXN0RGVjaXNpb25zUmVxdWVzdBolLnRhbmsuY2FudmFzLnYxLkxpc3REZWNpc2lvbnNSZXNwb25zZRJlChBMaXN0Q2FudmFzQWNjZXNzEicudGFuay5jYW52YXMudjEuTGlzdENhbnZhc0FjY2Vzc1JlcXVlc3QaKC50YW5rLmNhbnZhcy52MS5MaXN0Q2FudmFzQWNjZXNzUmVzcG9uc2USYgoPU2V0Q2FudmFzQWNjZXNzEiYudGFuay5jYW52YXMudjEuU2V0Q2FudmFzQWNjZXNzUmVxdWVzdBonLnRhbmsuY2FudmFzLnYxLlNldENhbnZhc0FjY2Vzc1Jlc3BvbnNlEmsKElJlbW92ZUNhbnZhc0FjY2VzcxIpLnRhbmsuY2FudmFzLnYxLlJlbW92ZUNhbnZhc0FjY2Vzc1JlcXVlc3QaKi50YW5rLmNhbnZhcy52MS5SZW1vdmVDYW52YXNBY2Nlc3NSZXNwb25zZULQAQoSY29tLnRhbmsuY2FudmFzLnYxQgtDYW52YXNQcm90b1ABWlNnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL2NhbnZhcy92MTtjYW52YXN2MaICA1RDWKoCDlRhbmsuQ2FudmFzLlYxygIOVGFua1xDYW52YXNcVjHiAhpUYW5rXENhbnZhc1xWMVxHUEJNZXRhZGF0YeoCEFRhbms6OkNhbnZhczo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp, file_tank_access_v1_access]);
+
+/**
+ * A task block. Today it is backed by a think tank's task candidate: approve or deny it
+ * with ThinkTankService.DecideTaskCandidate and candidate_id. Everything but candidate_id
+ * is filled in by the server when the page is read, so the page never shows a stale vote.
+ *
+ * @generated from message tank.canvas.v1.TaskProposal
+ */
+export type TaskProposal = Message<"tank.canvas.v1.TaskProposal"> & {
+  /**
+   * @generated from field: string candidate_id = 1;
+   */
+  candidateId: string;
+
+  /**
+   * @generated from field: string title = 2;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string detail = 3;
+   */
+  detail: string;
+
+  /**
+   * @generated from field: string source_quote = 4;
+   */
+  sourceQuote: string;
+
+  /**
+   * @generated from field: tank.canvas.v1.TaskProposalStatus status = 5;
+   */
+  status: TaskProposalStatus;
+
+  /**
+   * who must approve
+   *
+   * @generated from field: repeated string decider_user_ids = 6;
+   */
+  deciderUserIds: string[];
+
+  /**
+   * @generated from field: repeated string approved_by = 7;
+   */
+  approvedBy: string[];
+
+  /**
+   * @generated from field: repeated string declined_by = 8;
+   */
+  declinedBy: string[];
+
+  /**
+   * set once CREATED
+   *
+   * @generated from field: string task_id = 9;
+   */
+  taskId: string;
+};
+
+/**
+ * Describes the message tank.canvas.v1.TaskProposal.
+ * Use `create(TaskProposalSchema)` to create a new message.
+ */
+export const TaskProposalSchema: GenMessage<TaskProposal> = /*@__PURE__*/
+  messageDesc(file_tank_canvas_v1_canvas, 0);
 
 /**
  * @generated from message tank.canvas.v1.TableRow
@@ -31,7 +96,7 @@ export type TableRow = Message<"tank.canvas.v1.TableRow"> & {
  * Use `create(TableRowSchema)` to create a new message.
  */
 export const TableRowSchema: GenMessage<TableRow> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 0);
+  messageDesc(file_tank_canvas_v1_canvas, 1);
 
 /**
  * @generated from message tank.canvas.v1.Table
@@ -53,7 +118,7 @@ export type Table = Message<"tank.canvas.v1.Table"> & {
  * Use `create(TableSchema)` to create a new message.
  */
 export const TableSchema: GenMessage<Table> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 1);
+  messageDesc(file_tank_canvas_v1_canvas, 2);
 
 /**
  * A decision is answerable: what, who, when, why, and what it replaced.
@@ -119,7 +184,7 @@ export type Decision = Message<"tank.canvas.v1.Decision"> & {
  * Use `create(DecisionSchema)` to create a new message.
  */
 export const DecisionSchema: GenMessage<Decision> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 2);
+  messageDesc(file_tank_canvas_v1_canvas, 3);
 
 /**
  * A live block is the real number, not a screenshot of it. Values are filled in by
@@ -181,7 +246,7 @@ export type Live = Message<"tank.canvas.v1.Live"> & {
  * Use `create(LiveSchema)` to create a new message.
  */
 export const LiveSchema: GenMessage<Live> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 3);
+  messageDesc(file_tank_canvas_v1_canvas, 4);
 
 /**
  * @generated from message tank.canvas.v1.Block
@@ -275,6 +340,13 @@ export type Block = Message<"tank.canvas.v1.Block"> & {
    * @generated from field: repeated tank.canvas.v1.BlockMention mentions = 14;
    */
   mentions: BlockMention[];
+
+  /**
+   * task
+   *
+   * @generated from field: tank.canvas.v1.TaskProposal task = 15;
+   */
+  task?: TaskProposal;
 };
 
 /**
@@ -282,7 +354,7 @@ export type Block = Message<"tank.canvas.v1.Block"> & {
  * Use `create(BlockSchema)` to create a new message.
  */
 export const BlockSchema: GenMessage<Block> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 4);
+  messageDesc(file_tank_canvas_v1_canvas, 5);
 
 /**
  * @generated from message tank.canvas.v1.BlockMention
@@ -306,7 +378,7 @@ export type BlockMention = Message<"tank.canvas.v1.BlockMention"> & {
  * Use `create(BlockMentionSchema)` to create a new message.
  */
 export const BlockMentionSchema: GenMessage<BlockMention> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 5);
+  messageDesc(file_tank_canvas_v1_canvas, 6);
 
 /**
  * Where the page came from, and whether it still holds.
@@ -360,7 +432,7 @@ export type Source = Message<"tank.canvas.v1.Source"> & {
  * Use `create(SourceSchema)` to create a new message.
  */
 export const SourceSchema: GenMessage<Source> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 6);
+  messageDesc(file_tank_canvas_v1_canvas, 7);
 
 /**
  * @generated from message tank.canvas.v1.Canvas
@@ -485,7 +557,7 @@ export type Canvas = Message<"tank.canvas.v1.Canvas"> & {
  * Use `create(CanvasSchema)` to create a new message.
  */
 export const CanvasSchema: GenMessage<Canvas> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 7);
+  messageDesc(file_tank_canvas_v1_canvas, 8);
 
 /**
  * A canvas as it appears in a list: no blocks.
@@ -571,7 +643,7 @@ export type CanvasSummary = Message<"tank.canvas.v1.CanvasSummary"> & {
  * Use `create(CanvasSummarySchema)` to create a new message.
  */
 export const CanvasSummarySchema: GenMessage<CanvasSummary> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 8);
+  messageDesc(file_tank_canvas_v1_canvas, 9);
 
 /**
  * @generated from message tank.canvas.v1.ListCanvasesRequest
@@ -612,7 +684,7 @@ export type ListCanvasesRequest = Message<"tank.canvas.v1.ListCanvasesRequest"> 
  * Use `create(ListCanvasesRequestSchema)` to create a new message.
  */
 export const ListCanvasesRequestSchema: GenMessage<ListCanvasesRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 9);
+  messageDesc(file_tank_canvas_v1_canvas, 10);
 
 /**
  * @generated from message tank.canvas.v1.ListCanvasesResponse
@@ -629,7 +701,7 @@ export type ListCanvasesResponse = Message<"tank.canvas.v1.ListCanvasesResponse"
  * Use `create(ListCanvasesResponseSchema)` to create a new message.
  */
 export const ListCanvasesResponseSchema: GenMessage<ListCanvasesResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 10);
+  messageDesc(file_tank_canvas_v1_canvas, 11);
 
 /**
  * @generated from message tank.canvas.v1.GetCanvasRequest
@@ -651,7 +723,7 @@ export type GetCanvasRequest = Message<"tank.canvas.v1.GetCanvasRequest"> & {
  * Use `create(GetCanvasRequestSchema)` to create a new message.
  */
 export const GetCanvasRequestSchema: GenMessage<GetCanvasRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 11);
+  messageDesc(file_tank_canvas_v1_canvas, 12);
 
 /**
  * @generated from message tank.canvas.v1.GetCanvasResponse
@@ -668,7 +740,7 @@ export type GetCanvasResponse = Message<"tank.canvas.v1.GetCanvasResponse"> & {
  * Use `create(GetCanvasResponseSchema)` to create a new message.
  */
 export const GetCanvasResponseSchema: GenMessage<GetCanvasResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 12);
+  messageDesc(file_tank_canvas_v1_canvas, 13);
 
 /**
  * @generated from message tank.canvas.v1.CreateCanvasFromFileRequest
@@ -695,7 +767,7 @@ export type CreateCanvasFromFileRequest = Message<"tank.canvas.v1.CreateCanvasFr
  * Use `create(CreateCanvasFromFileRequestSchema)` to create a new message.
  */
 export const CreateCanvasFromFileRequestSchema: GenMessage<CreateCanvasFromFileRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 13);
+  messageDesc(file_tank_canvas_v1_canvas, 14);
 
 /**
  * @generated from message tank.canvas.v1.CreateCanvasFromFileResponse
@@ -712,7 +784,7 @@ export type CreateCanvasFromFileResponse = Message<"tank.canvas.v1.CreateCanvasF
  * Use `create(CreateCanvasFromFileResponseSchema)` to create a new message.
  */
 export const CreateCanvasFromFileResponseSchema: GenMessage<CreateCanvasFromFileResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 14);
+  messageDesc(file_tank_canvas_v1_canvas, 15);
 
 /**
  * @generated from message tank.canvas.v1.CreateCanvasRequest
@@ -782,7 +854,7 @@ export type CreateCanvasRequest = Message<"tank.canvas.v1.CreateCanvasRequest"> 
  * Use `create(CreateCanvasRequestSchema)` to create a new message.
  */
 export const CreateCanvasRequestSchema: GenMessage<CreateCanvasRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 15);
+  messageDesc(file_tank_canvas_v1_canvas, 16);
 
 /**
  * @generated from message tank.canvas.v1.CreateCanvasResponse
@@ -799,7 +871,7 @@ export type CreateCanvasResponse = Message<"tank.canvas.v1.CreateCanvasResponse"
  * Use `create(CreateCanvasResponseSchema)` to create a new message.
  */
 export const CreateCanvasResponseSchema: GenMessage<CreateCanvasResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 16);
+  messageDesc(file_tank_canvas_v1_canvas, 17);
 
 /**
  * @generated from message tank.canvas.v1.UpdateCanvasRequest
@@ -877,7 +949,7 @@ export type UpdateCanvasRequest = Message<"tank.canvas.v1.UpdateCanvasRequest"> 
  * Use `create(UpdateCanvasRequestSchema)` to create a new message.
  */
 export const UpdateCanvasRequestSchema: GenMessage<UpdateCanvasRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 17);
+  messageDesc(file_tank_canvas_v1_canvas, 18);
 
 /**
  * @generated from message tank.canvas.v1.UpdateCanvasResponse
@@ -899,7 +971,7 @@ export type UpdateCanvasResponse = Message<"tank.canvas.v1.UpdateCanvasResponse"
  * Use `create(UpdateCanvasResponseSchema)` to create a new message.
  */
 export const UpdateCanvasResponseSchema: GenMessage<UpdateCanvasResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 18);
+  messageDesc(file_tank_canvas_v1_canvas, 19);
 
 /**
  * Write markdown onto a page as blocks, placed after after_block_id or at the end.
@@ -934,7 +1006,7 @@ export type WriteMarkdownRequest = Message<"tank.canvas.v1.WriteMarkdownRequest"
  * Use `create(WriteMarkdownRequestSchema)` to create a new message.
  */
 export const WriteMarkdownRequestSchema: GenMessage<WriteMarkdownRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 19);
+  messageDesc(file_tank_canvas_v1_canvas, 20);
 
 /**
  * @generated from message tank.canvas.v1.WriteMarkdownResponse
@@ -956,7 +1028,7 @@ export type WriteMarkdownResponse = Message<"tank.canvas.v1.WriteMarkdownRespons
  * Use `create(WriteMarkdownResponseSchema)` to create a new message.
  */
 export const WriteMarkdownResponseSchema: GenMessage<WriteMarkdownResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 20);
+  messageDesc(file_tank_canvas_v1_canvas, 21);
 
 /**
  * What a write's new mentions led to. A person who cannot open the page was not told,
@@ -987,7 +1059,7 @@ export type MentionOutcome = Message<"tank.canvas.v1.MentionOutcome"> & {
  * Use `create(MentionOutcomeSchema)` to create a new message.
  */
 export const MentionOutcomeSchema: GenMessage<MentionOutcome> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 21);
+  messageDesc(file_tank_canvas_v1_canvas, 22);
 
 /**
  * @generated from message tank.canvas.v1.DeleteCanvasRequest
@@ -1009,7 +1081,7 @@ export type DeleteCanvasRequest = Message<"tank.canvas.v1.DeleteCanvasRequest"> 
  * Use `create(DeleteCanvasRequestSchema)` to create a new message.
  */
 export const DeleteCanvasRequestSchema: GenMessage<DeleteCanvasRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 22);
+  messageDesc(file_tank_canvas_v1_canvas, 23);
 
 /**
  * @generated from message tank.canvas.v1.DeleteCanvasResponse
@@ -1022,7 +1094,7 @@ export type DeleteCanvasResponse = Message<"tank.canvas.v1.DeleteCanvasResponse"
  * Use `create(DeleteCanvasResponseSchema)` to create a new message.
  */
 export const DeleteCanvasResponseSchema: GenMessage<DeleteCanvasResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 23);
+  messageDesc(file_tank_canvas_v1_canvas, 24);
 
 /**
  * Write a page from what was actually said. The thread's decisions and the shape of
@@ -1078,7 +1150,7 @@ export type UpdateBlockRequest = Message<"tank.canvas.v1.UpdateBlockRequest"> & 
  * Use `create(UpdateBlockRequestSchema)` to create a new message.
  */
 export const UpdateBlockRequestSchema: GenMessage<UpdateBlockRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 24);
+  messageDesc(file_tank_canvas_v1_canvas, 25);
 
 /**
  * @generated from message tank.canvas.v1.UpdateBlockResponse
@@ -1119,7 +1191,7 @@ export type UpdateBlockResponse = Message<"tank.canvas.v1.UpdateBlockResponse"> 
  * Use `create(UpdateBlockResponseSchema)` to create a new message.
  */
 export const UpdateBlockResponseSchema: GenMessage<UpdateBlockResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 25);
+  messageDesc(file_tank_canvas_v1_canvas, 26);
 
 /**
  * The decision ledger: every decision block on every page in the workspace, as rows.
@@ -1217,7 +1289,7 @@ export type DecisionRecord = Message<"tank.canvas.v1.DecisionRecord"> & {
  * Use `create(DecisionRecordSchema)` to create a new message.
  */
 export const DecisionRecordSchema: GenMessage<DecisionRecord> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 26);
+  messageDesc(file_tank_canvas_v1_canvas, 27);
 
 /**
  * @generated from message tank.canvas.v1.ListDecisionsRequest
@@ -1260,7 +1332,7 @@ export type ListDecisionsRequest = Message<"tank.canvas.v1.ListDecisionsRequest"
  * Use `create(ListDecisionsRequestSchema)` to create a new message.
  */
 export const ListDecisionsRequestSchema: GenMessage<ListDecisionsRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 27);
+  messageDesc(file_tank_canvas_v1_canvas, 28);
 
 /**
  * @generated from message tank.canvas.v1.ListDecisionsResponse
@@ -1277,7 +1349,7 @@ export type ListDecisionsResponse = Message<"tank.canvas.v1.ListDecisionsRespons
  * Use `create(ListDecisionsResponseSchema)` to create a new message.
  */
 export const ListDecisionsResponseSchema: GenMessage<ListDecisionsResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 28);
+  messageDesc(file_tank_canvas_v1_canvas, 29);
 
 /**
  * @generated from message tank.canvas.v1.Template
@@ -1313,7 +1385,7 @@ export type Template = Message<"tank.canvas.v1.Template"> & {
  * Use `create(TemplateSchema)` to create a new message.
  */
 export const TemplateSchema: GenMessage<Template> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 29);
+  messageDesc(file_tank_canvas_v1_canvas, 30);
 
 /**
  * @generated from message tank.canvas.v1.ListTemplatesRequest
@@ -1326,7 +1398,7 @@ export type ListTemplatesRequest = Message<"tank.canvas.v1.ListTemplatesRequest"
  * Use `create(ListTemplatesRequestSchema)` to create a new message.
  */
 export const ListTemplatesRequestSchema: GenMessage<ListTemplatesRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 30);
+  messageDesc(file_tank_canvas_v1_canvas, 31);
 
 /**
  * @generated from message tank.canvas.v1.ListTemplatesResponse
@@ -1343,7 +1415,7 @@ export type ListTemplatesResponse = Message<"tank.canvas.v1.ListTemplatesRespons
  * Use `create(ListTemplatesResponseSchema)` to create a new message.
  */
 export const ListTemplatesResponseSchema: GenMessage<ListTemplatesResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 31);
+  messageDesc(file_tank_canvas_v1_canvas, 32);
 
 /**
  * @generated from message tank.canvas.v1.WriteFromThreadRequest
@@ -1372,7 +1444,7 @@ export type WriteFromThreadRequest = Message<"tank.canvas.v1.WriteFromThreadRequ
  * Use `create(WriteFromThreadRequestSchema)` to create a new message.
  */
 export const WriteFromThreadRequestSchema: GenMessage<WriteFromThreadRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 32);
+  messageDesc(file_tank_canvas_v1_canvas, 33);
 
 /**
  * @generated from message tank.canvas.v1.WriteFromThreadResponse
@@ -1389,7 +1461,7 @@ export type WriteFromThreadResponse = Message<"tank.canvas.v1.WriteFromThreadRes
  * Use `create(WriteFromThreadResponseSchema)` to create a new message.
  */
 export const WriteFromThreadResponseSchema: GenMessage<WriteFromThreadResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 33);
+  messageDesc(file_tank_canvas_v1_canvas, 34);
 
 /**
  * Ask the pages a question and get the passage that answers it.
@@ -1418,7 +1490,7 @@ export type AskRequest = Message<"tank.canvas.v1.AskRequest"> & {
  * Use `create(AskRequestSchema)` to create a new message.
  */
 export const AskRequestSchema: GenMessage<AskRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 34);
+  messageDesc(file_tank_canvas_v1_canvas, 35);
 
 /**
  * @generated from message tank.canvas.v1.Answer
@@ -1470,7 +1542,7 @@ export type Answer = Message<"tank.canvas.v1.Answer"> & {
  * Use `create(AnswerSchema)` to create a new message.
  */
 export const AnswerSchema: GenMessage<Answer> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 35);
+  messageDesc(file_tank_canvas_v1_canvas, 36);
 
 /**
  * @generated from message tank.canvas.v1.AskResponse
@@ -1502,7 +1574,7 @@ export type AskResponse = Message<"tank.canvas.v1.AskResponse"> & {
  * Use `create(AskResponseSchema)` to create a new message.
  */
 export const AskResponseSchema: GenMessage<AskResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 36);
+  messageDesc(file_tank_canvas_v1_canvas, 37);
 
 /**
  * @generated from message tank.canvas.v1.ListCanvasAccessRequest
@@ -1524,7 +1596,7 @@ export type ListCanvasAccessRequest = Message<"tank.canvas.v1.ListCanvasAccessRe
  * Use `create(ListCanvasAccessRequestSchema)` to create a new message.
  */
 export const ListCanvasAccessRequestSchema: GenMessage<ListCanvasAccessRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 37);
+  messageDesc(file_tank_canvas_v1_canvas, 38);
 
 /**
  * @generated from message tank.canvas.v1.ListCanvasAccessResponse
@@ -1548,7 +1620,7 @@ export type ListCanvasAccessResponse = Message<"tank.canvas.v1.ListCanvasAccessR
  * Use `create(ListCanvasAccessResponseSchema)` to create a new message.
  */
 export const ListCanvasAccessResponseSchema: GenMessage<ListCanvasAccessResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 38);
+  messageDesc(file_tank_canvas_v1_canvas, 39);
 
 /**
  * @generated from message tank.canvas.v1.SetCanvasAccessRequest
@@ -1580,7 +1652,7 @@ export type SetCanvasAccessRequest = Message<"tank.canvas.v1.SetCanvasAccessRequ
  * Use `create(SetCanvasAccessRequestSchema)` to create a new message.
  */
 export const SetCanvasAccessRequestSchema: GenMessage<SetCanvasAccessRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 39);
+  messageDesc(file_tank_canvas_v1_canvas, 40);
 
 /**
  * @generated from message tank.canvas.v1.SetCanvasAccessResponse
@@ -1597,7 +1669,7 @@ export type SetCanvasAccessResponse = Message<"tank.canvas.v1.SetCanvasAccessRes
  * Use `create(SetCanvasAccessResponseSchema)` to create a new message.
  */
 export const SetCanvasAccessResponseSchema: GenMessage<SetCanvasAccessResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 40);
+  messageDesc(file_tank_canvas_v1_canvas, 41);
 
 /**
  * @generated from message tank.canvas.v1.RemoveCanvasAccessRequest
@@ -1624,7 +1696,7 @@ export type RemoveCanvasAccessRequest = Message<"tank.canvas.v1.RemoveCanvasAcce
  * Use `create(RemoveCanvasAccessRequestSchema)` to create a new message.
  */
 export const RemoveCanvasAccessRequestSchema: GenMessage<RemoveCanvasAccessRequest> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 41);
+  messageDesc(file_tank_canvas_v1_canvas, 42);
 
 /**
  * @generated from message tank.canvas.v1.RemoveCanvasAccessResponse
@@ -1641,7 +1713,7 @@ export type RemoveCanvasAccessResponse = Message<"tank.canvas.v1.RemoveCanvasAcc
  * Use `create(RemoveCanvasAccessResponseSchema)` to create a new message.
  */
 export const RemoveCanvasAccessResponseSchema: GenMessage<RemoveCanvasAccessResponse> = /*@__PURE__*/
-  messageDesc(file_tank_canvas_v1_canvas, 42);
+  messageDesc(file_tank_canvas_v1_canvas, 43);
 
 /**
  * @generated from enum tank.canvas.v1.BlockKind
@@ -1724,6 +1796,13 @@ export enum BlockKind {
    * @generated from enum value: BLOCK_KIND_TABLE = 13;
    */
   TABLE = 13,
+
+  /**
+   * A proposed task the people it concerns approve or deny from the page.
+   *
+   * @generated from enum value: BLOCK_KIND_TASK = 14;
+   */
+  TASK = 14,
 }
 
 /**
@@ -1731,6 +1810,50 @@ export enum BlockKind {
  */
 export const BlockKindSchema: GenEnum<BlockKind> = /*@__PURE__*/
   enumDesc(file_tank_canvas_v1_canvas, 0);
+
+/**
+ * @generated from enum tank.canvas.v1.TaskProposalStatus
+ */
+export enum TaskProposalStatus {
+  /**
+   * @generated from enum value: TASK_PROPOSAL_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * waiting for everyone who must approve
+   *
+   * @generated from enum value: TASK_PROPOSAL_STATUS_PROPOSED = 1;
+   */
+  PROPOSED = 1,
+
+  /**
+   * everyone approved; the task is being created
+   *
+   * @generated from enum value: TASK_PROPOSAL_STATUS_APPROVED = 2;
+   */
+  APPROVED = 2,
+
+  /**
+   * someone denied it; nothing is created
+   *
+   * @generated from enum value: TASK_PROPOSAL_STATUS_DECLINED = 3;
+   */
+  DECLINED = 3,
+
+  /**
+   * a real task exists; task_id is set
+   *
+   * @generated from enum value: TASK_PROPOSAL_STATUS_CREATED = 4;
+   */
+  CREATED = 4,
+}
+
+/**
+ * Describes the enum tank.canvas.v1.TaskProposalStatus.
+ */
+export const TaskProposalStatusSchema: GenEnum<TaskProposalStatus> = /*@__PURE__*/
+  enumDesc(file_tank_canvas_v1_canvas, 1);
 
 /**
  * @generated from service tank.canvas.v1.CanvasService
