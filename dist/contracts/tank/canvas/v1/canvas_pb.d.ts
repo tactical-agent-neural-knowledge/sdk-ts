@@ -7,6 +7,60 @@ import type { Message } from "@bufbuild/protobuf";
  */
 export declare const file_tank_canvas_v1_canvas: GenFile;
 /**
+ * A task block. Today it is backed by a think tank's task candidate: approve or deny it
+ * with ThinkTankService.DecideTaskCandidate and candidate_id. Everything but candidate_id
+ * is filled in by the server when the page is read, so the page never shows a stale vote.
+ *
+ * @generated from message tank.canvas.v1.TaskProposal
+ */
+export type TaskProposal = Message<"tank.canvas.v1.TaskProposal"> & {
+    /**
+     * @generated from field: string candidate_id = 1;
+     */
+    candidateId: string;
+    /**
+     * @generated from field: string title = 2;
+     */
+    title: string;
+    /**
+     * @generated from field: string detail = 3;
+     */
+    detail: string;
+    /**
+     * @generated from field: string source_quote = 4;
+     */
+    sourceQuote: string;
+    /**
+     * @generated from field: tank.canvas.v1.TaskProposalStatus status = 5;
+     */
+    status: TaskProposalStatus;
+    /**
+     * who must approve
+     *
+     * @generated from field: repeated string decider_user_ids = 6;
+     */
+    deciderUserIds: string[];
+    /**
+     * @generated from field: repeated string approved_by = 7;
+     */
+    approvedBy: string[];
+    /**
+     * @generated from field: repeated string declined_by = 8;
+     */
+    declinedBy: string[];
+    /**
+     * set once CREATED
+     *
+     * @generated from field: string task_id = 9;
+     */
+    taskId: string;
+};
+/**
+ * Describes the message tank.canvas.v1.TaskProposal.
+ * Use `create(TaskProposalSchema)` to create a new message.
+ */
+export declare const TaskProposalSchema: GenMessage<TaskProposal>;
+/**
  * @generated from message tank.canvas.v1.TableRow
  */
 export type TableRow = Message<"tank.canvas.v1.TableRow"> & {
@@ -226,6 +280,12 @@ export type Block = Message<"tank.canvas.v1.Block"> & {
      * @generated from field: repeated tank.canvas.v1.BlockMention mentions = 14;
      */
     mentions: BlockMention[];
+    /**
+     * task
+     *
+     * @generated from field: tank.canvas.v1.TaskProposal task = 15;
+     */
+    task?: TaskProposal;
 };
 /**
  * Describes the message tank.canvas.v1.Block.
@@ -1421,12 +1481,55 @@ export declare enum BlockKind {
      *
      * @generated from enum value: BLOCK_KIND_TABLE = 13;
      */
-    TABLE = 13
+    TABLE = 13,
+    /**
+     * A proposed task the people it concerns approve or deny from the page.
+     *
+     * @generated from enum value: BLOCK_KIND_TASK = 14;
+     */
+    TASK = 14
 }
 /**
  * Describes the enum tank.canvas.v1.BlockKind.
  */
 export declare const BlockKindSchema: GenEnum<BlockKind>;
+/**
+ * @generated from enum tank.canvas.v1.TaskProposalStatus
+ */
+export declare enum TaskProposalStatus {
+    /**
+     * @generated from enum value: TASK_PROPOSAL_STATUS_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * waiting for everyone who must approve
+     *
+     * @generated from enum value: TASK_PROPOSAL_STATUS_PROPOSED = 1;
+     */
+    PROPOSED = 1,
+    /**
+     * everyone approved; the task is being created
+     *
+     * @generated from enum value: TASK_PROPOSAL_STATUS_APPROVED = 2;
+     */
+    APPROVED = 2,
+    /**
+     * someone denied it; nothing is created
+     *
+     * @generated from enum value: TASK_PROPOSAL_STATUS_DECLINED = 3;
+     */
+    DECLINED = 3,
+    /**
+     * a real task exists; task_id is set
+     *
+     * @generated from enum value: TASK_PROPOSAL_STATUS_CREATED = 4;
+     */
+    CREATED = 4
+}
+/**
+ * Describes the enum tank.canvas.v1.TaskProposalStatus.
+ */
+export declare const TaskProposalStatusSchema: GenEnum<TaskProposalStatus>;
 /**
  * @generated from service tank.canvas.v1.CanvasService
  */

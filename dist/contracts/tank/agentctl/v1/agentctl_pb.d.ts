@@ -3662,7 +3662,7 @@ export type BoardShape = Message<"tank.agentctl.v1.BoardShape"> & {
      */
     id: string;
     /**
-     * frame | rect | ellipse | line | arrow | text | sticky | connector
+     * frame | rect | ellipse | line | arrow | text | sticky | connector | image | draw
      *
      * @generated from field: string kind = 2;
      */
@@ -3729,12 +3729,214 @@ export type BoardShape = Message<"tank.agentctl.v1.BoardShape"> & {
      * @generated from field: tank.agentctl.v1.AppFrameSpec app = 14;
      */
     app?: AppFrameSpec;
+    /**
+     * The rest of the style the board's editor has. Zero and empty leave what is there, or
+     * take the kind's default on a new shape.
+     *
+     * #rrggbb, or "none"
+     *
+     * @generated from field: string stroke = 15;
+     */
+    stroke: string;
+    /**
+     * @generated from field: double stroke_width = 16;
+     */
+    strokeWidth: number;
+    /**
+     * 0..1; 0 leaves it alone
+     *
+     * @generated from field: double opacity = 17;
+     */
+    opacity: number;
+    /**
+     * @generated from field: double corner_radius = 18;
+     */
+    cornerRadius: number;
+    /**
+     * "" solid | "dash" | "dot"
+     *
+     * @generated from field: string dash = 19;
+     */
+    dash: string;
+    /**
+     * @generated from field: int32 font_size = 20;
+     */
+    fontSize: number;
+    /**
+     * "normal" | "bold" | "500" ...
+     *
+     * @generated from field: string font_weight = 21;
+     */
+    fontWeight: string;
+    /**
+     * left | center | right
+     *
+     * @generated from field: string align = 22;
+     */
+    align: string;
+    /**
+     * as the inspector writes it, e.g. "0 8 24 #00000066"
+     *
+     * @generated from field: string shadow = 23;
+     */
+    shadow: string;
+    /**
+     * @generated from field: double blur = 24;
+     */
+    blur: number;
+    /**
+     * degrees, clockwise
+     *
+     * @generated from field: double rotation = 25;
+     */
+    rotation: number;
+    /**
+     * paint order; 0 leaves it to the server
+     *
+     * @generated from field: int32 z = 26;
+     */
+    z: number;
+    /**
+     * kind "draw" (a freehand or vector path), "line" and "arrow": x,y pairs in board
+     * coordinates.
+     *
+     * @generated from field: repeated double points = 27;
+     */
+    points: number[];
+    /**
+     * A gradient fill, as the editor's gradient tool writes it (meta "gr"). The plain fill
+     * stays as the colour a renderer that knows no gradients draws.
+     *
+     * @generated from field: tank.agentctl.v1.BoardGradient gradient = 28;
+     */
+    gradient?: BoardGradient;
+    /**
+     * take the gradient off
+     *
+     * @generated from field: bool clear_gradient = 29;
+     */
+    clearGradient: boolean;
+    /**
+     * a Photoshop blend mode: multiply, screen, overlay ...
+     *
+     * @generated from field: string blend = 30;
+     */
+    blend: string;
+    /**
+     * How the asset browser files it (meta "tg", "crd", "cap").
+     *
+     * @generated from field: repeated string tags = 31;
+     */
+    tags: string[];
+    /**
+     * @generated from field: string credit = 32;
+     */
+    credit: string;
+    /**
+     * @generated from field: string caption = 33;
+     */
+    caption: string;
 };
 /**
  * Describes the message tank.agentctl.v1.BoardShape.
  * Use `create(BoardShapeSchema)` to create a new message.
  */
 export declare const BoardShapeSchema: GenMessage<BoardShape>;
+/**
+ * Coordinates are fractions of the shape's own box, so the gradient moves and stretches
+ * with it.
+ *
+ * @generated from message tank.agentctl.v1.BoardGradient
+ */
+export type BoardGradient = Message<"tank.agentctl.v1.BoardGradient"> & {
+    /**
+     * linear | radial | freeform
+     *
+     * @generated from field: string kind = 1;
+     */
+    kind: string;
+    /**
+     * linear: degrees, 0 left to right, 90 top to bottom
+     *
+     * @generated from field: double angle = 2;
+     */
+    angle: number;
+    /**
+     * radial: the centre
+     *
+     * @generated from field: double cx = 3;
+     */
+    cx: number;
+    /**
+     * @generated from field: double cy = 4;
+     */
+    cy: number;
+    /**
+     * radial: a fraction of the box's longer side
+     *
+     * @generated from field: double r = 5;
+     */
+    r: number;
+    /**
+     * linear and radial: at least two
+     *
+     * @generated from field: repeated tank.agentctl.v1.GradientStop stops = 6;
+     */
+    stops: GradientStop[];
+    /**
+     * freeform: at least one
+     *
+     * @generated from field: repeated tank.agentctl.v1.GradientPoint points = 7;
+     */
+    points: GradientPoint[];
+};
+/**
+ * Describes the message tank.agentctl.v1.BoardGradient.
+ * Use `create(BoardGradientSchema)` to create a new message.
+ */
+export declare const BoardGradientSchema: GenMessage<BoardGradient>;
+/**
+ * @generated from message tank.agentctl.v1.GradientStop
+ */
+export type GradientStop = Message<"tank.agentctl.v1.GradientStop"> & {
+    /**
+     * 0..1 along the gradient
+     *
+     * @generated from field: double at = 1;
+     */
+    at: number;
+    /**
+     * @generated from field: string color = 2;
+     */
+    color: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.GradientStop.
+ * Use `create(GradientStopSchema)` to create a new message.
+ */
+export declare const GradientStopSchema: GenMessage<GradientStop>;
+/**
+ * @generated from message tank.agentctl.v1.GradientPoint
+ */
+export type GradientPoint = Message<"tank.agentctl.v1.GradientPoint"> & {
+    /**
+     * @generated from field: double x = 1;
+     */
+    x: number;
+    /**
+     * @generated from field: double y = 2;
+     */
+    y: number;
+    /**
+     * @generated from field: string color = 3;
+     */
+    color: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.GradientPoint.
+ * Use `create(GradientPointSchema)` to create a new message.
+ */
+export declare const GradientPointSchema: GenMessage<GradientPoint>;
 /**
  * @generated from message tank.agentctl.v1.AppFrameSpec
  */
@@ -4141,6 +4343,421 @@ export type DrawOnBoardResponse = Message<"tank.agentctl.v1.DrawOnBoardResponse"
  * Use `create(DrawOnBoardResponseSchema)` to create a new message.
  */
 export declare const DrawOnBoardResponseSchema: GenMessage<DrawOnBoardResponse>;
+/**
+ * Media the board's editors open: a 3D model, a motion composition, a video sequence, an
+ * audio session, a PDF, a laid-out document. The agent writes the same document the editor
+ * saves; the control plane checks it, stores it, and places the object the editor would
+ * have placed, so the person opens it in that editor and the board plays it.
+ *
+ * @generated from message tank.agentctl.v1.PlaceMediaRequest
+ */
+export type PlaceMediaRequest = Message<"tank.agentctl.v1.PlaceMediaRequest"> & {
+    /**
+     * @generated from field: string board_id = 1;
+     */
+    boardId: string;
+    /**
+     * model | motion | video | audio | pdf | layout
+     *
+     * @generated from field: string kind = 2;
+     */
+    kind: string;
+    /**
+     * @generated from field: double x = 3;
+     */
+    x: number;
+    /**
+     * @generated from field: double y = 4;
+     */
+    y: number;
+    /**
+     * 0 takes the size the editor would have used
+     *
+     * @generated from field: double w = 5;
+     */
+    w: number;
+    /**
+     * @generated from field: double h = 6;
+     */
+    h: number;
+    /**
+     * @generated from field: string parent_id = 7;
+     */
+    parentId: string;
+    /**
+     * @generated from field: string name = 8;
+     */
+    name: string;
+    /**
+     * model: the glTF/GLB/OBJ/FBX file; pdf: the PDF. One of this run's own files
+     * (upload_board_file returns the id).
+     *
+     * @generated from field: string file_id = 9;
+     */
+    fileId: string;
+    /**
+     * model: {materials, textures}; motion: the Animation; video: the Sequence; audio: the
+     * AudioSession; layout: the LayoutDoc. JSON, in the editor's own shape.
+     *
+     * @generated from field: string document_json = 10;
+     */
+    documentJson: string;
+    /**
+     * model: a rendered view of it, placed beside it as a picture.
+     *
+     * @generated from field: string render_file_id = 11;
+     */
+    renderFileId: string;
+    /**
+     * An object already on the board to put this media on instead of placing a new one.
+     *
+     * @generated from field: string target_id = 12;
+     */
+    targetId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.PlaceMediaRequest.
+ * Use `create(PlaceMediaRequestSchema)` to create a new message.
+ */
+export declare const PlaceMediaRequestSchema: GenMessage<PlaceMediaRequest>;
+/**
+ * @generated from message tank.agentctl.v1.PlaceMediaResponse
+ */
+export type PlaceMediaResponse = Message<"tank.agentctl.v1.PlaceMediaResponse"> & {
+    /**
+     * @generated from field: repeated string object_ids = 1;
+     */
+    objectIds: string[];
+    /**
+     * where the document is stored
+     *
+     * @generated from field: string document_file_id = 2;
+     */
+    documentFileId: string;
+    /**
+     * what was placed, in a sentence
+     *
+     * @generated from field: string note = 3;
+     */
+    note: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.PlaceMediaResponse.
+ * Use `create(PlaceMediaResponseSchema)` to create a new message.
+ */
+export declare const PlaceMediaResponseSchema: GenMessage<PlaceMediaResponse>;
+/**
+ * A frame turned into a web page, the way the editor's "Export as web page" does.
+ *
+ * @generated from message tank.agentctl.v1.ExportFrameWebRequest
+ */
+export type ExportFrameWebRequest = Message<"tank.agentctl.v1.ExportFrameWebRequest"> & {
+    /**
+     * @generated from field: string board_id = 1;
+     */
+    boardId: string;
+    /**
+     * @generated from field: string frame_id = 2;
+     */
+    frameId: string;
+    /**
+     * the page's <title>; empty takes the frame's name
+     *
+     * @generated from field: string title = 3;
+     */
+    title: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ExportFrameWebRequest.
+ * Use `create(ExportFrameWebRequestSchema)` to create a new message.
+ */
+export declare const ExportFrameWebRequestSchema: GenMessage<ExportFrameWebRequest>;
+/**
+ * @generated from message tank.agentctl.v1.ExportFrameWebResponse
+ */
+export type ExportFrameWebResponse = Message<"tank.agentctl.v1.ExportFrameWebResponse"> & {
+    /**
+     * the body markup, linking styles.css
+     *
+     * @generated from field: string html = 1;
+     */
+    html: string;
+    /**
+     * @generated from field: string css = 2;
+     */
+    css: string;
+    /**
+     * one file with the styles inlined
+     *
+     * @generated from field: string standalone_html = 3;
+     */
+    standaloneHtml: string;
+    /**
+     * pictures the page uses
+     *
+     * @generated from field: repeated tank.agentctl.v1.WebExportAsset assets = 4;
+     */
+    assets: WebExportAsset[];
+};
+/**
+ * Describes the message tank.agentctl.v1.ExportFrameWebResponse.
+ * Use `create(ExportFrameWebResponseSchema)` to create a new message.
+ */
+export declare const ExportFrameWebResponseSchema: GenMessage<ExportFrameWebResponse>;
+/**
+ * @generated from message tank.agentctl.v1.WebExportAsset
+ */
+export type WebExportAsset = Message<"tank.agentctl.v1.WebExportAsset"> & {
+    /**
+     * as the html refers to it
+     *
+     * @generated from field: string path = 1;
+     */
+    path: string;
+    /**
+     * @generated from field: string file_id = 2;
+     */
+    fileId: string;
+    /**
+     * @generated from field: string url = 3;
+     */
+    url: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.WebExportAsset.
+ * Use `create(WebExportAssetSchema)` to create a new message.
+ */
+export declare const WebExportAssetSchema: GenMessage<WebExportAsset>;
+/**
+ * The asset browser: everything on the workspace's boards worth reusing.
+ *
+ * @generated from message tank.agentctl.v1.SearchAssetsRequest
+ */
+export type SearchAssetsRequest = Message<"tank.agentctl.v1.SearchAssetsRequest"> & {
+    /**
+     * matches the name, tags, credit and caption
+     *
+     * @generated from field: string query = 1;
+     */
+    query: string;
+    /**
+     * image | video | audio | model | pdf | component | "" for any
+     *
+     * @generated from field: string kind = 2;
+     */
+    kind: string;
+    /**
+     * 30 when 0, at most 100
+     *
+     * @generated from field: int32 limit = 3;
+     */
+    limit: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.SearchAssetsRequest.
+ * Use `create(SearchAssetsRequestSchema)` to create a new message.
+ */
+export declare const SearchAssetsRequestSchema: GenMessage<SearchAssetsRequest>;
+/**
+ * @generated from message tank.agentctl.v1.SearchAssetsResponse
+ */
+export type SearchAssetsResponse = Message<"tank.agentctl.v1.SearchAssetsResponse"> & {
+    /**
+     * @generated from field: repeated tank.agentctl.v1.BoardAsset assets = 1;
+     */
+    assets: BoardAsset[];
+};
+/**
+ * Describes the message tank.agentctl.v1.SearchAssetsResponse.
+ * Use `create(SearchAssetsResponseSchema)` to create a new message.
+ */
+export declare const SearchAssetsResponseSchema: GenMessage<SearchAssetsResponse>;
+/**
+ * @generated from message tank.agentctl.v1.BoardAsset
+ */
+export type BoardAsset = Message<"tank.agentctl.v1.BoardAsset"> & {
+    /**
+     * @generated from field: string board_id = 1;
+     */
+    boardId: string;
+    /**
+     * @generated from field: string board_name = 2;
+     */
+    boardName: string;
+    /**
+     * @generated from field: string object_id = 3;
+     */
+    objectId: string;
+    /**
+     * @generated from field: string kind = 4;
+     */
+    kind: string;
+    /**
+     * @generated from field: string name = 5;
+     */
+    name: string;
+    /**
+     * @generated from field: string file_id = 6;
+     */
+    fileId: string;
+    /**
+     * @generated from field: repeated string tags = 7;
+     */
+    tags: string[];
+    /**
+     * @generated from field: string credit = 8;
+     */
+    credit: string;
+    /**
+     * @generated from field: string caption = 9;
+     */
+    caption: string;
+    /**
+     * @generated from field: double w = 10;
+     */
+    w: number;
+    /**
+     * @generated from field: double h = 11;
+     */
+    h: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.BoardAsset.
+ * Use `create(BoardAssetSchema)` to create a new message.
+ */
+export declare const BoardAssetSchema: GenMessage<BoardAsset>;
+/**
+ * The shared library: components and styles published for anybody to place.
+ *
+ * @generated from message tank.agentctl.v1.AgentListLibraryItemsRequest
+ */
+export type AgentListLibraryItemsRequest = Message<"tank.agentctl.v1.AgentListLibraryItemsRequest"> & {
+    /**
+     * @generated from field: string query = 1;
+     */
+    query: string;
+    /**
+     * @generated from field: string tag = 2;
+     */
+    tag: string;
+    /**
+     * @generated from field: int32 limit = 3;
+     */
+    limit: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.AgentListLibraryItemsRequest.
+ * Use `create(AgentListLibraryItemsRequestSchema)` to create a new message.
+ */
+export declare const AgentListLibraryItemsRequestSchema: GenMessage<AgentListLibraryItemsRequest>;
+/**
+ * @generated from message tank.agentctl.v1.AgentListLibraryItemsResponse
+ */
+export type AgentListLibraryItemsResponse = Message<"tank.agentctl.v1.AgentListLibraryItemsResponse"> & {
+    /**
+     * @generated from field: repeated tank.agentctl.v1.AgentLibraryItem items = 1;
+     */
+    items: AgentLibraryItem[];
+};
+/**
+ * Describes the message tank.agentctl.v1.AgentListLibraryItemsResponse.
+ * Use `create(AgentListLibraryItemsResponseSchema)` to create a new message.
+ */
+export declare const AgentListLibraryItemsResponseSchema: GenMessage<AgentListLibraryItemsResponse>;
+/**
+ * @generated from message tank.agentctl.v1.AgentLibraryItem
+ */
+export type AgentLibraryItem = Message<"tank.agentctl.v1.AgentLibraryItem"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * @generated from field: string about = 3;
+     */
+    about: string;
+    /**
+     * @generated from field: string credit = 4;
+     */
+    credit: string;
+    /**
+     * @generated from field: repeated string tags = 5;
+     */
+    tags: string[];
+    /**
+     * @generated from field: double w = 6;
+     */
+    w: number;
+    /**
+     * @generated from field: double h = 7;
+     */
+    h: number;
+    /**
+     * @generated from field: int32 objects = 8;
+     */
+    objects: number;
+    /**
+     * @generated from field: int32 uses = 9;
+     */
+    uses: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.AgentLibraryItem.
+ * Use `create(AgentLibraryItemSchema)` to create a new message.
+ */
+export declare const AgentLibraryItemSchema: GenMessage<AgentLibraryItem>;
+/**
+ * @generated from message tank.agentctl.v1.AgentUseLibraryItemRequest
+ */
+export type AgentUseLibraryItemRequest = Message<"tank.agentctl.v1.AgentUseLibraryItemRequest"> & {
+    /**
+     * @generated from field: string board_id = 1;
+     */
+    boardId: string;
+    /**
+     * @generated from field: string id = 2;
+     */
+    id: string;
+    /**
+     * @generated from field: double x = 3;
+     */
+    x: number;
+    /**
+     * @generated from field: double y = 4;
+     */
+    y: number;
+    /**
+     * @generated from field: string parent_id = 5;
+     */
+    parentId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.AgentUseLibraryItemRequest.
+ * Use `create(AgentUseLibraryItemRequestSchema)` to create a new message.
+ */
+export declare const AgentUseLibraryItemRequestSchema: GenMessage<AgentUseLibraryItemRequest>;
+/**
+ * @generated from message tank.agentctl.v1.AgentUseLibraryItemResponse
+ */
+export type AgentUseLibraryItemResponse = Message<"tank.agentctl.v1.AgentUseLibraryItemResponse"> & {
+    /**
+     * @generated from field: repeated string object_ids = 1;
+     */
+    objectIds: string[];
+    /**
+     * @generated from field: string note = 2;
+     */
+    note: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.AgentUseLibraryItemResponse.
+ * Use `create(AgentUseLibraryItemResponseSchema)` to create a new message.
+ */
+export declare const AgentUseLibraryItemResponseSchema: GenMessage<AgentUseLibraryItemResponse>;
 /**
  * @generated from message tank.agentctl.v1.ArrangeBoardRequest
  */
@@ -11502,6 +12119,46 @@ export declare const RunnerService: GenService<{
         methodKind: "unary";
         input: typeof ArrangeBoardRequestSchema;
         output: typeof ArrangeBoardResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.PlaceMedia
+     */
+    placeMedia: {
+        methodKind: "unary";
+        input: typeof PlaceMediaRequestSchema;
+        output: typeof PlaceMediaResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.ExportFrameWeb
+     */
+    exportFrameWeb: {
+        methodKind: "unary";
+        input: typeof ExportFrameWebRequestSchema;
+        output: typeof ExportFrameWebResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.SearchAssets
+     */
+    searchAssets: {
+        methodKind: "unary";
+        input: typeof SearchAssetsRequestSchema;
+        output: typeof SearchAssetsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.AgentListLibraryItems
+     */
+    agentListLibraryItems: {
+        methodKind: "unary";
+        input: typeof AgentListLibraryItemsRequestSchema;
+        output: typeof AgentListLibraryItemsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.AgentUseLibraryItem
+     */
+    agentUseLibraryItem: {
+        methodKind: "unary";
+        input: typeof AgentUseLibraryItemRequestSchema;
+        output: typeof AgentUseLibraryItemResponseSchema;
     };
     /**
      * @generated from rpc tank.agentctl.v1.RunnerService.WorkbenchSteps

@@ -618,6 +618,13 @@ export type Recording = Message<"tank.thinktank.v1.Recording"> & {
      * @generated from field: string failure_reason = 7;
      */
     failureReason: string;
+    /**
+     * The Atlas page the meeting's notes were written to once the recording was processed:
+     * in the think tank's channel, or the participants' conversation when it has none.
+     *
+     * @generated from field: string canvas_id = 8;
+     */
+    canvasId: string;
 };
 /**
  * Describes the message tank.thinktank.v1.Recording.
@@ -823,7 +830,7 @@ export type GetRecordingResponse = Message<"tank.thinktank.v1.GetRecordingRespon
  */
 export declare const GetRecordingResponseSchema: GenMessage<GetRecordingResponse>;
 /**
- * Attendees of the meeting only; empty until the transcript is READY.
+ * Attendees of the meeting only. While recording it holds the live lines so far.
  *
  * @generated from message tank.thinktank.v1.ListTranscriptRequest
  */
@@ -1181,6 +1188,59 @@ export type SendCaptionResponse = Message<"tank.thinktank.v1.SendCaptionResponse
  * Use `create(SendCaptionResponseSchema)` to create a new message.
  */
 export declare const SendCaptionResponseSchema: GenMessage<SendCaptionResponse>;
+/**
+ * Live transcription, only while the meeting is being recorded. Each caller sends a few
+ * seconds of their own microphone at a time; the server transcribes it, stores the line
+ * under that caller and fans it out as think_tank.transcript.appended. New lines feed the
+ * task proposal as the meeting goes, so attendees can approve or decline during the call.
+ *
+ * @generated from message tank.thinktank.v1.SendLiveAudioRequest
+ */
+export type SendLiveAudioRequest = Message<"tank.thinktank.v1.SendLiveAudioRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * at most 1 MiB, about 30 seconds
+     *
+     * @generated from field: bytes audio = 2;
+     */
+    audio: Uint8Array;
+    /**
+     * audio/webm, audio/ogg, audio/mp4, audio/wav
+     *
+     * @generated from field: string mime_type = 3;
+     */
+    mimeType: string;
+    /**
+     * when the chunk began, on the caller's clock
+     *
+     * @generated from field: google.protobuf.Timestamp started_at = 4;
+     */
+    startedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.thinktank.v1.SendLiveAudioRequest.
+ * Use `create(SendLiveAudioRequestSchema)` to create a new message.
+ */
+export declare const SendLiveAudioRequestSchema: GenMessage<SendLiveAudioRequest>;
+/**
+ * segment is empty when the chunk held no speech.
+ *
+ * @generated from message tank.thinktank.v1.SendLiveAudioResponse
+ */
+export type SendLiveAudioResponse = Message<"tank.thinktank.v1.SendLiveAudioResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.TranscriptSegment segment = 1;
+     */
+    segment?: TranscriptSegment;
+};
+/**
+ * Describes the message tank.thinktank.v1.SendLiveAudioResponse.
+ * Use `create(SendLiveAudioResponseSchema)` to create a new message.
+ */
+export declare const SendLiveAudioResponseSchema: GenMessage<SendLiveAudioResponse>;
 /**
  * Polls and Q&A. A poll is created by the host; Q&A is open to every attendee.
  *
@@ -2199,6 +2259,14 @@ export declare const ThinkTankService: GenService<{
         methodKind: "unary";
         input: typeof SendCaptionRequestSchema;
         output: typeof SendCaptionResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.SendLiveAudio
+     */
+    sendLiveAudio: {
+        methodKind: "unary";
+        input: typeof SendLiveAudioRequestSchema;
+        output: typeof SendLiveAudioResponseSchema;
     };
     /**
      * @generated from rpc tank.thinktank.v1.ThinkTankService.CreatePoll

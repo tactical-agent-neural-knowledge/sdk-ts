@@ -7,222 +7,227 @@ import { file_tank_access_v1_access } from "../../access/v1/access_pb.js";
 /**
  * Describes the file tank/canvas/v1/canvas.proto.
  */
-export const file_tank_canvas_v1_canvas = /*@__PURE__*/ fileDesc("Cht0YW5rL2NhbnZhcy92MS9jYW52YXMucHJvdG8SDnRhbmsuY2FudmFzLnYxIhkKCFRhYmxlUm93Eg0KBWNlbGxzGAEgAygJIkAKBVRhYmxlEg8KB2hlYWRlcnMYASADKAkSJgoEcm93cxgCIAMoCzIYLnRhbmsuY2FudmFzLnYxLlRhYmxlUm93ItIBCghEZWNpc2lvbhIMCgR3aGF0GAEgASgJEhIKCmRlY2lkZWRfYnkYAiADKAkSLgoKZGVjaWRlZF9hdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDwoHYmVjYXVzZRgEIAEoCRIbChNzdXBlcnNlZGVzX2Jsb2NrX2lkGAUgASgJEhYKDnRocmVhZF9yb290X2lkGAYgASgJEhgKEG5lZWRzX3JldmlzaXRpbmcYByABKAgSFAoMcmV2aXNpdF9ub3RlGAggASgJIokBCgRMaXZlEgwKBGtpbmQYASABKAkSCwoDcmVmGAIgASgJEg0KBWxhYmVsGAMgASgJEg0KBXZhbHVlGAQgASgJEg4KBmRldGFpbBgFIAEoCRIpCgVhc19vZhgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDQoFZXJyb3IYByABKAki4gIKBUJsb2NrEgoKAmlkGAEgASgJEicKBGtpbmQYAiABKA4yGS50YW5rLmNhbnZhcy52MS5CbG9ja0tpbmQSDAoEdGV4dBgDIAEoCRINCgVkZXB0aBgEIAEoBRIPCgdjaGVja2VkGAUgASgIEgwKBGxhbmcYBiABKAkSKgoIZGVjaXNpb24YByABKAsyGC50YW5rLmNhbnZhcy52MS5EZWNpc2lvbhIiCgRsaXZlGAggASgLMhQudGFuay5jYW52YXMudjEuTGl2ZRISCgptZXNzYWdlX2lkGAkgASgJEg8KB2ZpbGVfaWQYCiABKAkSJAoFdGFibGUYCyABKAsyFS50YW5rLmNhbnZhcy52MS5UYWJsZRIQCghmaWxlX3VybBgMIAEoCRILCgNyZXYYDSABKAUSLgoIbWVudGlvbnMYDiADKAsyHC50YW5rLmNhbnZhcy52MS5CbG9ja01lbnRpb24iLgoMQmxvY2tNZW50aW9uEg8KB3VzZXJfaWQYASABKAkSDQoFbGFiZWwYAiABKAkihgEKBlNvdXJjZRIMCgRraW5kGAEgASgJEgsKA3JlZhgCIAEoCRINCgVsYWJlbBgDIAEoCRIrCgdzZWVuX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIPCgdjaGFuZ2VkGAUgASgIEhQKDGNoYW5nZWRfbm90ZRgGIAEoCSKFBAoGQ2FudmFzEgoKAmlkGAEgASgJEhQKDHdvcmtzcGFjZV9pZBgCIAEoCRISCgpjaGFubmVsX2lkGAMgASgJEg0KBXRpdGxlGAQgASgJEgwKBGljb24YBSABKAkSJQoGYmxvY2tzGAYgAygLMhUudGFuay5jYW52YXMudjEuQmxvY2sSJwoHc291cmNlcxgHIAMoCzIWLnRhbmsuY2FudmFzLnYxLlNvdXJjZRIRCglzdGFsZW5lc3MYCCABKAUSFgoOc3RhbGVuZXNzX25vdGUYCSABKAkSEgoKY3JlYXRlZF9ieRgKIAEoCRIuCgpjcmVhdGVkX2F0GAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBISCgp1cGRhdGVkX2J5GAwgASgJEi4KCnVwZGF0ZWRfYXQYDSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB3ZlcnNpb24YDiABKAUSGAoQd3JpdHRlbl9ieV9hZ2VudBgPIAEoCBIPCgdzdW1tYXJ5GBAgASgJEhEKCXBhcmVudF9pZBgRIAEoCRIvCghjaGlsZHJlbhgSIAMoCzIdLnRhbmsuY2FudmFzLnYxLkNhbnZhc1N1bW1hcnkSJQoHbXlfcm9sZRgTIAEoDjIULnRhbmsuYWNjZXNzLnYxLlJvbGUiyAIKDUNhbnZhc1N1bW1hcnkSCgoCaWQYASABKAkSDQoFdGl0bGUYAiABKAkSDAoEaWNvbhgDIAEoCRISCgpjaGFubmVsX2lkGAQgASgJEg8KB3N1bW1hcnkYBSABKAkSEQoJc3RhbGVuZXNzGAYgASgFEhYKDnN0YWxlbmVzc19ub3RlGAcgASgJEi4KCnVwZGF0ZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCnVwZGF0ZWRfYnkYCSABKAkSGAoQd3JpdHRlbl9ieV9hZ2VudBgKIAEoCBIRCglkZWNpc2lvbnMYCyABKAUSEQoJcGFyZW50X2lkGAwgASgJEhMKC2NoaWxkX2NvdW50GA0gASgFEiUKB215X3JvbGUYDiABKA4yFC50YW5rLmFjY2Vzcy52MS5Sb2xlInkKE0xpc3RDYW52YXNlc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSEgoKc3RhbGVfb25seRgDIAEoCBIRCglwYXJlbnRfaWQYBCABKAkSEQoJdG9wX2xldmVsGAUgASgIIkcKFExpc3RDYW52YXNlc1Jlc3BvbnNlEi8KCGNhbnZhc2VzGAEgAygLMh0udGFuay5jYW52YXMudjEuQ2FudmFzU3VtbWFyeSI0ChBHZXRDYW52YXNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIKCgJpZBgCIAEoCSI7ChFHZXRDYW52YXNSZXNwb25zZRImCgZjYW52YXMYASABKAsyFi50YW5rLmNhbnZhcy52MS5DYW52YXMiWAobQ3JlYXRlQ2FudmFzRnJvbUZpbGVSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRISCgpjaGFubmVsX2lkGAIgASgJEg8KB2ZpbGVfaWQYAyABKAkiRgocQ3JlYXRlQ2FudmFzRnJvbUZpbGVSZXNwb25zZRImCgZjYW52YXMYASABKAsyFi50YW5rLmNhbnZhcy52MS5DYW52YXMijAIKE0NyZWF0ZUNhbnZhc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSDAoEaWNvbhgEIAEoCRIlCgZibG9ja3MYBSADKAsyFS50YW5rLmNhbnZhcy52MS5CbG9jaxInCgdzb3VyY2VzGAYgAygLMhYudGFuay5jYW52YXMudjEuU291cmNlEhEKCXBhcmVudF9pZBgHIAEoCRIQCgh0ZW1wbGF0ZRgIIAEoCRInCgdpbnZpdGVzGAkgAygLMhYudGFuay5hY2Nlc3MudjEuSW52aXRlEhAKCG1hcmtkb3duGAogASgJIj4KFENyZWF0ZUNhbnZhc1Jlc3BvbnNlEiYKBmNhbnZhcxgBIAEoCzIWLnRhbmsuY2FudmFzLnYxLkNhbnZhcyKMAgoTVXBkYXRlQ2FudmFzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSCgoCaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSDAoEaWNvbhgEIAEoCRIlCgZibG9ja3MYBSADKAsyFS50YW5rLmNhbnZhcy52MS5CbG9jaxISCgpzZXRfYmxvY2tzGAYgASgIEicKB3NvdXJjZXMYByADKAsyFi50YW5rLmNhbnZhcy52MS5Tb3VyY2USEwoLc2V0X3NvdXJjZXMYCCABKAgSFAoMYmFzZV92ZXJzaW9uGAkgASgFEhIKCmNoYW5uZWxfaWQYCiABKAkSEwoLc2V0X2NoYW5uZWwYCyABKAgicAoUVXBkYXRlQ2FudmFzUmVzcG9uc2USJgoGY2FudmFzGAEgASgLMhYudGFuay5jYW52YXMudjEuQ2FudmFzEjAKCG1lbnRpb25zGAIgASgLMh4udGFuay5jYW52YXMudjEuTWVudGlvbk91dGNvbWUiaQoUV3JpdGVNYXJrZG93blJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIQCghtYXJrZG93bhgDIAEoCRIWCg5hZnRlcl9ibG9ja19pZBgEIAEoCSJQChVXcml0ZU1hcmtkb3duUmVzcG9uc2USJgoGY2FudmFzGAEgASgLMhYudGFuay5jYW52YXMudjEuQ2FudmFzEg8KB3dyaXR0ZW4YAiABKAUieQoOTWVudGlvbk91dGNvbWUSMQoLY2Fubm90X29wZW4YASADKAsyHC50YW5rLmNhbnZhcy52MS5CbG9ja01lbnRpb24SGwoTYXNrZWRfaW5fY2hhbm5lbF9pZBgCIAEoCRIXCg9hc2tfbmVlZHNfdHJlYWQYAyABKAgiNwoTRGVsZXRlQ2FudmFzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSCgoCaWQYAiABKAkiFgoURGVsZXRlQ2FudmFzUmVzcG9uc2UinQEKElVwZGF0ZUJsb2NrUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEQoJY2FudmFzX2lkGAIgASgJEiQKBWJsb2NrGAMgASgLMhUudGFuay5jYW52YXMudjEuQmxvY2sSDgoGZGVsZXRlGAQgASgIEhYKDmFmdGVyX2Jsb2NrX2lkGAUgASgJEhAKCGJhc2VfcmV2GAYgASgFIr8BChNVcGRhdGVCbG9ja1Jlc3BvbnNlEiYKBmNhbnZhcxgBIAEoCzIWLnRhbmsuY2FudmFzLnYxLkNhbnZhcxIQCghjb25mbGljdBgCIAEoCBIlCgZ0aGVpcnMYAyABKAsyFS50YW5rLmNhbnZhcy52MS5CbG9jaxIVCg1jb25mbGljdF9ub3RlGAQgASgJEjAKCG1lbnRpb25zGAUgASgLMh4udGFuay5jYW52YXMudjEuTWVudGlvbk91dGNvbWUiqwMKDkRlY2lzaW9uUmVjb3JkEhAKCGJsb2NrX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIUCgxjYW52YXNfdGl0bGUYAyABKAkSEwoLY2FudmFzX2ljb24YBCABKAkSDAoEd2hhdBgFIAEoCRISCgpkZWNpZGVkX2J5GAYgAygJEi4KCmRlY2lkZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB2JlY2F1c2UYCCABKAkSGwoTc3VwZXJzZWRlc19ibG9ja19pZBgJIAEoCRIWCg50aHJlYWRfcm9vdF9pZBgKIAEoCRIYChBuZWVkc19yZXZpc2l0aW5nGAsgASgIEhQKDHJldmlzaXRfbm90ZRgMIAEoCRISCgpzdXBlcnNlZGVkGA0gASgIEh4KFnN1cGVyc2VkZWRfYnlfYmxvY2tfaWQYDiABKAkSGgoSc3VwZXJzZWRlZF9ieV93aGF0GA8gASgJEjEKDXN1cGVyc2VkZWRfYXQYECABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wInkKFExpc3REZWNpc2lvbnNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRINCgVxdWVyeRgCIAEoCRIaChJpbmNsdWRlX3N1cGVyc2VkZWQYAyABKAgSEQoJY2FudmFzX2lkGAQgASgJEg0KBWxpbWl0GAUgASgFIkoKFUxpc3REZWNpc2lvbnNSZXNwb25zZRIxCglkZWNpc2lvbnMYASADKAsyHi50YW5rLmNhbnZhcy52MS5EZWNpc2lvblJlY29yZCJECghUZW1wbGF0ZRIMCgRuYW1lGAEgASgJEg0KBXRpdGxlGAIgASgJEgwKBGljb24YAyABKAkSDQoFYWJvdXQYBCABKAkiFgoUTGlzdFRlbXBsYXRlc1JlcXVlc3QiRAoVTGlzdFRlbXBsYXRlc1Jlc3BvbnNlEisKCXRlbXBsYXRlcxgBIAMoCzIYLnRhbmsuY2FudmFzLnYxLlRlbXBsYXRlIlUKFldyaXRlRnJvbVRocmVhZFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhYKDnRocmVhZF9yb290X2lkGAIgASgJEg0KBXRpdGxlGAMgASgJIkEKF1dyaXRlRnJvbVRocmVhZFJlc3BvbnNlEiYKBmNhbnZhcxgBIAEoCzIWLnRhbmsuY2FudmFzLnYxLkNhbnZhcyJDCgpBc2tSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIQCghxdWVzdGlvbhgCIAEoCRINCgVsaW1pdBgDIAEoBSJ7CgZBbnN3ZXISEQoJY2FudmFzX2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEgwKBGljb24YAyABKAkSDwoHcGFzc2FnZRgEIAEoCRIQCghibG9ja19pZBgFIAEoCRINCgVzY29yZRgGIAEoARIPCgdtYXRjaGVkGAcgASgJIlkKC0Fza1Jlc3BvbnNlEicKB2Fuc3dlcnMYASADKAsyFi50YW5rLmNhbnZhcy52MS5BbnN3ZXISDwoHc3VtbWFyeRgCIAEoCRIQCghzZW1hbnRpYxgDIAEoCCJCChdMaXN0Q2FudmFzQWNjZXNzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEQoJY2FudmFzX2lkGAIgASgJIlUKGExpc3RDYW52YXNBY2Nlc3NSZXNwb25zZRIlCgZncmFudHMYASADKAsyFS50YW5rLmFjY2Vzcy52MS5HcmFudBISCgpjaGFubmVsX2lkGAIgASgJInYKFlNldENhbnZhc0FjY2Vzc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIPCgd1c2VyX2lkGAMgASgJEiIKBHJvbGUYBCABKA4yFC50YW5rLmFjY2Vzcy52MS5Sb2xlIkAKF1NldENhbnZhc0FjY2Vzc1Jlc3BvbnNlEiUKBmdyYW50cxgBIAMoCzIVLnRhbmsuYWNjZXNzLnYxLkdyYW50IlUKGVJlbW92ZUNhbnZhc0FjY2Vzc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIPCgd1c2VyX2lkGAMgASgJIkMKGlJlbW92ZUNhbnZhc0FjY2Vzc1Jlc3BvbnNlEiUKBmdyYW50cxgBIAMoCzIVLnRhbmsuYWNjZXNzLnYxLkdyYW50KswCCglCbG9ja0tpbmQSGgoWQkxPQ0tfS0lORF9VTlNQRUNJRklFRBAAEhYKEkJMT0NLX0tJTkRfSEVBRElORxABEhMKD0JMT0NLX0tJTkRfVEVYVBACEhUKEUJMT0NLX0tJTkRfQlVMTEVUEAMSFQoRQkxPQ0tfS0lORF9OVU1CRVIQBBIUChBCTE9DS19LSU5EX1FVT1RFEAUSEwoPQkxPQ0tfS0lORF9DT0RFEAYSFgoSQkxPQ0tfS0lORF9ESVZJREVSEAcSEwoPQkxPQ0tfS0lORF9UT0RPEAgSFwoTQkxPQ0tfS0lORF9ERUNJU0lPThAJEhMKD0JMT0NLX0tJTkRfTElWRRAKEhYKEkJMT0NLX0tJTkRfTUVTU0FHRRALEhQKEEJMT0NLX0tJTkRfSU1BR0UQDBIUChBCTE9DS19LSU5EX1RBQkxFEA0yjgsKDUNhbnZhc1NlcnZpY2USWQoMTGlzdENhbnZhc2VzEiMudGFuay5jYW52YXMudjEuTGlzdENhbnZhc2VzUmVxdWVzdBokLnRhbmsuY2FudmFzLnYxLkxpc3RDYW52YXNlc1Jlc3BvbnNlElAKCUdldENhbnZhcxIgLnRhbmsuY2FudmFzLnYxLkdldENhbnZhc1JlcXVlc3QaIS50YW5rLmNhbnZhcy52MS5HZXRDYW52YXNSZXNwb25zZRJZCgxDcmVhdGVDYW52YXMSIy50YW5rLmNhbnZhcy52MS5DcmVhdGVDYW52YXNSZXF1ZXN0GiQudGFuay5jYW52YXMudjEuQ3JlYXRlQ2FudmFzUmVzcG9uc2UScQoUQ3JlYXRlQ2FudmFzRnJvbUZpbGUSKy50YW5rLmNhbnZhcy52MS5DcmVhdGVDYW52YXNGcm9tRmlsZVJlcXVlc3QaLC50YW5rLmNhbnZhcy52MS5DcmVhdGVDYW52YXNGcm9tRmlsZVJlc3BvbnNlElkKDFVwZGF0ZUNhbnZhcxIjLnRhbmsuY2FudmFzLnYxLlVwZGF0ZUNhbnZhc1JlcXVlc3QaJC50YW5rLmNhbnZhcy52MS5VcGRhdGVDYW52YXNSZXNwb25zZRJZCgxEZWxldGVDYW52YXMSIy50YW5rLmNhbnZhcy52MS5EZWxldGVDYW52YXNSZXF1ZXN0GiQudGFuay5jYW52YXMudjEuRGVsZXRlQ2FudmFzUmVzcG9uc2USYgoPV3JpdGVGcm9tVGhyZWFkEiYudGFuay5jYW52YXMudjEuV3JpdGVGcm9tVGhyZWFkUmVxdWVzdBonLnRhbmsuY2FudmFzLnYxLldyaXRlRnJvbVRocmVhZFJlc3BvbnNlEj4KA0FzaxIaLnRhbmsuY2FudmFzLnYxLkFza1JlcXVlc3QaGy50YW5rLmNhbnZhcy52MS5Bc2tSZXNwb25zZRJWCgtVcGRhdGVCbG9jaxIiLnRhbmsuY2FudmFzLnYxLlVwZGF0ZUJsb2NrUmVxdWVzdBojLnRhbmsuY2FudmFzLnYxLlVwZGF0ZUJsb2NrUmVzcG9uc2USXAoNV3JpdGVNYXJrZG93bhIkLnRhbmsuY2FudmFzLnYxLldyaXRlTWFya2Rvd25SZXF1ZXN0GiUudGFuay5jYW52YXMudjEuV3JpdGVNYXJrZG93blJlc3BvbnNlElwKDUxpc3RUZW1wbGF0ZXMSJC50YW5rLmNhbnZhcy52MS5MaXN0VGVtcGxhdGVzUmVxdWVzdBolLnRhbmsuY2FudmFzLnYxLkxpc3RUZW1wbGF0ZXNSZXNwb25zZRJcCg1MaXN0RGVjaXNpb25zEiQudGFuay5jYW52YXMudjEuTGlzdERlY2lzaW9uc1JlcXVlc3QaJS50YW5rLmNhbnZhcy52MS5MaXN0RGVjaXNpb25zUmVzcG9uc2USZQoQTGlzdENhbnZhc0FjY2VzcxInLnRhbmsuY2FudmFzLnYxLkxpc3RDYW52YXNBY2Nlc3NSZXF1ZXN0GigudGFuay5jYW52YXMudjEuTGlzdENhbnZhc0FjY2Vzc1Jlc3BvbnNlEmIKD1NldENhbnZhc0FjY2VzcxImLnRhbmsuY2FudmFzLnYxLlNldENhbnZhc0FjY2Vzc1JlcXVlc3QaJy50YW5rLmNhbnZhcy52MS5TZXRDYW52YXNBY2Nlc3NSZXNwb25zZRJrChJSZW1vdmVDYW52YXNBY2Nlc3MSKS50YW5rLmNhbnZhcy52MS5SZW1vdmVDYW52YXNBY2Nlc3NSZXF1ZXN0GioudGFuay5jYW52YXMudjEuUmVtb3ZlQ2FudmFzQWNjZXNzUmVzcG9uc2VC0AEKEmNvbS50YW5rLmNhbnZhcy52MUILQ2FudmFzUHJvdG9QAVpTZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay9jYW52YXMvdjE7Y2FudmFzdjGiAgNUQ1iqAg5UYW5rLkNhbnZhcy5WMcoCDlRhbmtcQ2FudmFzXFYx4gIaVGFua1xDYW52YXNcVjFcR1BCTWV0YWRhdGHqAhBUYW5rOjpDYW52YXM6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp, file_tank_access_v1_access]);
+export const file_tank_canvas_v1_canvas = /*@__PURE__*/ fileDesc("Cht0YW5rL2NhbnZhcy92MS9jYW52YXMucHJvdG8SDnRhbmsuY2FudmFzLnYxIuIBCgxUYXNrUHJvcG9zYWwSFAoMY2FuZGlkYXRlX2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEg4KBmRldGFpbBgDIAEoCRIUCgxzb3VyY2VfcXVvdGUYBCABKAkSMgoGc3RhdHVzGAUgASgOMiIudGFuay5jYW52YXMudjEuVGFza1Byb3Bvc2FsU3RhdHVzEhgKEGRlY2lkZXJfdXNlcl9pZHMYBiADKAkSEwoLYXBwcm92ZWRfYnkYByADKAkSEwoLZGVjbGluZWRfYnkYCCADKAkSDwoHdGFza19pZBgJIAEoCSIZCghUYWJsZVJvdxINCgVjZWxscxgBIAMoCSJACgVUYWJsZRIPCgdoZWFkZXJzGAEgAygJEiYKBHJvd3MYAiADKAsyGC50YW5rLmNhbnZhcy52MS5UYWJsZVJvdyLSAQoIRGVjaXNpb24SDAoEd2hhdBgBIAEoCRISCgpkZWNpZGVkX2J5GAIgAygJEi4KCmRlY2lkZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB2JlY2F1c2UYBCABKAkSGwoTc3VwZXJzZWRlc19ibG9ja19pZBgFIAEoCRIWCg50aHJlYWRfcm9vdF9pZBgGIAEoCRIYChBuZWVkc19yZXZpc2l0aW5nGAcgASgIEhQKDHJldmlzaXRfbm90ZRgIIAEoCSKJAQoETGl2ZRIMCgRraW5kGAEgASgJEgsKA3JlZhgCIAEoCRINCgVsYWJlbBgDIAEoCRINCgV2YWx1ZRgEIAEoCRIOCgZkZXRhaWwYBSABKAkSKQoFYXNfb2YYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBWVycm9yGAcgASgJIo4DCgVCbG9jaxIKCgJpZBgBIAEoCRInCgRraW5kGAIgASgOMhkudGFuay5jYW52YXMudjEuQmxvY2tLaW5kEgwKBHRleHQYAyABKAkSDQoFZGVwdGgYBCABKAUSDwoHY2hlY2tlZBgFIAEoCBIMCgRsYW5nGAYgASgJEioKCGRlY2lzaW9uGAcgASgLMhgudGFuay5jYW52YXMudjEuRGVjaXNpb24SIgoEbGl2ZRgIIAEoCzIULnRhbmsuY2FudmFzLnYxLkxpdmUSEgoKbWVzc2FnZV9pZBgJIAEoCRIPCgdmaWxlX2lkGAogASgJEiQKBXRhYmxlGAsgASgLMhUudGFuay5jYW52YXMudjEuVGFibGUSEAoIZmlsZV91cmwYDCABKAkSCwoDcmV2GA0gASgFEi4KCG1lbnRpb25zGA4gAygLMhwudGFuay5jYW52YXMudjEuQmxvY2tNZW50aW9uEioKBHRhc2sYDyABKAsyHC50YW5rLmNhbnZhcy52MS5UYXNrUHJvcG9zYWwiLgoMQmxvY2tNZW50aW9uEg8KB3VzZXJfaWQYASABKAkSDQoFbGFiZWwYAiABKAkihgEKBlNvdXJjZRIMCgRraW5kGAEgASgJEgsKA3JlZhgCIAEoCRINCgVsYWJlbBgDIAEoCRIrCgdzZWVuX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIPCgdjaGFuZ2VkGAUgASgIEhQKDGNoYW5nZWRfbm90ZRgGIAEoCSKFBAoGQ2FudmFzEgoKAmlkGAEgASgJEhQKDHdvcmtzcGFjZV9pZBgCIAEoCRISCgpjaGFubmVsX2lkGAMgASgJEg0KBXRpdGxlGAQgASgJEgwKBGljb24YBSABKAkSJQoGYmxvY2tzGAYgAygLMhUudGFuay5jYW52YXMudjEuQmxvY2sSJwoHc291cmNlcxgHIAMoCzIWLnRhbmsuY2FudmFzLnYxLlNvdXJjZRIRCglzdGFsZW5lc3MYCCABKAUSFgoOc3RhbGVuZXNzX25vdGUYCSABKAkSEgoKY3JlYXRlZF9ieRgKIAEoCRIuCgpjcmVhdGVkX2F0GAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBISCgp1cGRhdGVkX2J5GAwgASgJEi4KCnVwZGF0ZWRfYXQYDSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB3ZlcnNpb24YDiABKAUSGAoQd3JpdHRlbl9ieV9hZ2VudBgPIAEoCBIPCgdzdW1tYXJ5GBAgASgJEhEKCXBhcmVudF9pZBgRIAEoCRIvCghjaGlsZHJlbhgSIAMoCzIdLnRhbmsuY2FudmFzLnYxLkNhbnZhc1N1bW1hcnkSJQoHbXlfcm9sZRgTIAEoDjIULnRhbmsuYWNjZXNzLnYxLlJvbGUiyAIKDUNhbnZhc1N1bW1hcnkSCgoCaWQYASABKAkSDQoFdGl0bGUYAiABKAkSDAoEaWNvbhgDIAEoCRISCgpjaGFubmVsX2lkGAQgASgJEg8KB3N1bW1hcnkYBSABKAkSEQoJc3RhbGVuZXNzGAYgASgFEhYKDnN0YWxlbmVzc19ub3RlGAcgASgJEi4KCnVwZGF0ZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCnVwZGF0ZWRfYnkYCSABKAkSGAoQd3JpdHRlbl9ieV9hZ2VudBgKIAEoCBIRCglkZWNpc2lvbnMYCyABKAUSEQoJcGFyZW50X2lkGAwgASgJEhMKC2NoaWxkX2NvdW50GA0gASgFEiUKB215X3JvbGUYDiABKA4yFC50YW5rLmFjY2Vzcy52MS5Sb2xlInkKE0xpc3RDYW52YXNlc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSEgoKc3RhbGVfb25seRgDIAEoCBIRCglwYXJlbnRfaWQYBCABKAkSEQoJdG9wX2xldmVsGAUgASgIIkcKFExpc3RDYW52YXNlc1Jlc3BvbnNlEi8KCGNhbnZhc2VzGAEgAygLMh0udGFuay5jYW52YXMudjEuQ2FudmFzU3VtbWFyeSI0ChBHZXRDYW52YXNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIKCgJpZBgCIAEoCSI7ChFHZXRDYW52YXNSZXNwb25zZRImCgZjYW52YXMYASABKAsyFi50YW5rLmNhbnZhcy52MS5DYW52YXMiWAobQ3JlYXRlQ2FudmFzRnJvbUZpbGVSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRISCgpjaGFubmVsX2lkGAIgASgJEg8KB2ZpbGVfaWQYAyABKAkiRgocQ3JlYXRlQ2FudmFzRnJvbUZpbGVSZXNwb25zZRImCgZjYW52YXMYASABKAsyFi50YW5rLmNhbnZhcy52MS5DYW52YXMijAIKE0NyZWF0ZUNhbnZhc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSDAoEaWNvbhgEIAEoCRIlCgZibG9ja3MYBSADKAsyFS50YW5rLmNhbnZhcy52MS5CbG9jaxInCgdzb3VyY2VzGAYgAygLMhYudGFuay5jYW52YXMudjEuU291cmNlEhEKCXBhcmVudF9pZBgHIAEoCRIQCgh0ZW1wbGF0ZRgIIAEoCRInCgdpbnZpdGVzGAkgAygLMhYudGFuay5hY2Nlc3MudjEuSW52aXRlEhAKCG1hcmtkb3duGAogASgJIj4KFENyZWF0ZUNhbnZhc1Jlc3BvbnNlEiYKBmNhbnZhcxgBIAEoCzIWLnRhbmsuY2FudmFzLnYxLkNhbnZhcyKMAgoTVXBkYXRlQ2FudmFzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSCgoCaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSDAoEaWNvbhgEIAEoCRIlCgZibG9ja3MYBSADKAsyFS50YW5rLmNhbnZhcy52MS5CbG9jaxISCgpzZXRfYmxvY2tzGAYgASgIEicKB3NvdXJjZXMYByADKAsyFi50YW5rLmNhbnZhcy52MS5Tb3VyY2USEwoLc2V0X3NvdXJjZXMYCCABKAgSFAoMYmFzZV92ZXJzaW9uGAkgASgFEhIKCmNoYW5uZWxfaWQYCiABKAkSEwoLc2V0X2NoYW5uZWwYCyABKAgicAoUVXBkYXRlQ2FudmFzUmVzcG9uc2USJgoGY2FudmFzGAEgASgLMhYudGFuay5jYW52YXMudjEuQ2FudmFzEjAKCG1lbnRpb25zGAIgASgLMh4udGFuay5jYW52YXMudjEuTWVudGlvbk91dGNvbWUiaQoUV3JpdGVNYXJrZG93blJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIQCghtYXJrZG93bhgDIAEoCRIWCg5hZnRlcl9ibG9ja19pZBgEIAEoCSJQChVXcml0ZU1hcmtkb3duUmVzcG9uc2USJgoGY2FudmFzGAEgASgLMhYudGFuay5jYW52YXMudjEuQ2FudmFzEg8KB3dyaXR0ZW4YAiABKAUieQoOTWVudGlvbk91dGNvbWUSMQoLY2Fubm90X29wZW4YASADKAsyHC50YW5rLmNhbnZhcy52MS5CbG9ja01lbnRpb24SGwoTYXNrZWRfaW5fY2hhbm5lbF9pZBgCIAEoCRIXCg9hc2tfbmVlZHNfdHJlYWQYAyABKAgiNwoTRGVsZXRlQ2FudmFzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSCgoCaWQYAiABKAkiFgoURGVsZXRlQ2FudmFzUmVzcG9uc2UinQEKElVwZGF0ZUJsb2NrUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEQoJY2FudmFzX2lkGAIgASgJEiQKBWJsb2NrGAMgASgLMhUudGFuay5jYW52YXMudjEuQmxvY2sSDgoGZGVsZXRlGAQgASgIEhYKDmFmdGVyX2Jsb2NrX2lkGAUgASgJEhAKCGJhc2VfcmV2GAYgASgFIr8BChNVcGRhdGVCbG9ja1Jlc3BvbnNlEiYKBmNhbnZhcxgBIAEoCzIWLnRhbmsuY2FudmFzLnYxLkNhbnZhcxIQCghjb25mbGljdBgCIAEoCBIlCgZ0aGVpcnMYAyABKAsyFS50YW5rLmNhbnZhcy52MS5CbG9jaxIVCg1jb25mbGljdF9ub3RlGAQgASgJEjAKCG1lbnRpb25zGAUgASgLMh4udGFuay5jYW52YXMudjEuTWVudGlvbk91dGNvbWUiqwMKDkRlY2lzaW9uUmVjb3JkEhAKCGJsb2NrX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIUCgxjYW52YXNfdGl0bGUYAyABKAkSEwoLY2FudmFzX2ljb24YBCABKAkSDAoEd2hhdBgFIAEoCRISCgpkZWNpZGVkX2J5GAYgAygJEi4KCmRlY2lkZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB2JlY2F1c2UYCCABKAkSGwoTc3VwZXJzZWRlc19ibG9ja19pZBgJIAEoCRIWCg50aHJlYWRfcm9vdF9pZBgKIAEoCRIYChBuZWVkc19yZXZpc2l0aW5nGAsgASgIEhQKDHJldmlzaXRfbm90ZRgMIAEoCRISCgpzdXBlcnNlZGVkGA0gASgIEh4KFnN1cGVyc2VkZWRfYnlfYmxvY2tfaWQYDiABKAkSGgoSc3VwZXJzZWRlZF9ieV93aGF0GA8gASgJEjEKDXN1cGVyc2VkZWRfYXQYECABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wInkKFExpc3REZWNpc2lvbnNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRINCgVxdWVyeRgCIAEoCRIaChJpbmNsdWRlX3N1cGVyc2VkZWQYAyABKAgSEQoJY2FudmFzX2lkGAQgASgJEg0KBWxpbWl0GAUgASgFIkoKFUxpc3REZWNpc2lvbnNSZXNwb25zZRIxCglkZWNpc2lvbnMYASADKAsyHi50YW5rLmNhbnZhcy52MS5EZWNpc2lvblJlY29yZCJECghUZW1wbGF0ZRIMCgRuYW1lGAEgASgJEg0KBXRpdGxlGAIgASgJEgwKBGljb24YAyABKAkSDQoFYWJvdXQYBCABKAkiFgoUTGlzdFRlbXBsYXRlc1JlcXVlc3QiRAoVTGlzdFRlbXBsYXRlc1Jlc3BvbnNlEisKCXRlbXBsYXRlcxgBIAMoCzIYLnRhbmsuY2FudmFzLnYxLlRlbXBsYXRlIlUKFldyaXRlRnJvbVRocmVhZFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhYKDnRocmVhZF9yb290X2lkGAIgASgJEg0KBXRpdGxlGAMgASgJIkEKF1dyaXRlRnJvbVRocmVhZFJlc3BvbnNlEiYKBmNhbnZhcxgBIAEoCzIWLnRhbmsuY2FudmFzLnYxLkNhbnZhcyJDCgpBc2tSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIQCghxdWVzdGlvbhgCIAEoCRINCgVsaW1pdBgDIAEoBSJ7CgZBbnN3ZXISEQoJY2FudmFzX2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEgwKBGljb24YAyABKAkSDwoHcGFzc2FnZRgEIAEoCRIQCghibG9ja19pZBgFIAEoCRINCgVzY29yZRgGIAEoARIPCgdtYXRjaGVkGAcgASgJIlkKC0Fza1Jlc3BvbnNlEicKB2Fuc3dlcnMYASADKAsyFi50YW5rLmNhbnZhcy52MS5BbnN3ZXISDwoHc3VtbWFyeRgCIAEoCRIQCghzZW1hbnRpYxgDIAEoCCJCChdMaXN0Q2FudmFzQWNjZXNzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEQoJY2FudmFzX2lkGAIgASgJIlUKGExpc3RDYW52YXNBY2Nlc3NSZXNwb25zZRIlCgZncmFudHMYASADKAsyFS50YW5rLmFjY2Vzcy52MS5HcmFudBISCgpjaGFubmVsX2lkGAIgASgJInYKFlNldENhbnZhc0FjY2Vzc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIPCgd1c2VyX2lkGAMgASgJEiIKBHJvbGUYBCABKA4yFC50YW5rLmFjY2Vzcy52MS5Sb2xlIkAKF1NldENhbnZhc0FjY2Vzc1Jlc3BvbnNlEiUKBmdyYW50cxgBIAMoCzIVLnRhbmsuYWNjZXNzLnYxLkdyYW50IlUKGVJlbW92ZUNhbnZhc0FjY2Vzc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWNhbnZhc19pZBgCIAEoCRIPCgd1c2VyX2lkGAMgASgJIkMKGlJlbW92ZUNhbnZhc0FjY2Vzc1Jlc3BvbnNlEiUKBmdyYW50cxgBIAMoCzIVLnRhbmsuYWNjZXNzLnYxLkdyYW50KuECCglCbG9ja0tpbmQSGgoWQkxPQ0tfS0lORF9VTlNQRUNJRklFRBAAEhYKEkJMT0NLX0tJTkRfSEVBRElORxABEhMKD0JMT0NLX0tJTkRfVEVYVBACEhUKEUJMT0NLX0tJTkRfQlVMTEVUEAMSFQoRQkxPQ0tfS0lORF9OVU1CRVIQBBIUChBCTE9DS19LSU5EX1FVT1RFEAUSEwoPQkxPQ0tfS0lORF9DT0RFEAYSFgoSQkxPQ0tfS0lORF9ESVZJREVSEAcSEwoPQkxPQ0tfS0lORF9UT0RPEAgSFwoTQkxPQ0tfS0lORF9ERUNJU0lPThAJEhMKD0JMT0NLX0tJTkRfTElWRRAKEhYKEkJMT0NLX0tJTkRfTUVTU0FHRRALEhQKEEJMT0NLX0tJTkRfSU1BR0UQDBIUChBCTE9DS19LSU5EX1RBQkxFEA0SEwoPQkxPQ0tfS0lORF9UQVNLEA4qxQEKElRhc2tQcm9wb3NhbFN0YXR1cxIkCiBUQVNLX1BST1BPU0FMX1NUQVRVU19VTlNQRUNJRklFRBAAEiEKHVRBU0tfUFJPUE9TQUxfU1RBVFVTX1BST1BPU0VEEAESIQodVEFTS19QUk9QT1NBTF9TVEFUVVNfQVBQUk9WRUQQAhIhCh1UQVNLX1BST1BPU0FMX1NUQVRVU19ERUNMSU5FRBADEiAKHFRBU0tfUFJPUE9TQUxfU1RBVFVTX0NSRUFURUQQBDKOCwoNQ2FudmFzU2VydmljZRJZCgxMaXN0Q2FudmFzZXMSIy50YW5rLmNhbnZhcy52MS5MaXN0Q2FudmFzZXNSZXF1ZXN0GiQudGFuay5jYW52YXMudjEuTGlzdENhbnZhc2VzUmVzcG9uc2USUAoJR2V0Q2FudmFzEiAudGFuay5jYW52YXMudjEuR2V0Q2FudmFzUmVxdWVzdBohLnRhbmsuY2FudmFzLnYxLkdldENhbnZhc1Jlc3BvbnNlElkKDENyZWF0ZUNhbnZhcxIjLnRhbmsuY2FudmFzLnYxLkNyZWF0ZUNhbnZhc1JlcXVlc3QaJC50YW5rLmNhbnZhcy52MS5DcmVhdGVDYW52YXNSZXNwb25zZRJxChRDcmVhdGVDYW52YXNGcm9tRmlsZRIrLnRhbmsuY2FudmFzLnYxLkNyZWF0ZUNhbnZhc0Zyb21GaWxlUmVxdWVzdBosLnRhbmsuY2FudmFzLnYxLkNyZWF0ZUNhbnZhc0Zyb21GaWxlUmVzcG9uc2USWQoMVXBkYXRlQ2FudmFzEiMudGFuay5jYW52YXMudjEuVXBkYXRlQ2FudmFzUmVxdWVzdBokLnRhbmsuY2FudmFzLnYxLlVwZGF0ZUNhbnZhc1Jlc3BvbnNlElkKDERlbGV0ZUNhbnZhcxIjLnRhbmsuY2FudmFzLnYxLkRlbGV0ZUNhbnZhc1JlcXVlc3QaJC50YW5rLmNhbnZhcy52MS5EZWxldGVDYW52YXNSZXNwb25zZRJiCg9Xcml0ZUZyb21UaHJlYWQSJi50YW5rLmNhbnZhcy52MS5Xcml0ZUZyb21UaHJlYWRSZXF1ZXN0GicudGFuay5jYW52YXMudjEuV3JpdGVGcm9tVGhyZWFkUmVzcG9uc2USPgoDQXNrEhoudGFuay5jYW52YXMudjEuQXNrUmVxdWVzdBobLnRhbmsuY2FudmFzLnYxLkFza1Jlc3BvbnNlElYKC1VwZGF0ZUJsb2NrEiIudGFuay5jYW52YXMudjEuVXBkYXRlQmxvY2tSZXF1ZXN0GiMudGFuay5jYW52YXMudjEuVXBkYXRlQmxvY2tSZXNwb25zZRJcCg1Xcml0ZU1hcmtkb3duEiQudGFuay5jYW52YXMudjEuV3JpdGVNYXJrZG93blJlcXVlc3QaJS50YW5rLmNhbnZhcy52MS5Xcml0ZU1hcmtkb3duUmVzcG9uc2USXAoNTGlzdFRlbXBsYXRlcxIkLnRhbmsuY2FudmFzLnYxLkxpc3RUZW1wbGF0ZXNSZXF1ZXN0GiUudGFuay5jYW52YXMudjEuTGlzdFRlbXBsYXRlc1Jlc3BvbnNlElwKDUxpc3REZWNpc2lvbnMSJC50YW5rLmNhbnZhcy52MS5MaXN0RGVjaXNpb25zUmVxdWVzdBolLnRhbmsuY2FudmFzLnYxLkxpc3REZWNpc2lvbnNSZXNwb25zZRJlChBMaXN0Q2FudmFzQWNjZXNzEicudGFuay5jYW52YXMudjEuTGlzdENhbnZhc0FjY2Vzc1JlcXVlc3QaKC50YW5rLmNhbnZhcy52MS5MaXN0Q2FudmFzQWNjZXNzUmVzcG9uc2USYgoPU2V0Q2FudmFzQWNjZXNzEiYudGFuay5jYW52YXMudjEuU2V0Q2FudmFzQWNjZXNzUmVxdWVzdBonLnRhbmsuY2FudmFzLnYxLlNldENhbnZhc0FjY2Vzc1Jlc3BvbnNlEmsKElJlbW92ZUNhbnZhc0FjY2VzcxIpLnRhbmsuY2FudmFzLnYxLlJlbW92ZUNhbnZhc0FjY2Vzc1JlcXVlc3QaKi50YW5rLmNhbnZhcy52MS5SZW1vdmVDYW52YXNBY2Nlc3NSZXNwb25zZULQAQoSY29tLnRhbmsuY2FudmFzLnYxQgtDYW52YXNQcm90b1ABWlNnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL2NhbnZhcy92MTtjYW52YXN2MaICA1RDWKoCDlRhbmsuQ2FudmFzLlYxygIOVGFua1xDYW52YXNcVjHiAhpUYW5rXENhbnZhc1xWMVxHUEJNZXRhZGF0YeoCEFRhbms6OkNhbnZhczo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp, file_tank_access_v1_access]);
+/**
+ * Describes the message tank.canvas.v1.TaskProposal.
+ * Use `create(TaskProposalSchema)` to create a new message.
+ */
+export const TaskProposalSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 0);
 /**
  * Describes the message tank.canvas.v1.TableRow.
  * Use `create(TableRowSchema)` to create a new message.
  */
-export const TableRowSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 0);
+export const TableRowSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 1);
 /**
  * Describes the message tank.canvas.v1.Table.
  * Use `create(TableSchema)` to create a new message.
  */
-export const TableSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 1);
+export const TableSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 2);
 /**
  * Describes the message tank.canvas.v1.Decision.
  * Use `create(DecisionSchema)` to create a new message.
  */
-export const DecisionSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 2);
+export const DecisionSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 3);
 /**
  * Describes the message tank.canvas.v1.Live.
  * Use `create(LiveSchema)` to create a new message.
  */
-export const LiveSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 3);
+export const LiveSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 4);
 /**
  * Describes the message tank.canvas.v1.Block.
  * Use `create(BlockSchema)` to create a new message.
  */
-export const BlockSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 4);
+export const BlockSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 5);
 /**
  * Describes the message tank.canvas.v1.BlockMention.
  * Use `create(BlockMentionSchema)` to create a new message.
  */
-export const BlockMentionSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 5);
+export const BlockMentionSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 6);
 /**
  * Describes the message tank.canvas.v1.Source.
  * Use `create(SourceSchema)` to create a new message.
  */
-export const SourceSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 6);
+export const SourceSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 7);
 /**
  * Describes the message tank.canvas.v1.Canvas.
  * Use `create(CanvasSchema)` to create a new message.
  */
-export const CanvasSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 7);
+export const CanvasSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 8);
 /**
  * Describes the message tank.canvas.v1.CanvasSummary.
  * Use `create(CanvasSummarySchema)` to create a new message.
  */
-export const CanvasSummarySchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 8);
+export const CanvasSummarySchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 9);
 /**
  * Describes the message tank.canvas.v1.ListCanvasesRequest.
  * Use `create(ListCanvasesRequestSchema)` to create a new message.
  */
-export const ListCanvasesRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 9);
+export const ListCanvasesRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 10);
 /**
  * Describes the message tank.canvas.v1.ListCanvasesResponse.
  * Use `create(ListCanvasesResponseSchema)` to create a new message.
  */
-export const ListCanvasesResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 10);
+export const ListCanvasesResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 11);
 /**
  * Describes the message tank.canvas.v1.GetCanvasRequest.
  * Use `create(GetCanvasRequestSchema)` to create a new message.
  */
-export const GetCanvasRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 11);
+export const GetCanvasRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 12);
 /**
  * Describes the message tank.canvas.v1.GetCanvasResponse.
  * Use `create(GetCanvasResponseSchema)` to create a new message.
  */
-export const GetCanvasResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 12);
+export const GetCanvasResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 13);
 /**
  * Describes the message tank.canvas.v1.CreateCanvasFromFileRequest.
  * Use `create(CreateCanvasFromFileRequestSchema)` to create a new message.
  */
-export const CreateCanvasFromFileRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 13);
+export const CreateCanvasFromFileRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 14);
 /**
  * Describes the message tank.canvas.v1.CreateCanvasFromFileResponse.
  * Use `create(CreateCanvasFromFileResponseSchema)` to create a new message.
  */
-export const CreateCanvasFromFileResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 14);
+export const CreateCanvasFromFileResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 15);
 /**
  * Describes the message tank.canvas.v1.CreateCanvasRequest.
  * Use `create(CreateCanvasRequestSchema)` to create a new message.
  */
-export const CreateCanvasRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 15);
+export const CreateCanvasRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 16);
 /**
  * Describes the message tank.canvas.v1.CreateCanvasResponse.
  * Use `create(CreateCanvasResponseSchema)` to create a new message.
  */
-export const CreateCanvasResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 16);
+export const CreateCanvasResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 17);
 /**
  * Describes the message tank.canvas.v1.UpdateCanvasRequest.
  * Use `create(UpdateCanvasRequestSchema)` to create a new message.
  */
-export const UpdateCanvasRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 17);
+export const UpdateCanvasRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 18);
 /**
  * Describes the message tank.canvas.v1.UpdateCanvasResponse.
  * Use `create(UpdateCanvasResponseSchema)` to create a new message.
  */
-export const UpdateCanvasResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 18);
+export const UpdateCanvasResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 19);
 /**
  * Describes the message tank.canvas.v1.WriteMarkdownRequest.
  * Use `create(WriteMarkdownRequestSchema)` to create a new message.
  */
-export const WriteMarkdownRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 19);
+export const WriteMarkdownRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 20);
 /**
  * Describes the message tank.canvas.v1.WriteMarkdownResponse.
  * Use `create(WriteMarkdownResponseSchema)` to create a new message.
  */
-export const WriteMarkdownResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 20);
+export const WriteMarkdownResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 21);
 /**
  * Describes the message tank.canvas.v1.MentionOutcome.
  * Use `create(MentionOutcomeSchema)` to create a new message.
  */
-export const MentionOutcomeSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 21);
+export const MentionOutcomeSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 22);
 /**
  * Describes the message tank.canvas.v1.DeleteCanvasRequest.
  * Use `create(DeleteCanvasRequestSchema)` to create a new message.
  */
-export const DeleteCanvasRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 22);
+export const DeleteCanvasRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 23);
 /**
  * Describes the message tank.canvas.v1.DeleteCanvasResponse.
  * Use `create(DeleteCanvasResponseSchema)` to create a new message.
  */
-export const DeleteCanvasResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 23);
+export const DeleteCanvasResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 24);
 /**
  * Describes the message tank.canvas.v1.UpdateBlockRequest.
  * Use `create(UpdateBlockRequestSchema)` to create a new message.
  */
-export const UpdateBlockRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 24);
+export const UpdateBlockRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 25);
 /**
  * Describes the message tank.canvas.v1.UpdateBlockResponse.
  * Use `create(UpdateBlockResponseSchema)` to create a new message.
  */
-export const UpdateBlockResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 25);
+export const UpdateBlockResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 26);
 /**
  * Describes the message tank.canvas.v1.DecisionRecord.
  * Use `create(DecisionRecordSchema)` to create a new message.
  */
-export const DecisionRecordSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 26);
+export const DecisionRecordSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 27);
 /**
  * Describes the message tank.canvas.v1.ListDecisionsRequest.
  * Use `create(ListDecisionsRequestSchema)` to create a new message.
  */
-export const ListDecisionsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 27);
+export const ListDecisionsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 28);
 /**
  * Describes the message tank.canvas.v1.ListDecisionsResponse.
  * Use `create(ListDecisionsResponseSchema)` to create a new message.
  */
-export const ListDecisionsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 28);
+export const ListDecisionsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 29);
 /**
  * Describes the message tank.canvas.v1.Template.
  * Use `create(TemplateSchema)` to create a new message.
  */
-export const TemplateSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 29);
+export const TemplateSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 30);
 /**
  * Describes the message tank.canvas.v1.ListTemplatesRequest.
  * Use `create(ListTemplatesRequestSchema)` to create a new message.
  */
-export const ListTemplatesRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 30);
+export const ListTemplatesRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 31);
 /**
  * Describes the message tank.canvas.v1.ListTemplatesResponse.
  * Use `create(ListTemplatesResponseSchema)` to create a new message.
  */
-export const ListTemplatesResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 31);
+export const ListTemplatesResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 32);
 /**
  * Describes the message tank.canvas.v1.WriteFromThreadRequest.
  * Use `create(WriteFromThreadRequestSchema)` to create a new message.
  */
-export const WriteFromThreadRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 32);
+export const WriteFromThreadRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 33);
 /**
  * Describes the message tank.canvas.v1.WriteFromThreadResponse.
  * Use `create(WriteFromThreadResponseSchema)` to create a new message.
  */
-export const WriteFromThreadResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 33);
+export const WriteFromThreadResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 34);
 /**
  * Describes the message tank.canvas.v1.AskRequest.
  * Use `create(AskRequestSchema)` to create a new message.
  */
-export const AskRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 34);
+export const AskRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 35);
 /**
  * Describes the message tank.canvas.v1.Answer.
  * Use `create(AnswerSchema)` to create a new message.
  */
-export const AnswerSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 35);
+export const AnswerSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 36);
 /**
  * Describes the message tank.canvas.v1.AskResponse.
  * Use `create(AskResponseSchema)` to create a new message.
  */
-export const AskResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 36);
+export const AskResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 37);
 /**
  * Describes the message tank.canvas.v1.ListCanvasAccessRequest.
  * Use `create(ListCanvasAccessRequestSchema)` to create a new message.
  */
-export const ListCanvasAccessRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 37);
+export const ListCanvasAccessRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 38);
 /**
  * Describes the message tank.canvas.v1.ListCanvasAccessResponse.
  * Use `create(ListCanvasAccessResponseSchema)` to create a new message.
  */
-export const ListCanvasAccessResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 38);
+export const ListCanvasAccessResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 39);
 /**
  * Describes the message tank.canvas.v1.SetCanvasAccessRequest.
  * Use `create(SetCanvasAccessRequestSchema)` to create a new message.
  */
-export const SetCanvasAccessRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 39);
+export const SetCanvasAccessRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 40);
 /**
  * Describes the message tank.canvas.v1.SetCanvasAccessResponse.
  * Use `create(SetCanvasAccessResponseSchema)` to create a new message.
  */
-export const SetCanvasAccessResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 40);
+export const SetCanvasAccessResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 41);
 /**
  * Describes the message tank.canvas.v1.RemoveCanvasAccessRequest.
  * Use `create(RemoveCanvasAccessRequestSchema)` to create a new message.
  */
-export const RemoveCanvasAccessRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 41);
+export const RemoveCanvasAccessRequestSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 42);
 /**
  * Describes the message tank.canvas.v1.RemoveCanvasAccessResponse.
  * Use `create(RemoveCanvasAccessResponseSchema)` to create a new message.
  */
-export const RemoveCanvasAccessResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 42);
+export const RemoveCanvasAccessResponseSchema = /*@__PURE__*/ messageDesc(file_tank_canvas_v1_canvas, 43);
 /**
  * @generated from enum tank.canvas.v1.BlockKind
  */
@@ -292,11 +297,55 @@ export var BlockKind;
      * @generated from enum value: BLOCK_KIND_TABLE = 13;
      */
     BlockKind[BlockKind["TABLE"] = 13] = "TABLE";
+    /**
+     * A proposed task the people it concerns approve or deny from the page.
+     *
+     * @generated from enum value: BLOCK_KIND_TASK = 14;
+     */
+    BlockKind[BlockKind["TASK"] = 14] = "TASK";
 })(BlockKind || (BlockKind = {}));
 /**
  * Describes the enum tank.canvas.v1.BlockKind.
  */
 export const BlockKindSchema = /*@__PURE__*/ enumDesc(file_tank_canvas_v1_canvas, 0);
+/**
+ * @generated from enum tank.canvas.v1.TaskProposalStatus
+ */
+export var TaskProposalStatus;
+(function (TaskProposalStatus) {
+    /**
+     * @generated from enum value: TASK_PROPOSAL_STATUS_UNSPECIFIED = 0;
+     */
+    TaskProposalStatus[TaskProposalStatus["UNSPECIFIED"] = 0] = "UNSPECIFIED";
+    /**
+     * waiting for everyone who must approve
+     *
+     * @generated from enum value: TASK_PROPOSAL_STATUS_PROPOSED = 1;
+     */
+    TaskProposalStatus[TaskProposalStatus["PROPOSED"] = 1] = "PROPOSED";
+    /**
+     * everyone approved; the task is being created
+     *
+     * @generated from enum value: TASK_PROPOSAL_STATUS_APPROVED = 2;
+     */
+    TaskProposalStatus[TaskProposalStatus["APPROVED"] = 2] = "APPROVED";
+    /**
+     * someone denied it; nothing is created
+     *
+     * @generated from enum value: TASK_PROPOSAL_STATUS_DECLINED = 3;
+     */
+    TaskProposalStatus[TaskProposalStatus["DECLINED"] = 3] = "DECLINED";
+    /**
+     * a real task exists; task_id is set
+     *
+     * @generated from enum value: TASK_PROPOSAL_STATUS_CREATED = 4;
+     */
+    TaskProposalStatus[TaskProposalStatus["CREATED"] = 4] = "CREATED";
+})(TaskProposalStatus || (TaskProposalStatus = {}));
+/**
+ * Describes the enum tank.canvas.v1.TaskProposalStatus.
+ */
+export const TaskProposalStatusSchema = /*@__PURE__*/ enumDesc(file_tank_canvas_v1_canvas, 1);
 /**
  * @generated from service tank.canvas.v1.CanvasService
  */
