@@ -12,7 +12,7 @@ import {
   SidebarLayoutSchema,
   WorkspaceService,
 } from "../contracts/tank/workspace/v1/workspace_pb.js";
-import { TankProvider, useSidebarLayout } from "./index.js";
+import { TankProvider, useSidebarLayout, useWorkspaceChannelGroups } from "./index.js";
 
 class NoopSocket implements WebSocketLike {
   binaryType = "arraybuffer";
@@ -25,7 +25,14 @@ class NoopSocket implements WebSocketLike {
   close(): void {}
 }
 
-function makeClient(over: { failSave?: boolean } = {}): TankClient {
+function makeClient(
+  over: {
+    failSave?: boolean;
+    notAdmin?: boolean;
+    workspaceGroups?: { id: string; name: string; channelIds: string[] }[];
+    saved?: string[][];
+  } = {},
+): TankClient {
   const transport = createRouterTransport(({ service }) => {
     service(AuthService, { mintGatewayToken: () => ({ token: "tok" }) });
     service(WorkspaceService, {
@@ -37,6 +44,14 @@ function makeClient(over: { failSave?: boolean } = {}): TankClient {
           }),
         }),
       }),
+      getWorkspaceChannelGroups: () => ({
+        groups: { groups: over.workspaceGroups ?? [{ id: "w1", name: "Company", channelIds: ["2"] }] },
+      }),
+      setWorkspaceChannelGroups: (req) => {
+        if (over.notAdmin) throw new ConnectError("owners and admins only", Code.PermissionDenied);
+        over.saved?.push(req.groups.map((g) => g.name));
+        return { groups: { groups: req.groups } };
+      },
       setSidebarLayout: (req) => {
         if (over.failSave) throw new ConnectError("no", Code.Unavailable);
         return { preferences: create(PreferencesSchema, { sidebar: req.sidebar }) };
@@ -101,5 +116,54 @@ describe("useSidebarLayout", () => {
       await result.current.deleteGroup("g1").catch(() => {});
     });
     expect(result.current.layout.groups).toHaveLength(1);
+  });
+});
+
+describe("useWorkspaceChannelGroups", () => {
+  it("loads the workspace's groups beside the personal layout", async () => {
+    const client = makeClient();
+    const { result } = renderHook(
+      () => ({ ws: useWorkspaceChannelGroups("ws1"), me: useSidebarLayout("ws1") }),
+      {
+        wrapper: wrap(client),
+      },
+    );
+    await waitFor(() => expect(result.current.ws.groups).toHaveLength(1));
+    await waitFor(() => expect(result.current.me.layout.groups).toHaveLength(1));
+    expect(result.current.ws.groups[0]).toEqual({ id: "w1", name: "Company", channelIds: ["2"] });
+    // Folding a workspace group is personal.
+    await act(() => result.current.me.toggle("w1"));
+    expect(result.current.me.isCollapsed("w1")).toBe(true);
+    expect(result.current.ws.groups).toHaveLength(1);
+  });
+
+  it("an admin creates, moves into and renames a workspace group", async () => {
+    const saved: string[][] = [];
+    const { result } = renderHook(() => useWorkspaceChannelGroups("ws1"), {
+      wrapper: wrap(makeClient({ saved })),
+    });
+    await waitFor(() => expect(result.current.groups).toHaveLength(1));
+    let id = "";
+    await act(async () => {
+      id = await result.current.createGroup("Engineering", ["3"]);
+    });
+    await act(() => result.current.moveChannel("2", id));
+    await act(() => result.current.renameGroup("w1", "All hands"));
+    expect(result.current.groups.map((g) => [g.name, g.channelIds])).toEqual([
+      ["All hands", []],
+      ["Engineering", ["3", "2"]],
+    ]);
+    expect(saved).toHaveLength(3);
+  });
+
+  it("goes back when the server refuses someone who is not an admin", async () => {
+    const { result } = renderHook(() => useWorkspaceChannelGroups("ws1"), {
+      wrapper: wrap(makeClient({ notAdmin: true })),
+    });
+    await waitFor(() => expect(result.current.groups).toHaveLength(1));
+    await act(async () => {
+      await expect(result.current.deleteGroup("w1")).rejects.toThrow(/admins/);
+    });
+    expect(result.current.groups).toHaveLength(1);
   });
 });
