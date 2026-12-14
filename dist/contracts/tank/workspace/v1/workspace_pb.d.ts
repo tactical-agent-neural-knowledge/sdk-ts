@@ -100,6 +100,15 @@ export type WorkspaceTool = Message<"tank.workspace.v1.WorkspaceTool"> & {
      * @generated from field: google.protobuf.Timestamp added_at = 5;
      */
     addedAt?: Timestamp;
+    /**
+     * TANK's own product offered in its place (Robby, 2026-12-14: "If they use Figma we would
+     * offer them blueprint"): an add-on key as entitlements spell it ("blueprint", "books",
+     * "atlas", "thinktank"), or "premium" for what Premium carries (Overdrive for GitHub).
+     * Empty when TANK has nothing to sell for it (Slack: channels are free) or no match yet.
+     *
+     * @generated from field: string offer = 6;
+     */
+    offer: string;
 };
 /**
  * Describes the message tank.workspace.v1.WorkspaceTool.

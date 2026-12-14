@@ -12,15 +12,16 @@ describe("a skeleton workspace's bootstrap", () => {
           category: "design",
           status: "inactive",
           source: "picked",
+          offer: "blueprint",
         }),
         create(WorkspaceToolSchema, { name: "Notion", status: "inactive", source: "typed" }),
       ],
     });
     const got = fromBinary(GetBootstrapResponseSchema, toBinary(GetBootstrapResponseSchema, sent));
     expect(got.workspace?.onboarding).toBe(true);
-    expect(got.tools.map((t) => [t.name, t.status, t.source])).toEqual([
-      ["Figma", "inactive", "picked"],
-      ["Notion", "inactive", "typed"],
+    expect(got.tools.map((t) => [t.name, t.status, t.source, t.offer])).toEqual([
+      ["Figma", "inactive", "picked", "blueprint"],
+      ["Notion", "inactive", "typed", ""],
     ]);
   });
 
