@@ -51,12 +51,61 @@ export type Workspace = Message<"tank.workspace.v1.Workspace"> & {
      * @generated from field: int32 neural_involvement = 8;
      */
     neuralInvolvement: number;
+    /**
+     * A workspace made by Create workspace starts as a skeleton (2026-12-14): one #onboarding
+     * channel, where Guide asks what it runs on, and none of Navigate, Neural or Automation.
+     * Clients show only that channel and the workspace's tools while this is set.
+     *
+     * @generated from field: bool onboarding = 9;
+     */
+    onboarding: boolean;
 };
 /**
  * Describes the message tank.workspace.v1.Workspace.
  * Use `create(WorkspaceSchema)` to create a new message.
  */
 export declare const WorkspaceSchema: GenMessage<Workspace>;
+/**
+ * A piece of software the workspace said it uses, added while onboarding. It is listed in the
+ * workspace but does nothing until it is paid for.
+ *
+ * @generated from message tank.workspace.v1.WorkspaceTool
+ */
+export type WorkspaceTool = Message<"tank.workspace.v1.WorkspaceTool"> & {
+    /**
+     * As shown: "Figma", or what the person typed for something else.
+     *
+     * @generated from field: string name = 1;
+     */
+    name: string;
+    /**
+     * The job it does, in the words of TANK's tool list; empty for a typed tool it does not know.
+     *
+     * @generated from field: string category = 2;
+     */
+    category: string;
+    /**
+     * "inactive" until paid for, then "active".
+     *
+     * @generated from field: string status = 3;
+     */
+    status: string;
+    /**
+     * "picked" from Guide's options or "typed" in the composer.
+     *
+     * @generated from field: string source = 4;
+     */
+    source: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp added_at = 5;
+     */
+    addedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.workspace.v1.WorkspaceTool.
+ * Use `create(WorkspaceToolSchema)` to create a new message.
+ */
+export declare const WorkspaceToolSchema: GenMessage<WorkspaceTool>;
 /**
  * A colour theme made from a few words. Every colour is a #rrggbb hex; the
  * server checks contrast before it hands one out, so clients apply it as is.
@@ -352,6 +401,12 @@ export type GetBootstrapResponse = Message<"tank.workspace.v1.GetBootstrapRespon
      * @generated from field: bool thread_live_stream_default = 13;
      */
     threadLiveStreamDefault: boolean;
+    /**
+     * The workspace's tools (WorkspaceTool), in the order they were added.
+     *
+     * @generated from field: repeated tank.workspace.v1.WorkspaceTool tools = 14;
+     */
+    tools: WorkspaceTool[];
 };
 /**
  * Describes the message tank.workspace.v1.GetBootstrapResponse.
