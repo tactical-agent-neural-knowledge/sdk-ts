@@ -145,6 +145,8 @@ export function toggleCollapsed(
 export function pruneLayout(
   layout: SidebarLayoutData,
   existingChannelIds: ReadonlySet<string>,
+  /** Other foldable keys to keep, such as the ids of the workspace's groups. */
+  otherKeys: Iterable<string> = [],
 ): SidebarLayoutData {
   let changed = false;
   const groups = layout.groups.map((g) => {
@@ -153,10 +155,28 @@ export function pruneLayout(
     changed = true;
     return { ...g, channelIds: kept };
   });
-  const known = new Set<string>([...SIDEBAR_SECTIONS, ...groups.map((g) => g.id)]);
+  const known = new Set<string>([...SIDEBAR_SECTIONS, ...groups.map((g) => g.id), ...otherKeys]);
   const collapsed = layout.collapsed.filter((k) => known.has(k));
   if (collapsed.length !== layout.collapsed.length) changed = true;
   return changed ? { groups, collapsed } : layout;
+}
+
+/**
+ * A person's own groups as they show below the workspace's groups: a channel the workspace
+ * already groups is shown there, so it leaves the personal group it is in. Empty personal
+ * groups stay, so they can still be renamed or removed.
+ */
+export function personalGroupsBeside(
+  personal: readonly SidebarGroup[],
+  workspace: readonly SidebarGroup[],
+): SidebarGroup[] {
+  const taken = new Set(workspace.flatMap((g) => g.channelIds));
+  if (taken.size === 0) return [...personal];
+  return personal.map((g) =>
+    g.channelIds.some((c) => taken.has(c))
+      ? { ...g, channelIds: g.channelIds.filter((c) => !taken.has(c)) }
+      : g,
+  );
 }
 
 /** Whether two layouts say the same thing, for skipping a save that would change nothing. */

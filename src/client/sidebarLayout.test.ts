@@ -20,6 +20,7 @@ import {
   MAX_CHANNEL_GROUPS,
   mergeGroups,
   moveChannel,
+  personalGroupsBeside,
   pruneLayout,
   renameGroup,
   type SidebarLayoutData,
@@ -181,5 +182,25 @@ describe("client sidebar layout", () => {
     await client.loadSidebarLayout("ws1");
     await client.editSidebarLayout("ws1", (l) => toggleCollapsed(l, "dms", true));
     expect(saves).toHaveLength(0);
+  });
+});
+
+describe("personalGroupsBeside", () => {
+  it("leaves out channels the workspace already groups, keeping empty groups", () => {
+    const personal = [
+      { id: "p1", name: "Mine", channelIds: ["1", "2"] },
+      { id: "p2", name: "Two", channelIds: ["2"] },
+    ];
+    const workspace = [{ id: "w1", name: "Company", channelIds: ["2"] }];
+    expect(personalGroupsBeside(personal, workspace)).toEqual([
+      { id: "p1", name: "Mine", channelIds: ["1"] },
+      { id: "p2", name: "Two", channelIds: [] },
+    ]);
+    expect(personalGroupsBeside(personal, [])).toEqual(personal);
+  });
+
+  it("pruneLayout keeps folds of the workspace's groups", () => {
+    const l = { groups: [], collapsed: ["w1", "gone", "dms"] };
+    expect(pruneLayout(l, new Set(), ["w1"]).collapsed).toEqual(["w1", "dms"]);
   });
 });

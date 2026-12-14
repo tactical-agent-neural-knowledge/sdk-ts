@@ -40,6 +40,14 @@ export declare function moveChannel(layout: SidebarLayoutData, channelId: string
 /** Folds or unfolds a section or group. `collapsed` forces a state; left out, it flips. */
 export declare function toggleCollapsed(layout: SidebarLayoutData, key: string, collapsed?: boolean): SidebarLayoutData;
 /** Forgets channels that no longer exist, and folded keys that name nothing. */
-export declare function pruneLayout(layout: SidebarLayoutData, existingChannelIds: ReadonlySet<string>): SidebarLayoutData;
+export declare function pruneLayout(layout: SidebarLayoutData, existingChannelIds: ReadonlySet<string>, 
+/** Other foldable keys to keep, such as the ids of the workspace's groups. */
+otherKeys?: Iterable<string>): SidebarLayoutData;
+/**
+ * A person's own groups as they show below the workspace's groups: a channel the workspace
+ * already groups is shown there, so it leaves the personal group it is in. Empty personal
+ * groups stay, so they can still be renamed or removed.
+ */
+export declare function personalGroupsBeside(personal: readonly SidebarGroup[], workspace: readonly SidebarGroup[]): SidebarGroup[];
 /** Whether two layouts say the same thing, for skipping a save that would change nothing. */
 export declare function sameLayout(a: SidebarLayoutData, b: SidebarLayoutData): boolean;
