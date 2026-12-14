@@ -1,6 +1,6 @@
 # Neurons · src
 
-refreshed 2026-12-07 · c971fc643eb1
+refreshed 2026-12-14 · 4336aa3b3e61
 
 - `src/exports.test.ts` is the only file directly under `src/`; it guards the package export shape and the rule that `react-native` and `react-native-paper` are imported only in `src/blocks-native`.
 - Each subfolder is one subpath or internal module: `client` is `.`, `react` is `./react`, `topo`, `design`, `blocks`, `blocks-web`, `blocks-native`, `contracts` is vendored generated code, and `test` holds fakes and fixtures that never ship.
@@ -14,4 +14,4 @@ refreshed 2026-12-07 · c971fc643eb1
 - `tsconfig.json` sets `noUncheckedIndexedAccess` and `noUnusedLocals`; an array index is `T | undefined` and must be narrowed.
 
 ## Verified
-- At c971fc643eb1 on node v22.23.5: `pnpm lint` exit 0; `pnpm typecheck` exit 0; `pnpm vitest run` 544 of 544 passed (whole repo, covers this folder).
+- At 4336aa3b3e61 on node v22.23.5: `pnpm lint` exit 0; `pnpm typecheck` exit 0.
