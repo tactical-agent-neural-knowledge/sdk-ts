@@ -1,7 +1,7 @@
 {
   "generated_by": "TANK Neural Knowledge",
-  "commit": "c971fc643eb133fc52493c26abbee4fc3c1830a9",
-  "refreshed_at": "2026-12-07T00:08:25.416Z",
+  "commit": "4336aa3b3e61c605e82bc8e57ded106bca094a0f",
+  "refreshed_at": "2026-12-14T00:37:01.307Z",
   "areas": {
     ".": {
       "neurons": ".neural/neurons/root.md",
@@ -48,10 +48,10 @@
       "neurons": ".neural/neurons/src-blocks.md",
       "hot": [
         "src/blocks/index.ts",
-        "src/blocks/normalize.ts",
-        "src/blocks/richtext.ts",
         "src/blocks/runTone.test.ts",
         "src/blocks/runTone.ts",
+        "src/blocks/normalize.ts",
+        "src/blocks/richtext.ts",
         "src/blocks/blocks.test.ts"
       ],
       "files": [
@@ -150,6 +150,8 @@
         "src/client/emitter.ts",
         "src/client/fresh.test.ts",
         "src/client/fresh.ts",
+        "src/client/guest.test.ts",
+        "src/client/guest.ts",
         "src/client/guide.test.ts",
         "src/client/guide.ts",
         "src/client/helpers.test.ts",
@@ -193,18 +195,16 @@
         "src/client/store.ts",
         "src/client/tasks.test.ts",
         "src/client/tasks.ts",
-        "src/client/thread-live-stream.test.ts",
-        "src/client/transport.test.ts",
-        "src/client/transport.ts"
+        "src/client/thread-live-stream.test.ts"
       ]
     },
     "src/contracts": {
       "neurons": ".neural/neurons/src-contracts.md",
       "hot": [
         "src/contracts/VERSION",
+        "src/contracts/tank/agentctl/v1/agentctl_pb.ts",
         "src/contracts/tank/agent/v1/agent_pb.ts",
         "src/contracts/tank/ai/v1/ai_pb.ts",
-        "src/contracts/tank/agentctl/v1/agentctl_pb.ts",
         "src/contracts/tank/platform/v1/platform_pb.ts",
         "src/contracts/tank/task/v1/task_pb.ts"
       ],
@@ -235,6 +235,7 @@
         "src/contracts/envvars.ts",
         "src/contracts/events.ts",
         "src/contracts/files.ts",
+        "src/contracts/gallery.ts",
         "src/contracts/guardrails.ts",
         "src/contracts/guide.ts",
         "src/contracts/hosting.ts",
@@ -267,8 +268,7 @@
         "src/contracts/tank/board/v1/board_pb.ts",
         "src/contracts/tank/books/v1/books_pb.ts",
         "src/contracts/tank/browse/v1/browse_pb.ts",
-        "src/contracts/tank/calendar/v1/calendar_pb.ts",
-        "src/contracts/tank/canvas/v1/canvas_pb.ts"
+        "src/contracts/tank/calendar/v1/calendar_pb.ts"
       ]
     },
     "src/design": {

@@ -1,4 +1,4 @@
-# Neural Knowledge by TANK · refreshed 2026-12-07 · c971fc643eb1
+# Neural Knowledge by TANK · refreshed 2026-12-14 · 4336aa3b3e61
 
 This repository is the npm package `@tactical-agent-neural-knowledge/sdk`, the shared TypeScript client, React hooks, design tokens and block renderers for TANK's apps.
 It talks to TANK's gateway over Connect, keeps the state in one store with an optimistic outbox, and renders agent output as blocks for web (MUI) and mobile (react-native-paper).
@@ -22,7 +22,7 @@ Consumers (`web`, `mobile`, `agent-runner`) install it as a git dependency pinne
 - `src/blocks`: block types, builders, normalizer, `runTone`, approval gate rules; read `.neural/neurons/src-blocks.md`.
 - `src/blocks-web`: MUI block renderers; read `.neural/neurons/src-blocks-web.md`.
 - `src/blocks-native`: react-native-paper renderers, the only place `react-native` may be imported; read `.neural/neurons/src-blocks-native.md`.
-- `src/client`: `TankClient`, the store, guide, deploy and sidebar layout; read `.neural/neurons/src-client.md`.
+- `src/client`: `TankClient`, the store, guest client, guide, deploy and sidebar layout; read `.neural/neurons/src-client.md`.
 - `src/contracts`: vendored generated contracts and namespaced barrel; read `.neural/neurons/src-contracts.md`.
 - `src/design`: tokens, fonts, MUI options, Paper theme and contrast; read `.neural/neurons/src-design.md`.
 - `src/react`: provider and hooks over the store; read `.neural/neurons/src-react.md`.
