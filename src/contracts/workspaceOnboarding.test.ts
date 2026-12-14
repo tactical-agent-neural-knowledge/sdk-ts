@@ -7,7 +7,12 @@ describe("a skeleton workspace's bootstrap", () => {
     const sent = create(GetBootstrapResponseSchema, {
       workspace: create(WorkspaceSchema, { id: "ws1", name: "Acme", onboarding: true }),
       tools: [
-        create(WorkspaceToolSchema, { name: "Figma", category: "design", status: "inactive", source: "picked" }),
+        create(WorkspaceToolSchema, {
+          name: "Figma",
+          category: "design",
+          status: "inactive",
+          source: "picked",
+        }),
         create(WorkspaceToolSchema, { name: "Notion", status: "inactive", source: "typed" }),
       ],
     });
