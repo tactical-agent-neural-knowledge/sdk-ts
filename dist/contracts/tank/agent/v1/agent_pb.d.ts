@@ -1729,7 +1729,9 @@ export declare const SpendByDaySchema: GenMessage<SpendByDay>;
  */
 export type SpendByKind = Message<"tank.agent.v1.SpendByKind"> & {
     /**
-     * tread | crew | ops | neural | neural_api | standing | warm | predicted | overdrive_fee
+     * tread | crew | ops | neural | neural_api | standing | warm | predicted | overdrive_fee | delivery
+     * delivery: TANK checks, builds and deploys of the workspace's repositories:
+     * agent.delivery_usage at the metered price. Counted in the totals like the agent lines.
      *
      * @generated from field: string kind = 1;
      */
@@ -1758,6 +1760,18 @@ export type SpendByKind = Message<"tank.agent.v1.SpendByKind"> & {
      * @generated from field: double cap_month_usd = 6;
      */
     capMonthUsd: number;
+    /**
+     * The line's name and one sentence about it, written by the server (for kind "delivery":
+     * "Checks, builds and deploys" and how many jobs and machine hours). Empty for kinds the
+     * clients still name themselves.
+     *
+     * @generated from field: string label = 7;
+     */
+    label: string;
+    /**
+     * @generated from field: string detail = 8;
+     */
+    detail: string;
 };
 /**
  * Describes the message tank.agent.v1.SpendByKind.

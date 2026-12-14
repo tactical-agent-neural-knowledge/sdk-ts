@@ -1396,6 +1396,100 @@ export type SetSidebarLayoutResponse = Message<"tank.workspace.v1.SetSidebarLayo
  */
 export declare const SetSidebarLayoutResponseSchema: GenMessage<SetSidebarLayoutResponse>;
 /**
+ * The workspace's own channel groups: set by an owner or admin, shown to every member above
+ * their personal groups (Preferences.sidebar). A member sees only the channels they can see;
+ * a group left with none of them is not returned to them.
+ *
+ * @generated from message tank.workspace.v1.WorkspaceChannelGroups
+ */
+export type WorkspaceChannelGroups = Message<"tank.workspace.v1.WorkspaceChannelGroups"> & {
+    /**
+     * in display order; a channel is in at most one group
+     *
+     * @generated from field: repeated tank.workspace.v1.ChannelGroup groups = 1;
+     */
+    groups: ChannelGroup[];
+    /**
+     * user id of the admin who last changed them; empty if never set
+     *
+     * @generated from field: string updated_by = 2;
+     */
+    updatedBy: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp updated_at = 3;
+     */
+    updatedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.workspace.v1.WorkspaceChannelGroups.
+ * Use `create(WorkspaceChannelGroupsSchema)` to create a new message.
+ */
+export declare const WorkspaceChannelGroupsSchema: GenMessage<WorkspaceChannelGroups>;
+/**
+ * @generated from message tank.workspace.v1.GetWorkspaceChannelGroupsRequest
+ */
+export type GetWorkspaceChannelGroupsRequest = Message<"tank.workspace.v1.GetWorkspaceChannelGroupsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+};
+/**
+ * Describes the message tank.workspace.v1.GetWorkspaceChannelGroupsRequest.
+ * Use `create(GetWorkspaceChannelGroupsRequestSchema)` to create a new message.
+ */
+export declare const GetWorkspaceChannelGroupsRequestSchema: GenMessage<GetWorkspaceChannelGroupsRequest>;
+/**
+ * @generated from message tank.workspace.v1.GetWorkspaceChannelGroupsResponse
+ */
+export type GetWorkspaceChannelGroupsResponse = Message<"tank.workspace.v1.GetWorkspaceChannelGroupsResponse"> & {
+    /**
+     * @generated from field: tank.workspace.v1.WorkspaceChannelGroups groups = 1;
+     */
+    groups?: WorkspaceChannelGroups;
+};
+/**
+ * Describes the message tank.workspace.v1.GetWorkspaceChannelGroupsResponse.
+ * Use `create(GetWorkspaceChannelGroupsResponseSchema)` to create a new message.
+ */
+export declare const GetWorkspaceChannelGroupsResponseSchema: GenMessage<GetWorkspaceChannelGroupsResponse>;
+/**
+ * Owners and admins only (PERMISSION_DENIED otherwise).
+ *
+ * @generated from message tank.workspace.v1.SetWorkspaceChannelGroupsRequest
+ */
+export type SetWorkspaceChannelGroupsRequest = Message<"tank.workspace.v1.SetWorkspaceChannelGroupsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * replaces the stored groups
+     *
+     * @generated from field: repeated tank.workspace.v1.ChannelGroup groups = 2;
+     */
+    groups: ChannelGroup[];
+};
+/**
+ * Describes the message tank.workspace.v1.SetWorkspaceChannelGroupsRequest.
+ * Use `create(SetWorkspaceChannelGroupsRequestSchema)` to create a new message.
+ */
+export declare const SetWorkspaceChannelGroupsRequestSchema: GenMessage<SetWorkspaceChannelGroupsRequest>;
+/**
+ * @generated from message tank.workspace.v1.SetWorkspaceChannelGroupsResponse
+ */
+export type SetWorkspaceChannelGroupsResponse = Message<"tank.workspace.v1.SetWorkspaceChannelGroupsResponse"> & {
+    /**
+     * @generated from field: tank.workspace.v1.WorkspaceChannelGroups groups = 1;
+     */
+    groups?: WorkspaceChannelGroups;
+};
+/**
+ * Describes the message tank.workspace.v1.SetWorkspaceChannelGroupsResponse.
+ * Use `create(SetWorkspaceChannelGroupsResponseSchema)` to create a new message.
+ */
+export declare const SetWorkspaceChannelGroupsResponseSchema: GenMessage<SetWorkspaceChannelGroupsResponse>;
+/**
  * The image is a normal uploaded file readable by every workspace member.
  *
  * @generated from message tank.workspace.v1.CustomEmoji
@@ -3459,6 +3553,22 @@ export declare const WorkspaceService: GenService<{
         methodKind: "unary";
         input: typeof SetSidebarLayoutRequestSchema;
         output: typeof SetSidebarLayoutResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.workspace.v1.WorkspaceService.GetWorkspaceChannelGroups
+     */
+    getWorkspaceChannelGroups: {
+        methodKind: "unary";
+        input: typeof GetWorkspaceChannelGroupsRequestSchema;
+        output: typeof GetWorkspaceChannelGroupsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.workspace.v1.WorkspaceService.SetWorkspaceChannelGroups
+     */
+    setWorkspaceChannelGroups: {
+        methodKind: "unary";
+        input: typeof SetWorkspaceChannelGroupsRequestSchema;
+        output: typeof SetWorkspaceChannelGroupsResponseSchema;
     };
     /**
      * Deprecated: the workspace-wide switch, ignored for fan-out. Use SetThreadLiveStream.
