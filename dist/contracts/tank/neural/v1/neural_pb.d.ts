@@ -609,12 +609,113 @@ export type StartCallRequest = Message<"tank.neural.v1.StartCallRequest"> & {
      * @generated from field: bool transcript_only = 5;
      */
     transcriptOnly: boolean;
+    /**
+     * Moments (Robby, 2026-12-11): what to pull out of the recording, as the developer names it.
+     * A goal or a foul in a game's commentary, a claim or a sponsor read in a podcast, a headline
+     * in a newscast, a decision in a meeting, an identity check or a refund offered in a support
+     * call. Each comes back in Call.moments at the second it was said, quoted from the transcript;
+     * a kind with none (a support call where nobody checked identity) is simply not there. At most
+     * 20 kinds; empty = none.
+     *
+     * @generated from field: repeated tank.neural.v1.CallMomentKind moments = 6;
+     */
+    moments: CallMomentKind[];
+    /**
+     * No todos are written (and none are charged): for a recording nobody agrees anything in.
+     *
+     * @generated from field: bool skip_todos = 7;
+     */
+    skipTodos: boolean;
 };
 /**
  * Describes the message tank.neural.v1.StartCallRequest.
  * Use `create(StartCallRequestSchema)` to create a new message.
  */
 export declare const StartCallRequestSchema: GenMessage<StartCallRequest>;
+/**
+ * One kind of moment to pull out of a recording.
+ *
+ * @generated from message tank.neural.v1.CallMomentKind
+ */
+export type CallMomentKind = Message<"tank.neural.v1.CallMomentKind"> & {
+    /**
+     * How each moment of this kind is named in Call.moments: lower case letters, digits and "_",
+     * at most 40 ("goal", "guest_claim", "headline").
+     *
+     * @generated from field: string name = 1;
+     */
+    name: string;
+    /**
+     * What counts as one, in a sentence for the model ("a goal scored by either team, including
+     * own goals"). At most 300 characters.
+     *
+     * @generated from field: string description = 2;
+     */
+    description: string;
+    /**
+     * What to fill in for each moment, named as name is ("team", "player", "score", "minute"). At
+     * most 12. A field the recording does not say is left out of CallMoment.fields.
+     *
+     * @generated from field: repeated string fields = 3;
+     */
+    fields: string[];
+};
+/**
+ * Describes the message tank.neural.v1.CallMomentKind.
+ * Use `create(CallMomentKindSchema)` to create a new message.
+ */
+export declare const CallMomentKindSchema: GenMessage<CallMomentKind>;
+/**
+ * One moment pulled out of a recording.
+ *
+ * @generated from message tank.neural.v1.CallMoment
+ */
+export type CallMoment = Message<"tank.neural.v1.CallMoment"> & {
+    /**
+     * The CallMomentKind's name.
+     *
+     * @generated from field: string kind = 1;
+     */
+    kind: string;
+    /**
+     * The moment in a few words ("Saka scores, Arsenal lead 2-1").
+     *
+     * @generated from field: string text = 2;
+     */
+    text: string;
+    /**
+     * The second of the recording the quote begins in.
+     *
+     * @generated from field: double at_seconds = 3;
+     */
+    atSeconds: number;
+    /**
+     * The kind's fields the recording says, by name.
+     *
+     * @generated from field: map<string, string> fields = 4;
+     */
+    fields: {
+        [key: string]: string;
+    };
+    /**
+     * Copied word for word from the transcript: a moment without one is dropped.
+     *
+     * @generated from field: string quote = 5;
+     */
+    quote: string;
+    /**
+     * Said as a guess, a rumour or a maybe ("that looks like it might be offside") rather than as
+     * what happened.
+     *
+     * @generated from field: bool hedged = 6;
+     */
+    hedged: boolean;
+};
+/**
+ * Describes the message tank.neural.v1.CallMoment.
+ * Use `create(CallMomentSchema)` to create a new message.
+ */
+export declare const CallMomentSchema: GenMessage<CallMoment>;
 /**
  * @generated from message tank.neural.v1.StartCallResponse
  */
@@ -791,6 +892,12 @@ export type Call = Message<"tank.neural.v1.Call"> & {
      * @generated from field: google.protobuf.Timestamp finished_at = 15;
      */
     finishedAt?: Timestamp;
+    /**
+     * The moments StartCallRequest.moments asked for, in the order they were said.
+     *
+     * @generated from field: repeated tank.neural.v1.CallMoment moments = 16;
+     */
+    moments: CallMoment[];
 };
 /**
  * Describes the message tank.neural.v1.Call.

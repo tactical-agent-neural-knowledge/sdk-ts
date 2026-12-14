@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/neural/v1/neural.proto.
  */
 export const file_tank_neural_v1_neural: GenFile = /*@__PURE__*/
-  fileDesc("Cht0YW5rL25ldXJhbC92MS9uZXVyYWwucHJvdG8SDnRhbmsubmV1cmFsLnYxIsEBCgZBcGlLZXkSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVsYXN0NBgDIAEoCRIuCgpjcmVhdGVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgxsYXN0X3VzZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmNyZWF0ZWRfYnkYBiABKAkSGAoQY2FsbHNfcGVyX21pbnV0ZRgHIAEoBSIqChJMaXN0QXBpS2V5c1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIjsKE0xpc3RBcGlLZXlzUmVzcG9uc2USJAoEa2V5cxgBIAMoCzIWLnRhbmsubmV1cmFsLnYxLkFwaUtleSJTChNDcmVhdGVBcGlLZXlSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIMCgRuYW1lGAIgASgJEhgKEGNhbGxzX3Blcl9taW51dGUYAyABKAUiXgoUQ3JlYXRlQXBpS2V5UmVzcG9uc2USIwoDa2V5GAEgASgLMhYudGFuay5uZXVyYWwudjEuQXBpS2V5Eg4KBnNlY3JldBgCIAEoCRIRCglyZXZlYWxfaWQYAyABKAkiKAoTUmV2ZWFsQXBpS2V5UmVxdWVzdBIRCglyZXZlYWxfaWQYASABKAkiJgoUUmV2ZWFsQXBpS2V5UmVzcG9uc2USDgoGc2VjcmV0GAEgASgJIjsKE1Jldm9rZUFwaUtleVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg4KBmtleV9pZBgCIAEoCSIWChRSZXZva2VBcGlLZXlSZXNwb25zZSKPAQoIVXNhZ2VEYXkSCwoDZGF5GAEgASgJEg4KBmtleV9pZBgCIAEoCRIQCghyZXF1ZXN0cxgDIAEoAxIUCgxpbnB1dF90b2tlbnMYBCABKAMSFQoNb3V0cHV0X3Rva2VucxgFIAEoAxISCgpjaGFyZ2VfdXNkGAYgASgBEhMKC2FwcGxpY2F0aW9uGAcgASgJIioKEkdldEFwaVVzYWdlUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkikAEKE0dldEFwaVVzYWdlUmVzcG9uc2USJgoEZGF5cxgBIAMoCzIYLnRhbmsubmV1cmFsLnYxLlVzYWdlRGF5EhAKCHJlcXVlc3RzGAIgASgDEhQKDGlucHV0X3Rva2VucxgDIAEoAxIVCg1vdXRwdXRfdG9rZW5zGAQgASgDEhIKCmNoYXJnZV91c2QYBSABKAEimgEKC0NoYXRNZXNzYWdlEgwKBHJvbGUYASABKAkSDAoEdGV4dBgCIAEoCRIrCgthdHRhY2htZW50cxgDIAMoCzIWLnRhbmsuYWkudjEuQXR0YWNobWVudBIsCgp0b29sX2NhbGxzGAQgAygLMhgudGFuay5uZXVyYWwudjEuVG9vbENhbGwSFAoMdG9vbF9jYWxsX2lkGAUgASgJIkMKCFRvb2xTcGVjEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSFAoMaW5wdXRfc2NoZW1hGAMgASgJIjcKCFRvb2xDYWxsEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEQoJYXJndW1lbnRzGAMgASgJIigKClRvb2xDaG9pY2USDAoEbW9kZRgBIAEoCRIMCgRuYW1lGAIgASgJIuECCgtDaGF0UmVxdWVzdBItCghtZXNzYWdlcxgBIAMoCzIbLnRhbmsubmV1cmFsLnYxLkNoYXRNZXNzYWdlEhQKDGluc3RydWN0aW9ucxgCIAEoCRIPCgdsb29rX3VwGAMgASgIEhMKC2FwcGxpY2F0aW9uGAQgASgJEicKBXRvb2xzGAUgAygLMhgudGFuay5uZXVyYWwudjEuVG9vbFNwZWMSLwoLdG9vbF9jaG9pY2UYBiABKAsyGi50YW5rLm5ldXJhbC52MS5Ub29sQ2hvaWNlEhIKCm1heF90b2tlbnMYByABKAUSGAoLdGVtcGVyYXR1cmUYCCABKAFIAIgBARIWCg5zdG9wX3NlcXVlbmNlcxgJIAMoCRIXCg9yZXNwb25zZV9zY2hlbWEYCiABKAkSEwoGc3RyZWFtGAsgASgISAGIAQFCDgoMX3RlbXBlcmF0dXJlQgkKB19zdHJlYW0ibAoIQ2hhdERvbmUSCgoCaWQYASABKAkSEwoLc3RvcF9yZWFzb24YAiABKAkSFAoMaW5wdXRfdG9rZW5zGAMgASgFEhUKDW91dHB1dF90b2tlbnMYBCABKAUSEgoKY2hhcmdlX3VzZBgFIAEoASKBAQoMQ2hhdFJlc3BvbnNlEg8KBWRlbHRhGAEgASgJSAASKAoEZG9uZRgCIAEoCzIYLnRhbmsubmV1cmFsLnYxLkNoYXREb25lSAASLQoJdG9vbF9jYWxsGAMgASgLMhgudGFuay5uZXVyYWwudjEuVG9vbENhbGxIAEIHCgVldmVudCJwCgpDaGF0UmVzdWx0EgwKBHRleHQYASABKAkSLAoKdG9vbF9jYWxscxgCIAMoCzIYLnRhbmsubmV1cmFsLnYxLlRvb2xDYWxsEiYKBGRvbmUYAyABKAsyGC50YW5rLm5ldXJhbC52MS5DaGF0RG9uZSJ5ChBTdGFydENhbGxSZXF1ZXN0Eg8KB2ZpbGVfaWQYASABKAkSEAoIbGFuZ3VhZ2UYAiABKAkSEwoLYXBwbGljYXRpb24YAyABKAkSFAoMaW5zdHJ1Y3Rpb25zGAQgASgJEhcKD3RyYW5zY3JpcHRfb25seRgFIAEoCCI3ChFTdGFydENhbGxSZXNwb25zZRIiCgRjYWxsGAEgASgLMhQudGFuay5uZXVyYWwudjEuQ2FsbCIhCg5HZXRDYWxsUmVxdWVzdBIPCgdjYWxsX2lkGAEgASgJIjUKD0dldENhbGxSZXNwb25zZRIiCgRjYWxsGAEgASgLMhQudGFuay5uZXVyYWwudjEuQ2FsbCJHCgtDYWxsU2VnbWVudBIVCg1zdGFydF9zZWNvbmRzGAEgASgBEhMKC2VuZF9zZWNvbmRzGAIgASgBEgwKBHRleHQYAyABKAkiQwoIQ2FsbFRvZG8SDAoEdGV4dBgBIAEoCRINCgVvd25lchgCIAEoCRILCgNkdWUYAyABKAkSDQoFcXVvdGUYBCABKAkikAMKBENhbGwSCgoCaWQYASABKAkSDgoGc3RhdHVzGAIgASgJEg0KBWVycm9yGAMgASgJEg8KB2ZpbGVfaWQYBCABKAkSEwoLYXBwbGljYXRpb24YBSABKAkSGAoQZHVyYXRpb25fc2Vjb25kcxgGIAEoARISCgp0cmFuc2NyaXB0GAcgASgJEi0KCHNlZ21lbnRzGAggAygLMhsudGFuay5uZXVyYWwudjEuQ2FsbFNlZ21lbnQSDwoHc3VtbWFyeRgJIAEoCRInCgV0b2RvcxgKIAMoCzIYLnRhbmsubmV1cmFsLnYxLkNhbGxUb2RvEhQKDGlucHV0X3Rva2VucxgLIAEoBRIVCg1vdXRwdXRfdG9rZW5zGAwgASgFEhIKCmNoYXJnZV91c2QYDSABKAESLgoKY3JlYXRlZF9hdBgOIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoLZmluaXNoZWRfYXQYDyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wMtMDChBOZXVyYWxLZXlTZXJ2aWNlElYKC0xpc3RBcGlLZXlzEiIudGFuay5uZXVyYWwudjEuTGlzdEFwaUtleXNSZXF1ZXN0GiMudGFuay5uZXVyYWwudjEuTGlzdEFwaUtleXNSZXNwb25zZRJZCgxDcmVhdGVBcGlLZXkSIy50YW5rLm5ldXJhbC52MS5DcmVhdGVBcGlLZXlSZXF1ZXN0GiQudGFuay5uZXVyYWwudjEuQ3JlYXRlQXBpS2V5UmVzcG9uc2USWQoMUmV2b2tlQXBpS2V5EiMudGFuay5uZXVyYWwudjEuUmV2b2tlQXBpS2V5UmVxdWVzdBokLnRhbmsubmV1cmFsLnYxLlJldm9rZUFwaUtleVJlc3BvbnNlElYKC0dldEFwaVVzYWdlEiIudGFuay5uZXVyYWwudjEuR2V0QXBpVXNhZ2VSZXF1ZXN0GiMudGFuay5uZXVyYWwudjEuR2V0QXBpVXNhZ2VSZXNwb25zZRJZCgxSZXZlYWxBcGlLZXkSIy50YW5rLm5ldXJhbC52MS5SZXZlYWxBcGlLZXlSZXF1ZXN0GiQudGFuay5uZXVyYWwudjEuUmV2ZWFsQXBpS2V5UmVzcG9uc2Uy8gEKDU5ldXJhbFNlcnZpY2USQwoEQ2hhdBIbLnRhbmsubmV1cmFsLnYxLkNoYXRSZXF1ZXN0GhwudGFuay5uZXVyYWwudjEuQ2hhdFJlc3BvbnNlMAESUAoJU3RhcnRDYWxsEiAudGFuay5uZXVyYWwudjEuU3RhcnRDYWxsUmVxdWVzdBohLnRhbmsubmV1cmFsLnYxLlN0YXJ0Q2FsbFJlc3BvbnNlEkoKB0dldENhbGwSHi50YW5rLm5ldXJhbC52MS5HZXRDYWxsUmVxdWVzdBofLnRhbmsubmV1cmFsLnYxLkdldENhbGxSZXNwb25zZULQAQoSY29tLnRhbmsubmV1cmFsLnYxQgtOZXVyYWxQcm90b1ABWlNnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL25ldXJhbC92MTtuZXVyYWx2MaICA1ROWKoCDlRhbmsuTmV1cmFsLlYxygIOVGFua1xOZXVyYWxcVjHiAhpUYW5rXE5ldXJhbFxWMVxHUEJNZXRhZGF0YeoCEFRhbms6Ok5ldXJhbDo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp, file_tank_ai_v1_ai]);
+  fileDesc("Cht0YW5rL25ldXJhbC92MS9uZXVyYWwucHJvdG8SDnRhbmsubmV1cmFsLnYxIsEBCgZBcGlLZXkSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVsYXN0NBgDIAEoCRIuCgpjcmVhdGVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgxsYXN0X3VzZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmNyZWF0ZWRfYnkYBiABKAkSGAoQY2FsbHNfcGVyX21pbnV0ZRgHIAEoBSIqChJMaXN0QXBpS2V5c1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIjsKE0xpc3RBcGlLZXlzUmVzcG9uc2USJAoEa2V5cxgBIAMoCzIWLnRhbmsubmV1cmFsLnYxLkFwaUtleSJTChNDcmVhdGVBcGlLZXlSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIMCgRuYW1lGAIgASgJEhgKEGNhbGxzX3Blcl9taW51dGUYAyABKAUiXgoUQ3JlYXRlQXBpS2V5UmVzcG9uc2USIwoDa2V5GAEgASgLMhYudGFuay5uZXVyYWwudjEuQXBpS2V5Eg4KBnNlY3JldBgCIAEoCRIRCglyZXZlYWxfaWQYAyABKAkiKAoTUmV2ZWFsQXBpS2V5UmVxdWVzdBIRCglyZXZlYWxfaWQYASABKAkiJgoUUmV2ZWFsQXBpS2V5UmVzcG9uc2USDgoGc2VjcmV0GAEgASgJIjsKE1Jldm9rZUFwaUtleVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg4KBmtleV9pZBgCIAEoCSIWChRSZXZva2VBcGlLZXlSZXNwb25zZSKPAQoIVXNhZ2VEYXkSCwoDZGF5GAEgASgJEg4KBmtleV9pZBgCIAEoCRIQCghyZXF1ZXN0cxgDIAEoAxIUCgxpbnB1dF90b2tlbnMYBCABKAMSFQoNb3V0cHV0X3Rva2VucxgFIAEoAxISCgpjaGFyZ2VfdXNkGAYgASgBEhMKC2FwcGxpY2F0aW9uGAcgASgJIioKEkdldEFwaVVzYWdlUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkikAEKE0dldEFwaVVzYWdlUmVzcG9uc2USJgoEZGF5cxgBIAMoCzIYLnRhbmsubmV1cmFsLnYxLlVzYWdlRGF5EhAKCHJlcXVlc3RzGAIgASgDEhQKDGlucHV0X3Rva2VucxgDIAEoAxIVCg1vdXRwdXRfdG9rZW5zGAQgASgDEhIKCmNoYXJnZV91c2QYBSABKAEimgEKC0NoYXRNZXNzYWdlEgwKBHJvbGUYASABKAkSDAoEdGV4dBgCIAEoCRIrCgthdHRhY2htZW50cxgDIAMoCzIWLnRhbmsuYWkudjEuQXR0YWNobWVudBIsCgp0b29sX2NhbGxzGAQgAygLMhgudGFuay5uZXVyYWwudjEuVG9vbENhbGwSFAoMdG9vbF9jYWxsX2lkGAUgASgJIkMKCFRvb2xTcGVjEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSFAoMaW5wdXRfc2NoZW1hGAMgASgJIjcKCFRvb2xDYWxsEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEQoJYXJndW1lbnRzGAMgASgJIigKClRvb2xDaG9pY2USDAoEbW9kZRgBIAEoCRIMCgRuYW1lGAIgASgJIuECCgtDaGF0UmVxdWVzdBItCghtZXNzYWdlcxgBIAMoCzIbLnRhbmsubmV1cmFsLnYxLkNoYXRNZXNzYWdlEhQKDGluc3RydWN0aW9ucxgCIAEoCRIPCgdsb29rX3VwGAMgASgIEhMKC2FwcGxpY2F0aW9uGAQgASgJEicKBXRvb2xzGAUgAygLMhgudGFuay5uZXVyYWwudjEuVG9vbFNwZWMSLwoLdG9vbF9jaG9pY2UYBiABKAsyGi50YW5rLm5ldXJhbC52MS5Ub29sQ2hvaWNlEhIKCm1heF90b2tlbnMYByABKAUSGAoLdGVtcGVyYXR1cmUYCCABKAFIAIgBARIWCg5zdG9wX3NlcXVlbmNlcxgJIAMoCRIXCg9yZXNwb25zZV9zY2hlbWEYCiABKAkSEwoGc3RyZWFtGAsgASgISAGIAQFCDgoMX3RlbXBlcmF0dXJlQgkKB19zdHJlYW0ibAoIQ2hhdERvbmUSCgoCaWQYASABKAkSEwoLc3RvcF9yZWFzb24YAiABKAkSFAoMaW5wdXRfdG9rZW5zGAMgASgFEhUKDW91dHB1dF90b2tlbnMYBCABKAUSEgoKY2hhcmdlX3VzZBgFIAEoASKBAQoMQ2hhdFJlc3BvbnNlEg8KBWRlbHRhGAEgASgJSAASKAoEZG9uZRgCIAEoCzIYLnRhbmsubmV1cmFsLnYxLkNoYXREb25lSAASLQoJdG9vbF9jYWxsGAMgASgLMhgudGFuay5uZXVyYWwudjEuVG9vbENhbGxIAEIHCgVldmVudCJwCgpDaGF0UmVzdWx0EgwKBHRleHQYASABKAkSLAoKdG9vbF9jYWxscxgCIAMoCzIYLnRhbmsubmV1cmFsLnYxLlRvb2xDYWxsEiYKBGRvbmUYAyABKAsyGC50YW5rLm5ldXJhbC52MS5DaGF0RG9uZSK+AQoQU3RhcnRDYWxsUmVxdWVzdBIPCgdmaWxlX2lkGAEgASgJEhAKCGxhbmd1YWdlGAIgASgJEhMKC2FwcGxpY2F0aW9uGAMgASgJEhQKDGluc3RydWN0aW9ucxgEIAEoCRIXCg90cmFuc2NyaXB0X29ubHkYBSABKAgSLwoHbW9tZW50cxgGIAMoCzIeLnRhbmsubmV1cmFsLnYxLkNhbGxNb21lbnRLaW5kEhIKCnNraXBfdG9kb3MYByABKAgiQwoOQ2FsbE1vbWVudEtpbmQSDAoEbmFtZRgBIAEoCRITCgtkZXNjcmlwdGlvbhgCIAEoCRIOCgZmaWVsZHMYAyADKAkiwgEKCkNhbGxNb21lbnQSDAoEa2luZBgBIAEoCRIMCgR0ZXh0GAIgASgJEhIKCmF0X3NlY29uZHMYAyABKAESNgoGZmllbGRzGAQgAygLMiYudGFuay5uZXVyYWwudjEuQ2FsbE1vbWVudC5GaWVsZHNFbnRyeRINCgVxdW90ZRgFIAEoCRIOCgZoZWRnZWQYBiABKAgaLQoLRmllbGRzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASI3ChFTdGFydENhbGxSZXNwb25zZRIiCgRjYWxsGAEgASgLMhQudGFuay5uZXVyYWwudjEuQ2FsbCIhCg5HZXRDYWxsUmVxdWVzdBIPCgdjYWxsX2lkGAEgASgJIjUKD0dldENhbGxSZXNwb25zZRIiCgRjYWxsGAEgASgLMhQudGFuay5uZXVyYWwudjEuQ2FsbCJHCgtDYWxsU2VnbWVudBIVCg1zdGFydF9zZWNvbmRzGAEgASgBEhMKC2VuZF9zZWNvbmRzGAIgASgBEgwKBHRleHQYAyABKAkiQwoIQ2FsbFRvZG8SDAoEdGV4dBgBIAEoCRINCgVvd25lchgCIAEoCRILCgNkdWUYAyABKAkSDQoFcXVvdGUYBCABKAkivQMKBENhbGwSCgoCaWQYASABKAkSDgoGc3RhdHVzGAIgASgJEg0KBWVycm9yGAMgASgJEg8KB2ZpbGVfaWQYBCABKAkSEwoLYXBwbGljYXRpb24YBSABKAkSGAoQZHVyYXRpb25fc2Vjb25kcxgGIAEoARISCgp0cmFuc2NyaXB0GAcgASgJEi0KCHNlZ21lbnRzGAggAygLMhsudGFuay5uZXVyYWwudjEuQ2FsbFNlZ21lbnQSDwoHc3VtbWFyeRgJIAEoCRInCgV0b2RvcxgKIAMoCzIYLnRhbmsubmV1cmFsLnYxLkNhbGxUb2RvEhQKDGlucHV0X3Rva2VucxgLIAEoBRIVCg1vdXRwdXRfdG9rZW5zGAwgASgFEhIKCmNoYXJnZV91c2QYDSABKAESLgoKY3JlYXRlZF9hdBgOIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoLZmluaXNoZWRfYXQYDyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEisKB21vbWVudHMYECADKAsyGi50YW5rLm5ldXJhbC52MS5DYWxsTW9tZW50MtMDChBOZXVyYWxLZXlTZXJ2aWNlElYKC0xpc3RBcGlLZXlzEiIudGFuay5uZXVyYWwudjEuTGlzdEFwaUtleXNSZXF1ZXN0GiMudGFuay5uZXVyYWwudjEuTGlzdEFwaUtleXNSZXNwb25zZRJZCgxDcmVhdGVBcGlLZXkSIy50YW5rLm5ldXJhbC52MS5DcmVhdGVBcGlLZXlSZXF1ZXN0GiQudGFuay5uZXVyYWwudjEuQ3JlYXRlQXBpS2V5UmVzcG9uc2USWQoMUmV2b2tlQXBpS2V5EiMudGFuay5uZXVyYWwudjEuUmV2b2tlQXBpS2V5UmVxdWVzdBokLnRhbmsubmV1cmFsLnYxLlJldm9rZUFwaUtleVJlc3BvbnNlElYKC0dldEFwaVVzYWdlEiIudGFuay5uZXVyYWwudjEuR2V0QXBpVXNhZ2VSZXF1ZXN0GiMudGFuay5uZXVyYWwudjEuR2V0QXBpVXNhZ2VSZXNwb25zZRJZCgxSZXZlYWxBcGlLZXkSIy50YW5rLm5ldXJhbC52MS5SZXZlYWxBcGlLZXlSZXF1ZXN0GiQudGFuay5uZXVyYWwudjEuUmV2ZWFsQXBpS2V5UmVzcG9uc2Uy8gEKDU5ldXJhbFNlcnZpY2USQwoEQ2hhdBIbLnRhbmsubmV1cmFsLnYxLkNoYXRSZXF1ZXN0GhwudGFuay5uZXVyYWwudjEuQ2hhdFJlc3BvbnNlMAESUAoJU3RhcnRDYWxsEiAudGFuay5uZXVyYWwudjEuU3RhcnRDYWxsUmVxdWVzdBohLnRhbmsubmV1cmFsLnYxLlN0YXJ0Q2FsbFJlc3BvbnNlEkoKB0dldENhbGwSHi50YW5rLm5ldXJhbC52MS5HZXRDYWxsUmVxdWVzdBofLnRhbmsubmV1cmFsLnYxLkdldENhbGxSZXNwb25zZULQAQoSY29tLnRhbmsubmV1cmFsLnYxQgtOZXVyYWxQcm90b1ABWlNnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL25ldXJhbC92MTtuZXVyYWx2MaICA1ROWKoCDlRhbmsuTmV1cmFsLlYxygIOVGFua1xOZXVyYWxcVjHiAhpUYW5rXE5ldXJhbFxWMVxHUEJNZXRhZGF0YeoCEFRhbms6Ok5ldXJhbDo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp, file_tank_ai_v1_ai]);
 
 /**
  * An API key as its workspace sees it. The secret is shown once, when it is made.
@@ -727,6 +727,25 @@ export type StartCallRequest = Message<"tank.neural.v1.StartCallRequest"> & {
    * @generated from field: bool transcript_only = 5;
    */
   transcriptOnly: boolean;
+
+  /**
+   * Moments (Robby, 2026-12-11): what to pull out of the recording, as the developer names it.
+   * A goal or a foul in a game's commentary, a claim or a sponsor read in a podcast, a headline
+   * in a newscast, a decision in a meeting, an identity check or a refund offered in a support
+   * call. Each comes back in Call.moments at the second it was said, quoted from the transcript;
+   * a kind with none (a support call where nobody checked identity) is simply not there. At most
+   * 20 kinds; empty = none.
+   *
+   * @generated from field: repeated tank.neural.v1.CallMomentKind moments = 6;
+   */
+  moments: CallMomentKind[];
+
+  /**
+   * No todos are written (and none are charged): for a recording nobody agrees anything in.
+   *
+   * @generated from field: bool skip_todos = 7;
+   */
+  skipTodos: boolean;
 };
 
 /**
@@ -735,6 +754,101 @@ export type StartCallRequest = Message<"tank.neural.v1.StartCallRequest"> & {
  */
 export const StartCallRequestSchema: GenMessage<StartCallRequest> = /*@__PURE__*/
   messageDesc(file_tank_neural_v1_neural, 20);
+
+/**
+ * One kind of moment to pull out of a recording.
+ *
+ * @generated from message tank.neural.v1.CallMomentKind
+ */
+export type CallMomentKind = Message<"tank.neural.v1.CallMomentKind"> & {
+  /**
+   * How each moment of this kind is named in Call.moments: lower case letters, digits and "_",
+   * at most 40 ("goal", "guest_claim", "headline").
+   *
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * What counts as one, in a sentence for the model ("a goal scored by either team, including
+   * own goals"). At most 300 characters.
+   *
+   * @generated from field: string description = 2;
+   */
+  description: string;
+
+  /**
+   * What to fill in for each moment, named as name is ("team", "player", "score", "minute"). At
+   * most 12. A field the recording does not say is left out of CallMoment.fields.
+   *
+   * @generated from field: repeated string fields = 3;
+   */
+  fields: string[];
+};
+
+/**
+ * Describes the message tank.neural.v1.CallMomentKind.
+ * Use `create(CallMomentKindSchema)` to create a new message.
+ */
+export const CallMomentKindSchema: GenMessage<CallMomentKind> = /*@__PURE__*/
+  messageDesc(file_tank_neural_v1_neural, 21);
+
+/**
+ * One moment pulled out of a recording.
+ *
+ * @generated from message tank.neural.v1.CallMoment
+ */
+export type CallMoment = Message<"tank.neural.v1.CallMoment"> & {
+  /**
+   * The CallMomentKind's name.
+   *
+   * @generated from field: string kind = 1;
+   */
+  kind: string;
+
+  /**
+   * The moment in a few words ("Saka scores, Arsenal lead 2-1").
+   *
+   * @generated from field: string text = 2;
+   */
+  text: string;
+
+  /**
+   * The second of the recording the quote begins in.
+   *
+   * @generated from field: double at_seconds = 3;
+   */
+  atSeconds: number;
+
+  /**
+   * The kind's fields the recording says, by name.
+   *
+   * @generated from field: map<string, string> fields = 4;
+   */
+  fields: { [key: string]: string };
+
+  /**
+   * Copied word for word from the transcript: a moment without one is dropped.
+   *
+   * @generated from field: string quote = 5;
+   */
+  quote: string;
+
+  /**
+   * Said as a guess, a rumour or a maybe ("that looks like it might be offside") rather than as
+   * what happened.
+   *
+   * @generated from field: bool hedged = 6;
+   */
+  hedged: boolean;
+};
+
+/**
+ * Describes the message tank.neural.v1.CallMoment.
+ * Use `create(CallMomentSchema)` to create a new message.
+ */
+export const CallMomentSchema: GenMessage<CallMoment> = /*@__PURE__*/
+  messageDesc(file_tank_neural_v1_neural, 22);
 
 /**
  * @generated from message tank.neural.v1.StartCallResponse
@@ -751,7 +865,7 @@ export type StartCallResponse = Message<"tank.neural.v1.StartCallResponse"> & {
  * Use `create(StartCallResponseSchema)` to create a new message.
  */
 export const StartCallResponseSchema: GenMessage<StartCallResponse> = /*@__PURE__*/
-  messageDesc(file_tank_neural_v1_neural, 21);
+  messageDesc(file_tank_neural_v1_neural, 23);
 
 /**
  * @generated from message tank.neural.v1.GetCallRequest
@@ -768,7 +882,7 @@ export type GetCallRequest = Message<"tank.neural.v1.GetCallRequest"> & {
  * Use `create(GetCallRequestSchema)` to create a new message.
  */
 export const GetCallRequestSchema: GenMessage<GetCallRequest> = /*@__PURE__*/
-  messageDesc(file_tank_neural_v1_neural, 22);
+  messageDesc(file_tank_neural_v1_neural, 24);
 
 /**
  * @generated from message tank.neural.v1.GetCallResponse
@@ -785,7 +899,7 @@ export type GetCallResponse = Message<"tank.neural.v1.GetCallResponse"> & {
  * Use `create(GetCallResponseSchema)` to create a new message.
  */
 export const GetCallResponseSchema: GenMessage<GetCallResponse> = /*@__PURE__*/
-  messageDesc(file_tank_neural_v1_neural, 23);
+  messageDesc(file_tank_neural_v1_neural, 25);
 
 /**
  * One stretch of the call and what was said in it.
@@ -814,7 +928,7 @@ export type CallSegment = Message<"tank.neural.v1.CallSegment"> & {
  * Use `create(CallSegmentSchema)` to create a new message.
  */
 export const CallSegmentSchema: GenMessage<CallSegment> = /*@__PURE__*/
-  messageDesc(file_tank_neural_v1_neural, 24);
+  messageDesc(file_tank_neural_v1_neural, 26);
 
 /**
  * One thing somebody in the call agreed to do.
@@ -854,7 +968,7 @@ export type CallTodo = Message<"tank.neural.v1.CallTodo"> & {
  * Use `create(CallTodoSchema)` to create a new message.
  */
 export const CallTodoSchema: GenMessage<CallTodo> = /*@__PURE__*/
-  messageDesc(file_tank_neural_v1_neural, 25);
+  messageDesc(file_tank_neural_v1_neural, 27);
 
 /**
  * @generated from message tank.neural.v1.Call
@@ -946,6 +1060,13 @@ export type Call = Message<"tank.neural.v1.Call"> & {
    * @generated from field: google.protobuf.Timestamp finished_at = 15;
    */
   finishedAt?: Timestamp;
+
+  /**
+   * The moments StartCallRequest.moments asked for, in the order they were said.
+   *
+   * @generated from field: repeated tank.neural.v1.CallMoment moments = 16;
+   */
+  moments: CallMoment[];
 };
 
 /**
@@ -953,7 +1074,7 @@ export type Call = Message<"tank.neural.v1.Call"> & {
  * Use `create(CallSchema)` to create a new message.
  */
 export const CallSchema: GenMessage<Call> = /*@__PURE__*/
-  messageDesc(file_tank_neural_v1_neural, 26);
+  messageDesc(file_tank_neural_v1_neural, 28);
 
 /**
  * Managing keys: a workspace's owners and admins, signed in, or a run of the tank agent whose
