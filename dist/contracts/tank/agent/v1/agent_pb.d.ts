@@ -2609,6 +2609,153 @@ export type EnsureAgentTreadResponse = Message<"tank.agent.v1.EnsureAgentTreadRe
  */
 export declare const EnsureAgentTreadResponseSchema: GenMessage<EnsureAgentTreadResponse>;
 /**
+ * @generated from message tank.agent.v1.CreateAgentWorkspaceRequest
+ */
+export type CreateAgentWorkspaceRequest = Message<"tank.agent.v1.CreateAgentWorkspaceRequest"> & {
+    /**
+     * The person the workspace is made for, and its owner. Must be a person, not an agent.
+     *
+     * @generated from field: string requested_by = 1;
+     */
+    requestedBy: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * Lowercase letters, digits and dashes; empty is made from the name.
+     *
+     * @generated from field: string slug = 3;
+     */
+    slug: string;
+    /**
+     * The workspace the run works in: the new workspace starts with the add-ons it has on,
+     * never more.
+     *
+     * @generated from field: string source_workspace_id = 4;
+     */
+    sourceWorkspaceId: string;
+};
+/**
+ * Describes the message tank.agent.v1.CreateAgentWorkspaceRequest.
+ * Use `create(CreateAgentWorkspaceRequestSchema)` to create a new message.
+ */
+export declare const CreateAgentWorkspaceRequestSchema: GenMessage<CreateAgentWorkspaceRequest>;
+/**
+ * @generated from message tank.agent.v1.CreateAgentWorkspaceResponse
+ */
+export type CreateAgentWorkspaceResponse = Message<"tank.agent.v1.CreateAgentWorkspaceResponse"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string slug = 2;
+     */
+    slug: string;
+    /**
+     * @generated from field: string general_channel_id = 3;
+     */
+    generalChannelId: string;
+    /**
+     * False when the person already owns a workspace with that slug, which is returned as it is.
+     *
+     * @generated from field: bool created = 4;
+     */
+    created: boolean;
+};
+/**
+ * Describes the message tank.agent.v1.CreateAgentWorkspaceResponse.
+ * Use `create(CreateAgentWorkspaceResponseSchema)` to create a new message.
+ */
+export declare const CreateAgentWorkspaceResponseSchema: GenMessage<CreateAgentWorkspaceResponse>;
+/**
+ * @generated from message tank.agent.v1.CreateAgentChannelRequest
+ */
+export type CreateAgentChannelRequest = Message<"tank.agent.v1.CreateAgentChannelRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * Must be an owner or admin of the workspace.
+     *
+     * @generated from field: string requested_by = 2;
+     */
+    requestedBy: string;
+    /**
+     * Without '#': 1-80 of a-z 0-9 . _ -
+     *
+     * @generated from field: string name = 3;
+     */
+    name: string;
+    /**
+     * @generated from field: string purpose = 4;
+     */
+    purpose: string;
+};
+/**
+ * Describes the message tank.agent.v1.CreateAgentChannelRequest.
+ * Use `create(CreateAgentChannelRequestSchema)` to create a new message.
+ */
+export declare const CreateAgentChannelRequestSchema: GenMessage<CreateAgentChannelRequest>;
+/**
+ * @generated from message tank.agent.v1.CreateAgentChannelResponse
+ */
+export type CreateAgentChannelResponse = Message<"tank.agent.v1.CreateAgentChannelResponse"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: bool created = 2;
+     */
+    created: boolean;
+};
+/**
+ * Describes the message tank.agent.v1.CreateAgentChannelResponse.
+ * Use `create(CreateAgentChannelResponseSchema)` to create a new message.
+ */
+export declare const CreateAgentChannelResponseSchema: GenMessage<CreateAgentChannelResponse>;
+/**
+ * @generated from message tank.agent.v1.MintAgentWorkspaceTokenRequest
+ */
+export type MintAgentWorkspaceTokenRequest = Message<"tank.agent.v1.MintAgentWorkspaceTokenRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * Must be a member of the workspace.
+     *
+     * @generated from field: string requested_by = 2;
+     */
+    requestedBy: string;
+};
+/**
+ * Describes the message tank.agent.v1.MintAgentWorkspaceTokenRequest.
+ * Use `create(MintAgentWorkspaceTokenRequestSchema)` to create a new message.
+ */
+export declare const MintAgentWorkspaceTokenRequestSchema: GenMessage<MintAgentWorkspaceTokenRequest>;
+/**
+ * @generated from message tank.agent.v1.MintAgentWorkspaceTokenResponse
+ */
+export type MintAgentWorkspaceTokenResponse = Message<"tank.agent.v1.MintAgentWorkspaceTokenResponse"> & {
+    /**
+     * @generated from field: string token = 1;
+     */
+    token: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp expires_at = 2;
+     */
+    expiresAt?: Timestamp;
+};
+/**
+ * Describes the message tank.agent.v1.MintAgentWorkspaceTokenResponse.
+ * Use `create(MintAgentWorkspaceTokenResponseSchema)` to create a new message.
+ */
+export declare const MintAgentWorkspaceTokenResponseSchema: GenMessage<MintAgentWorkspaceTokenResponse>;
+/**
  * RepoDelivery is one repository's setting. A repository with no setting behaves as
  * DELIVERY_MODE_OWN_CI, which is how every repository worked before the setting existed.
  *
@@ -4124,5 +4271,36 @@ export declare const AgentService: GenService<{
         methodKind: "unary";
         input: typeof EnsureAgentTreadRequestSchema;
         output: typeof EnsureAgentTreadResponseSchema;
+    };
+    /**
+     * A run makes a workspace, and Channels in it, for the person who asked (Robby,
+     * 2026-12-15: "create the workspace, then let's build some channels"). Platform token
+     * only. The person is the new workspace's owner; its @tank is the agent the run draws as.
+     *
+     * @generated from rpc tank.agent.v1.AgentService.CreateAgentWorkspace
+     */
+    createAgentWorkspace: {
+        methodKind: "unary";
+        input: typeof CreateAgentWorkspaceRequestSchema;
+        output: typeof CreateAgentWorkspaceResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agent.v1.AgentService.CreateAgentChannel
+     */
+    createAgentChannel: {
+        methodKind: "unary";
+        input: typeof CreateAgentChannelRequestSchema;
+        output: typeof CreateAgentChannelResponseSchema;
+    };
+    /**
+     * A short-lived token for a workspace's @tank, so a run can work on that workspace's
+     * boards. Only for a workspace the person who asked is a member of.
+     *
+     * @generated from rpc tank.agent.v1.AgentService.MintAgentWorkspaceToken
+     */
+    mintAgentWorkspaceToken: {
+        methodKind: "unary";
+        input: typeof MintAgentWorkspaceTokenRequestSchema;
+        output: typeof MintAgentWorkspaceTokenResponseSchema;
     };
 }>;

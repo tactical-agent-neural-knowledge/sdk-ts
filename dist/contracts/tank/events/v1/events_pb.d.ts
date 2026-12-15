@@ -12,7 +12,7 @@ import type { Message as Message$1 } from "../../message/v1/message_pb.js";
 import type { Health, Widget } from "../../monitor/v1/monitor_pb.js";
 import type { Presence } from "../../presence/v1/presence_pb.js";
 import type { Task } from "../../task/v1/task_pb.js";
-import type { ContextCard, LiveLayers, Recording, TaskCandidate, ThinkTank, TranscriptSegment, TranslatedLine } from "../../thinktank/v1/thinktank_pb.js";
+import type { BreakoutRoom, Caption, ContextCard, LiveLayers, Poll, Question, Recording, TaskCandidate, ThinkTank, TranscriptSegment, TranslatedLine } from "../../thinktank/v1/thinktank_pb.js";
 import type { Mark } from "../../topo/v1/topo_pb.js";
 import type { ChannelBookmark, CustomEmoji, Draft, Member, Preferences, PreparationState, Role, ScheduledMessage, ThreadLiveStream, UserGroup } from "../../workspace/v1/workspace_pb.js";
 import type { Message } from "@bufbuild/protobuf";
@@ -1117,6 +1117,118 @@ export type ThinkTankTranslated = Message<"tank.events.v1.ThinkTankTranslated"> 
  * Use `create(ThinkTankTranslatedSchema)` to create a new message.
  */
 export declare const ThinkTankTranslatedSchema: GenMessage<ThinkTankTranslated>;
+/**
+ * think_tank.reaction on the same subjects as think_tank.transcript.appended: someone in the
+ * call sent an emoji (a guest's reactions reach the room this way too). Nothing is stored.
+ *
+ * @generated from message tank.events.v1.ThinkTankReaction
+ */
+export type ThinkTankReaction = Message<"tank.events.v1.ThinkTankReaction"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string user_id = 2;
+     */
+    userId: string;
+    /**
+     * @generated from field: string emoji = 3;
+     */
+    emoji: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp at = 4;
+     */
+    at?: Timestamp;
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankReaction.
+ * Use `create(ThinkTankReactionSchema)` to create a new message.
+ */
+export declare const ThinkTankReactionSchema: GenMessage<ThinkTankReaction>;
+/**
+ * think_tank.caption on the same subjects: a live caption line, revised until final.
+ *
+ * @generated from message tank.events.v1.ThinkTankCaption
+ */
+export type ThinkTankCaption = Message<"tank.events.v1.ThinkTankCaption"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: tank.thinktank.v1.Caption caption = 2;
+     */
+    caption?: Caption;
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankCaption.
+ * Use `create(ThinkTankCaptionSchema)` to create a new message.
+ */
+export declare const ThinkTankCaptionSchema: GenMessage<ThinkTankCaption>;
+/**
+ * think_tank.polls.changed on the same subjects: a poll was opened, voted on or closed.
+ * polls is every poll of the meeting; my_option_ids is empty (each client keeps its own).
+ *
+ * @generated from message tank.events.v1.ThinkTankPollsChanged
+ */
+export type ThinkTankPollsChanged = Message<"tank.events.v1.ThinkTankPollsChanged"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: repeated tank.thinktank.v1.Poll polls = 2;
+     */
+    polls: Poll[];
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankPollsChanged.
+ * Use `create(ThinkTankPollsChangedSchema)` to create a new message.
+ */
+export declare const ThinkTankPollsChangedSchema: GenMessage<ThinkTankPollsChanged>;
+/**
+ * think_tank.questions.changed on the same subjects: a question was asked, upvoted or
+ * answered. upvoted_by_me is false; each client keeps its own.
+ *
+ * @generated from message tank.events.v1.ThinkTankQuestionsChanged
+ */
+export type ThinkTankQuestionsChanged = Message<"tank.events.v1.ThinkTankQuestionsChanged"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: repeated tank.thinktank.v1.Question questions = 2;
+     */
+    questions: Question[];
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankQuestionsChanged.
+ * Use `create(ThinkTankQuestionsChangedSchema)` to create a new message.
+ */
+export declare const ThinkTankQuestionsChangedSchema: GenMessage<ThinkTankQuestionsChanged>;
+/**
+ * think_tank.breakouts.changed on the same subjects: the host opened breakout rooms (rooms is
+ * every one, with who is assigned) or closed them (rooms is empty: everyone returns).
+ *
+ * @generated from message tank.events.v1.ThinkTankBreakoutsChanged
+ */
+export type ThinkTankBreakoutsChanged = Message<"tank.events.v1.ThinkTankBreakoutsChanged"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: repeated tank.thinktank.v1.BreakoutRoom rooms = 2;
+     */
+    rooms: BreakoutRoom[];
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankBreakoutsChanged.
+ * Use `create(ThinkTankBreakoutsChangedSchema)` to create a new message.
+ */
+export declare const ThinkTankBreakoutsChangedSchema: GenMessage<ThinkTankBreakoutsChanged>;
 /**
  * member.role_changed on evt.{ws}.ws and on the member's user subject.
  *

@@ -2250,6 +2250,8 @@ export type CalendarConnection = Message<"tank.thinktank.v1.CalendarConnection">
  */
 export declare const CalendarConnectionSchema: GenMessage<CalendarConnection>;
 /**
+ * workspace_id is the TANK calendar the provider's busy times come into.
+ *
  * @generated from message tank.thinktank.v1.StartCalendarConnectRequest
  */
 export type StartCalendarConnectRequest = Message<"tank.thinktank.v1.StartCalendarConnectRequest"> & {
@@ -2261,6 +2263,10 @@ export type StartCalendarConnectRequest = Message<"tank.thinktank.v1.StartCalend
      * @generated from field: string return_to = 2;
      */
     returnTo: string;
+    /**
+     * @generated from field: string workspace_id = 3;
+     */
+    workspaceId: string;
 };
 /**
  * Describes the message tank.thinktank.v1.StartCalendarConnectRequest.
@@ -3438,7 +3444,12 @@ export declare const GetRecapResponseSchema: GenMessage<GetRecapResponse>;
 /**
  * @generated from message tank.thinktank.v1.ListCalendarConnectionsRequest
  */
-export type ListCalendarConnectionsRequest = Message<"tank.thinktank.v1.ListCalendarConnectionsRequest"> & {};
+export type ListCalendarConnectionsRequest = Message<"tank.thinktank.v1.ListCalendarConnectionsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+};
 /**
  * Describes the message tank.thinktank.v1.ListCalendarConnectionsRequest.
  * Use `create(ListCalendarConnectionsRequestSchema)` to create a new message.
