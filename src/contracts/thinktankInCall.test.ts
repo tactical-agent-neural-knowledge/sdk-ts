@@ -44,7 +44,10 @@ describe("Think Tank in-call contracts", () => {
     });
     const back = fromBinary(ThinkTankPollsChangedSchema, toBinary(ThinkTankPollsChangedSchema, polls));
     expect(back.polls[0]?.options[0]?.votes).toBe(2n);
-    const rooms = create(ThinkTankBreakoutsChangedSchema, { thinkTankId: "tt1", rooms: [{ id: "b1", name: "Room 1" }] });
+    const rooms = create(ThinkTankBreakoutsChangedSchema, {
+      thinkTankId: "tt1",
+      rooms: [{ id: "b1", name: "Room 1" }],
+    });
     expect(rooms.rooms[0]?.name).toBe("Room 1");
   });
 
