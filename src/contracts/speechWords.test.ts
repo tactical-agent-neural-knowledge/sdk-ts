@@ -10,12 +10,12 @@ describe("speech words contracts", () => {
     const s = create(TranscriptSegmentSchema, {
       text: "we ship friday",
       fixed: true,
-      words: [{ text: "friday", startMs: 900, endMs: 1300, confidence: 0.31, unsure: true }],
+      words: [{ text: "friday", startMs: 900n, endMs: 1300n, confidence: 0.31, unsure: true }],
     });
     const back = fromBinary(TranscriptSegmentSchema, toBinary(TranscriptSegmentSchema, s));
     expect(back.fixed).toBe(true);
     expect(back.words[0].unsure).toBe(true);
-    expect(back.words[0].endMs).toBe(1300);
+    expect(back.words[0].endMs).toBe(1300n);
   });
 
   it("gives the composer the words heard and the transcript id", () => {
