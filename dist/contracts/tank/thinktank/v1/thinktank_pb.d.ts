@@ -3256,6 +3256,50 @@ export type SendWhiteboardSnapshotResponse = Message<"tank.thinktank.v1.SendWhit
  */
 export declare const SendWhiteboardSnapshotResponseSchema: GenMessage<SendWhiteboardSnapshotResponse>;
 /**
+ * A still of the screen the caller is sharing, sent about every ten seconds while they share.
+ * TANK's own vision model reads the words on it so the call is heard spelling them the way the
+ * screen does. The picture is never stored; only the person sharing may send one.
+ *
+ * @generated from message tank.thinktank.v1.SendScreenFrameRequest
+ */
+export type SendScreenFrameRequest = Message<"tank.thinktank.v1.SendScreenFrameRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * JPEG, PNG or WebP, at most 2 MB
+     *
+     * @generated from field: bytes image = 2;
+     */
+    image: Uint8Array;
+    /**
+     * @generated from field: string mime_type = 3;
+     */
+    mimeType: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.SendScreenFrameRequest.
+ * Use `create(SendScreenFrameRequestSchema)` to create a new message.
+ */
+export declare const SendScreenFrameRequestSchema: GenMessage<SendScreenFrameRequest>;
+/**
+ * @generated from message tank.thinktank.v1.SendScreenFrameResponse
+ */
+export type SendScreenFrameResponse = Message<"tank.thinktank.v1.SendScreenFrameResponse"> & {
+    /**
+     * false when a frame was read moments ago or the vision model is away
+     *
+     * @generated from field: bool read = 1;
+     */
+    read: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.SendScreenFrameResponse.
+ * Use `create(SendScreenFrameResponseSchema)` to create a new message.
+ */
+export declare const SendScreenFrameResponseSchema: GenMessage<SendScreenFrameResponse>;
+/**
  * Open a Blueprint board on the stage, replacing any board already there. Ends nobody's screen share.
  *
  * @generated from message tank.thinktank.v1.ShareBoardRequest
@@ -3967,6 +4011,14 @@ export declare const ThinkTankService: GenService<{
         methodKind: "unary";
         input: typeof FixTranscriptRequestSchema;
         output: typeof FixTranscriptResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.SendScreenFrame
+     */
+    sendScreenFrame: {
+        methodKind: "unary";
+        input: typeof SendScreenFrameRequestSchema;
+        output: typeof SendScreenFrameResponseSchema;
     };
     /**
      * @generated from rpc tank.thinktank.v1.ThinkTankService.ListTaskCandidates
