@@ -995,12 +995,102 @@ export type TranscriptSegment = Message<"tank.thinktank.v1.TranscriptSegment"> &
      * @generated from field: string speaker_guest_id = 7;
      */
     speakerGuestId: string;
+    /**
+     * The words as the hearing model heard them, with their times and how sure it was; empty for a
+     * line heard before words were kept, or once somebody fixed the line.
+     *
+     * @generated from field: repeated tank.thinktank.v1.TranscriptWord words = 8;
+     */
+    words: TranscriptWord[];
+    /**
+     * somebody fixed this line by hand (FixTranscript)
+     *
+     * @generated from field: bool fixed = 9;
+     */
+    fixed: boolean;
 };
 /**
  * Describes the message tank.thinktank.v1.TranscriptSegment.
  * Use `create(TranscriptSegmentSchema)` to create a new message.
  */
 export declare const TranscriptSegmentSchema: GenMessage<TranscriptSegment>;
+/**
+ * One word of a recorded line. Clients underline an unsure word and offer to fix it.
+ *
+ * @generated from message tank.thinktank.v1.TranscriptWord
+ */
+export type TranscriptWord = Message<"tank.thinktank.v1.TranscriptWord"> & {
+    /**
+     * @generated from field: string text = 1;
+     */
+    text: string;
+    /**
+     * offset from the start of the recording
+     *
+     * @generated from field: int64 start_ms = 2;
+     */
+    startMs: bigint;
+    /**
+     * @generated from field: int64 end_ms = 3;
+     */
+    endMs: bigint;
+    /**
+     * 0 to 1
+     *
+     * @generated from field: float confidence = 4;
+     */
+    confidence: number;
+    /**
+     * the server's judgement; clients underline these
+     *
+     * @generated from field: bool unsure = 5;
+     */
+    unsure: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.TranscriptWord.
+ * Use `create(TranscriptWordSchema)` to create a new message.
+ */
+export declare const TranscriptWordSchema: GenMessage<TranscriptWord>;
+/**
+ * A person in the meeting fixes what a line says. The line as heard and as fixed are kept, which
+ * is how TANK measures and improves its hearing; the text must be a fix, not a new line.
+ *
+ * @generated from message tank.thinktank.v1.FixTranscriptRequest
+ */
+export type FixTranscriptRequest = Message<"tank.thinktank.v1.FixTranscriptRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string segment_id = 2;
+     */
+    segmentId: string;
+    /**
+     * @generated from field: string text = 3;
+     */
+    text: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.FixTranscriptRequest.
+ * Use `create(FixTranscriptRequestSchema)` to create a new message.
+ */
+export declare const FixTranscriptRequestSchema: GenMessage<FixTranscriptRequest>;
+/**
+ * @generated from message tank.thinktank.v1.FixTranscriptResponse
+ */
+export type FixTranscriptResponse = Message<"tank.thinktank.v1.FixTranscriptResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.TranscriptSegment segment = 1;
+     */
+    segment?: TranscriptSegment;
+};
+/**
+ * Describes the message tank.thinktank.v1.FixTranscriptResponse.
+ * Use `create(FixTranscriptResponseSchema)` to create a new message.
+ */
+export declare const FixTranscriptResponseSchema: GenMessage<FixTranscriptResponse>;
 /**
  * @generated from message tank.thinktank.v1.TaskApproval
  */
@@ -3869,6 +3959,14 @@ export declare const ThinkTankService: GenService<{
         methodKind: "unary";
         input: typeof ListTranscriptRequestSchema;
         output: typeof ListTranscriptResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.FixTranscript
+     */
+    fixTranscript: {
+        methodKind: "unary";
+        input: typeof FixTranscriptRequestSchema;
+        output: typeof FixTranscriptResponseSchema;
     };
     /**
      * @generated from rpc tank.thinktank.v1.ThinkTankService.ListTaskCandidates

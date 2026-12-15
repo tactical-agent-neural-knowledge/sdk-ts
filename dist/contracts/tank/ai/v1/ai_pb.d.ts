@@ -2279,12 +2279,79 @@ export type TranscribeResponse = Message$1<"tank.ai.v1.TranscribeResponse"> & {
      * @generated from field: int32 duration_ms = 2;
      */
     durationMs: number;
+    /**
+     * Each word of text with how sure the hearing model was; clients underline the unsure ones.
+     *
+     * @generated from field: repeated tank.ai.v1.TranscribedWord words = 3;
+     */
+    words: TranscribedWord[];
+    /**
+     * Names this recording for RecordTranscriptFix; empty when it cannot be fixed.
+     *
+     * @generated from field: string transcript_id = 4;
+     */
+    transcriptId: string;
 };
 /**
  * Describes the message tank.ai.v1.TranscribeResponse.
  * Use `create(TranscribeResponseSchema)` to create a new message.
  */
 export declare const TranscribeResponseSchema: GenMessage<TranscribeResponse>;
+/**
+ * @generated from message tank.ai.v1.TranscribedWord
+ */
+export type TranscribedWord = Message$1<"tank.ai.v1.TranscribedWord"> & {
+    /**
+     * @generated from field: string text = 1;
+     */
+    text: string;
+    /**
+     * 0 to 1
+     *
+     * @generated from field: float confidence = 2;
+     */
+    confidence: number;
+    /**
+     * @generated from field: bool unsure = 3;
+     */
+    unsure: boolean;
+};
+/**
+ * Describes the message tank.ai.v1.TranscribedWord.
+ * Use `create(TranscribedWordSchema)` to create a new message.
+ */
+export declare const TranscribedWordSchema: GenMessage<TranscribedWord>;
+/**
+ * @generated from message tank.ai.v1.RecordTranscriptFixRequest
+ */
+export type RecordTranscriptFixRequest = Message$1<"tank.ai.v1.RecordTranscriptFixRequest"> & {
+    /**
+     * from TranscribeResponse
+     *
+     * @generated from field: string transcript_id = 1;
+     */
+    transcriptId: string;
+    /**
+     * the words as the person changed them
+     *
+     * @generated from field: string fixed = 2;
+     */
+    fixed: string;
+};
+/**
+ * Describes the message tank.ai.v1.RecordTranscriptFixRequest.
+ * Use `create(RecordTranscriptFixRequestSchema)` to create a new message.
+ */
+export declare const RecordTranscriptFixRequestSchema: GenMessage<RecordTranscriptFixRequest>;
+/**
+ * @generated from message tank.ai.v1.RecordTranscriptFixResponse
+ */
+export type RecordTranscriptFixResponse = Message$1<"tank.ai.v1.RecordTranscriptFixResponse"> & {};
+/**
+ * Describes the message tank.ai.v1.RecordTranscriptFixResponse.
+ * Use `create(RecordTranscriptFixResponseSchema)` to create a new message.
+ */
+export declare const RecordTranscriptFixResponseSchema: GenMessage<RecordTranscriptFixResponse>;
 /**
  * @generated from message tank.ai.v1.ListAppsRequest
  */
@@ -3315,6 +3382,17 @@ export declare const AiService: GenService<{
         methodKind: "unary";
         input: typeof TranscribeRequestSchema;
         output: typeof TranscribeResponseSchema;
+    };
+    /**
+     * The person changed what Transcribe gave them before sending it: the words as heard and as
+     * sent are kept (never the message itself), to measure and improve TANK's hearing.
+     *
+     * @generated from rpc tank.ai.v1.AiService.RecordTranscriptFix
+     */
+    recordTranscriptFix: {
+        methodKind: "unary";
+        input: typeof RecordTranscriptFixRequestSchema;
+        output: typeof RecordTranscriptFixResponseSchema;
     };
     /**
      * Emoji reactions on any message in a conversation the caller is in. A reaction is quiet: it
