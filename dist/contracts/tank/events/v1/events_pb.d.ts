@@ -12,7 +12,7 @@ import type { Message as Message$1 } from "../../message/v1/message_pb.js";
 import type { Health, Widget } from "../../monitor/v1/monitor_pb.js";
 import type { Presence } from "../../presence/v1/presence_pb.js";
 import type { Task } from "../../task/v1/task_pb.js";
-import type { Recording, TaskCandidate, ThinkTank, TranscriptSegment } from "../../thinktank/v1/thinktank_pb.js";
+import type { ContextCard, LiveLayers, Recording, TaskCandidate, ThinkTank, TranscriptSegment, TranslatedLine } from "../../thinktank/v1/thinktank_pb.js";
 import type { Mark } from "../../topo/v1/topo_pb.js";
 import type { ChannelBookmark, CustomEmoji, Draft, Member, Preferences, PreparationState, Role, ScheduledMessage, ThreadLiveStream, UserGroup } from "../../workspace/v1/workspace_pb.js";
 import type { Message } from "@bufbuild/protobuf";
@@ -1058,6 +1058,65 @@ export type ThinkTankCandidatesChanged = Message<"tank.events.v1.ThinkTankCandid
  * Use `create(ThinkTankCandidatesChangedSchema)` to create a new message.
  */
 export declare const ThinkTankCandidatesChangedSchema: GenMessage<ThinkTankCandidatesChanged>;
+/**
+ * think_tank.layers.changed on the same subjects: Neural heard something new (a speaker's
+ * point, the agenda moving on, the room's mood, a task to ribbon). Context cards are not in
+ * it: each goes only to the people who may open it, as think_tank.context on their subject.
+ *
+ * @generated from message tank.events.v1.ThinkTankLayersChanged
+ */
+export type ThinkTankLayersChanged = Message<"tank.events.v1.ThinkTankLayersChanged"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.LiveLayers layers = 1;
+     */
+    layers?: LiveLayers;
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankLayersChanged.
+ * Use `create(ThinkTankLayersChangedSchema)` to create a new message.
+ */
+export declare const ThinkTankLayersChangedSchema: GenMessage<ThinkTankLayersChanged>;
+/**
+ * think_tank.context on evt.{ws}.user.{uid} for each person who may open what was pulled up.
+ *
+ * @generated from message tank.events.v1.ThinkTankContext
+ */
+export type ThinkTankContext = Message<"tank.events.v1.ThinkTankContext"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: tank.thinktank.v1.ContextCard card = 2;
+     */
+    card?: ContextCard;
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankContext.
+ * Use `create(ThinkTankContextSchema)` to create a new message.
+ */
+export declare const ThinkTankContextSchema: GenMessage<ThinkTankContext>;
+/**
+ * think_tank.translated on evt.{ws}.user.{uid}: a live line in the subtitles language that
+ * person chose.
+ *
+ * @generated from message tank.events.v1.ThinkTankTranslated
+ */
+export type ThinkTankTranslated = Message<"tank.events.v1.ThinkTankTranslated"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: tank.thinktank.v1.TranslatedLine line = 2;
+     */
+    line?: TranslatedLine;
+};
+/**
+ * Describes the message tank.events.v1.ThinkTankTranslated.
+ * Use `create(ThinkTankTranslatedSchema)` to create a new message.
+ */
+export declare const ThinkTankTranslatedSchema: GenMessage<ThinkTankTranslated>;
 /**
  * member.role_changed on evt.{ws}.ws and on the member's user subject.
  *
