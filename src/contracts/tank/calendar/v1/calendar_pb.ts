@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/calendar/v1/calendar.proto.
  */
 export const file_tank_calendar_v1_calendar: GenFile = /*@__PURE__*/
-  fileDesc("Ch90YW5rL2NhbGVuZGFyL3YxL2NhbGVuZGFyLnByb3RvEhB0YW5rLmNhbGVuZGFyLnYxInkKClJlY3VycmVuY2USLgoJZnJlcXVlbmN5GAEgASgOMhsudGFuay5jYWxlbmRhci52MS5GcmVxdWVuY3kSEAoIaW50ZXJ2YWwYAiABKAUSKQoFdW50aWwYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIkkKCEF0dGVuZGVlEg8KB3VzZXJfaWQYASABKAkSLAoIcmVzcG9uc2UYAiABKA4yGi50YW5rLmNhbGVuZGFyLnYxLlJlc3BvbnNlIjAKBUd1ZXN0EgoKAmlkGAEgASgJEg0KBWVtYWlsGAIgASgJEgwKBG5hbWUYAyABKAkiKgoLR3Vlc3RJbnZpdGUSDQoFZW1haWwYASABKAkSDAoEbmFtZRgCIAEoCSKwBgoNQ2FsZW5kYXJFdmVudBIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSFAoMb3JnYW5pemVyX2lkGAMgASgJEikKBGtpbmQYBCABKA4yGy50YW5rLmNhbGVuZGFyLnYxLkV2ZW50S2luZBINCgV0aXRsZRgFIAEoCRITCgtkZXNjcmlwdGlvbhgGIAEoCRIQCghsb2NhdGlvbhgHIAEoCRItCglzdGFydHNfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEisKB2VuZHNfYXQYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB2FsbF9kYXkYCiABKAgSNAoMYXZhaWxhYmlsaXR5GAsgASgOMh4udGFuay5jYWxlbmRhci52MS5BdmFpbGFiaWxpdHkSLAoIYXVkaWVuY2UYDCABKA4yGi50YW5rLmNhbGVuZGFyLnYxLkF1ZGllbmNlEhIKCmNoYW5uZWxfaWQYDSABKAkSLQoJYXR0ZW5kZWVzGA4gAygLMhoudGFuay5jYWxlbmRhci52MS5BdHRlbmRlZRISCgp0aGlua190YW5rGA8gASgIEhQKDHNjaGVkdWxlZF9pZBgQIAEoCRIVCg10aGlua190YW5rX2lkGBEgASgJEhYKDm5ldXJhbF9lbmFibGVkGBIgASgIEjAKCnJlY3VycmVuY2UYEyABKAsyHC50YW5rLmNhbGVuZGFyLnYxLlJlY3VycmVuY2USLwoLbXlfcmVzcG9uc2UYFCABKA4yGi50YW5rLmNhbGVuZGFyLnYxLlJlc3BvbnNlEjQKEG9jY3VycmVuY2Vfc3RhcnQYFSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhEKCXRpbWVfem9uZRgWIAEoCRIRCgljYW5jZWxsZWQYFyABKAgSGAoQcmVtaW5kZXJfbWludXRlcxgYIAMoBRInCgZndWVzdHMYGSADKAsyFy50YW5rLmNhbGVuZGFyLnYxLkd1ZXN0EhcKD25vdGVzX2NhbnZhc19pZBgaIAEoCSLABAoSQ3JlYXRlRXZlbnRSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIpCgRraW5kGAIgASgOMhsudGFuay5jYWxlbmRhci52MS5FdmVudEtpbmQSDQoFdGl0bGUYAyABKAkSEwoLZGVzY3JpcHRpb24YBCABKAkSEAoIbG9jYXRpb24YBSABKAkSLQoJc3RhcnRzX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIrCgdlbmRzX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIPCgdhbGxfZGF5GAggASgIEjQKDGF2YWlsYWJpbGl0eRgJIAEoDjIeLnRhbmsuY2FsZW5kYXIudjEuQXZhaWxhYmlsaXR5EiwKCGF1ZGllbmNlGAogASgOMhoudGFuay5jYWxlbmRhci52MS5BdWRpZW5jZRISCgpjaGFubmVsX2lkGAsgASgJEhQKDGF0dGVuZGVlX2lkcxgMIAMoCRISCgp0aGlua190YW5rGA0gASgIEhYKDm5ldXJhbF9lbmFibGVkGA4gASgIEjAKCnJlY3VycmVuY2UYDyABKAsyHC50YW5rLmNhbGVuZGFyLnYxLlJlY3VycmVuY2USEQoJdGltZV96b25lGBAgASgJEhgKEHJlbWluZGVyX21pbnV0ZXMYESADKAUSLQoGZ3Vlc3RzGBIgAygLMh0udGFuay5jYWxlbmRhci52MS5HdWVzdEludml0ZSJFChNDcmVhdGVFdmVudFJlc3BvbnNlEi4KBWV2ZW50GAEgASgLMh8udGFuay5jYWxlbmRhci52MS5DYWxlbmRhckV2ZW50IrwEChJVcGRhdGVFdmVudFJlcXVlc3QSEAoIZXZlbnRfaWQYASABKAkSKQoEa2luZBgCIAEoDjIbLnRhbmsuY2FsZW5kYXIudjEuRXZlbnRLaW5kEg0KBXRpdGxlGAMgASgJEhMKC2Rlc2NyaXB0aW9uGAQgASgJEhAKCGxvY2F0aW9uGAUgASgJEi0KCXN0YXJ0c19hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKwoHZW5kc19hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDwoHYWxsX2RheRgIIAEoCBI0CgxhdmFpbGFiaWxpdHkYCSABKA4yHi50YW5rLmNhbGVuZGFyLnYxLkF2YWlsYWJpbGl0eRIsCghhdWRpZW5jZRgKIAEoDjIaLnRhbmsuY2FsZW5kYXIudjEuQXVkaWVuY2USEgoKY2hhbm5lbF9pZBgLIAEoCRIUCgxhdHRlbmRlZV9pZHMYDCADKAkSEgoKdGhpbmtfdGFuaxgNIAEoCBIWCg5uZXVyYWxfZW5hYmxlZBgOIAEoCBIwCgpyZWN1cnJlbmNlGA8gASgLMhwudGFuay5jYWxlbmRhci52MS5SZWN1cnJlbmNlEhEKCXRpbWVfem9uZRgQIAEoCRIYChByZW1pbmRlcl9taW51dGVzGBEgAygFEi0KBmd1ZXN0cxgSIAMoCzIdLnRhbmsuY2FsZW5kYXIudjEuR3Vlc3RJbnZpdGUiRQoTVXBkYXRlRXZlbnRSZXNwb25zZRIuCgVldmVudBgBIAEoCzIfLnRhbmsuY2FsZW5kYXIudjEuQ2FsZW5kYXJFdmVudCImChJDYW5jZWxFdmVudFJlcXVlc3QSEAoIZXZlbnRfaWQYASABKAkiFQoTQ2FuY2VsRXZlbnRSZXNwb25zZSIjCg9HZXRFdmVudFJlcXVlc3QSEAoIZXZlbnRfaWQYASABKAkiQgoQR2V0RXZlbnRSZXNwb25zZRIuCgVldmVudBgBIAEoCzIfLnRhbmsuY2FsZW5kYXIudjEuQ2FsZW5kYXJFdmVudCJ7ChFMaXN0RXZlbnRzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSKAoEZnJvbRgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASJgoCdG8YAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIkUKEkxpc3RFdmVudHNSZXNwb25zZRIvCgZldmVudHMYASADKAsyHy50YW5rLmNhbGVuZGFyLnYxLkNhbGVuZGFyRXZlbnQiVwoVUmVzcG9uZFRvRXZlbnRSZXF1ZXN0EhAKCGV2ZW50X2lkGAEgASgJEiwKCHJlc3BvbnNlGAIgASgOMhoudGFuay5jYWxlbmRhci52MS5SZXNwb25zZSJIChZSZXNwb25kVG9FdmVudFJlc3BvbnNlEi4KBWV2ZW50GAEgASgLMh8udGFuay5jYWxlbmRhci52MS5DYWxlbmRhckV2ZW50KpIBCglFdmVudEtpbmQSGgoWRVZFTlRfS0lORF9VTlNQRUNJRklFRBAAEhoKFkVWRU5UX0tJTkRfQVBQT0lOVE1FTlQQARIcChhFVkVOVF9LSU5EX09VVF9PRl9PRkZJQ0UQAhIXChNFVkVOVF9LSU5EX1JFTUlOREVSEAMSFgoSRVZFTlRfS0lORF9NRUVUSU5HEAQqlgEKDEF2YWlsYWJpbGl0eRIcChhBVkFJTEFCSUxJVFlfVU5TUEVDSUZJRUQQABIVChFBVkFJTEFCSUxJVFlfQlVTWRABEhUKEUFWQUlMQUJJTElUWV9GUkVFEAISGgoWQVZBSUxBQklMSVRZX1RFTlRBVElWRRADEh4KGkFWQUlMQUJJTElUWV9PVVRfT0ZfT0ZGSUNFEAQqYgoIQXVkaWVuY2USGAoUQVVESUVOQ0VfVU5TUEVDSUZJRUQQABIRCg1BVURJRU5DRV9OT05FEAESFAoQQVVESUVOQ0VfQ0hBTk5FTBACEhMKD0FVRElFTkNFX1BFT1BMRRADKmoKCFJlc3BvbnNlEhgKFFJFU1BPTlNFX1VOU1BFQ0lGSUVEEAASFQoRUkVTUE9OU0VfQUNDRVBURUQQARIWChJSRVNQT05TRV9URU5UQVRJVkUQAhIVChFSRVNQT05TRV9ERUNMSU5FRBADKpYBCglGcmVxdWVuY3kSGQoVRlJFUVVFTkNZX1VOU1BFQ0lGSUVEEAASEwoPRlJFUVVFTkNZX0RBSUxZEAESFAoQRlJFUVVFTkNZX1dFRUtMWRACEhUKEUZSRVFVRU5DWV9NT05USExZEAMSFAoQRlJFUVVFTkNZX1lFQVJMWRAEEhYKEkZSRVFVRU5DWV9XRUVLREFZUxAFMrYECg9DYWxlbmRhclNlcnZpY2USWgoLQ3JlYXRlRXZlbnQSJC50YW5rLmNhbGVuZGFyLnYxLkNyZWF0ZUV2ZW50UmVxdWVzdBolLnRhbmsuY2FsZW5kYXIudjEuQ3JlYXRlRXZlbnRSZXNwb25zZRJaCgtVcGRhdGVFdmVudBIkLnRhbmsuY2FsZW5kYXIudjEuVXBkYXRlRXZlbnRSZXF1ZXN0GiUudGFuay5jYWxlbmRhci52MS5VcGRhdGVFdmVudFJlc3BvbnNlEloKC0NhbmNlbEV2ZW50EiQudGFuay5jYWxlbmRhci52MS5DYW5jZWxFdmVudFJlcXVlc3QaJS50YW5rLmNhbGVuZGFyLnYxLkNhbmNlbEV2ZW50UmVzcG9uc2USUQoIR2V0RXZlbnQSIS50YW5rLmNhbGVuZGFyLnYxLkdldEV2ZW50UmVxdWVzdBoiLnRhbmsuY2FsZW5kYXIudjEuR2V0RXZlbnRSZXNwb25zZRJXCgpMaXN0RXZlbnRzEiMudGFuay5jYWxlbmRhci52MS5MaXN0RXZlbnRzUmVxdWVzdBokLnRhbmsuY2FsZW5kYXIudjEuTGlzdEV2ZW50c1Jlc3BvbnNlEmMKDlJlc3BvbmRUb0V2ZW50EicudGFuay5jYWxlbmRhci52MS5SZXNwb25kVG9FdmVudFJlcXVlc3QaKC50YW5rLmNhbGVuZGFyLnYxLlJlc3BvbmRUb0V2ZW50UmVzcG9uc2VC4AEKFGNvbS50YW5rLmNhbGVuZGFyLnYxQg1DYWxlbmRhclByb3RvUAFaV2dpdGh1Yi5jb20vdGFjdGljYWwtYWdlbnQtbmV1cmFsLWtub3dsZWRnZS9jb250cmFjdHMvZ2VuL2dvL3RhbmsvY2FsZW5kYXIvdjE7Y2FsZW5kYXJ2MaICA1RDWKoCEFRhbmsuQ2FsZW5kYXIuVjHKAhBUYW5rXENhbGVuZGFyXFYx4gIcVGFua1xDYWxlbmRhclxWMVxHUEJNZXRhZGF0YeoCElRhbms6OkNhbGVuZGFyOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+  fileDesc("Ch90YW5rL2NhbGVuZGFyL3YxL2NhbGVuZGFyLnByb3RvEhB0YW5rLmNhbGVuZGFyLnYxInkKClJlY3VycmVuY2USLgoJZnJlcXVlbmN5GAEgASgOMhsudGFuay5jYWxlbmRhci52MS5GcmVxdWVuY3kSEAoIaW50ZXJ2YWwYAiABKAUSKQoFdW50aWwYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIkkKCEF0dGVuZGVlEg8KB3VzZXJfaWQYASABKAkSLAoIcmVzcG9uc2UYAiABKA4yGi50YW5rLmNhbGVuZGFyLnYxLlJlc3BvbnNlIjAKBUd1ZXN0EgoKAmlkGAEgASgJEg0KBWVtYWlsGAIgASgJEgwKBG5hbWUYAyABKAkiKgoLR3Vlc3RJbnZpdGUSDQoFZW1haWwYASABKAkSDAoEbmFtZRgCIAEoCSLfBgoNQ2FsZW5kYXJFdmVudBIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSFAoMb3JnYW5pemVyX2lkGAMgASgJEikKBGtpbmQYBCABKA4yGy50YW5rLmNhbGVuZGFyLnYxLkV2ZW50S2luZBINCgV0aXRsZRgFIAEoCRITCgtkZXNjcmlwdGlvbhgGIAEoCRIQCghsb2NhdGlvbhgHIAEoCRItCglzdGFydHNfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEisKB2VuZHNfYXQYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB2FsbF9kYXkYCiABKAgSNAoMYXZhaWxhYmlsaXR5GAsgASgOMh4udGFuay5jYWxlbmRhci52MS5BdmFpbGFiaWxpdHkSLAoIYXVkaWVuY2UYDCABKA4yGi50YW5rLmNhbGVuZGFyLnYxLkF1ZGllbmNlEhIKCmNoYW5uZWxfaWQYDSABKAkSLQoJYXR0ZW5kZWVzGA4gAygLMhoudGFuay5jYWxlbmRhci52MS5BdHRlbmRlZRISCgp0aGlua190YW5rGA8gASgIEhQKDHNjaGVkdWxlZF9pZBgQIAEoCRIVCg10aGlua190YW5rX2lkGBEgASgJEhYKDm5ldXJhbF9lbmFibGVkGBIgASgIEjAKCnJlY3VycmVuY2UYEyABKAsyHC50YW5rLmNhbGVuZGFyLnYxLlJlY3VycmVuY2USLwoLbXlfcmVzcG9uc2UYFCABKA4yGi50YW5rLmNhbGVuZGFyLnYxLlJlc3BvbnNlEjQKEG9jY3VycmVuY2Vfc3RhcnQYFSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhEKCXRpbWVfem9uZRgWIAEoCRIRCgljYW5jZWxsZWQYFyABKAgSGAoQcmVtaW5kZXJfbWludXRlcxgYIAMoBRInCgZndWVzdHMYGSADKAsyFy50YW5rLmNhbGVuZGFyLnYxLkd1ZXN0EhcKD25vdGVzX2NhbnZhc19pZBgaIAEoCRItCgZhZ2VuZGEYGyADKAsyHS50YW5rLmNhbGVuZGFyLnYxLkFnZW5kYUVudHJ5Ii0KC0FnZW5kYUVudHJ5Eg0KBXRpdGxlGAEgASgJEg8KB21pbnV0ZXMYAiABKAUi7wQKEkNyZWF0ZUV2ZW50UmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSKQoEa2luZBgCIAEoDjIbLnRhbmsuY2FsZW5kYXIudjEuRXZlbnRLaW5kEg0KBXRpdGxlGAMgASgJEhMKC2Rlc2NyaXB0aW9uGAQgASgJEhAKCGxvY2F0aW9uGAUgASgJEi0KCXN0YXJ0c19hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKwoHZW5kc19hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDwoHYWxsX2RheRgIIAEoCBI0CgxhdmFpbGFiaWxpdHkYCSABKA4yHi50YW5rLmNhbGVuZGFyLnYxLkF2YWlsYWJpbGl0eRIsCghhdWRpZW5jZRgKIAEoDjIaLnRhbmsuY2FsZW5kYXIudjEuQXVkaWVuY2USEgoKY2hhbm5lbF9pZBgLIAEoCRIUCgxhdHRlbmRlZV9pZHMYDCADKAkSEgoKdGhpbmtfdGFuaxgNIAEoCBIWCg5uZXVyYWxfZW5hYmxlZBgOIAEoCBIwCgpyZWN1cnJlbmNlGA8gASgLMhwudGFuay5jYWxlbmRhci52MS5SZWN1cnJlbmNlEhEKCXRpbWVfem9uZRgQIAEoCRIYChByZW1pbmRlcl9taW51dGVzGBEgAygFEi0KBmd1ZXN0cxgSIAMoCzIdLnRhbmsuY2FsZW5kYXIudjEuR3Vlc3RJbnZpdGUSLQoGYWdlbmRhGBMgAygLMh0udGFuay5jYWxlbmRhci52MS5BZ2VuZGFFbnRyeSJFChNDcmVhdGVFdmVudFJlc3BvbnNlEi4KBWV2ZW50GAEgASgLMh8udGFuay5jYWxlbmRhci52MS5DYWxlbmRhckV2ZW50IusEChJVcGRhdGVFdmVudFJlcXVlc3QSEAoIZXZlbnRfaWQYASABKAkSKQoEa2luZBgCIAEoDjIbLnRhbmsuY2FsZW5kYXIudjEuRXZlbnRLaW5kEg0KBXRpdGxlGAMgASgJEhMKC2Rlc2NyaXB0aW9uGAQgASgJEhAKCGxvY2F0aW9uGAUgASgJEi0KCXN0YXJ0c19hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKwoHZW5kc19hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDwoHYWxsX2RheRgIIAEoCBI0CgxhdmFpbGFiaWxpdHkYCSABKA4yHi50YW5rLmNhbGVuZGFyLnYxLkF2YWlsYWJpbGl0eRIsCghhdWRpZW5jZRgKIAEoDjIaLnRhbmsuY2FsZW5kYXIudjEuQXVkaWVuY2USEgoKY2hhbm5lbF9pZBgLIAEoCRIUCgxhdHRlbmRlZV9pZHMYDCADKAkSEgoKdGhpbmtfdGFuaxgNIAEoCBIWCg5uZXVyYWxfZW5hYmxlZBgOIAEoCBIwCgpyZWN1cnJlbmNlGA8gASgLMhwudGFuay5jYWxlbmRhci52MS5SZWN1cnJlbmNlEhEKCXRpbWVfem9uZRgQIAEoCRIYChByZW1pbmRlcl9taW51dGVzGBEgAygFEi0KBmd1ZXN0cxgSIAMoCzIdLnRhbmsuY2FsZW5kYXIudjEuR3Vlc3RJbnZpdGUSLQoGYWdlbmRhGBMgAygLMh0udGFuay5jYWxlbmRhci52MS5BZ2VuZGFFbnRyeSJFChNVcGRhdGVFdmVudFJlc3BvbnNlEi4KBWV2ZW50GAEgASgLMh8udGFuay5jYWxlbmRhci52MS5DYWxlbmRhckV2ZW50IiYKEkNhbmNlbEV2ZW50UmVxdWVzdBIQCghldmVudF9pZBgBIAEoCSIVChNDYW5jZWxFdmVudFJlc3BvbnNlIiMKD0dldEV2ZW50UmVxdWVzdBIQCghldmVudF9pZBgBIAEoCSJCChBHZXRFdmVudFJlc3BvbnNlEi4KBWV2ZW50GAEgASgLMh8udGFuay5jYWxlbmRhci52MS5DYWxlbmRhckV2ZW50InsKEUxpc3RFdmVudHNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIoCgRmcm9tGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBImCgJ0bxgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiRQoSTGlzdEV2ZW50c1Jlc3BvbnNlEi8KBmV2ZW50cxgBIAMoCzIfLnRhbmsuY2FsZW5kYXIudjEuQ2FsZW5kYXJFdmVudCJXChVSZXNwb25kVG9FdmVudFJlcXVlc3QSEAoIZXZlbnRfaWQYASABKAkSLAoIcmVzcG9uc2UYAiABKA4yGi50YW5rLmNhbGVuZGFyLnYxLlJlc3BvbnNlIkgKFlJlc3BvbmRUb0V2ZW50UmVzcG9uc2USLgoFZXZlbnQYASABKAsyHy50YW5rLmNhbGVuZGFyLnYxLkNhbGVuZGFyRXZlbnQqkgEKCUV2ZW50S2luZBIaChZFVkVOVF9LSU5EX1VOU1BFQ0lGSUVEEAASGgoWRVZFTlRfS0lORF9BUFBPSU5UTUVOVBABEhwKGEVWRU5UX0tJTkRfT1VUX09GX09GRklDRRACEhcKE0VWRU5UX0tJTkRfUkVNSU5ERVIQAxIWChJFVkVOVF9LSU5EX01FRVRJTkcQBCqWAQoMQXZhaWxhYmlsaXR5EhwKGEFWQUlMQUJJTElUWV9VTlNQRUNJRklFRBAAEhUKEUFWQUlMQUJJTElUWV9CVVNZEAESFQoRQVZBSUxBQklMSVRZX0ZSRUUQAhIaChZBVkFJTEFCSUxJVFlfVEVOVEFUSVZFEAMSHgoaQVZBSUxBQklMSVRZX09VVF9PRl9PRkZJQ0UQBCpiCghBdWRpZW5jZRIYChRBVURJRU5DRV9VTlNQRUNJRklFRBAAEhEKDUFVRElFTkNFX05PTkUQARIUChBBVURJRU5DRV9DSEFOTkVMEAISEwoPQVVESUVOQ0VfUEVPUExFEAMqagoIUmVzcG9uc2USGAoUUkVTUE9OU0VfVU5TUEVDSUZJRUQQABIVChFSRVNQT05TRV9BQ0NFUFRFRBABEhYKElJFU1BPTlNFX1RFTlRBVElWRRACEhUKEVJFU1BPTlNFX0RFQ0xJTkVEEAMqlgEKCUZyZXF1ZW5jeRIZChVGUkVRVUVOQ1lfVU5TUEVDSUZJRUQQABITCg9GUkVRVUVOQ1lfREFJTFkQARIUChBGUkVRVUVOQ1lfV0VFS0xZEAISFQoRRlJFUVVFTkNZX01PTlRITFkQAxIUChBGUkVRVUVOQ1lfWUVBUkxZEAQSFgoSRlJFUVVFTkNZX1dFRUtEQVlTEAUytgQKD0NhbGVuZGFyU2VydmljZRJaCgtDcmVhdGVFdmVudBIkLnRhbmsuY2FsZW5kYXIudjEuQ3JlYXRlRXZlbnRSZXF1ZXN0GiUudGFuay5jYWxlbmRhci52MS5DcmVhdGVFdmVudFJlc3BvbnNlEloKC1VwZGF0ZUV2ZW50EiQudGFuay5jYWxlbmRhci52MS5VcGRhdGVFdmVudFJlcXVlc3QaJS50YW5rLmNhbGVuZGFyLnYxLlVwZGF0ZUV2ZW50UmVzcG9uc2USWgoLQ2FuY2VsRXZlbnQSJC50YW5rLmNhbGVuZGFyLnYxLkNhbmNlbEV2ZW50UmVxdWVzdBolLnRhbmsuY2FsZW5kYXIudjEuQ2FuY2VsRXZlbnRSZXNwb25zZRJRCghHZXRFdmVudBIhLnRhbmsuY2FsZW5kYXIudjEuR2V0RXZlbnRSZXF1ZXN0GiIudGFuay5jYWxlbmRhci52MS5HZXRFdmVudFJlc3BvbnNlElcKCkxpc3RFdmVudHMSIy50YW5rLmNhbGVuZGFyLnYxLkxpc3RFdmVudHNSZXF1ZXN0GiQudGFuay5jYWxlbmRhci52MS5MaXN0RXZlbnRzUmVzcG9uc2USYwoOUmVzcG9uZFRvRXZlbnQSJy50YW5rLmNhbGVuZGFyLnYxLlJlc3BvbmRUb0V2ZW50UmVxdWVzdBooLnRhbmsuY2FsZW5kYXIudjEuUmVzcG9uZFRvRXZlbnRSZXNwb25zZULgAQoUY29tLnRhbmsuY2FsZW5kYXIudjFCDUNhbGVuZGFyUHJvdG9QAVpXZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay9jYWxlbmRhci92MTtjYWxlbmRhcnYxogIDVENYqgIQVGFuay5DYWxlbmRhci5WMcoCEFRhbmtcQ2FsZW5kYXJcVjHiAhxUYW5rXENhbGVuZGFyXFYxXEdQQk1ldGFkYXRh6gISVGFuazo6Q2FsZW5kYXI6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message tank.calendar.v1.Recurrence
@@ -283,6 +283,13 @@ export type CalendarEvent = Message<"tank.calendar.v1.CalendarEvent"> & {
    * @generated from field: string notes_canvas_id = 26;
    */
   notesCanvasId: string;
+
+  /**
+   * meetings with a think tank: what it will cover, in order
+   *
+   * @generated from field: repeated tank.calendar.v1.AgendaEntry agenda = 27;
+   */
+  agenda: AgendaEntry[];
 };
 
 /**
@@ -291,6 +298,32 @@ export type CalendarEvent = Message<"tank.calendar.v1.CalendarEvent"> & {
  */
 export const CalendarEventSchema: GenMessage<CalendarEvent> = /*@__PURE__*/
   messageDesc(file_tank_calendar_v1_calendar, 4);
+
+/**
+ * One line of a meeting's agenda; the think tank starts with it and Neural ticks it off.
+ *
+ * @generated from message tank.calendar.v1.AgendaEntry
+ */
+export type AgendaEntry = Message<"tank.calendar.v1.AgendaEntry"> & {
+  /**
+   * @generated from field: string title = 1;
+   */
+  title: string;
+
+  /**
+   * 0 when no time is set aside
+   *
+   * @generated from field: int32 minutes = 2;
+   */
+  minutes: number;
+};
+
+/**
+ * Describes the message tank.calendar.v1.AgendaEntry.
+ * Use `create(AgendaEntrySchema)` to create a new message.
+ */
+export const AgendaEntrySchema: GenMessage<AgendaEntry> = /*@__PURE__*/
+  messageDesc(file_tank_calendar_v1_calendar, 5);
 
 /**
  * @generated from message tank.calendar.v1.CreateEventRequest
@@ -398,6 +431,13 @@ export type CreateEventRequest = Message<"tank.calendar.v1.CreateEventRequest"> 
    * @generated from field: repeated tank.calendar.v1.GuestInvite guests = 18;
    */
   guests: GuestInvite[];
+
+  /**
+   * at most 30, titles at most 200 characters
+   *
+   * @generated from field: repeated tank.calendar.v1.AgendaEntry agenda = 19;
+   */
+  agenda: AgendaEntry[];
 };
 
 /**
@@ -405,7 +445,7 @@ export type CreateEventRequest = Message<"tank.calendar.v1.CreateEventRequest"> 
  * Use `create(CreateEventRequestSchema)` to create a new message.
  */
 export const CreateEventRequestSchema: GenMessage<CreateEventRequest> = /*@__PURE__*/
-  messageDesc(file_tank_calendar_v1_calendar, 5);
+  messageDesc(file_tank_calendar_v1_calendar, 6);
 
 /**
  * @generated from message tank.calendar.v1.CreateEventResponse
@@ -422,7 +462,7 @@ export type CreateEventResponse = Message<"tank.calendar.v1.CreateEventResponse"
  * Use `create(CreateEventResponseSchema)` to create a new message.
  */
 export const CreateEventResponseSchema: GenMessage<CreateEventResponse> = /*@__PURE__*/
-  messageDesc(file_tank_calendar_v1_calendar, 6);
+  messageDesc(file_tank_calendar_v1_calendar, 7);
 
 /**
  * Organizer only. The event becomes exactly what the request describes. The audience can
@@ -524,6 +564,13 @@ export type UpdateEventRequest = Message<"tank.calendar.v1.UpdateEventRequest"> 
    * @generated from field: repeated tank.calendar.v1.GuestInvite guests = 18;
    */
   guests: GuestInvite[];
+
+  /**
+   * replaces the whole list
+   *
+   * @generated from field: repeated tank.calendar.v1.AgendaEntry agenda = 19;
+   */
+  agenda: AgendaEntry[];
 };
 
 /**
@@ -531,7 +578,7 @@ export type UpdateEventRequest = Message<"tank.calendar.v1.UpdateEventRequest"> 
  * Use `create(UpdateEventRequestSchema)` to create a new message.
  */
 export const UpdateEventRequestSchema: GenMessage<UpdateEventRequest> = /*@__PURE__*/
-  messageDesc(file_tank_calendar_v1_calendar, 7);
+  messageDesc(file_tank_calendar_v1_calendar, 8);
 
 /**
  * @generated from message tank.calendar.v1.UpdateEventResponse
@@ -548,7 +595,7 @@ export type UpdateEventResponse = Message<"tank.calendar.v1.UpdateEventResponse"
  * Use `create(UpdateEventResponseSchema)` to create a new message.
  */
 export const UpdateEventResponseSchema: GenMessage<UpdateEventResponse> = /*@__PURE__*/
-  messageDesc(file_tank_calendar_v1_calendar, 8);
+  messageDesc(file_tank_calendar_v1_calendar, 9);
 
 /**
  * Organizer or a workspace admin. A cancelled event leaves every list.
@@ -567,7 +614,7 @@ export type CancelEventRequest = Message<"tank.calendar.v1.CancelEventRequest"> 
  * Use `create(CancelEventRequestSchema)` to create a new message.
  */
 export const CancelEventRequestSchema: GenMessage<CancelEventRequest> = /*@__PURE__*/
-  messageDesc(file_tank_calendar_v1_calendar, 9);
+  messageDesc(file_tank_calendar_v1_calendar, 10);
 
 /**
  * @generated from message tank.calendar.v1.CancelEventResponse
@@ -580,7 +627,7 @@ export type CancelEventResponse = Message<"tank.calendar.v1.CancelEventResponse"
  * Use `create(CancelEventResponseSchema)` to create a new message.
  */
 export const CancelEventResponseSchema: GenMessage<CancelEventResponse> = /*@__PURE__*/
-  messageDesc(file_tank_calendar_v1_calendar, 10);
+  messageDesc(file_tank_calendar_v1_calendar, 11);
 
 /**
  * @generated from message tank.calendar.v1.GetEventRequest
@@ -597,7 +644,7 @@ export type GetEventRequest = Message<"tank.calendar.v1.GetEventRequest"> & {
  * Use `create(GetEventRequestSchema)` to create a new message.
  */
 export const GetEventRequestSchema: GenMessage<GetEventRequest> = /*@__PURE__*/
-  messageDesc(file_tank_calendar_v1_calendar, 11);
+  messageDesc(file_tank_calendar_v1_calendar, 12);
 
 /**
  * @generated from message tank.calendar.v1.GetEventResponse
@@ -614,7 +661,7 @@ export type GetEventResponse = Message<"tank.calendar.v1.GetEventResponse"> & {
  * Use `create(GetEventResponseSchema)` to create a new message.
  */
 export const GetEventResponseSchema: GenMessage<GetEventResponse> = /*@__PURE__*/
-  messageDesc(file_tank_calendar_v1_calendar, 12);
+  messageDesc(file_tank_calendar_v1_calendar, 13);
 
 /**
  * Every occurrence that overlaps [from, to) of the events the caller organizes, is invited
@@ -644,7 +691,7 @@ export type ListEventsRequest = Message<"tank.calendar.v1.ListEventsRequest"> & 
  * Use `create(ListEventsRequestSchema)` to create a new message.
  */
 export const ListEventsRequestSchema: GenMessage<ListEventsRequest> = /*@__PURE__*/
-  messageDesc(file_tank_calendar_v1_calendar, 13);
+  messageDesc(file_tank_calendar_v1_calendar, 14);
 
 /**
  * @generated from message tank.calendar.v1.ListEventsResponse
@@ -661,7 +708,7 @@ export type ListEventsResponse = Message<"tank.calendar.v1.ListEventsResponse"> 
  * Use `create(ListEventsResponseSchema)` to create a new message.
  */
 export const ListEventsResponseSchema: GenMessage<ListEventsResponse> = /*@__PURE__*/
-  messageDesc(file_tank_calendar_v1_calendar, 14);
+  messageDesc(file_tank_calendar_v1_calendar, 15);
 
 /**
  * @generated from message tank.calendar.v1.RespondToEventRequest
@@ -683,7 +730,7 @@ export type RespondToEventRequest = Message<"tank.calendar.v1.RespondToEventRequ
  * Use `create(RespondToEventRequestSchema)` to create a new message.
  */
 export const RespondToEventRequestSchema: GenMessage<RespondToEventRequest> = /*@__PURE__*/
-  messageDesc(file_tank_calendar_v1_calendar, 15);
+  messageDesc(file_tank_calendar_v1_calendar, 16);
 
 /**
  * @generated from message tank.calendar.v1.RespondToEventResponse
@@ -700,7 +747,7 @@ export type RespondToEventResponse = Message<"tank.calendar.v1.RespondToEventRes
  * Use `create(RespondToEventResponseSchema)` to create a new message.
  */
 export const RespondToEventResponseSchema: GenMessage<RespondToEventResponse> = /*@__PURE__*/
-  messageDesc(file_tank_calendar_v1_calendar, 16);
+  messageDesc(file_tank_calendar_v1_calendar, 17);
 
 /**
  * A person's calendar inside a workspace: meetings, appointments, out-of-office and

@@ -231,12 +231,40 @@ export type CalendarEvent = Message<"tank.calendar.v1.CalendarEvent"> & {
      * @generated from field: string notes_canvas_id = 26;
      */
     notesCanvasId: string;
+    /**
+     * meetings with a think tank: what it will cover, in order
+     *
+     * @generated from field: repeated tank.calendar.v1.AgendaEntry agenda = 27;
+     */
+    agenda: AgendaEntry[];
 };
 /**
  * Describes the message tank.calendar.v1.CalendarEvent.
  * Use `create(CalendarEventSchema)` to create a new message.
  */
 export declare const CalendarEventSchema: GenMessage<CalendarEvent>;
+/**
+ * One line of a meeting's agenda; the think tank starts with it and Neural ticks it off.
+ *
+ * @generated from message tank.calendar.v1.AgendaEntry
+ */
+export type AgendaEntry = Message<"tank.calendar.v1.AgendaEntry"> & {
+    /**
+     * @generated from field: string title = 1;
+     */
+    title: string;
+    /**
+     * 0 when no time is set aside
+     *
+     * @generated from field: int32 minutes = 2;
+     */
+    minutes: number;
+};
+/**
+ * Describes the message tank.calendar.v1.AgendaEntry.
+ * Use `create(AgendaEntrySchema)` to create a new message.
+ */
+export declare const AgendaEntrySchema: GenMessage<AgendaEntry>;
 /**
  * @generated from message tank.calendar.v1.CreateEventRequest
  */
@@ -326,6 +354,12 @@ export type CreateEventRequest = Message<"tank.calendar.v1.CreateEventRequest"> 
      * @generated from field: repeated tank.calendar.v1.GuestInvite guests = 18;
      */
     guests: GuestInvite[];
+    /**
+     * at most 30, titles at most 200 characters
+     *
+     * @generated from field: repeated tank.calendar.v1.AgendaEntry agenda = 19;
+     */
+    agenda: AgendaEntry[];
 };
 /**
  * Describes the message tank.calendar.v1.CreateEventRequest.
@@ -429,6 +463,12 @@ export type UpdateEventRequest = Message<"tank.calendar.v1.UpdateEventRequest"> 
      * @generated from field: repeated tank.calendar.v1.GuestInvite guests = 18;
      */
     guests: GuestInvite[];
+    /**
+     * replaces the whole list
+     *
+     * @generated from field: repeated tank.calendar.v1.AgendaEntry agenda = 19;
+     */
+    agenda: AgendaEntry[];
 };
 /**
  * Describes the message tank.calendar.v1.UpdateEventRequest.

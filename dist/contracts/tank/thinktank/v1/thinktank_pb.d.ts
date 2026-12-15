@@ -1,5 +1,6 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv1";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import type { BoardObject } from "../../board/v1/board_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file tank/thinktank/v1/thinktank.proto.
@@ -147,12 +148,114 @@ export type ThinkTank = Message<"tank.thinktank.v1.ThinkTank"> & {
      * @generated from field: repeated tank.thinktank.v1.LobbyGuest lobby = 16;
      */
     lobby: LobbyGuest[];
+    /**
+     * Neural hears the meeting live whenever it is in it, recorded or not. Lines heard while
+     * nobody records are held in memory for the live layers and never saved. Every client shows
+     * "Neural is listening" to everyone in the room, guests too, while this is true.
+     *
+     * @generated from field: bool neural_listening = 17;
+     */
+    neuralListening: boolean;
+    /**
+     * a Blueprint board open on the stage; empty when none
+     *
+     * @generated from field: tank.thinktank.v1.SharedBoard shared_board = 18;
+     */
+    sharedBoard?: SharedBoard;
+    /**
+     * the meeting's agenda and how far the talk has come
+     *
+     * @generated from field: repeated tank.thinktank.v1.AgendaItem agenda = 19;
+     */
+    agenda: AgendaItem[];
+    /**
+     * A guest from outside the workspace is in the room: backgrounds switch to the workspace's
+     * client-safe set and anything internal behind people is blurred.
+     *
+     * @generated from field: bool client_safe = 20;
+     */
+    clientSafe: boolean;
 };
 /**
  * Describes the message tank.thinktank.v1.ThinkTank.
  * Use `create(ThinkTankSchema)` to create a new message.
  */
 export declare const ThinkTankSchema: GenMessage<ThinkTank>;
+/**
+ * A Blueprint board (a design, a whiteboard or a live app frame) open on the call's stage in
+ * place of a screen share. Everyone in the meeting is inside it at once, with their own
+ * pointer (BoardPointer on the realtime stream); people in the workspace edit it, guests only
+ * see it.
+ *
+ * @generated from message tank.thinktank.v1.SharedBoard
+ */
+export type SharedBoard = Message<"tank.thinktank.v1.SharedBoard"> & {
+    /**
+     * @generated from field: string board_id = 1;
+     */
+    boardId: string;
+    /**
+     * the frame it opens on; empty for the whole board
+     *
+     * @generated from field: string frame_id = 2;
+     */
+    frameId: string;
+    /**
+     * @generated from field: string shared_by = 3;
+     */
+    sharedBy: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp shared_at = 4;
+     */
+    sharedAt?: Timestamp;
+    /**
+     * @generated from field: string title = 5;
+     */
+    title: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.SharedBoard.
+ * Use `create(SharedBoardSchema)` to create a new message.
+ */
+export declare const SharedBoardSchema: GenMessage<SharedBoard>;
+/**
+ * @generated from message tank.thinktank.v1.AgendaItem
+ */
+export type AgendaItem = Message<"tank.thinktank.v1.AgendaItem"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string title = 2;
+     */
+    title: string;
+    /**
+     * time set aside for it; 0 when none
+     *
+     * @generated from field: int32 minutes = 3;
+     */
+    minutes: number;
+    /**
+     * @generated from field: tank.thinktank.v1.AgendaItemState state = 4;
+     */
+    state: AgendaItemState;
+    /**
+     * when it became current
+     *
+     * @generated from field: google.protobuf.Timestamp started_at = 5;
+     */
+    startedAt?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp done_at = 6;
+     */
+    doneAt?: Timestamp;
+};
+/**
+ * Describes the message tank.thinktank.v1.AgendaItem.
+ * Use `create(AgendaItemSchema)` to create a new message.
+ */
+export declare const AgendaItemSchema: GenMessage<AgendaItem>;
 /**
  * @generated from message tank.thinktank.v1.LobbyGuest
  */
@@ -736,12 +839,96 @@ export type Recording = Message<"tank.thinktank.v1.Recording"> & {
      * @generated from field: repeated tank.thinktank.v1.MeetingTodo todos = 10;
      */
     todos: MeetingTodo[];
+    /**
+     * the key moments cut from the recording
+     *
+     * @generated from field: tank.thinktank.v1.HighlightReel highlights = 11;
+     */
+    highlights?: HighlightReel;
 };
 /**
  * Describes the message tank.thinktank.v1.Recording.
  * Use `create(RecordingSchema)` to create a new message.
  */
 export declare const RecordingSchema: GenMessage<Recording>;
+/**
+ * @generated from message tank.thinktank.v1.HighlightClip
+ */
+export type HighlightClip = Message<"tank.thinktank.v1.HighlightClip"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: tank.thinktank.v1.HighlightKind kind = 2;
+     */
+    kind: HighlightKind;
+    /**
+     * offset into the recording
+     *
+     * @generated from field: int64 start_ms = 3;
+     */
+    startMs: bigint;
+    /**
+     * @generated from field: int64 end_ms = 4;
+     */
+    endMs: bigint;
+    /**
+     * a verbatim substring of the transcript
+     *
+     * @generated from field: string quote = 5;
+     */
+    quote: string;
+    /**
+     * @generated from field: string speaker_user_id = 6;
+     */
+    speakerUserId: string;
+    /**
+     * @generated from field: string speaker_guest_id = 7;
+     */
+    speakerGuestId: string;
+    /**
+     * @generated from field: string speaker_name = 8;
+     */
+    speakerName: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.HighlightClip.
+ * Use `create(HighlightClipSchema)` to create a new message.
+ */
+export declare const HighlightClipSchema: GenMessage<HighlightClip>;
+/**
+ * @generated from message tank.thinktank.v1.HighlightReel
+ */
+export type HighlightReel = Message<"tank.thinktank.v1.HighlightReel"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.HighlightReelState state = 1;
+     */
+    state: HighlightReelState;
+    /**
+     * signed, short-lived; set when READY
+     *
+     * @generated from field: string url = 2;
+     */
+    url: string;
+    /**
+     * @generated from field: int64 duration_ms = 3;
+     */
+    durationMs: bigint;
+    /**
+     * @generated from field: repeated tank.thinktank.v1.HighlightClip clips = 4;
+     */
+    clips: HighlightClip[];
+    /**
+     * @generated from field: string failure_reason = 5;
+     */
+    failureReason: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.HighlightReel.
+ * Use `create(HighlightReelSchema)` to create a new message.
+ */
+export declare const HighlightReelSchema: GenMessage<HighlightReel>;
 /**
  * MeetingTodo is one thing a person in the meeting said they would do.
  *
@@ -2205,6 +2392,916 @@ export type SendGuestLiveAudioResponse = Message<"tank.thinktank.v1.SendGuestLiv
  */
 export declare const SendGuestLiveAudioResponseSchema: GenMessage<SendGuestLiveAudioResponse>;
 /**
+ * An admitted guest's view of the board open on the stage: read only, polled while it is
+ * open. version moves whenever anyone edits it, so an unchanged board costs one small reply.
+ *
+ * @generated from message tank.thinktank.v1.GetGuestSharedBoardRequest
+ */
+export type GetGuestSharedBoardRequest = Message<"tank.thinktank.v1.GetGuestSharedBoardRequest"> & {
+    /**
+     * @generated from field: string token = 1;
+     */
+    token: string;
+    /**
+     * @generated from field: int64 since_version = 2;
+     */
+    sinceVersion: bigint;
+};
+/**
+ * Describes the message tank.thinktank.v1.GetGuestSharedBoardRequest.
+ * Use `create(GetGuestSharedBoardRequestSchema)` to create a new message.
+ */
+export declare const GetGuestSharedBoardRequestSchema: GenMessage<GetGuestSharedBoardRequest>;
+/**
+ * @generated from message tank.thinktank.v1.GetGuestSharedBoardResponse
+ */
+export type GetGuestSharedBoardResponse = Message<"tank.thinktank.v1.GetGuestSharedBoardResponse"> & {
+    /**
+     * empty when no board is open
+     *
+     * @generated from field: tank.thinktank.v1.SharedBoard shared_board = 1;
+     */
+    sharedBoard?: SharedBoard;
+    /**
+     * @generated from field: int64 version = 2;
+     */
+    version: bigint;
+    /**
+     * false: objects is empty and the last one stands
+     *
+     * @generated from field: bool changed = 3;
+     */
+    changed: boolean;
+    /**
+     * @generated from field: repeated tank.board.v1.BoardObject objects = 4;
+     */
+    objects: BoardObject[];
+    /**
+     * everyone's pointer in it now
+     *
+     * @generated from field: repeated tank.thinktank.v1.BoardPresence pointers = 5;
+     */
+    pointers: BoardPresence[];
+};
+/**
+ * Describes the message tank.thinktank.v1.GetGuestSharedBoardResponse.
+ * Use `create(GetGuestSharedBoardResponseSchema)` to create a new message.
+ */
+export declare const GetGuestSharedBoardResponseSchema: GenMessage<GetGuestSharedBoardResponse>;
+/**
+ * @generated from message tank.thinktank.v1.BoardPresence
+ */
+export type BoardPresence = Message<"tank.thinktank.v1.BoardPresence"> & {
+    /**
+     * @generated from field: string user_id = 1;
+     */
+    userId: string;
+    /**
+     * @generated from field: string guest_id = 2;
+     */
+    guestId: string;
+    /**
+     * @generated from field: string name = 3;
+     */
+    name: string;
+    /**
+     * board coordinates
+     *
+     * @generated from field: double x = 4;
+     */
+    x: number;
+    /**
+     * @generated from field: double y = 5;
+     */
+    y: number;
+};
+/**
+ * Describes the message tank.thinktank.v1.BoardPresence.
+ * Use `create(BoardPresenceSchema)` to create a new message.
+ */
+export declare const BoardPresenceSchema: GenMessage<BoardPresence>;
+/**
+ * @generated from message tank.thinktank.v1.Background
+ */
+export type Background = Message<"tank.thinktank.v1.Background"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string workspace_id = 2;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string name = 3;
+     */
+    name: string;
+    /**
+     * @generated from field: tank.thinktank.v1.BackgroundKind kind = 4;
+     */
+    kind: BackgroundKind;
+    /**
+     * signed, short-lived
+     *
+     * @generated from field: string url = 5;
+     */
+    url: string;
+    /**
+     * @generated from field: string thumbnail_url = 6;
+     */
+    thumbnailUrl: string;
+    /**
+     * the workspace's own set, shared with everyone in it
+     *
+     * @generated from field: bool brand = 7;
+     */
+    brand: boolean;
+    /**
+     * fit to show an outside guest
+     *
+     * @generated from field: bool client_safe = 8;
+     */
+    clientSafe: boolean;
+    /**
+     * @generated from field: string created_by = 9;
+     */
+    createdBy: string;
+    /**
+     * what it was generated from; empty for an upload
+     *
+     * @generated from field: string prompt = 10;
+     */
+    prompt: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp created_at = 11;
+     */
+    createdAt?: Timestamp;
+};
+/**
+ * Describes the message tank.thinktank.v1.Background.
+ * Use `create(BackgroundSchema)` to create a new message.
+ */
+export declare const BackgroundSchema: GenMessage<Background>;
+/**
+ * One person's choice, kept across meetings and devices.
+ *
+ * @generated from message tank.thinktank.v1.BackgroundSettings
+ */
+export type BackgroundSettings = Message<"tank.thinktank.v1.BackgroundSettings"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.BackgroundMode mode = 1;
+     */
+    mode: BackgroundMode;
+    /**
+     * 0..100
+     *
+     * @generated from field: int32 blur_strength = 2;
+     */
+    blurStrength: number;
+    /**
+     * for IMAGE and VIDEO
+     *
+     * @generated from field: string background_id = 3;
+     */
+    backgroundId: string;
+    /**
+     * 0..100: even, warm light on the face
+     *
+     * @generated from field: int32 studio_light = 4;
+     */
+    studioLight: number;
+    /**
+     * 0..100
+     *
+     * @generated from field: int32 skin_smoothing = 5;
+     */
+    skinSmoothing: number;
+    /**
+     * blur clutter, keep a whiteboard or screen behind sharp
+     *
+     * @generated from field: bool auto_tidy = 6;
+     */
+    autoTidy: boolean;
+    /**
+     * blur a second person, a screen or a document in frame
+     *
+     * @generated from field: bool privacy_guard = 7;
+     */
+    privacyGuard: boolean;
+    /**
+     * read a real whiteboard behind the person into the notes
+     *
+     * @generated from field: bool whiteboard_keeper = 8;
+     */
+    whiteboardKeeper: boolean;
+    /**
+     * thumbs, clap, palm-up mute and pointing from the camera
+     *
+     * @generated from field: bool gestures = 9;
+     */
+    gestures: boolean;
+    /**
+     * let the room's tone shift light and colour temperature
+     *
+     * @generated from field: bool mood_lighting = 10;
+     */
+    moodLighting: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.BackgroundSettings.
+ * Use `create(BackgroundSettingsSchema)` to create a new message.
+ */
+export declare const BackgroundSettingsSchema: GenMessage<BackgroundSettings>;
+/**
+ * @generated from message tank.thinktank.v1.GetBackgroundSettingsRequest
+ */
+export type GetBackgroundSettingsRequest = Message<"tank.thinktank.v1.GetBackgroundSettingsRequest"> & {};
+/**
+ * Describes the message tank.thinktank.v1.GetBackgroundSettingsRequest.
+ * Use `create(GetBackgroundSettingsRequestSchema)` to create a new message.
+ */
+export declare const GetBackgroundSettingsRequestSchema: GenMessage<GetBackgroundSettingsRequest>;
+/**
+ * @generated from message tank.thinktank.v1.GetBackgroundSettingsResponse
+ */
+export type GetBackgroundSettingsResponse = Message<"tank.thinktank.v1.GetBackgroundSettingsResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.BackgroundSettings settings = 1;
+     */
+    settings?: BackgroundSettings;
+};
+/**
+ * Describes the message tank.thinktank.v1.GetBackgroundSettingsResponse.
+ * Use `create(GetBackgroundSettingsResponseSchema)` to create a new message.
+ */
+export declare const GetBackgroundSettingsResponseSchema: GenMessage<GetBackgroundSettingsResponse>;
+/**
+ * @generated from message tank.thinktank.v1.SetBackgroundSettingsRequest
+ */
+export type SetBackgroundSettingsRequest = Message<"tank.thinktank.v1.SetBackgroundSettingsRequest"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.BackgroundSettings settings = 1;
+     */
+    settings?: BackgroundSettings;
+};
+/**
+ * Describes the message tank.thinktank.v1.SetBackgroundSettingsRequest.
+ * Use `create(SetBackgroundSettingsRequestSchema)` to create a new message.
+ */
+export declare const SetBackgroundSettingsRequestSchema: GenMessage<SetBackgroundSettingsRequest>;
+/**
+ * @generated from message tank.thinktank.v1.SetBackgroundSettingsResponse
+ */
+export type SetBackgroundSettingsResponse = Message<"tank.thinktank.v1.SetBackgroundSettingsResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.BackgroundSettings settings = 1;
+     */
+    settings?: BackgroundSettings;
+};
+/**
+ * Describes the message tank.thinktank.v1.SetBackgroundSettingsResponse.
+ * Use `create(SetBackgroundSettingsResponseSchema)` to create a new message.
+ */
+export declare const SetBackgroundSettingsResponseSchema: GenMessage<SetBackgroundSettingsResponse>;
+/**
+ * The caller's own backgrounds and the workspace's brand set. client_safe_only narrows it to
+ * what may be shown to a guest.
+ *
+ * @generated from message tank.thinktank.v1.ListBackgroundsRequest
+ */
+export type ListBackgroundsRequest = Message<"tank.thinktank.v1.ListBackgroundsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: bool client_safe_only = 2;
+     */
+    clientSafeOnly: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.ListBackgroundsRequest.
+ * Use `create(ListBackgroundsRequestSchema)` to create a new message.
+ */
+export declare const ListBackgroundsRequestSchema: GenMessage<ListBackgroundsRequest>;
+/**
+ * @generated from message tank.thinktank.v1.ListBackgroundsResponse
+ */
+export type ListBackgroundsResponse = Message<"tank.thinktank.v1.ListBackgroundsResponse"> & {
+    /**
+     * @generated from field: repeated tank.thinktank.v1.Background backgrounds = 1;
+     */
+    backgrounds: Background[];
+};
+/**
+ * Describes the message tank.thinktank.v1.ListBackgroundsResponse.
+ * Use `create(ListBackgroundsResponseSchema)` to create a new message.
+ */
+export declare const ListBackgroundsResponseSchema: GenMessage<ListBackgroundsResponse>;
+/**
+ * An image (png, jpeg, webp, at most 8 MiB) or a looping clip (mp4, webm, at most 25 MiB,
+ * 30 seconds). brand and client_safe need a workspace admin.
+ *
+ * @generated from message tank.thinktank.v1.UploadBackgroundRequest
+ */
+export type UploadBackgroundRequest = Message<"tank.thinktank.v1.UploadBackgroundRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * @generated from field: bytes data = 3;
+     */
+    data: Uint8Array;
+    /**
+     * @generated from field: string mime_type = 4;
+     */
+    mimeType: string;
+    /**
+     * @generated from field: bool brand = 5;
+     */
+    brand: boolean;
+    /**
+     * @generated from field: bool client_safe = 6;
+     */
+    clientSafe: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.UploadBackgroundRequest.
+ * Use `create(UploadBackgroundRequestSchema)` to create a new message.
+ */
+export declare const UploadBackgroundRequestSchema: GenMessage<UploadBackgroundRequest>;
+/**
+ * @generated from message tank.thinktank.v1.UploadBackgroundResponse
+ */
+export type UploadBackgroundResponse = Message<"tank.thinktank.v1.UploadBackgroundResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.Background background = 1;
+     */
+    background?: Background;
+};
+/**
+ * Describes the message tank.thinktank.v1.UploadBackgroundResponse.
+ * Use `create(UploadBackgroundResponseSchema)` to create a new message.
+ */
+export declare const UploadBackgroundResponseSchema: GenMessage<UploadBackgroundResponse>;
+/**
+ * @generated from message tank.thinktank.v1.DeleteBackgroundRequest
+ */
+export type DeleteBackgroundRequest = Message<"tank.thinktank.v1.DeleteBackgroundRequest"> & {
+    /**
+     * @generated from field: string background_id = 1;
+     */
+    backgroundId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.DeleteBackgroundRequest.
+ * Use `create(DeleteBackgroundRequestSchema)` to create a new message.
+ */
+export declare const DeleteBackgroundRequestSchema: GenMessage<DeleteBackgroundRequest>;
+/**
+ * @generated from message tank.thinktank.v1.DeleteBackgroundResponse
+ */
+export type DeleteBackgroundResponse = Message<"tank.thinktank.v1.DeleteBackgroundResponse"> & {};
+/**
+ * Describes the message tank.thinktank.v1.DeleteBackgroundResponse.
+ * Use `create(DeleteBackgroundResponseSchema)` to create a new message.
+ */
+export declare const DeleteBackgroundResponseSchema: GenMessage<DeleteBackgroundResponse>;
+/**
+ * "A calm library", "our launch-day stage": Neural makes a picture from the words, in the
+ * workspace's brand colours when brand is set. Needs agent time.
+ *
+ * @generated from message tank.thinktank.v1.GenerateBackgroundRequest
+ */
+export type GenerateBackgroundRequest = Message<"tank.thinktank.v1.GenerateBackgroundRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string prompt = 2;
+     */
+    prompt: string;
+    /**
+     * @generated from field: bool brand = 3;
+     */
+    brand: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.GenerateBackgroundRequest.
+ * Use `create(GenerateBackgroundRequestSchema)` to create a new message.
+ */
+export declare const GenerateBackgroundRequestSchema: GenMessage<GenerateBackgroundRequest>;
+/**
+ * @generated from message tank.thinktank.v1.GenerateBackgroundResponse
+ */
+export type GenerateBackgroundResponse = Message<"tank.thinktank.v1.GenerateBackgroundResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.Background background = 1;
+     */
+    background?: Background;
+};
+/**
+ * Describes the message tank.thinktank.v1.GenerateBackgroundResponse.
+ * Use `create(GenerateBackgroundResponseSchema)` to create a new message.
+ */
+export declare const GenerateBackgroundResponseSchema: GenMessage<GenerateBackgroundResponse>;
+/**
+ * The live layers Neural keeps while it listens: drawn by each viewer's own client over the
+ * tiles, never into anyone's video or the recording.
+ *
+ * @generated from message tank.thinktank.v1.SpeakerPoint
+ */
+export type SpeakerPoint = Message<"tank.thinktank.v1.SpeakerPoint"> & {
+    /**
+     * @generated from field: string user_id = 1;
+     */
+    userId: string;
+    /**
+     * @generated from field: string guest_id = 2;
+     */
+    guestId: string;
+    /**
+     * @generated from field: string name = 3;
+     */
+    name: string;
+    /**
+     * the person's title in the workspace; empty for a guest
+     *
+     * @generated from field: string role = 4;
+     */
+    role: string;
+    /**
+     * the point they are making now, a few words
+     *
+     * @generated from field: string point = 5;
+     */
+    point: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp at = 6;
+     */
+    at?: Timestamp;
+};
+/**
+ * Describes the message tank.thinktank.v1.SpeakerPoint.
+ * Use `create(SpeakerPointSchema)` to create a new message.
+ */
+export declare const SpeakerPointSchema: GenMessage<SpeakerPoint>;
+/**
+ * Something in the workspace the speaker just talked about, shown behind them.
+ *
+ * @generated from message tank.thinktank.v1.ContextCard
+ */
+export type ContextCard = Message<"tank.thinktank.v1.ContextCard"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: tank.thinktank.v1.ContextKind kind = 2;
+     */
+    kind: ContextKind;
+    /**
+     * the page, task or board
+     *
+     * @generated from field: string ref_id = 3;
+     */
+    refId: string;
+    /**
+     * @generated from field: string title = 4;
+     */
+    title: string;
+    /**
+     * the passage that matched, a few lines
+     *
+     * @generated from field: string excerpt = 5;
+     */
+    excerpt: string;
+    /**
+     * a picture of it when it has one (a chart)
+     *
+     * @generated from field: string image_url = 6;
+     */
+    imageUrl: string;
+    /**
+     * @generated from field: string speaker_user_id = 7;
+     */
+    speakerUserId: string;
+    /**
+     * @generated from field: string speaker_guest_id = 8;
+     */
+    speakerGuestId: string;
+    /**
+     * what was said that pulled it up
+     *
+     * @generated from field: string phrase = 9;
+     */
+    phrase: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp at = 10;
+     */
+    at?: Timestamp;
+    /**
+     * Only for people who may open it: guests and members without access never get the card.
+     *
+     * @generated from field: repeated string visible_to = 11;
+     */
+    visibleTo: string[];
+};
+/**
+ * Describes the message tank.thinktank.v1.ContextCard.
+ * Use `create(ContextCardSchema)` to create a new message.
+ */
+export declare const ContextCardSchema: GenMessage<ContextCard>;
+/**
+ * The room's tone, from the transcript and the silences.
+ *
+ * @generated from message tank.thinktank.v1.Mood
+ */
+export type Mood = Message<"tank.thinktank.v1.Mood"> & {
+    /**
+     * 0..100
+     *
+     * @generated from field: int32 energy = 1;
+     */
+    energy: number;
+    /**
+     * a word: focused, tense, upbeat, flat
+     *
+     * @generated from field: string tone = 2;
+     */
+    tone: string;
+    /**
+     * since anyone last spoke
+     *
+     * @generated from field: int32 quiet_seconds = 3;
+     */
+    quietSeconds: number;
+    /**
+     * for hosts only: a suggestion when the room has gone flat
+     *
+     * @generated from field: string nudge = 4;
+     */
+    nudge: string;
+    /**
+     * -100 (cooler) .. 100 (warmer), for mood lighting
+     *
+     * @generated from field: int32 warmth = 5;
+     */
+    warmth: number;
+};
+/**
+ * Describes the message tank.thinktank.v1.Mood.
+ * Use `create(MoodSchema)` to create a new message.
+ */
+export declare const MoodSchema: GenMessage<Mood>;
+/**
+ * @generated from message tank.thinktank.v1.LiveLayers
+ */
+export type LiveLayers = Message<"tank.thinktank.v1.LiveLayers"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: repeated tank.thinktank.v1.SpeakerPoint speakers = 2;
+     */
+    speakers: SpeakerPoint[];
+    /**
+     * newest last; for the caller only
+     *
+     * @generated from field: repeated tank.thinktank.v1.ContextCard context = 3;
+     */
+    context: ContextCard[];
+    /**
+     * @generated from field: repeated tank.thinktank.v1.AgendaItem agenda = 4;
+     */
+    agenda: AgendaItem[];
+    /**
+     * @generated from field: tank.thinktank.v1.Mood mood = 5;
+     */
+    mood?: Mood;
+    /**
+     * proposed in the last minutes, behind who said it
+     *
+     * @generated from field: repeated tank.thinktank.v1.TaskCandidate ribbon = 6;
+     */
+    ribbon: TaskCandidate[];
+};
+/**
+ * Describes the message tank.thinktank.v1.LiveLayers.
+ * Use `create(LiveLayersSchema)` to create a new message.
+ */
+export declare const LiveLayersSchema: GenMessage<LiveLayers>;
+/**
+ * For someone who joins late or reconnects; changes arrive as think_tank.layers.changed.
+ *
+ * @generated from message tank.thinktank.v1.GetLiveLayersRequest
+ */
+export type GetLiveLayersRequest = Message<"tank.thinktank.v1.GetLiveLayersRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.GetLiveLayersRequest.
+ * Use `create(GetLiveLayersRequestSchema)` to create a new message.
+ */
+export declare const GetLiveLayersRequestSchema: GenMessage<GetLiveLayersRequest>;
+/**
+ * @generated from message tank.thinktank.v1.GetLiveLayersResponse
+ */
+export type GetLiveLayersResponse = Message<"tank.thinktank.v1.GetLiveLayersResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.LiveLayers layers = 1;
+     */
+    layers?: LiveLayers;
+};
+/**
+ * Describes the message tank.thinktank.v1.GetLiveLayersResponse.
+ * Use `create(GetLiveLayersResponseSchema)` to create a new message.
+ */
+export declare const GetLiveLayersResponseSchema: GenMessage<GetLiveLayersResponse>;
+/**
+ * Host only. Replaces the agenda; ids may be empty for new items.
+ *
+ * @generated from message tank.thinktank.v1.SetAgendaRequest
+ */
+export type SetAgendaRequest = Message<"tank.thinktank.v1.SetAgendaRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: repeated tank.thinktank.v1.AgendaItem items = 2;
+     */
+    items: AgendaItem[];
+};
+/**
+ * Describes the message tank.thinktank.v1.SetAgendaRequest.
+ * Use `create(SetAgendaRequestSchema)` to create a new message.
+ */
+export declare const SetAgendaRequestSchema: GenMessage<SetAgendaRequest>;
+/**
+ * @generated from message tank.thinktank.v1.SetAgendaResponse
+ */
+export type SetAgendaResponse = Message<"tank.thinktank.v1.SetAgendaResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ThinkTank think_tank = 1;
+     */
+    thinkTank?: ThinkTank;
+};
+/**
+ * Describes the message tank.thinktank.v1.SetAgendaResponse.
+ * Use `create(SetAgendaResponseSchema)` to create a new message.
+ */
+export declare const SetAgendaResponseSchema: GenMessage<SetAgendaResponse>;
+/**
+ * Each viewer's own subtitles language (BCP 47, e.g. "es"); empty turns them off. Lines in
+ * another language arrive as think_tank.translated on the caller's own subject.
+ *
+ * @generated from message tank.thinktank.v1.SetSubtitlesLanguageRequest
+ */
+export type SetSubtitlesLanguageRequest = Message<"tank.thinktank.v1.SetSubtitlesLanguageRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string language = 2;
+     */
+    language: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.SetSubtitlesLanguageRequest.
+ * Use `create(SetSubtitlesLanguageRequestSchema)` to create a new message.
+ */
+export declare const SetSubtitlesLanguageRequestSchema: GenMessage<SetSubtitlesLanguageRequest>;
+/**
+ * @generated from message tank.thinktank.v1.SetSubtitlesLanguageResponse
+ */
+export type SetSubtitlesLanguageResponse = Message<"tank.thinktank.v1.SetSubtitlesLanguageResponse"> & {};
+/**
+ * Describes the message tank.thinktank.v1.SetSubtitlesLanguageResponse.
+ * Use `create(SetSubtitlesLanguageResponseSchema)` to create a new message.
+ */
+export declare const SetSubtitlesLanguageResponseSchema: GenMessage<SetSubtitlesLanguageResponse>;
+/**
+ * @generated from message tank.thinktank.v1.TranslatedLine
+ */
+export type TranslatedLine = Message<"tank.thinktank.v1.TranslatedLine"> & {
+    /**
+     * @generated from field: string segment_id = 1;
+     */
+    segmentId: string;
+    /**
+     * @generated from field: string speaker_user_id = 2;
+     */
+    speakerUserId: string;
+    /**
+     * @generated from field: string speaker_guest_id = 3;
+     */
+    speakerGuestId: string;
+    /**
+     * @generated from field: string speaker_name = 4;
+     */
+    speakerName: string;
+    /**
+     * @generated from field: string language = 5;
+     */
+    language: string;
+    /**
+     * @generated from field: string text = 6;
+     */
+    text: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.TranslatedLine.
+ * Use `create(TranslatedLineSchema)` to create a new message.
+ */
+export declare const TranslatedLineSchema: GenMessage<TranslatedLine>;
+/**
+ * A still of the whiteboard behind the caller, taken on their device when it changes. Neural
+ * reads it into the meeting's notes.
+ *
+ * @generated from message tank.thinktank.v1.SendWhiteboardSnapshotRequest
+ */
+export type SendWhiteboardSnapshotRequest = Message<"tank.thinktank.v1.SendWhiteboardSnapshotRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: bytes image = 2;
+     */
+    image: Uint8Array;
+    /**
+     * @generated from field: string mime_type = 3;
+     */
+    mimeType: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.SendWhiteboardSnapshotRequest.
+ * Use `create(SendWhiteboardSnapshotRequestSchema)` to create a new message.
+ */
+export declare const SendWhiteboardSnapshotRequestSchema: GenMessage<SendWhiteboardSnapshotRequest>;
+/**
+ * @generated from message tank.thinktank.v1.SendWhiteboardSnapshotResponse
+ */
+export type SendWhiteboardSnapshotResponse = Message<"tank.thinktank.v1.SendWhiteboardSnapshotResponse"> & {
+    /**
+     * @generated from field: string text = 1;
+     */
+    text: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.SendWhiteboardSnapshotResponse.
+ * Use `create(SendWhiteboardSnapshotResponseSchema)` to create a new message.
+ */
+export declare const SendWhiteboardSnapshotResponseSchema: GenMessage<SendWhiteboardSnapshotResponse>;
+/**
+ * Open a Blueprint board on the stage, replacing any board already there. Ends nobody's screen share.
+ *
+ * @generated from message tank.thinktank.v1.ShareBoardRequest
+ */
+export type ShareBoardRequest = Message<"tank.thinktank.v1.ShareBoardRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string board_id = 2;
+     */
+    boardId: string;
+    /**
+     * @generated from field: string frame_id = 3;
+     */
+    frameId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.ShareBoardRequest.
+ * Use `create(ShareBoardRequestSchema)` to create a new message.
+ */
+export declare const ShareBoardRequestSchema: GenMessage<ShareBoardRequest>;
+/**
+ * @generated from message tank.thinktank.v1.ShareBoardResponse
+ */
+export type ShareBoardResponse = Message<"tank.thinktank.v1.ShareBoardResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ThinkTank think_tank = 1;
+     */
+    thinkTank?: ThinkTank;
+};
+/**
+ * Describes the message tank.thinktank.v1.ShareBoardResponse.
+ * Use `create(ShareBoardResponseSchema)` to create a new message.
+ */
+export declare const ShareBoardResponseSchema: GenMessage<ShareBoardResponse>;
+/**
+ * The person who shared it, or a host.
+ *
+ * @generated from message tank.thinktank.v1.StopSharingBoardRequest
+ */
+export type StopSharingBoardRequest = Message<"tank.thinktank.v1.StopSharingBoardRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.StopSharingBoardRequest.
+ * Use `create(StopSharingBoardRequestSchema)` to create a new message.
+ */
+export declare const StopSharingBoardRequestSchema: GenMessage<StopSharingBoardRequest>;
+/**
+ * @generated from message tank.thinktank.v1.StopSharingBoardResponse
+ */
+export type StopSharingBoardResponse = Message<"tank.thinktank.v1.StopSharingBoardResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ThinkTank think_tank = 1;
+     */
+    thinkTank?: ThinkTank;
+};
+/**
+ * Describes the message tank.thinktank.v1.StopSharingBoardResponse.
+ * Use `create(StopSharingBoardResponseSchema)` to create a new message.
+ */
+export declare const StopSharingBoardResponseSchema: GenMessage<StopSharingBoardResponse>;
+/**
+ * When the call ends, each tile turns into that person's card before the window closes.
+ *
+ * @generated from message tank.thinktank.v1.RecapCard
+ */
+export type RecapCard = Message<"tank.thinktank.v1.RecapCard"> & {
+    /**
+     * @generated from field: string user_id = 1;
+     */
+    userId: string;
+    /**
+     * @generated from field: string guest_id = 2;
+     */
+    guestId: string;
+    /**
+     * @generated from field: string name = 3;
+     */
+    name: string;
+    /**
+     * their points, a few short lines
+     *
+     * @generated from field: repeated string said = 4;
+     */
+    said: string[];
+    /**
+     * what they took on
+     *
+     * @generated from field: repeated tank.thinktank.v1.MeetingTodo todos = 5;
+     */
+    todos: MeetingTodo[];
+};
+/**
+ * Describes the message tank.thinktank.v1.RecapCard.
+ * Use `create(RecapCardSchema)` to create a new message.
+ */
+export declare const RecapCardSchema: GenMessage<RecapCard>;
+/**
+ * @generated from message tank.thinktank.v1.GetRecapRequest
+ */
+export type GetRecapRequest = Message<"tank.thinktank.v1.GetRecapRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.GetRecapRequest.
+ * Use `create(GetRecapRequestSchema)` to create a new message.
+ */
+export declare const GetRecapRequestSchema: GenMessage<GetRecapRequest>;
+/**
+ * @generated from message tank.thinktank.v1.GetRecapResponse
+ */
+export type GetRecapResponse = Message<"tank.thinktank.v1.GetRecapResponse"> & {
+    /**
+     * @generated from field: repeated tank.thinktank.v1.RecapCard cards = 1;
+     */
+    cards: RecapCard[];
+    /**
+     * @generated from field: repeated string summary = 2;
+     */
+    summary: string[];
+};
+/**
+ * Describes the message tank.thinktank.v1.GetRecapResponse.
+ * Use `create(GetRecapResponseSchema)` to create a new message.
+ */
+export declare const GetRecapResponseSchema: GenMessage<GetRecapResponse>;
+/**
  * @generated from message tank.thinktank.v1.ListCalendarConnectionsRequest
  */
 export type ListCalendarConnectionsRequest = Message<"tank.thinktank.v1.ListCalendarConnectionsRequest"> & {};
@@ -2275,6 +3372,35 @@ export declare enum ThinkTankState {
  * Describes the enum tank.thinktank.v1.ThinkTankState.
  */
 export declare const ThinkTankStateSchema: GenEnum<ThinkTankState>;
+/**
+ * @generated from enum tank.thinktank.v1.AgendaItemState
+ */
+export declare enum AgendaItemState {
+    /**
+     * @generated from enum value: AGENDA_ITEM_STATE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: AGENDA_ITEM_STATE_PENDING = 1;
+     */
+    PENDING = 1,
+    /**
+     * what the talk is on now
+     *
+     * @generated from enum value: AGENDA_ITEM_STATE_CURRENT = 2;
+     */
+    CURRENT = 2,
+    /**
+     * Neural heard it covered, or the host ticked it
+     *
+     * @generated from enum value: AGENDA_ITEM_STATE_DONE = 3;
+     */
+    DONE = 3
+}
+/**
+ * Describes the enum tank.thinktank.v1.AgendaItemState.
+ */
+export declare const AgendaItemStateSchema: GenEnum<AgendaItemState>;
 /**
  * A guest's place at the door of a meeting.
  *
@@ -2360,6 +3486,65 @@ export declare enum RecordingState {
  */
 export declare const RecordingStateSchema: GenEnum<RecordingState>;
 /**
+ * The recording's key moments (decisions and tasks), cut into one short clip once it is
+ * processed. Each clip shows its transcript quote behind the person who said it.
+ *
+ * @generated from enum tank.thinktank.v1.HighlightReelState
+ */
+export declare enum HighlightReelState {
+    /**
+     * @generated from enum value: HIGHLIGHT_REEL_STATE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: HIGHLIGHT_REEL_STATE_PROCESSING = 1;
+     */
+    PROCESSING = 1,
+    /**
+     * @generated from enum value: HIGHLIGHT_REEL_STATE_READY = 2;
+     */
+    READY = 2,
+    /**
+     * @generated from enum value: HIGHLIGHT_REEL_STATE_FAILED = 3;
+     */
+    FAILED = 3,
+    /**
+     * nothing worth cutting was said
+     *
+     * @generated from enum value: HIGHLIGHT_REEL_STATE_NONE = 4;
+     */
+    NONE = 4
+}
+/**
+ * Describes the enum tank.thinktank.v1.HighlightReelState.
+ */
+export declare const HighlightReelStateSchema: GenEnum<HighlightReelState>;
+/**
+ * @generated from enum tank.thinktank.v1.HighlightKind
+ */
+export declare enum HighlightKind {
+    /**
+     * @generated from enum value: HIGHLIGHT_KIND_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: HIGHLIGHT_KIND_DECISION = 1;
+     */
+    DECISION = 1,
+    /**
+     * @generated from enum value: HIGHLIGHT_KIND_TASK = 2;
+     */
+    TASK = 2,
+    /**
+     * @generated from enum value: HIGHLIGHT_KIND_TODO = 3;
+     */
+    TODO = 3
+}
+/**
+ * Describes the enum tank.thinktank.v1.HighlightKind.
+ */
+export declare const HighlightKindSchema: GenEnum<HighlightKind>;
+/**
  * @generated from enum tank.thinktank.v1.TaskCandidateStatus
  */
 export declare enum TaskCandidateStatus {
@@ -2440,6 +3625,103 @@ export declare enum CalendarProvider {
  * Describes the enum tank.thinktank.v1.CalendarProvider.
  */
 export declare const CalendarProviderSchema: GenEnum<CalendarProvider>;
+/**
+ * Backgrounds. Every effect runs on the caller's own device before the video leaves it; the
+ * server only keeps the pictures and each person's choice.
+ *
+ * @generated from enum tank.thinktank.v1.BackgroundMode
+ */
+export declare enum BackgroundMode {
+    /**
+     * @generated from enum value: BACKGROUND_MODE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: BACKGROUND_MODE_NONE = 1;
+     */
+    NONE = 1,
+    /**
+     * @generated from enum value: BACKGROUND_MODE_BLUR = 2;
+     */
+    BLUR = 2,
+    /**
+     * a still from the library
+     *
+     * @generated from enum value: BACKGROUND_MODE_IMAGE = 3;
+     */
+    IMAGE = 3,
+    /**
+     * a looping clip from the library
+     *
+     * @generated from enum value: BACKGROUND_MODE_VIDEO = 4;
+     */
+    VIDEO = 4,
+    /**
+     * What Neural pulls up as the person talks (an Atlas page, chart or task) stands behind
+     * them; blur until there is something to show.
+     *
+     * @generated from enum value: BACKGROUND_MODE_CONTEXT = 5;
+     */
+    CONTEXT = 5
+}
+/**
+ * Describes the enum tank.thinktank.v1.BackgroundMode.
+ */
+export declare const BackgroundModeSchema: GenEnum<BackgroundMode>;
+/**
+ * @generated from enum tank.thinktank.v1.BackgroundKind
+ */
+export declare enum BackgroundKind {
+    /**
+     * @generated from enum value: BACKGROUND_KIND_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: BACKGROUND_KIND_IMAGE = 1;
+     */
+    IMAGE = 1,
+    /**
+     * @generated from enum value: BACKGROUND_KIND_VIDEO = 2;
+     */
+    VIDEO = 2
+}
+/**
+ * Describes the enum tank.thinktank.v1.BackgroundKind.
+ */
+export declare const BackgroundKindSchema: GenEnum<BackgroundKind>;
+/**
+ * @generated from enum tank.thinktank.v1.ContextKind
+ */
+export declare enum ContextKind {
+    /**
+     * @generated from enum value: CONTEXT_KIND_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * an Atlas page
+     *
+     * @generated from enum value: CONTEXT_KIND_PAGE = 1;
+     */
+    PAGE = 1,
+    /**
+     * @generated from enum value: CONTEXT_KIND_TASK = 2;
+     */
+    TASK = 2,
+    /**
+     * a chart on an Atlas page or a board
+     *
+     * @generated from enum value: CONTEXT_KIND_CHART = 3;
+     */
+    CHART = 3,
+    /**
+     * @generated from enum value: CONTEXT_KIND_BOARD = 4;
+     */
+    BOARD = 4
+}
+/**
+ * Describes the enum tank.thinktank.v1.ContextKind.
+ */
+export declare const ContextKindSchema: GenEnum<ContextKind>;
 /**
  * @generated from service tank.thinktank.v1.ThinkTankService
  */
@@ -2788,6 +4070,110 @@ export declare const ThinkTankService: GenService<{
         input: typeof DisconnectCalendarRequestSchema;
         output: typeof DisconnectCalendarResponseSchema;
     };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.GetBackgroundSettings
+     */
+    getBackgroundSettings: {
+        methodKind: "unary";
+        input: typeof GetBackgroundSettingsRequestSchema;
+        output: typeof GetBackgroundSettingsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.SetBackgroundSettings
+     */
+    setBackgroundSettings: {
+        methodKind: "unary";
+        input: typeof SetBackgroundSettingsRequestSchema;
+        output: typeof SetBackgroundSettingsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.ListBackgrounds
+     */
+    listBackgrounds: {
+        methodKind: "unary";
+        input: typeof ListBackgroundsRequestSchema;
+        output: typeof ListBackgroundsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.UploadBackground
+     */
+    uploadBackground: {
+        methodKind: "unary";
+        input: typeof UploadBackgroundRequestSchema;
+        output: typeof UploadBackgroundResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.DeleteBackground
+     */
+    deleteBackground: {
+        methodKind: "unary";
+        input: typeof DeleteBackgroundRequestSchema;
+        output: typeof DeleteBackgroundResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.GenerateBackground
+     */
+    generateBackground: {
+        methodKind: "unary";
+        input: typeof GenerateBackgroundRequestSchema;
+        output: typeof GenerateBackgroundResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.GetLiveLayers
+     */
+    getLiveLayers: {
+        methodKind: "unary";
+        input: typeof GetLiveLayersRequestSchema;
+        output: typeof GetLiveLayersResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.SetAgenda
+     */
+    setAgenda: {
+        methodKind: "unary";
+        input: typeof SetAgendaRequestSchema;
+        output: typeof SetAgendaResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.SetSubtitlesLanguage
+     */
+    setSubtitlesLanguage: {
+        methodKind: "unary";
+        input: typeof SetSubtitlesLanguageRequestSchema;
+        output: typeof SetSubtitlesLanguageResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.SendWhiteboardSnapshot
+     */
+    sendWhiteboardSnapshot: {
+        methodKind: "unary";
+        input: typeof SendWhiteboardSnapshotRequestSchema;
+        output: typeof SendWhiteboardSnapshotResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.ShareBoard
+     */
+    shareBoard: {
+        methodKind: "unary";
+        input: typeof ShareBoardRequestSchema;
+        output: typeof ShareBoardResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.StopSharingBoard
+     */
+    stopSharingBoard: {
+        methodKind: "unary";
+        input: typeof StopSharingBoardRequestSchema;
+        output: typeof StopSharingBoardResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.GetRecap
+     */
+    getRecap: {
+        methodKind: "unary";
+        input: typeof GetRecapRequestSchema;
+        output: typeof GetRecapResponseSchema;
+    };
 }>;
 /**
  * For guests from outside the workspace, who have no account and no session: every call
@@ -2827,5 +4213,13 @@ export declare const GuestService: GenService<{
         methodKind: "unary";
         input: typeof SendGuestLiveAudioRequestSchema;
         output: typeof SendGuestLiveAudioResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.GuestService.GetGuestSharedBoard
+     */
+    getGuestSharedBoard: {
+        methodKind: "unary";
+        input: typeof GetGuestSharedBoardRequestSchema;
+        output: typeof GetGuestSharedBoardResponseSchema;
     };
 }>;
