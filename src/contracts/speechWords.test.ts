@@ -14,8 +14,8 @@ describe("speech words contracts", () => {
     });
     const back = fromBinary(TranscriptSegmentSchema, toBinary(TranscriptSegmentSchema, s));
     expect(back.fixed).toBe(true);
-    expect(back.words[0].unsure).toBe(true);
-    expect(back.words[0].endMs).toBe(1300n);
+    expect(back.words[0]?.unsure).toBe(true);
+    expect(back.words[0]?.endMs).toBe(1300n);
   });
 
   it("gives the composer the words heard and the transcript id", () => {
@@ -25,7 +25,7 @@ describe("speech words contracts", () => {
     });
     const back = fromBinary(TranscribeResponseSchema, toBinary(TranscribeResponseSchema, r));
     expect(back.transcriptId).toBe("t1");
-    expect(back.words[0].unsure).toBe(true);
+    expect(back.words[0]?.unsure).toBe(true);
   });
 
   it("exposes the fix and screen methods", () => {
