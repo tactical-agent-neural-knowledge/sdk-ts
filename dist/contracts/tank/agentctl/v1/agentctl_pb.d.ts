@@ -3468,6 +3468,12 @@ export type ListBoardsRequest = Message<"tank.agentctl.v1.ListBoardsRequest"> & 
      * @generated from field: int32 limit = 1;
      */
     limit: number;
+    /**
+     * Another workspace the person who asked is a member of; empty is the run's own.
+     *
+     * @generated from field: string workspace_id = 2;
+     */
+    workspaceId: string;
 };
 /**
  * Describes the message tank.agentctl.v1.ListBoardsRequest.
@@ -3496,6 +3502,10 @@ export type BoardListing = Message<"tank.agentctl.v1.BoardListing"> & {
      * @generated from field: int32 app_frames = 4;
      */
     appFrames: number;
+    /**
+     * @generated from field: string channel_id = 5;
+     */
+    channelId: string;
 };
 /**
  * Describes the message tank.agentctl.v1.BoardListing.
@@ -3599,6 +3609,12 @@ export type DesignCritiqueRequest = Message<"tank.agentctl.v1.DesignCritiqueRequ
      * @generated from field: string frame_id = 2;
      */
     frameId: string;
+    /**
+     * as ListBoardsRequest.workspace_id
+     *
+     * @generated from field: string workspace_id = 3;
+     */
+    workspaceId: string;
 };
 /**
  * Describes the message tank.agentctl.v1.DesignCritiqueRequest.
@@ -3627,6 +3643,12 @@ export type ReadBoardRequest = Message<"tank.agentctl.v1.ReadBoardRequest"> & {
      * @generated from field: string board_id = 1;
      */
     boardId: string;
+    /**
+     * as ListBoardsRequest.workspace_id
+     *
+     * @generated from field: string workspace_id = 2;
+     */
+    workspaceId: string;
 };
 /**
  * Describes the message tank.agentctl.v1.ReadBoardRequest.
@@ -4305,6 +4327,12 @@ export type DrawOnBoardRequest = Message<"tank.agentctl.v1.DrawOnBoardRequest"> 
     baseRevs: {
         [key: string]: number;
     };
+    /**
+     * as ListBoardsRequest.workspace_id
+     *
+     * @generated from field: string workspace_id = 5;
+     */
+    workspaceId: string;
 };
 /**
  * Describes the message tank.agentctl.v1.DrawOnBoardRequest.
@@ -4794,12 +4822,136 @@ export type ArrangeBoardRequest = Message<"tank.agentctl.v1.ArrangeBoardRequest"
     baseRevs: {
         [key: string]: number;
     };
+    /**
+     * as ListBoardsRequest.workspace_id
+     *
+     * @generated from field: string workspace_id = 7;
+     */
+    workspaceId: string;
 };
 /**
  * Describes the message tank.agentctl.v1.ArrangeBoardRequest.
  * Use `create(ArrangeBoardRequestSchema)` to create a new message.
  */
 export declare const ArrangeBoardRequestSchema: GenMessage<ArrangeBoardRequest>;
+/**
+ * A workspace and its Channels, made by the run for the person who asked, who owns it.
+ *
+ * @generated from message tank.agentctl.v1.RunCreateWorkspaceRequest
+ */
+export type RunCreateWorkspaceRequest = Message<"tank.agentctl.v1.RunCreateWorkspaceRequest"> & {
+    /**
+     * @generated from field: string name = 1;
+     */
+    name: string;
+    /**
+     * empty is made from the name
+     *
+     * @generated from field: string slug = 2;
+     */
+    slug: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.RunCreateWorkspaceRequest.
+ * Use `create(RunCreateWorkspaceRequestSchema)` to create a new message.
+ */
+export declare const RunCreateWorkspaceRequestSchema: GenMessage<RunCreateWorkspaceRequest>;
+/**
+ * @generated from message tank.agentctl.v1.RunCreateWorkspaceResponse
+ */
+export type RunCreateWorkspaceResponse = Message<"tank.agentctl.v1.RunCreateWorkspaceResponse"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string slug = 2;
+     */
+    slug: string;
+    /**
+     * @generated from field: string general_channel_id = 3;
+     */
+    generalChannelId: string;
+    /**
+     * @generated from field: bool created = 4;
+     */
+    created: boolean;
+    /**
+     * what was made, in a sentence
+     *
+     * @generated from field: string note = 5;
+     */
+    note: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.RunCreateWorkspaceResponse.
+ * Use `create(RunCreateWorkspaceResponseSchema)` to create a new message.
+ */
+export declare const RunCreateWorkspaceResponseSchema: GenMessage<RunCreateWorkspaceResponse>;
+/**
+ * @generated from message tank.agentctl.v1.RunCreateChannelRequest
+ */
+export type RunCreateChannelRequest = Message<"tank.agentctl.v1.RunCreateChannelRequest"> & {
+    /**
+     * empty is the run's own
+     *
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * @generated from field: string purpose = 3;
+     */
+    purpose: string;
+    /**
+     * also a Blueprint board in the Channel
+     *
+     * @generated from field: bool with_board = 4;
+     */
+    withBoard: boolean;
+    /**
+     * empty is the Channel's name
+     *
+     * @generated from field: string board_title = 5;
+     */
+    boardTitle: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.RunCreateChannelRequest.
+ * Use `create(RunCreateChannelRequestSchema)` to create a new message.
+ */
+export declare const RunCreateChannelRequestSchema: GenMessage<RunCreateChannelRequest>;
+/**
+ * @generated from message tank.agentctl.v1.RunCreateChannelResponse
+ */
+export type RunCreateChannelResponse = Message<"tank.agentctl.v1.RunCreateChannelResponse"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: bool created = 2;
+     */
+    created: boolean;
+    /**
+     * set when with_board
+     *
+     * @generated from field: string board_id = 3;
+     */
+    boardId: string;
+    /**
+     * @generated from field: string note = 4;
+     */
+    note: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.RunCreateChannelResponse.
+ * Use `create(RunCreateChannelResponseSchema)` to create a new message.
+ */
+export declare const RunCreateChannelResponseSchema: GenMessage<RunCreateChannelResponse>;
 /**
  * @generated from message tank.agentctl.v1.ArrangeBoardResponse
  */
@@ -12119,6 +12271,24 @@ export declare const RunnerService: GenService<{
         methodKind: "unary";
         input: typeof ArrangeBoardRequestSchema;
         output: typeof ArrangeBoardResponseSchema;
+    };
+    /**
+     * A workspace, and Channels with a board each, made for the person who asked (2026-12-15).
+     *
+     * @generated from rpc tank.agentctl.v1.RunnerService.RunCreateWorkspace
+     */
+    runCreateWorkspace: {
+        methodKind: "unary";
+        input: typeof RunCreateWorkspaceRequestSchema;
+        output: typeof RunCreateWorkspaceResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.RunCreateChannel
+     */
+    runCreateChannel: {
+        methodKind: "unary";
+        input: typeof RunCreateChannelRequestSchema;
+        output: typeof RunCreateChannelResponseSchema;
     };
     /**
      * @generated from rpc tank.agentctl.v1.RunnerService.PlaceMedia

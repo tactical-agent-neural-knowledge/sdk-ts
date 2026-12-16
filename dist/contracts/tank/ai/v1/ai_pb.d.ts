@@ -2291,12 +2291,39 @@ export type TranscribeResponse = Message$1<"tank.ai.v1.TranscribeResponse"> & {
      * @generated from field: string transcript_id = 4;
      */
     transcriptId: string;
+    /**
+     * Tasks the person spoke ("make that a task for Mike"): the sentence before the command,
+     * and who for. The text keeps the sentence; the client offers each task, nothing is made yet.
+     *
+     * @generated from field: repeated tank.ai.v1.DictatedTask tasks = 5;
+     */
+    tasks: DictatedTask[];
 };
 /**
  * Describes the message tank.ai.v1.TranscribeResponse.
  * Use `create(TranscribeResponseSchema)` to create a new message.
  */
 export declare const TranscribeResponseSchema: GenMessage<TranscribeResponse>;
+/**
+ * @generated from message tank.ai.v1.DictatedTask
+ */
+export type DictatedTask = Message$1<"tank.ai.v1.DictatedTask"> & {
+    /**
+     * @generated from field: string title = 1;
+     */
+    title: string;
+    /**
+     * as heard; empty when nobody was named
+     *
+     * @generated from field: string assignee_name = 2;
+     */
+    assigneeName: string;
+};
+/**
+ * Describes the message tank.ai.v1.DictatedTask.
+ * Use `create(DictatedTaskSchema)` to create a new message.
+ */
+export declare const DictatedTaskSchema: GenMessage<DictatedTask>;
 /**
  * @generated from message tank.ai.v1.TranscribedWord
  */
