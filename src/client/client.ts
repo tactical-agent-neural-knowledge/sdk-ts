@@ -50,6 +50,7 @@ import {
   PresenceService,
   type PresenceStatus,
 } from "../contracts/tank/presence/v1/presence_pb.js";
+import { ReviewService } from "../contracts/tank/review/v1/review_pb.js";
 import {
   type CheckReason,
   type ListTasksResponse,
@@ -352,6 +353,8 @@ export class TankClient {
   readonly media: Client<typeof MediaService>;
   /** The content library: assets, tags, fields, collections, saved views, cut renders. */
   readonly assets: Client<typeof AssetsService>;
+  /** Review on library assets: timecoded comments, approvals, versions, review links, guests, transcripts. */
+  readonly review: Client<typeof ReviewService>;
   /** Another workspace connected into a channel. */
   readonly connections: Client<typeof ChannelConnectionService>;
   /** A channel and its content moved or forked into a workspace of its own. */
@@ -440,6 +443,7 @@ export class TankClient {
     this.files = createClient(FilesService, this.transport);
     this.media = createClient(MediaService, this.transport);
     this.assets = createClient(AssetsService, this.transport);
+    this.review = createClient(ReviewService, this.transport);
     this.connections = createClient(ChannelConnectionService, this.transport);
     this.breakout = createClient(ChannelBreakoutService, this.transport);
     this.agents = createClient(AgentService, this.transport);

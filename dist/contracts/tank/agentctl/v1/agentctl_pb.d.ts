@@ -2,6 +2,7 @@ import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobu
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import type { DismissPredictedWorkRequest, ListPredictedWorkRequest, ListPredictedWorkResponse, ListRepoDeliveryRequest, ListRepoDeliveryResponse, Run, SetRepoDeliveryRequest, SetRepoDeliveryResponse, SetWorkspaceAutoRequest, SetWorkspaceAutoResponse, SetWorkspaceDeliveryRequest, SetWorkspaceDeliveryResponse, TakePredictedWorkRequest, TakePredictedWorkResponse, TreadPlan, TreadPlanItem, TreadSettings } from "../../agent/v1/agent_pb.js";
 import type { AppAccount, CallToolRequest, CallToolResponse, GetToolsRequest, GetToolsResponse, ListAppsRequest, ListAppsResponse } from "../../apps/v1/apps_pb.js";
+import type { Asset, AssetFilter } from "../../assets/v1/assets_pb.js";
 import type { Blocks, Check, GateKind, PlanStep, StepStatus } from "../../blocks/v1/blocks_pb.js";
 import type { Board, RunReplay } from "../../board/v1/board_pb.js";
 import type { CashSummary, Customer, Expense, Goal, Invoice, InvoiceLine, Recurring, Report } from "../../books/v1/books_pb.js";
@@ -4556,6 +4557,104 @@ export type WebExportAsset = Message<"tank.agentctl.v1.WebExportAsset"> & {
  * Use `create(WebExportAssetSchema)` to create a new message.
  */
 export declare const WebExportAssetSchema: GenMessage<WebExportAsset>;
+/**
+ * The content library (tank.assets.v1) for an agent: the workspace's footage and files with
+ * their tags, fields, transcripts and frame captions, so an agent finds and organises them.
+ * Answered as the person who asked: they see the assets of the channels they may read.
+ *
+ * @generated from message tank.agentctl.v1.SearchLibraryRequest
+ */
+export type SearchLibraryRequest = Message<"tank.agentctl.v1.SearchLibraryRequest"> & {
+    /**
+     * @generated from field: tank.assets.v1.AssetFilter filter = 1;
+     */
+    filter?: AssetFilter;
+    /**
+     * 30 when 0, at most 100
+     *
+     * @generated from field: int32 limit = 2;
+     */
+    limit: number;
+    /**
+     * @generated from field: string cursor = 3;
+     */
+    cursor: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.SearchLibraryRequest.
+ * Use `create(SearchLibraryRequestSchema)` to create a new message.
+ */
+export declare const SearchLibraryRequestSchema: GenMessage<SearchLibraryRequest>;
+/**
+ * @generated from message tank.agentctl.v1.SearchLibraryResponse
+ */
+export type SearchLibraryResponse = Message<"tank.agentctl.v1.SearchLibraryResponse"> & {
+    /**
+     * @generated from field: repeated tank.assets.v1.Asset assets = 1;
+     */
+    assets: Asset[];
+    /**
+     * @generated from field: string next_cursor = 2;
+     */
+    nextCursor: string;
+    /**
+     * @generated from field: int32 total = 3;
+     */
+    total: number;
+    /**
+     * @generated from field: map<string, int32> tag_counts = 4;
+     */
+    tagCounts: {
+        [key: string]: number;
+    };
+};
+/**
+ * Describes the message tank.agentctl.v1.SearchLibraryResponse.
+ * Use `create(SearchLibraryResponseSchema)` to create a new message.
+ */
+export declare const SearchLibraryResponseSchema: GenMessage<SearchLibraryResponse>;
+/**
+ * Add and remove tags on library assets; accepting a Neural suggestion is adding it.
+ *
+ * @generated from message tank.agentctl.v1.TagLibraryAssetsRequest
+ */
+export type TagLibraryAssetsRequest = Message<"tank.agentctl.v1.TagLibraryAssetsRequest"> & {
+    /**
+     * @generated from field: repeated string asset_ids = 1;
+     */
+    assetIds: string[];
+    /**
+     * @generated from field: repeated string add = 2;
+     */
+    add: string[];
+    /**
+     * @generated from field: repeated string remove = 3;
+     */
+    remove: string[];
+    /**
+     * @generated from field: repeated string dismiss_suggested = 4;
+     */
+    dismissSuggested: string[];
+};
+/**
+ * Describes the message tank.agentctl.v1.TagLibraryAssetsRequest.
+ * Use `create(TagLibraryAssetsRequestSchema)` to create a new message.
+ */
+export declare const TagLibraryAssetsRequestSchema: GenMessage<TagLibraryAssetsRequest>;
+/**
+ * @generated from message tank.agentctl.v1.TagLibraryAssetsResponse
+ */
+export type TagLibraryAssetsResponse = Message<"tank.agentctl.v1.TagLibraryAssetsResponse"> & {
+    /**
+     * @generated from field: repeated tank.assets.v1.Asset assets = 1;
+     */
+    assets: Asset[];
+};
+/**
+ * Describes the message tank.agentctl.v1.TagLibraryAssetsResponse.
+ * Use `create(TagLibraryAssetsResponseSchema)` to create a new message.
+ */
+export declare const TagLibraryAssetsResponseSchema: GenMessage<TagLibraryAssetsResponse>;
 /**
  * The asset browser: everything on the workspace's boards worth reusing.
  *
@@ -12329,6 +12428,22 @@ export declare const RunnerService: GenService<{
         methodKind: "unary";
         input: typeof AgentUseLibraryItemRequestSchema;
         output: typeof AgentUseLibraryItemResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.SearchLibrary
+     */
+    searchLibrary: {
+        methodKind: "unary";
+        input: typeof SearchLibraryRequestSchema;
+        output: typeof SearchLibraryResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.TagLibraryAssets
+     */
+    tagLibraryAssets: {
+        methodKind: "unary";
+        input: typeof TagLibraryAssetsRequestSchema;
+        output: typeof TagLibraryAssetsResponseSchema;
     };
     /**
      * @generated from rpc tank.agentctl.v1.RunnerService.WorkbenchSteps

@@ -19,6 +19,7 @@ import { ChatService, type Message, MessageKind, type PostMessageRequest } from 
 import { MonitorService, type Widget } from "../contracts/tank/monitor/v1/monitor_pb.js";
 import { type Notification, NotificationService } from "../contracts/tank/notification/v1/notification_pb.js";
 import { type DescribeStatusResponse, type Presence, PresenceService, type PresenceStatus } from "../contracts/tank/presence/v1/presence_pb.js";
+import { ReviewService } from "../contracts/tank/review/v1/review_pb.js";
 import { type CheckReason, type ListTasksResponse, type Task, TaskSort as TaskListSort, TaskService, type TaskStage, type TaskSurface } from "../contracts/tank/task/v1/task_pb.js";
 import { type Mark, type MarkType, TopoService } from "../contracts/tank/topo/v1/topo_pb.js";
 import { type Draft, type GetBootstrapResponse, type Invite, type Member, type PendingInvite, Role, type Workspace, WorkspaceService } from "../contracts/tank/workspace/v1/workspace_pb.js";
@@ -203,6 +204,8 @@ export declare class TankClient {
     readonly media: Client<typeof MediaService>;
     /** The content library: assets, tags, fields, collections, saved views, cut renders. */
     readonly assets: Client<typeof AssetsService>;
+    /** Review on library assets: timecoded comments, approvals, versions, review links, guests, transcripts. */
+    readonly review: Client<typeof ReviewService>;
     /** Another workspace connected into a channel. */
     readonly connections: Client<typeof ChannelConnectionService>;
     /** A channel and its content moved or forked into a workspace of its own. */

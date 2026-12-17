@@ -127,6 +127,30 @@ export type Asset = Message<"tank.assets.v1.Asset"> & {
      * @generated from field: string match_snippet = 22;
      */
     matchSnippet: string;
+    /**
+     * Review (tank.review.v1): none | in_progress | needs_review | changes_requested | approved.
+     *
+     * @generated from field: string approval_status = 23;
+     */
+    approvalStatus: string;
+    /**
+     * @generated from field: int32 comment_count = 24;
+     */
+    commentCount: number;
+    /**
+     * The version stack the asset sits in, its number there and how many the stack holds.
+     *
+     * @generated from field: string version_stack_id = 25;
+     */
+    versionStackId: string;
+    /**
+     * @generated from field: int32 version = 26;
+     */
+    version: number;
+    /**
+     * @generated from field: int32 version_count = 27;
+     */
+    versionCount: number;
 };
 /**
  * Describes the message tank.assets.v1.Asset.
@@ -838,6 +862,12 @@ export type RenderCutRequest = Message<"tank.assets.v1.RenderCutRequest"> & {
      * @generated from field: string object_id = 6;
      */
     objectId: string;
+    /**
+     * Put the render on top of this asset's version stack instead of leaving it on its own.
+     *
+     * @generated from field: string version_of_asset_id = 7;
+     */
+    versionOfAssetId: string;
 };
 /**
  * Describes the message tank.assets.v1.RenderCutRequest.
