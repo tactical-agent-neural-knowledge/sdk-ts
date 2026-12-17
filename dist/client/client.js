@@ -4,13 +4,17 @@ import { Code, ConnectError, createClient, } from "@connectrpc/connect";
 import { isTerminalRunState } from "../blocks/runTone.js";
 import { AgentService } from "../contracts/tank/agent/v1/agent_pb.js";
 import { AiService } from "../contracts/tank/ai/v1/ai_pb.js";
+import { AssetsService } from "../contracts/tank/assets/v1/assets_pb.js";
 import { AuthService, PrincipalKind } from "../contracts/tank/auth/v1/auth_pb.js";
 import { BillingService } from "../contracts/tank/billing/v1/billing_pb.js";
+import { ChannelBreakoutService } from "../contracts/tank/channel/v1/breakout_pb.js";
 import { ChannelReadStateSchema, ChannelService, ChannelType, TreadGoalSchema, } from "../contracts/tank/channel/v1/channel_pb.js";
+import { ChannelConnectionService } from "../contracts/tank/channel/v1/connections_pb.js";
 import { CommandService } from "../contracts/tank/command/v1/command_pb.js";
 import { EnvironmentService } from "../contracts/tank/environment/v1/environment_pb.js";
 import { EnvVarService } from "../contracts/tank/envvars/v1/envvars_pb.js";
 import { FilesService } from "../contracts/tank/files/v1/files_pb.js";
+import { MediaService } from "../contracts/tank/files/v1/media_pb.js";
 import { GuideService } from "../contracts/tank/guide/v1/guide_pb.js";
 import { HostingService } from "../contracts/tank/hosting/v1/hosting_pb.js";
 import { ChatService, MessageKind, MessageSchema, PostMessageRequestSchema, } from "../contracts/tank/message/v1/message_pb.js";
@@ -83,6 +87,14 @@ export class TankClient {
     chat;
     presence;
     files;
+    /** Resumable uploads of large media, playback links and storage usage. */
+    media;
+    /** The content library: assets, tags, fields, collections, saved views, cut renders. */
+    assets;
+    /** Another workspace connected into a channel. */
+    connections;
+    /** A channel and its content moved or forked into a workspace of its own. */
+    breakout;
     agents;
     /** Same client as `agents`. */
     agent;
@@ -163,6 +175,10 @@ export class TankClient {
         this.chat = createClient(ChatService, this.transport);
         this.presence = createClient(PresenceService, this.transport);
         this.files = createClient(FilesService, this.transport);
+        this.media = createClient(MediaService, this.transport);
+        this.assets = createClient(AssetsService, this.transport);
+        this.connections = createClient(ChannelConnectionService, this.transport);
+        this.breakout = createClient(ChannelBreakoutService, this.transport);
         this.agents = createClient(AgentService, this.transport);
         this.agent = this.agents;
         this.notifications = createClient(NotificationService, this.transport);

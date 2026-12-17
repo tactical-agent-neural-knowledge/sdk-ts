@@ -1,14 +1,18 @@
 import { type Client, type Interceptor, type Transport } from "@connectrpc/connect";
 import { AgentService, type Run } from "../contracts/tank/agent/v1/agent_pb.js";
 import { AiService } from "../contracts/tank/ai/v1/ai_pb.js";
+import { AssetsService } from "../contracts/tank/assets/v1/assets_pb.js";
 import { AuthService } from "../contracts/tank/auth/v1/auth_pb.js";
 import { BillingService } from "../contracts/tank/billing/v1/billing_pb.js";
 import type { BlockAction } from "../contracts/tank/blocks/v1/blocks_pb.js";
+import { ChannelBreakoutService } from "../contracts/tank/channel/v1/breakout_pb.js";
 import { type Channel, ChannelService, ChannelType, type ChannelView, type TreadGoal } from "../contracts/tank/channel/v1/channel_pb.js";
+import { ChannelConnectionService } from "../contracts/tank/channel/v1/connections_pb.js";
 import { CommandService } from "../contracts/tank/command/v1/command_pb.js";
 import { EnvironmentService } from "../contracts/tank/environment/v1/environment_pb.js";
 import { EnvVarService } from "../contracts/tank/envvars/v1/envvars_pb.js";
 import { type File, FilesService } from "../contracts/tank/files/v1/files_pb.js";
+import { MediaService } from "../contracts/tank/files/v1/media_pb.js";
 import { GuideService } from "../contracts/tank/guide/v1/guide_pb.js";
 import { HostingService } from "../contracts/tank/hosting/v1/hosting_pb.js";
 import { ChatService, type Message, MessageKind, type PostMessageRequest } from "../contracts/tank/message/v1/message_pb.js";
@@ -195,6 +199,14 @@ export declare class TankClient {
     readonly chat: Client<typeof ChatService>;
     readonly presence: Client<typeof PresenceService>;
     readonly files: Client<typeof FilesService>;
+    /** Resumable uploads of large media, playback links and storage usage. */
+    readonly media: Client<typeof MediaService>;
+    /** The content library: assets, tags, fields, collections, saved views, cut renders. */
+    readonly assets: Client<typeof AssetsService>;
+    /** Another workspace connected into a channel. */
+    readonly connections: Client<typeof ChannelConnectionService>;
+    /** A channel and its content moved or forked into a workspace of its own. */
+    readonly breakout: Client<typeof ChannelBreakoutService>;
     readonly agents: Client<typeof AgentService>;
     /** Same client as `agents`. */
     readonly agent: Client<typeof AgentService>;
