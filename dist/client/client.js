@@ -21,6 +21,7 @@ import { ChatService, MessageKind, MessageSchema, PostMessageRequestSchema, } fr
 import { MonitorService } from "../contracts/tank/monitor/v1/monitor_pb.js";
 import { NotificationService } from "../contracts/tank/notification/v1/notification_pb.js";
 import { PresenceSchema, PresenceService, } from "../contracts/tank/presence/v1/presence_pb.js";
+import { ReviewService } from "../contracts/tank/review/v1/review_pb.js";
 import { TaskSort as TaskListSort, TaskNotifySchema, TaskService, } from "../contracts/tank/task/v1/task_pb.js";
 import { TopoService } from "../contracts/tank/topo/v1/topo_pb.js";
 import { GetBootstrapResponseSchema, Role, SidebarLayoutSchema, WorkspaceService, } from "../contracts/tank/workspace/v1/workspace_pb.js";
@@ -91,6 +92,8 @@ export class TankClient {
     media;
     /** The content library: assets, tags, fields, collections, saved views, cut renders. */
     assets;
+    /** Review on library assets: timecoded comments, approvals, versions, review links, guests, transcripts. */
+    review;
     /** Another workspace connected into a channel. */
     connections;
     /** A channel and its content moved or forked into a workspace of its own. */
@@ -177,6 +180,7 @@ export class TankClient {
         this.files = createClient(FilesService, this.transport);
         this.media = createClient(MediaService, this.transport);
         this.assets = createClient(AssetsService, this.transport);
+        this.review = createClient(ReviewService, this.transport);
         this.connections = createClient(ChannelConnectionService, this.transport);
         this.breakout = createClient(ChannelBreakoutService, this.transport);
         this.agents = createClient(AgentService, this.transport);
