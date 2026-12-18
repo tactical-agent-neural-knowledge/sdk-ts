@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { NeuralCameraService, NeuralEditService, NeuralStudioService, RoughCutRequestSchema } from "../contracts/assets.js";
+import {
+  NeuralCameraService,
+  NeuralEditService,
+  NeuralStudioService,
+  RoughCutRequestSchema,
+} from "../contracts/assets.js";
 import { NeuralReviewService, PublicNeuralReviewService } from "../contracts/review.js";
 import { createPublicNeuralReviewClient, createTankClient } from "./index.js";
 
