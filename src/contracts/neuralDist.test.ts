@@ -22,3 +22,14 @@ describe("committed dist carries the Neural contracts", () => {
     expect(dist).toEqual(exportsOf(`src/contracts/${name}.ts`));
   });
 });
+
+describe("committed dist carries the Think Tank shared asset", () => {
+  it("has the shared asset calls in the built Think Tank service", () => {
+    const js = readFileSync(join(root, "dist/contracts/tank/thinktank/v1/thinktank_pb.js"), "utf8");
+    const src = readFileSync(join(root, "src/contracts/tank/thinktank/v1/thinktank_pb.ts"), "utf8");
+    for (const name of ["SharedAssetSchema", "AskSharedAssetRequestSchema", "SeekSharedAssetRequestSchema"]) {
+      expect(js).toContain(name);
+      expect(src).toContain(name);
+    }
+  });
+});

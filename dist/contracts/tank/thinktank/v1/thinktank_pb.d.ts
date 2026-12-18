@@ -175,6 +175,12 @@ export type ThinkTank = Message<"tank.thinktank.v1.ThinkTank"> & {
      * @generated from field: bool client_safe = 20;
      */
     clientSafe: boolean;
+    /**
+     * a Library clip playing for everyone; empty when none
+     *
+     * @generated from field: tank.thinktank.v1.SharedAsset shared_asset = 21;
+     */
+    sharedAsset?: SharedAsset;
 };
 /**
  * Describes the message tank.thinktank.v1.ThinkTank.
@@ -218,6 +224,66 @@ export type SharedBoard = Message<"tank.thinktank.v1.SharedBoard"> & {
  * Use `create(SharedBoardSchema)` to create a new message.
  */
 export declare const SharedBoardSchema: GenMessage<SharedBoard>;
+/**
+ * A Library asset (a cut or a clip) on the call's stage, played in step for everyone (Neural
+ * joins the edit as a voice, 2026-12-18). The playhead is position_ms at moved_at, moving
+ * when playing; anyone in the workspace may move it, and Neural moves it when asked
+ * "Neural, pull up where she mentions the budget". Guests only watch.
+ *
+ * @generated from message tank.thinktank.v1.SharedAsset
+ */
+export type SharedAsset = Message<"tank.thinktank.v1.SharedAsset"> & {
+    /**
+     * @generated from field: string asset_id = 1;
+     */
+    assetId: string;
+    /**
+     * @generated from field: string title = 2;
+     */
+    title: string;
+    /**
+     * @generated from field: string shared_by = 3;
+     */
+    sharedBy: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp shared_at = 4;
+     */
+    sharedAt?: Timestamp;
+    /**
+     * @generated from field: int64 position_ms = 5;
+     */
+    positionMs: bigint;
+    /**
+     * @generated from field: bool playing = 6;
+     */
+    playing: boolean;
+    /**
+     * @generated from field: google.protobuf.Timestamp moved_at = 7;
+     */
+    movedAt?: Timestamp;
+    /**
+     * a user id; empty when Neural moved it
+     *
+     * @generated from field: string moved_by = 8;
+     */
+    movedBy: string;
+    /**
+     * What Neural said when it moved the playhead ("She mentions the budget at 1:42"); empty
+     * when a person moved it.
+     *
+     * @generated from field: string neural_note = 9;
+     */
+    neuralNote: string;
+    /**
+     * @generated from field: int64 duration_ms = 10;
+     */
+    durationMs: bigint;
+};
+/**
+ * Describes the message tank.thinktank.v1.SharedAsset.
+ * Use `create(SharedAssetSchema)` to create a new message.
+ */
+export declare const SharedAssetSchema: GenMessage<SharedAsset>;
 /**
  * @generated from message tank.thinktank.v1.AgendaItem
  */
@@ -3374,6 +3440,154 @@ export type StopSharingBoardResponse = Message<"tank.thinktank.v1.StopSharingBoa
  */
 export declare const StopSharingBoardResponseSchema: GenMessage<StopSharingBoardResponse>;
 /**
+ * Put a Library asset on the stage, replacing any asset already there, paused at the start.
+ * The asset must be in a channel the person can see.
+ *
+ * @generated from message tank.thinktank.v1.ShareAssetRequest
+ */
+export type ShareAssetRequest = Message<"tank.thinktank.v1.ShareAssetRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string asset_id = 2;
+     */
+    assetId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.ShareAssetRequest.
+ * Use `create(ShareAssetRequestSchema)` to create a new message.
+ */
+export declare const ShareAssetRequestSchema: GenMessage<ShareAssetRequest>;
+/**
+ * @generated from message tank.thinktank.v1.ShareAssetResponse
+ */
+export type ShareAssetResponse = Message<"tank.thinktank.v1.ShareAssetResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ThinkTank think_tank = 1;
+     */
+    thinkTank?: ThinkTank;
+};
+/**
+ * Describes the message tank.thinktank.v1.ShareAssetResponse.
+ * Use `create(ShareAssetResponseSchema)` to create a new message.
+ */
+export declare const ShareAssetResponseSchema: GenMessage<ShareAssetResponse>;
+/**
+ * The person who shared it, or a host.
+ *
+ * @generated from message tank.thinktank.v1.StopSharingAssetRequest
+ */
+export type StopSharingAssetRequest = Message<"tank.thinktank.v1.StopSharingAssetRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.StopSharingAssetRequest.
+ * Use `create(StopSharingAssetRequestSchema)` to create a new message.
+ */
+export declare const StopSharingAssetRequestSchema: GenMessage<StopSharingAssetRequest>;
+/**
+ * @generated from message tank.thinktank.v1.StopSharingAssetResponse
+ */
+export type StopSharingAssetResponse = Message<"tank.thinktank.v1.StopSharingAssetResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ThinkTank think_tank = 1;
+     */
+    thinkTank?: ThinkTank;
+};
+/**
+ * Describes the message tank.thinktank.v1.StopSharingAssetResponse.
+ * Use `create(StopSharingAssetResponseSchema)` to create a new message.
+ */
+export declare const StopSharingAssetResponseSchema: GenMessage<StopSharingAssetResponse>;
+/**
+ * Move or pause the shared playhead for everyone.
+ *
+ * @generated from message tank.thinktank.v1.SeekSharedAssetRequest
+ */
+export type SeekSharedAssetRequest = Message<"tank.thinktank.v1.SeekSharedAssetRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: int64 position_ms = 2;
+     */
+    positionMs: bigint;
+    /**
+     * @generated from field: bool playing = 3;
+     */
+    playing: boolean;
+};
+/**
+ * Describes the message tank.thinktank.v1.SeekSharedAssetRequest.
+ * Use `create(SeekSharedAssetRequestSchema)` to create a new message.
+ */
+export declare const SeekSharedAssetRequestSchema: GenMessage<SeekSharedAssetRequest>;
+/**
+ * @generated from message tank.thinktank.v1.SeekSharedAssetResponse
+ */
+export type SeekSharedAssetResponse = Message<"tank.thinktank.v1.SeekSharedAssetResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ThinkTank think_tank = 1;
+     */
+    thinkTank?: ThinkTank;
+};
+/**
+ * Describes the message tank.thinktank.v1.SeekSharedAssetResponse.
+ * Use `create(SeekSharedAssetResponseSchema)` to create a new message.
+ */
+export declare const SeekSharedAssetResponseSchema: GenMessage<SeekSharedAssetResponse>;
+/**
+ * Ask Neural for a moment in the shared asset ("where she mentions the budget"). Neural
+ * answers from the asset's transcript and shot log and moves the playhead there for
+ * everyone; found is false, and the playhead stays, when nothing in the asset matches.
+ * The same happens when someone says "Neural, pull up ..." in the call with Neural on.
+ *
+ * @generated from message tank.thinktank.v1.AskSharedAssetRequest
+ */
+export type AskSharedAssetRequest = Message<"tank.thinktank.v1.AskSharedAssetRequest"> & {
+    /**
+     * @generated from field: string think_tank_id = 1;
+     */
+    thinkTankId: string;
+    /**
+     * @generated from field: string question = 2;
+     */
+    question: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.AskSharedAssetRequest.
+ * Use `create(AskSharedAssetRequestSchema)` to create a new message.
+ */
+export declare const AskSharedAssetRequestSchema: GenMessage<AskSharedAssetRequest>;
+/**
+ * @generated from message tank.thinktank.v1.AskSharedAssetResponse
+ */
+export type AskSharedAssetResponse = Message<"tank.thinktank.v1.AskSharedAssetResponse"> & {
+    /**
+     * @generated from field: tank.thinktank.v1.ThinkTank think_tank = 1;
+     */
+    thinkTank?: ThinkTank;
+    /**
+     * @generated from field: bool found = 2;
+     */
+    found: boolean;
+    /**
+     * @generated from field: string answer = 3;
+     */
+    answer: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.AskSharedAssetResponse.
+ * Use `create(AskSharedAssetResponseSchema)` to create a new message.
+ */
+export declare const AskSharedAssetResponseSchema: GenMessage<AskSharedAssetResponse>;
+/**
  * When the call ends, each tile turns into that person's card before the window closes.
  *
  * @generated from message tank.thinktank.v1.RecapCard
@@ -4326,6 +4540,38 @@ export declare const ThinkTankService: GenService<{
         methodKind: "unary";
         input: typeof StopSharingBoardRequestSchema;
         output: typeof StopSharingBoardResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.ShareAsset
+     */
+    shareAsset: {
+        methodKind: "unary";
+        input: typeof ShareAssetRequestSchema;
+        output: typeof ShareAssetResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.StopSharingAsset
+     */
+    stopSharingAsset: {
+        methodKind: "unary";
+        input: typeof StopSharingAssetRequestSchema;
+        output: typeof StopSharingAssetResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.SeekSharedAsset
+     */
+    seekSharedAsset: {
+        methodKind: "unary";
+        input: typeof SeekSharedAssetRequestSchema;
+        output: typeof SeekSharedAssetResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.ThinkTankService.AskSharedAsset
+     */
+    askSharedAsset: {
+        methodKind: "unary";
+        input: typeof AskSharedAssetRequestSchema;
+        output: typeof AskSharedAssetResponseSchema;
     };
     /**
      * @generated from rpc tank.thinktank.v1.ThinkTankService.GetRecap
