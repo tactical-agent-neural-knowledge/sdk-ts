@@ -416,12 +416,134 @@ export type GetBootstrapResponse = Message<"tank.workspace.v1.GetBootstrapRespon
      * @generated from field: repeated tank.workspace.v1.WorkspaceTool tools = 14;
      */
     tools: WorkspaceTool[];
+    /**
+     * Guide's tailored setup of this workspace (WorkspaceSetup). Unset for a workspace Guide
+     * never set up, which shows everything as it always did.
+     *
+     * @generated from field: tank.workspace.v1.WorkspaceSetup setup = 15;
+     */
+    setup?: WorkspaceSetup;
 };
 /**
  * Describes the message tank.workspace.v1.GetBootstrapResponse.
  * Use `create(GetBootstrapResponseSchema)` to create a new message.
  */
 export declare const GetBootstrapResponseSchema: GenMessage<GetBootstrapResponse>;
+/**
+ * Guide's tailored setup (Robby, 2026-12-18, from the Mike K conversation): "Hey, let's get
+ * started tailoring your workspace!" Guide asks one question at a time in #onboarding and
+ * builds only what the answers ask for: "the UI is just what they ask for, nothing more".
+ * While it is set, a client shows #onboarding, what Guide built (pieces) and the workspace's
+ * tools, and nothing else. A piece appears live: workspace_setup.updated says to read it again.
+ *
+ * @generated from message tank.workspace.v1.WorkspaceSetup
+ */
+export type WorkspaceSetup = Message<"tank.workspace.v1.WorkspaceSetup"> & {
+    /**
+     * "asking" while the conversation is open, "done" once it closed. A done workspace still
+     * shows only its pieces until Guide adds more ("guide continues throughout the lifetime of
+     * the customer").
+     *
+     * @generated from field: string state = 1;
+     */
+    state: string;
+    /**
+     * Questions answered so far, and how many there are as the conversation stands: follow-ups
+     * (a designer is asked about video) make total grow, so progress is answered of total.
+     *
+     * @generated from field: int32 answered = 2;
+     */
+    answered: number;
+    /**
+     * @generated from field: int32 total = 3;
+     */
+    total: number;
+    /**
+     * What Guide built, in the order it built them.
+     *
+     * @generated from field: repeated tank.workspace.v1.SetupPiece pieces = 4;
+     */
+    pieces: SetupPiece[];
+    /**
+     * Products on a free trial, ending soonest first.
+     *
+     * @generated from field: repeated tank.workspace.v1.ProductTrial trials = 5;
+     */
+    trials: ProductTrial[];
+};
+/**
+ * Describes the message tank.workspace.v1.WorkspaceSetup.
+ * Use `create(WorkspaceSetupSchema)` to create a new message.
+ */
+export declare const WorkspaceSetupSchema: GenMessage<WorkspaceSetup>;
+/**
+ * One thing Guide put in the workspace because an answer asked for it.
+ *
+ * @generated from message tank.workspace.v1.SetupPiece
+ */
+export type SetupPiece = Message<"tank.workspace.v1.SetupPiece"> & {
+    /**
+     * What it is: "channel", "crew" (an agent), "code" (a repository), or a product: "blueprint",
+     * "keyframe", "atlas", "books", "thinktank".
+     *
+     * @generated from field: string kind = 1;
+     */
+    kind: string;
+    /**
+     * As shown: "#design", "@researcher", "acme/site", "Blueprint".
+     *
+     * @generated from field: string label = 2;
+     */
+    label: string;
+    /**
+     * Where it opens: the channel's or agent's id, empty for a product (the client knows its route).
+     *
+     * @generated from field: string ref_id = 3;
+     */
+    refId: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp added_at = 4;
+     */
+    addedAt?: Timestamp;
+    /**
+     * The answer that asked for it, in Guide's words: "You work with three customers".
+     *
+     * @generated from field: string because = 5;
+     */
+    because: string;
+};
+/**
+ * Describes the message tank.workspace.v1.SetupPiece.
+ * Use `create(SetupPieceSchema)` to create a new message.
+ */
+export declare const SetupPieceSchema: GenMessage<SetupPiece>;
+/**
+ * A product a workspace is trying free (Robby: "give them a 1 week trial or something like that
+ * for atlas"). Its add-on is on until ends_at, then off by itself unless it was paid for.
+ *
+ * @generated from message tank.workspace.v1.ProductTrial
+ */
+export type ProductTrial = Message<"tank.workspace.v1.ProductTrial"> & {
+    /**
+     * The add-on key: "atlas", "blueprint", "books".
+     *
+     * @generated from field: string addon = 1;
+     */
+    addon: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp started_at = 2;
+     */
+    startedAt?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp ends_at = 3;
+     */
+    endsAt?: Timestamp;
+};
+/**
+ * Describes the message tank.workspace.v1.ProductTrial.
+ * Use `create(ProductTrialSchema)` to create a new message.
+ */
+export declare const ProductTrialSchema: GenMessage<ProductTrial>;
 /**
  * Everything Slack does is free. The agent and the Neural Vault are what a
  * subscription buys; a free workspace gets one of each to try.
@@ -2830,6 +2952,40 @@ export type SetNeuralInvolvementResponse = Message<"tank.workspace.v1.SetNeuralI
  */
 export declare const SetNeuralInvolvementResponseSchema: GenMessage<SetNeuralInvolvementResponse>;
 /**
+ * @generated from message tank.workspace.v1.StartProductTrialRequest
+ */
+export type StartProductTrialRequest = Message<"tank.workspace.v1.StartProductTrialRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * The add-on key, as ProductTrial.addon.
+     *
+     * @generated from field: string addon = 2;
+     */
+    addon: string;
+};
+/**
+ * Describes the message tank.workspace.v1.StartProductTrialRequest.
+ * Use `create(StartProductTrialRequestSchema)` to create a new message.
+ */
+export declare const StartProductTrialRequestSchema: GenMessage<StartProductTrialRequest>;
+/**
+ * @generated from message tank.workspace.v1.StartProductTrialResponse
+ */
+export type StartProductTrialResponse = Message<"tank.workspace.v1.StartProductTrialResponse"> & {
+    /**
+     * @generated from field: tank.workspace.v1.ProductTrial trial = 1;
+     */
+    trial?: ProductTrial;
+};
+/**
+ * Describes the message tank.workspace.v1.StartProductTrialResponse.
+ * Use `create(StartProductTrialResponseSchema)` to create a new message.
+ */
+export declare const StartProductTrialResponseSchema: GenMessage<StartProductTrialResponse>;
+/**
  * "A copper gear with a lightning bolt" → a small SVG, stored as a file the caller owns.
  *
  * @generated from message tank.workspace.v1.GenerateArtRequest
@@ -3723,6 +3879,18 @@ export declare const WorkspaceService: GenService<{
         methodKind: "unary";
         input: typeof SetNeuralInvolvementRequestSchema;
         output: typeof SetNeuralInvolvementResponseSchema;
+    };
+    /**
+     * Start a product's one-week free trial for the workspace (any member while it is being set
+     * up, admins after). Refused for a product with no trial (Premium, Overdrive) and for one the
+     * workspace already tried or has.
+     *
+     * @generated from rpc tank.workspace.v1.WorkspaceService.StartProductTrial
+     */
+    startProductTrial: {
+        methodKind: "unary";
+        input: typeof StartProductTrialRequestSchema;
+        output: typeof StartProductTrialResponseSchema;
     };
     /**
      * Turn up to fifteen words into an icon or emoji picture. The file is saved; nothing is applied.

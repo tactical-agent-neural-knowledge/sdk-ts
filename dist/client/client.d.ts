@@ -29,7 +29,7 @@ import { NeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { ReviewService } from "../contracts/tank/review/v1/review_pb.js";
 import { type CheckReason, type ListTasksResponse, type Task, TaskSort as TaskListSort, TaskService, type TaskStage, type TaskSurface } from "../contracts/tank/task/v1/task_pb.js";
 import { type Mark, type MarkType, TopoService } from "../contracts/tank/topo/v1/topo_pb.js";
-import { type Draft, type GetBootstrapResponse, type Invite, type Member, type PendingInvite, Role, type Workspace, WorkspaceService } from "../contracts/tank/workspace/v1/workspace_pb.js";
+import { type Draft, type GetBootstrapResponse, type Invite, type Member, type PendingInvite, type ProductTrial, Role, type Workspace, WorkspaceService } from "../contracts/tank/workspace/v1/workspace_pb.js";
 import { Emitter } from "./emitter.js";
 import { RealtimeClient, type RealtimeOptions, type WebSocketCtor } from "./realtime.js";
 import { type SidebarGroup, type SidebarLayoutData } from "./sidebarLayout.js";
@@ -513,6 +513,12 @@ export declare class TankClient {
     private keepTask;
     /** A Tread's tasks (channelId) or every Tread's the caller can see (Command), into the store. */
     listTasks(input: ListTasksInput): Promise<ListTasksResponse>;
+    /**
+     * Starts a 7-day free trial of a product add-on (blueprint, atlas, books). The answer is the trial,
+     * which is added to the setup's trials at once; the pieces and the full setup follow in
+     * `workspace_setup.updated`. Trials the server refuses (a second one, a product not on trial) reject.
+     */
+    startProductTrial(workspaceId: string, addon: string): Promise<ProductTrial | undefined>;
     getTask(taskId: string): Promise<Task>;
     /** Add a task to a Tread. */
     createTask(input: CreateTaskInput & {

@@ -14,7 +14,7 @@ import type { Presence } from "../../presence/v1/presence_pb.js";
 import type { Task } from "../../task/v1/task_pb.js";
 import type { BreakoutRoom, Caption, ContextCard, LiveLayers, Poll, Question, Recording, TaskCandidate, ThinkTank, TranscriptSegment, TranslatedLine } from "../../thinktank/v1/thinktank_pb.js";
 import type { Mark } from "../../topo/v1/topo_pb.js";
-import type { ChannelBookmark, CustomEmoji, Draft, Member, Preferences, PreparationState, Role, ScheduledMessage, ThreadLiveStream, UserGroup } from "../../workspace/v1/workspace_pb.js";
+import type { ChannelBookmark, CustomEmoji, Draft, Member, Preferences, PreparationState, Role, ScheduledMessage, ThreadLiveStream, UserGroup, WorkspaceSetup } from "../../workspace/v1/workspace_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file tank/events/v1/events.proto.
@@ -641,6 +641,27 @@ export type WorkspaceChannelGroupsUpdated = Message<"tank.events.v1.WorkspaceCha
  * Use `create(WorkspaceChannelGroupsUpdatedSchema)` to create a new message.
  */
 export declare const WorkspaceChannelGroupsUpdatedSchema: GenMessage<WorkspaceChannelGroupsUpdated>;
+/**
+ * workspace_setup.updated on evt.{ws}.ws: Guide built a piece, a question was answered or a
+ * trial started or ended. Carries the whole setup, so a client replaces what it holds.
+ *
+ * @generated from message tank.events.v1.WorkspaceSetupUpdated
+ */
+export type WorkspaceSetupUpdated = Message<"tank.events.v1.WorkspaceSetupUpdated"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: tank.workspace.v1.WorkspaceSetup setup = 2;
+     */
+    setup?: WorkspaceSetup;
+};
+/**
+ * Describes the message tank.events.v1.WorkspaceSetupUpdated.
+ * Use `create(WorkspaceSetupUpdatedSchema)` to create a new message.
+ */
+export declare const WorkspaceSetupUpdatedSchema: GenMessage<WorkspaceSetupUpdated>;
 /**
  * preferences.updated on evt.{ws}.user.{uid}: cross-device sync.
  *

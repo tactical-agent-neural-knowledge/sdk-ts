@@ -56,6 +56,7 @@ import {
   type Typing,
   type UserGroupUpdated,
   type WorkspaceChannelGroupsUpdated,
+  type WorkspaceSetupUpdated,
 } from "../contracts/tank/events/v1/events_pb.js";
 import type { File } from "../contracts/tank/files/v1/files_pb.js";
 import type { Message, Reaction, ReadPosition } from "../contracts/tank/message/v1/message_pb.js";
@@ -69,6 +70,7 @@ import {
   PreparationState,
   type ThreadLiveStream,
   type Workspace,
+  type WorkspaceSetup,
 } from "../contracts/tank/workspace/v1/workspace_pb.js";
 import { uuidv7Time } from "./uuidv7.js";
 
@@ -244,6 +246,11 @@ export interface TankState {
   unreadNotificationCount: Record<string, number>;
   /** What each workspace's plan allows, from `GetBootstrap`. A hint for the UI; the server still decides. */
   entitlements: Record<string, Entitlements>;
+  /**
+   * workspaceId → Guide's tailored setup (`GetBootstrap.setup`, replaced whole by `workspace_setup.updated`).
+   * Absent for a workspace Guide never set up, which shows everything as it always did.
+   */
+  workspaceSetup: Record<string, WorkspaceSetup>;
   /** `${workspaceId}:${mode}` → paging state for `loadNotifications`. */
   notificationPaging: Record<string, NotificationPaging>;
   /** run id → Run (from `AgentRunUpdated` events, `ListRuns` and `GetRun`). */
@@ -296,6 +303,7 @@ export function initialState(): TankState {
     notificationIds: {},
     unreadNotificationCount: {},
     entitlements: {},
+    workspaceSetup: {},
     notificationPaging: {},
     runsById: {},
     runsByThread: {},
@@ -333,7 +341,13 @@ export type Action =
        */
       threadLiveStreams?: ThreadLiveStream[];
       threadLiveStreamDefault?: boolean;
+      /**
+       * `GetBootstrap.setup`. `null` clears it (a fresh bootstrap of a workspace Guide never set up);
+       * `undefined` leaves it alone (a cached snapshot from before the field existed).
+       */
+      setup?: WorkspaceSetup | null;
     }
+  | { type: "workspaceSetup/set"; workspaceId: string; setup: WorkspaceSetup | null }
   | { type: "workspaces/upsert"; workspaces: Workspace[] }
   | { type: "members/upsert"; workspaceId: string; members: Member[] }
   | { type: "channels/upsert"; channels: Channel[] }
@@ -763,6 +777,19 @@ function liveOn(state: TankState, key: string): boolean {
 
 // ---------------------------------------------------------------- reducer
 
+/** Sets, or with `null` clears, one workspace's setup; `undefined` (the field absent) leaves the map as it is. */
+function withSetup(
+  map: Record<string, WorkspaceSetup>,
+  workspaceId: string,
+  setup: WorkspaceSetup | null | undefined,
+): Record<string, WorkspaceSetup> {
+  if (setup === undefined) return map;
+  const next = { ...map };
+  if (setup) next[workspaceId] = setup;
+  else delete next[workspaceId];
+  return next;
+}
+
 export function reduce(state: TankState, action: Action): TankState {
   switch (action.type) {
     case "bootstrap": {
@@ -803,6 +830,7 @@ export function reduce(state: TankState, action: Action): TankState {
       const entitlements = action.entitlements
         ? { ...state.entitlements, [action.workspace.id]: action.entitlements }
         : state.entitlements;
+      const workspaceSetup = withSetup(state.workspaceSetup, action.workspace.id, action.setup);
       const threadLiveStreams =
         action.threadLiveStreams === undefined
           ? state.threadLiveStreams
@@ -820,8 +848,11 @@ export function reduce(state: TankState, action: Action): TankState {
         threadReadStates,
         unreadNotificationCount,
         entitlements,
+        workspaceSetup,
       };
     }
+    case "workspaceSetup/set":
+      return { ...state, workspaceSetup: withSetup(state.workspaceSetup, action.workspaceId, action.setup) };
     case "entitlements/set":
       return {
         ...state,
@@ -1478,6 +1509,7 @@ export type KnownEventPayload =
   | ScheduledMessageSent
   | UserGroupUpdated
   | WorkspaceChannelGroupsUpdated
+  | WorkspaceSetupUpdated
   | HuddleStarted
   | HuddleParticipantsChanged
   | HuddleEnded
@@ -1536,6 +1568,9 @@ export function envelopeToActions(env: Envelope, now: number): Action[] {
       return payload.message ? [{ type: "messages/created", message: payload.message }] : [];
     case "tank.events.v1.MessageUpdated":
       return payload.message ? [{ type: "messages/updated", message: payload.message }] : [];
+    case "tank.events.v1.WorkspaceSetupUpdated":
+      // The whole setup, so it replaces what the store held (pieces and trials alike).
+      return [{ type: "workspaceSetup/set", workspaceId: payload.workspaceId, setup: payload.setup ?? null }];
     case "tank.events.v1.FileDeleted":
       return [{ type: "files/deleted", fileId: payload.fileId, messageIds: payload.messageIds }];
     case "tank.events.v1.MessageDeleted":

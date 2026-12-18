@@ -488,6 +488,15 @@ export function useUnreadNotificationCount(workspaceId) {
 export function useEntitlements(workspaceId) {
     return useTankSelector(useCallback((s) => s.getState().entitlements[workspaceId], [workspaceId]));
 }
+// ---------------------------------------------------------------- workspace setup
+/**
+ * Guide's tailored setup of this workspace (pieces, trials, progress). `undefined` means an ordinary
+ * workspace: until bootstrap lands, and always for a workspace Guide never set up. Live through
+ * `workspace_setup.updated`.
+ */
+export function useWorkspaceSetup(workspaceId) {
+    return useTankSelector(useCallback((s) => s.getState().workspaceSetup[workspaceId], [workspaceId]));
+}
 // ---------------------------------------------------------------- agent runs
 /** One run by id; fetched with `GetRun` on mount when the store does not have it. */
 export function useRun(runId, opts = {}) {

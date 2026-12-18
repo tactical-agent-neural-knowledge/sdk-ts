@@ -48,7 +48,12 @@ import type { Notification } from "../contracts/tank/notification/v1/notificatio
 import type { Presence } from "../contracts/tank/presence/v1/presence_pb.js";
 import type { Task } from "../contracts/tank/task/v1/task_pb.js";
 import type { Mark, MarkType, WaitingDirection, WaitingOnItem } from "../contracts/tank/topo/v1/topo_pb.js";
-import type { Entitlements, Preferences, Workspace } from "../contracts/tank/workspace/v1/workspace_pb.js";
+import type {
+  Entitlements,
+  Preferences,
+  Workspace,
+  WorkspaceSetup,
+} from "../contracts/tank/workspace/v1/workspace_pb.js";
 import {
   PreferencesSchema,
   PreparationState,
@@ -717,6 +722,19 @@ export function useUnreadNotificationCount(workspaceId: string): number {
 export function useEntitlements(workspaceId: string): Entitlements | undefined {
   return useTankSelector(
     useCallback((s: TankStore) => s.getState().entitlements[workspaceId], [workspaceId]),
+  );
+}
+
+// ---------------------------------------------------------------- workspace setup
+
+/**
+ * Guide's tailored setup of this workspace (pieces, trials, progress). `undefined` means an ordinary
+ * workspace: until bootstrap lands, and always for a workspace Guide never set up. Live through
+ * `workspace_setup.updated`.
+ */
+export function useWorkspaceSetup(workspaceId: string): WorkspaceSetup | undefined {
+  return useTankSelector(
+    useCallback((s: TankStore) => s.getState().workspaceSetup[workspaceId], [workspaceId]),
   );
 }
 

@@ -67,6 +67,7 @@ export function initialState() {
         notificationIds: {},
         unreadNotificationCount: {},
         entitlements: {},
+        workspaceSetup: {},
         notificationPaging: {},
         runsById: {},
         runsByThread: {},
@@ -374,6 +375,17 @@ function liveOn(state, key) {
     return state.threadLiveStreams[key] ?? state.threadLiveStreamDefault;
 }
 // ---------------------------------------------------------------- reducer
+/** Sets, or with `null` clears, one workspace's setup; `undefined` (the field absent) leaves the map as it is. */
+function withSetup(map, workspaceId, setup) {
+    if (setup === undefined)
+        return map;
+    const next = { ...map };
+    if (setup)
+        next[workspaceId] = setup;
+    else
+        delete next[workspaceId];
+    return next;
+}
 export function reduce(state, action) {
     switch (action.type) {
         case "bootstrap": {
@@ -419,6 +431,7 @@ export function reduce(state, action) {
             const entitlements = action.entitlements
                 ? { ...state.entitlements, [action.workspace.id]: action.entitlements }
                 : state.entitlements;
+            const workspaceSetup = withSetup(state.workspaceSetup, action.workspace.id, action.setup);
             const threadLiveStreams = action.threadLiveStreams === undefined
                 ? state.threadLiveStreams
                 : threadLiveStreamsFrom(action.threadLiveStreams);
@@ -435,8 +448,11 @@ export function reduce(state, action) {
                 threadReadStates,
                 unreadNotificationCount,
                 entitlements,
+                workspaceSetup,
             };
         }
+        case "workspaceSetup/set":
+            return { ...state, workspaceSetup: withSetup(state.workspaceSetup, action.workspaceId, action.setup) };
         case "entitlements/set":
             return {
                 ...state,
@@ -1141,6 +1157,9 @@ export function envelopeToActions(env, now) {
             return payload.message ? [{ type: "messages/created", message: payload.message }] : [];
         case "tank.events.v1.MessageUpdated":
             return payload.message ? [{ type: "messages/updated", message: payload.message }] : [];
+        case "tank.events.v1.WorkspaceSetupUpdated":
+            // The whole setup, so it replaces what the store held (pieces and trials alike).
+            return [{ type: "workspaceSetup/set", workspaceId: payload.workspaceId, setup: payload.setup ?? null }];
         case "tank.events.v1.FileDeleted":
             return [{ type: "files/deleted", fileId: payload.fileId, messageIds: payload.messageIds }];
         case "tank.events.v1.MessageDeleted":

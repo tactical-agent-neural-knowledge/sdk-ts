@@ -31,7 +31,7 @@ import { NeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { ReviewService } from "../contracts/tank/review/v1/review_pb.js";
 import { TaskSort as TaskListSort, TaskNotifySchema, TaskService, } from "../contracts/tank/task/v1/task_pb.js";
 import { TopoService } from "../contracts/tank/topo/v1/topo_pb.js";
-import { GetBootstrapResponseSchema, Role, SidebarLayoutSchema, WorkspaceService, } from "../contracts/tank/workspace/v1/workspace_pb.js";
+import { GetBootstrapResponseSchema, Role, SidebarLayoutSchema, WorkspaceService, WorkspaceSetupSchema, } from "../contracts/tank/workspace/v1/workspace_pb.js";
 import { Backoff } from "./backoff.js";
 import { Emitter } from "./emitter.js";
 import { RealtimeClient } from "./realtime.js";
@@ -435,6 +435,7 @@ export class TankClient {
                 unreadNotificationCount: res.unreadNotificationCount,
                 entitlements: res.entitlements,
                 pruneIfAbsent: known,
+                setup: res.setup ?? null,
             });
             // Archived Treads are never in a bootstrap, so their absence proves nothing: ask
             // about each one still held, and a deleted one (NotFound) leaves the store.
@@ -1199,6 +1200,30 @@ export class TankClient {
         this.store.dispatch({ type: "tasks/upsert", tasks: res.tasks });
         return res;
     }
+    /**
+     * Starts a 7-day free trial of a product add-on (blueprint, atlas, books). The answer is the trial,
+     * which is added to the setup's trials at once; the pieces and the full setup follow in
+     * `workspace_setup.updated`. Trials the server refuses (a second one, a product not on trial) reject.
+     */
+    async startProductTrial(workspaceId, addon) {
+        const res = await this.workspaces.startProductTrial({ workspaceId, addon });
+        const setup = this.store.getState().workspaceSetup[workspaceId];
+        if (res.trial && setup) {
+            const trials = [...setup.trials.filter((t) => t.addon !== addon), res.trial];
+            this.store.dispatch({
+                type: "workspaceSetup/set",
+                workspaceId,
+                setup: create(WorkspaceSetupSchema, {
+                    state: setup.state,
+                    answered: setup.answered,
+                    total: setup.total,
+                    pieces: setup.pieces,
+                    trials,
+                }),
+            });
+        }
+        return res.trial;
+    }
     async getTask(taskId) {
         return this.keepTask(await this.tasks.getTask({ taskId }));
     }
@@ -1824,6 +1849,7 @@ export class TankClient {
                         members: res.members,
                         unreadNotificationCount: res.unreadNotificationCount,
                         entitlements: res.entitlements,
+                        setup: res.setup,
                     });
                 }
             }
