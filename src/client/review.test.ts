@@ -9,7 +9,7 @@ import {
   StrokeSchema,
 } from "../contracts/tank/review/v1/review_pb.js";
 import { createTankClient } from "./client.js";
-import { approvalLabel, formatTimecode, reviewTokenFromPath } from "./review.js";
+import { approvalLabel, createPublicCollabClient, formatTimecode, reviewTokenFromPath } from "./review.js";
 
 describe("review on library assets", () => {
   it("keeps a comment's timecode and drawing through the wire", () => {
@@ -46,6 +46,18 @@ describe("review on library assets", () => {
     } as never);
     const res = await c.review.addComment({ assetId: "a1", body: "Nice", timecodeMs: 1000n });
     expect(res.comment?.assetId).toBe("a1");
+  });
+
+  it("has the collab client and the public collab service", () => {
+    const c = createTankClient({
+      baseUrl: "http://unused",
+      auth: "cookie",
+      realtime: { enabled: false },
+    } as never);
+    expect(typeof c.collab.createUploadLink).toBe("function");
+    expect(flatReview.PublicCollabService.typeName).toBe("tank.review.v1.PublicCollabService");
+    const pub = createPublicCollabClient({ baseUrl: "http://unused/" });
+    expect(typeof pub.openUploadLink).toBe("function");
   });
 
   it("reaches the flat path with the public service", () => {

@@ -1,4 +1,5 @@
 import { type Client } from "@connectrpc/connect";
+import { PublicCollabService } from "../contracts/tank/review/v1/collab_pb.js";
 import { PublicNeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { PublicReviewService } from "../contracts/tank/review/v1/review_pb.js";
 /**
@@ -15,6 +16,11 @@ export declare function createPublicNeuralReviewClient(opts: {
     baseUrl: string;
     fetch?: typeof globalThis.fetch;
 }): Client<typeof PublicNeuralReviewService>;
+/** Upload links and presentations for outsiders, with the same cookieless transport. */
+export declare function createPublicCollabClient(opts: {
+    baseUrl: string;
+    fetch?: typeof globalThis.fetch;
+}): Client<typeof PublicCollabService>;
 /** The token in a review link, https://app.tank.chat/r/<token>; "" when the path is not one. */
 export declare function reviewTokenFromPath(path: string): string;
 /** The approval statuses an asset can carry, in the order a picker lists them. */

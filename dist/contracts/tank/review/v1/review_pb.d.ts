@@ -117,12 +117,52 @@ export type Comment = Message<"tank.review.v1.Comment"> & {
      * @generated from field: bool neural = 15;
      */
     neural: boolean;
+    /**
+     * Seen only by people in the workspace: never on a review link or by a guest.
+     *
+     * @generated from field: bool internal = 16;
+     */
+    internal: boolean;
+    /**
+     * Files attached to the comment (tank.files.v1 ids): a reference picture, a PDF of notes.
+     *
+     * @generated from field: repeated tank.review.v1.CommentAttachment attachments = 17;
+     */
+    attachments: CommentAttachment[];
 };
 /**
  * Describes the message tank.review.v1.Comment.
  * Use `create(CommentSchema)` to create a new message.
  */
 export declare const CommentSchema: GenMessage<Comment>;
+/**
+ * A file on a comment. A reviewer on a link reads it through the link's session.
+ *
+ * @generated from message tank.review.v1.CommentAttachment
+ */
+export type CommentAttachment = Message<"tank.review.v1.CommentAttachment"> & {
+    /**
+     * @generated from field: string file_id = 1;
+     */
+    fileId: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * @generated from field: string content_type = 3;
+     */
+    contentType: string;
+    /**
+     * @generated from field: int64 size_bytes = 4;
+     */
+    sizeBytes: bigint;
+};
+/**
+ * Describes the message tank.review.v1.CommentAttachment.
+ * Use `create(CommentAttachmentSchema)` to create a new message.
+ */
+export declare const CommentAttachmentSchema: GenMessage<CommentAttachment>;
 /**
  * none | in_progress | needs_review | changes_requested | approved
  *
@@ -311,6 +351,20 @@ export type ShareLink = Message<"tank.review.v1.ShareLink"> & {
      * @generated from field: google.protobuf.Timestamp last_viewed_at = 18;
      */
     lastViewedAt?: Timestamp;
+    /**
+     * none | visible (name and time, as watermark) | session (name, email, address and time,
+     * moving across the frame) | forensic (also an invisible per-viewer mark in the picture).
+     *
+     * @generated from field: string watermark_mode = 19;
+     */
+    watermarkMode: string;
+    /**
+     * Ask the viewer's browser to keep the picture off screen captures and recordings where it
+     * can (blur on lost focus, no picture-in-picture, no right-click save). A deterrent only.
+     *
+     * @generated from field: bool capture_deterrence = 20;
+     */
+    captureDeterrence: boolean;
 };
 /**
  * Describes the message tank.review.v1.ShareLink.
@@ -457,6 +511,16 @@ export type AddCommentRequest = Message<"tank.review.v1.AddCommentRequest"> & {
      * @generated from field: repeated tank.review.v1.Stroke strokes = 6;
      */
     strokes: Stroke[];
+    /**
+     * @generated from field: bool internal = 7;
+     */
+    internal: boolean;
+    /**
+     * Files already uploaded through tank.files.v1 (ready), at most 10.
+     *
+     * @generated from field: repeated string file_ids = 8;
+     */
+    fileIds: string[];
 };
 /**
  * Describes the message tank.review.v1.AddCommentRequest.
@@ -716,6 +780,14 @@ export type CreateShareLinkRequest = Message<"tank.review.v1.CreateShareLinkRequ
      * @generated from field: bool show_all_versions = 10;
      */
     showAllVersions: boolean;
+    /**
+     * @generated from field: string watermark_mode = 11;
+     */
+    watermarkMode: string;
+    /**
+     * @generated from field: bool capture_deterrence = 12;
+     */
+    captureDeterrence: boolean;
 };
 /**
  * Describes the message tank.review.v1.CreateShareLinkRequest.
@@ -809,11 +881,20 @@ export type UpdateShareLinkRequest = Message<"tank.review.v1.UpdateShareLinkRequ
      */
     revoked: boolean;
     /**
-     * Which fields to apply: name, password, expires_at, allow_comments, allow_download, watermark, revoked.
+     * Which fields to apply: name, password, expires_at, allow_comments, allow_download, watermark,
+     * revoked, watermark_mode, capture_deterrence.
      *
      * @generated from field: repeated string update = 9;
      */
     update: string[];
+    /**
+     * @generated from field: string watermark_mode = 10;
+     */
+    watermarkMode: string;
+    /**
+     * @generated from field: bool capture_deterrence = 11;
+     */
+    captureDeterrence: boolean;
 };
 /**
  * Describes the message tank.review.v1.UpdateShareLinkRequest.
@@ -1259,6 +1340,23 @@ export type OpenReviewResponse = Message<"tank.review.v1.OpenReviewResponse"> & 
      * @generated from field: google.protobuf.Timestamp expires_at = 11;
      */
     expiresAt?: Timestamp;
+    /**
+     * How to draw the watermark (ShareLink.watermark_mode) and whether to deter capture.
+     *
+     * @generated from field: string watermark_mode = 12;
+     */
+    watermarkMode: string;
+    /**
+     * @generated from field: bool capture_deterrence = 13;
+     */
+    captureDeterrence: boolean;
+    /**
+     * The viewer's session mark for a session or forensic watermark: a short code the server
+     * can trace back to this session from a leaked frame.
+     *
+     * @generated from field: string viewer_mark = 14;
+     */
+    viewerMark: string;
 };
 /**
  * Describes the message tank.review.v1.OpenReviewResponse.

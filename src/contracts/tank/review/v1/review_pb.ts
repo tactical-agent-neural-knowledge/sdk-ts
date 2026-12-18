@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/review/v1/review.proto.
  */
 export const file_tank_review_v1_review: GenFile = /*@__PURE__*/
-  fileDesc("Cht0YW5rL3Jldmlldy92MS9yZXZpZXcucHJvdG8SDnRhbmsucmV2aWV3LnYxIkQKBlN0cm9rZRIMCgR0b29sGAEgASgJEg0KBWNvbG9yGAIgASgJEg0KBXdpZHRoGAMgASgCEg4KBnBvaW50cxgEIAMoAiLgAgoHQ29tbWVudBIKCgJpZBgBIAEoCRIQCghhc3NldF9pZBgCIAEoCRIRCglwYXJlbnRfaWQYAyABKAkSDAoEYm9keRgEIAEoCRITCgt0aW1lY29kZV9tcxgFIAEoAxIOCgZlbmRfbXMYBiABKAMSJwoHc3Ryb2tlcxgHIAMoCzIWLnRhbmsucmV2aWV3LnYxLlN0cm9rZRIRCglhdXRob3JfaWQYCCABKAkSEwoLYXV0aG9yX25hbWUYCSABKAkSDQoFZ3Vlc3QYCiABKAgSEAoIcmVzb2x2ZWQYCyABKAgSLgoKY3JlYXRlZF9hdBgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgNIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDwoHdmVyc2lvbhgOIAEoBRIOCgZuZXVyYWwYDyABKAgifQoIQXBwcm92YWwSEAoIYXNzZXRfaWQYASABKAkSDgoGc3RhdHVzGAIgASgJEg4KBnNldF9ieRgDIAEoCRITCgtzZXRfYnlfbmFtZRgEIAEoCRIqCgZzZXRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wItoBCgdWZXJzaW9uEg4KBm51bWJlchgBIAEoBRIQCghhc3NldF9pZBgCIAEoCRINCgV0aXRsZRgDIAEoCRIVCg10aHVtYm5haWxfdXJsGAQgASgJEhMKC2R1cmF0aW9uX21zGAUgASgDEhUKDWNvbW1lbnRfY291bnQYBiABKAUSFwoPYXBwcm92YWxfc3RhdHVzGAcgASgJEi4KCmNyZWF0ZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmNyZWF0ZWRfYnkYCSABKAkiRQoMVmVyc2lvblN0YWNrEgoKAmlkGAEgASgJEikKCHZlcnNpb25zGAIgAygLMhcudGFuay5yZXZpZXcudjEuVmVyc2lvbiLMAwoJU2hhcmVMaW5rEgoKAmlkGAEgASgJEhQKDHdvcmtzcGFjZV9pZBgCIAEoCRIRCglhc3NldF9pZHMYAyADKAkSFQoNY29sbGVjdGlvbl9pZBgEIAEoCRIMCgRuYW1lGAUgASgJEgsKA3VybBgGIAEoCRIUCgxoYXNfcGFzc3dvcmQYByABKAgSLgoKZXhwaXJlc19hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFgoOYWxsb3dfY29tbWVudHMYCSABKAgSFgoOYWxsb3dfZG93bmxvYWQYCiABKAgSEQoJd2F0ZXJtYXJrGAsgASgIEhkKEXNob3dfYWxsX3ZlcnNpb25zGAwgASgIEg8KB3Jldm9rZWQYDSABKAgSEgoKdmlld19jb3VudBgOIAEoBRISCgpjcmVhdGVkX2J5GA8gASgJEi4KCmNyZWF0ZWRfYXQYECABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhcKD3JlY2lwaWVudF9lbWFpbBgRIAEoCRIyCg5sYXN0X3ZpZXdlZF9hdBgSIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAi3QEKBUd1ZXN0EgoKAmlkGAEgASgJEhUKDWNvbGxlY3Rpb25faWQYAiABKAkSDQoFZW1haWwYAyABKAkSDAoEbmFtZRgEIAEoCRIMCgRyb2xlGAUgASgJEhIKCmludml0ZWRfYnkYBiABKAkSLgoKaW52aXRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMAoMbGFzdF9zZWVuX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIQCghsaW5rX3VybBgJIAEoCSJUChFUcmFuc2NyaXB0U2VnbWVudBIQCghzdGFydF9tcxgBIAEoAxIOCgZlbmRfbXMYAiABKAMSDAoEdGV4dBgDIAEoCRIPCgdzcGVha2VyGAQgASgJIjYKE0xpc3RDb21tZW50c1JlcXVlc3QSEAoIYXNzZXRfaWQYASABKAkSDQoFc3RhY2sYAiABKAgiQQoUTGlzdENvbW1lbnRzUmVzcG9uc2USKQoIY29tbWVudHMYASADKAsyFy50YW5rLnJldmlldy52MS5Db21tZW50IpQBChFBZGRDb21tZW50UmVxdWVzdBIQCghhc3NldF9pZBgBIAEoCRIRCglwYXJlbnRfaWQYAiABKAkSDAoEYm9keRgDIAEoCRITCgt0aW1lY29kZV9tcxgEIAEoAxIOCgZlbmRfbXMYBSABKAMSJwoHc3Ryb2tlcxgGIAMoCzIWLnRhbmsucmV2aWV3LnYxLlN0cm9rZSI+ChJBZGRDb21tZW50UmVzcG9uc2USKAoHY29tbWVudBgBIAEoCzIXLnRhbmsucmV2aWV3LnYxLkNvbW1lbnQiWgoUVXBkYXRlQ29tbWVudFJlcXVlc3QSEgoKY29tbWVudF9pZBgBIAEoCRIMCgRib2R5GAIgASgJEhAKCHJlc29sdmVkGAMgASgIEg4KBnVwZGF0ZRgEIAMoCSJBChVVcGRhdGVDb21tZW50UmVzcG9uc2USKAoHY29tbWVudBgBIAEoCzIXLnRhbmsucmV2aWV3LnYxLkNvbW1lbnQiKgoURGVsZXRlQ29tbWVudFJlcXVlc3QSEgoKY29tbWVudF9pZBgBIAEoCSIXChVEZWxldGVDb21tZW50UmVzcG9uc2UiNgoSU2V0QXBwcm92YWxSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJEg4KBnN0YXR1cxgCIAEoCSJBChNTZXRBcHByb3ZhbFJlc3BvbnNlEioKCGFwcHJvdmFsGAEgASgLMhgudGFuay5yZXZpZXcudjEuQXBwcm92YWwiKgoWR2V0VmVyc2lvblN0YWNrUmVxdWVzdBIQCghhc3NldF9pZBgBIAEoCSJGChdHZXRWZXJzaW9uU3RhY2tSZXNwb25zZRIrCgVzdGFjaxgBIAEoCzIcLnRhbmsucmV2aWV3LnYxLlZlcnNpb25TdGFjayI7ChFBZGRWZXJzaW9uUmVxdWVzdBIQCghhc3NldF9pZBgBIAEoCRIUCgxuZXdfYXNzZXRfaWQYAiABKAkiQQoSQWRkVmVyc2lvblJlc3BvbnNlEisKBXN0YWNrGAEgASgLMhwudGFuay5yZXZpZXcudjEuVmVyc2lvblN0YWNrIigKFFJlbW92ZVZlcnNpb25SZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJIkQKFVJlbW92ZVZlcnNpb25SZXNwb25zZRIrCgVzdGFjaxgBIAEoCzIcLnRhbmsucmV2aWV3LnYxLlZlcnNpb25TdGFjayKGAgoWQ3JlYXRlU2hhcmVMaW5rUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEQoJYXNzZXRfaWRzGAIgAygJEhUKDWNvbGxlY3Rpb25faWQYAyABKAkSDAoEbmFtZRgEIAEoCRIQCghwYXNzd29yZBgFIAEoCRIuCgpleHBpcmVzX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIWCg5hbGxvd19jb21tZW50cxgHIAEoCBIWCg5hbGxvd19kb3dubG9hZBgIIAEoCBIRCgl3YXRlcm1hcmsYCSABKAgSGQoRc2hvd19hbGxfdmVyc2lvbnMYCiABKAgiQgoXQ3JlYXRlU2hhcmVMaW5rUmVzcG9uc2USJwoEbGluaxgBIAEoCzIZLnRhbmsucmV2aWV3LnYxLlNoYXJlTGluayI/ChVMaXN0U2hhcmVMaW5rc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhAKCGFzc2V0X2lkGAIgASgJIkIKFkxpc3RTaGFyZUxpbmtzUmVzcG9uc2USKAoFbGlua3MYASADKAsyGS50YW5rLnJldmlldy52MS5TaGFyZUxpbmsi3QEKFlVwZGF0ZVNoYXJlTGlua1JlcXVlc3QSDwoHbGlua19pZBgBIAEoCRIMCgRuYW1lGAIgASgJEhAKCHBhc3N3b3JkGAMgASgJEi4KCmV4cGlyZXNfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhYKDmFsbG93X2NvbW1lbnRzGAUgASgIEhYKDmFsbG93X2Rvd25sb2FkGAYgASgIEhEKCXdhdGVybWFyaxgHIAEoCBIPCgdyZXZva2VkGAggASgIEg4KBnVwZGF0ZRgJIAMoCSJCChdVcGRhdGVTaGFyZUxpbmtSZXNwb25zZRInCgRsaW5rGAEgASgLMhkudGFuay5yZXZpZXcudjEuU2hhcmVMaW5rImcKEkludml0ZUd1ZXN0UmVxdWVzdBIVCg1jb2xsZWN0aW9uX2lkGAEgASgJEg0KBWVtYWlsGAIgASgJEgwKBG5hbWUYAyABKAkSDAoEcm9sZRgEIAEoCRIPCgdtZXNzYWdlGAUgASgJIjsKE0ludml0ZUd1ZXN0UmVzcG9uc2USJAoFZ3Vlc3QYASABKAsyFS50YW5rLnJldmlldy52MS5HdWVzdCIqChFMaXN0R3Vlc3RzUmVxdWVzdBIVCg1jb2xsZWN0aW9uX2lkGAEgASgJIjsKEkxpc3RHdWVzdHNSZXNwb25zZRIlCgZndWVzdHMYASADKAsyFS50YW5rLnJldmlldy52MS5HdWVzdCI0ChJVcGRhdGVHdWVzdFJlcXVlc3QSEAoIZ3Vlc3RfaWQYASABKAkSDAoEcm9sZRgCIAEoCSI7ChNVcGRhdGVHdWVzdFJlc3BvbnNlEiQKBWd1ZXN0GAEgASgLMhUudGFuay5yZXZpZXcudjEuR3Vlc3QiJgoSUmVtb3ZlR3Vlc3RSZXF1ZXN0EhAKCGd1ZXN0X2lkGAEgASgJIhUKE1JlbW92ZUd1ZXN0UmVzcG9uc2UiKAoUR2V0VHJhbnNjcmlwdFJlcXVlc3QSEAoIYXNzZXRfaWQYASABKAkibQoVR2V0VHJhbnNjcmlwdFJlc3BvbnNlEjMKCHNlZ21lbnRzGAEgAygLMiEudGFuay5yZXZpZXcudjEuVHJhbnNjcmlwdFNlZ21lbnQSEAoIbGFuZ3VhZ2UYAiABKAkSDQoFc3RhdGUYAyABKAkiqgEKFEV4cG9ydE1hcmtlcnNSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJEiwKBmZvcm1hdBgCIAEoDjIcLnRhbmsucmV2aWV3LnYxLk1hcmtlckZvcm1hdBIYChBpbmNsdWRlX3Jlc29sdmVkGAMgASgIEg8KB2Zwc19udW0YBCABKAUSDwoHZnBzX2RlbhgFIAEoBRIWCg5zdGFydF90aW1lY29kZRgGIAEoCSJeChVFeHBvcnRNYXJrZXJzUmVzcG9uc2USEAoIZmlsZW5hbWUYASABKAkSDAoEbWltZRgCIAEoCRIPCgdjb250ZW50GAMgASgMEhQKDG1hcmtlcl9jb3VudBgEIAEoBSKAAQoUSW1wb3J0TWFya2Vyc1JlcXVlc3QSEAoIYXNzZXRfaWQYASABKAkSLAoGZm9ybWF0GAIgASgOMhwudGFuay5yZXZpZXcudjEuTWFya2VyRm9ybWF0Eg8KB2NvbnRlbnQYAyABKAwSFwoPc2tpcF9kdXBsaWNhdGVzGAQgASgIIlMKFUltcG9ydE1hcmtlcnNSZXNwb25zZRIpCghjb21tZW50cxgBIAMoCzIXLnRhbmsucmV2aWV3LnYxLkNvbW1lbnQSDwoHc2tpcHBlZBgCIAEoBSKCAgoLUmV2aWV3QXNzZXQSCgoCaWQYASABKAkSDQoFdGl0bGUYAiABKAkSDAoEa2luZBgDIAEoCRITCgtkdXJhdGlvbl9tcxgEIAEoAxINCgV3aWR0aBgFIAEoBRIOCgZoZWlnaHQYBiABKAUSFQoNdGh1bWJuYWlsX3VybBgHIAEoCRIUCgxwbGF5YmFja191cmwYCCABKAkSFAoMZG93bmxvYWRfdXJsGAkgASgJEhcKD2FwcHJvdmFsX3N0YXR1cxgKIAEoCRIpCgh2ZXJzaW9ucxgLIAMoCzIXLnRhbmsucmV2aWV3LnYxLlZlcnNpb24SDwoHdmVyc2lvbhgMIAEoBSJRChFPcGVuUmV2aWV3UmVxdWVzdBINCgV0b2tlbhgBIAEoCRIQCghwYXNzd29yZBgCIAEoCRIMCgRuYW1lGAMgASgJEg0KBWVtYWlsGAQgASgJIqwCChJPcGVuUmV2aWV3UmVzcG9uc2USFgoObmVlZHNfcGFzc3dvcmQYASABKAgSEgoKbmVlZHNfbmFtZRgCIAEoCBIPCgdzZXNzaW9uGAMgASgJEgwKBG5hbWUYBCABKAkSFgoOd29ya3NwYWNlX25hbWUYBSABKAkSKwoGYXNzZXRzGAYgAygLMhsudGFuay5yZXZpZXcudjEuUmV2aWV3QXNzZXQSFgoOYWxsb3dfY29tbWVudHMYByABKAgSFgoOYWxsb3dfZG93bmxvYWQYCCABKAgSEQoJd2F0ZXJtYXJrGAkgASgJEhMKC2Nhbl9hcHByb3ZlGAogASgIEi4KCmV4cGlyZXNfYXQYCyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIj4KGUxpc3RSZXZpZXdDb21tZW50c1JlcXVlc3QSDwoHc2Vzc2lvbhgBIAEoCRIQCghhc3NldF9pZBgCIAEoCSJHChpMaXN0UmV2aWV3Q29tbWVudHNSZXNwb25zZRIpCghjb21tZW50cxgBIAMoCzIXLnRhbmsucmV2aWV3LnYxLkNvbW1lbnQiqwEKF0FkZFJldmlld0NvbW1lbnRSZXF1ZXN0Eg8KB3Nlc3Npb24YASABKAkSEAoIYXNzZXRfaWQYAiABKAkSEQoJcGFyZW50X2lkGAMgASgJEgwKBGJvZHkYBCABKAkSEwoLdGltZWNvZGVfbXMYBSABKAMSDgoGZW5kX21zGAYgASgDEicKB3N0cm9rZXMYByADKAsyFi50YW5rLnJldmlldy52MS5TdHJva2UiRAoYQWRkUmV2aWV3Q29tbWVudFJlc3BvbnNlEigKB2NvbW1lbnQYASABKAsyFy50YW5rLnJldmlldy52MS5Db21tZW50Ik0KGFNldFJldmlld0FwcHJvdmFsUmVxdWVzdBIPCgdzZXNzaW9uGAEgASgJEhAKCGFzc2V0X2lkGAIgASgJEg4KBnN0YXR1cxgDIAEoCSJHChlTZXRSZXZpZXdBcHByb3ZhbFJlc3BvbnNlEioKCGFwcHJvdmFsGAEgASgLMhgudGFuay5yZXZpZXcudjEuQXBwcm92YWwiPwoaR2V0UmV2aWV3VHJhbnNjcmlwdFJlcXVlc3QSDwoHc2Vzc2lvbhgBIAEoCRIQCghhc3NldF9pZBgCIAEoCSJSChtHZXRSZXZpZXdUcmFuc2NyaXB0UmVzcG9uc2USMwoIc2VnbWVudHMYASADKAsyIS50YW5rLnJldmlldy52MS5UcmFuc2NyaXB0U2VnbWVudCqdAQoMTWFya2VyRm9ybWF0Eh0KGU1BUktFUl9GT1JNQVRfVU5TUEVDSUZJRUQQABIYChRNQVJLRVJfRk9STUFUX0ZDUFhNTBABEh4KGk1BUktFUl9GT1JNQVRfUFJFTUlFUkVfWE1MEAISHQoZTUFSS0VSX0ZPUk1BVF9SRVNPTFZFX0VETBADEhUKEU1BUktFUl9GT1JNQVRfQ1NWEAQyig0KDVJldmlld1NlcnZpY2USWQoMTGlzdENvbW1lbnRzEiMudGFuay5yZXZpZXcudjEuTGlzdENvbW1lbnRzUmVxdWVzdBokLnRhbmsucmV2aWV3LnYxLkxpc3RDb21tZW50c1Jlc3BvbnNlElMKCkFkZENvbW1lbnQSIS50YW5rLnJldmlldy52MS5BZGRDb21tZW50UmVxdWVzdBoiLnRhbmsucmV2aWV3LnYxLkFkZENvbW1lbnRSZXNwb25zZRJcCg1VcGRhdGVDb21tZW50EiQudGFuay5yZXZpZXcudjEuVXBkYXRlQ29tbWVudFJlcXVlc3QaJS50YW5rLnJldmlldy52MS5VcGRhdGVDb21tZW50UmVzcG9uc2USXAoNRGVsZXRlQ29tbWVudBIkLnRhbmsucmV2aWV3LnYxLkRlbGV0ZUNvbW1lbnRSZXF1ZXN0GiUudGFuay5yZXZpZXcudjEuRGVsZXRlQ29tbWVudFJlc3BvbnNlElYKC1NldEFwcHJvdmFsEiIudGFuay5yZXZpZXcudjEuU2V0QXBwcm92YWxSZXF1ZXN0GiMudGFuay5yZXZpZXcudjEuU2V0QXBwcm92YWxSZXNwb25zZRJiCg9HZXRWZXJzaW9uU3RhY2sSJi50YW5rLnJldmlldy52MS5HZXRWZXJzaW9uU3RhY2tSZXF1ZXN0GicudGFuay5yZXZpZXcudjEuR2V0VmVyc2lvblN0YWNrUmVzcG9uc2USUwoKQWRkVmVyc2lvbhIhLnRhbmsucmV2aWV3LnYxLkFkZFZlcnNpb25SZXF1ZXN0GiIudGFuay5yZXZpZXcudjEuQWRkVmVyc2lvblJlc3BvbnNlElwKDVJlbW92ZVZlcnNpb24SJC50YW5rLnJldmlldy52MS5SZW1vdmVWZXJzaW9uUmVxdWVzdBolLnRhbmsucmV2aWV3LnYxLlJlbW92ZVZlcnNpb25SZXNwb25zZRJiCg9DcmVhdGVTaGFyZUxpbmsSJi50YW5rLnJldmlldy52MS5DcmVhdGVTaGFyZUxpbmtSZXF1ZXN0GicudGFuay5yZXZpZXcudjEuQ3JlYXRlU2hhcmVMaW5rUmVzcG9uc2USXwoOTGlzdFNoYXJlTGlua3MSJS50YW5rLnJldmlldy52MS5MaXN0U2hhcmVMaW5rc1JlcXVlc3QaJi50YW5rLnJldmlldy52MS5MaXN0U2hhcmVMaW5rc1Jlc3BvbnNlEmIKD1VwZGF0ZVNoYXJlTGluaxImLnRhbmsucmV2aWV3LnYxLlVwZGF0ZVNoYXJlTGlua1JlcXVlc3QaJy50YW5rLnJldmlldy52MS5VcGRhdGVTaGFyZUxpbmtSZXNwb25zZRJWCgtJbnZpdGVHdWVzdBIiLnRhbmsucmV2aWV3LnYxLkludml0ZUd1ZXN0UmVxdWVzdBojLnRhbmsucmV2aWV3LnYxLkludml0ZUd1ZXN0UmVzcG9uc2USUwoKTGlzdEd1ZXN0cxIhLnRhbmsucmV2aWV3LnYxLkxpc3RHdWVzdHNSZXF1ZXN0GiIudGFuay5yZXZpZXcudjEuTGlzdEd1ZXN0c1Jlc3BvbnNlElYKC1VwZGF0ZUd1ZXN0EiIudGFuay5yZXZpZXcudjEuVXBkYXRlR3Vlc3RSZXF1ZXN0GiMudGFuay5yZXZpZXcudjEuVXBkYXRlR3Vlc3RSZXNwb25zZRJWCgtSZW1vdmVHdWVzdBIiLnRhbmsucmV2aWV3LnYxLlJlbW92ZUd1ZXN0UmVxdWVzdBojLnRhbmsucmV2aWV3LnYxLlJlbW92ZUd1ZXN0UmVzcG9uc2USXAoNR2V0VHJhbnNjcmlwdBIkLnRhbmsucmV2aWV3LnYxLkdldFRyYW5zY3JpcHRSZXF1ZXN0GiUudGFuay5yZXZpZXcudjEuR2V0VHJhbnNjcmlwdFJlc3BvbnNlElwKDUV4cG9ydE1hcmtlcnMSJC50YW5rLnJldmlldy52MS5FeHBvcnRNYXJrZXJzUmVxdWVzdBolLnRhbmsucmV2aWV3LnYxLkV4cG9ydE1hcmtlcnNSZXNwb25zZRJcCg1JbXBvcnRNYXJrZXJzEiQudGFuay5yZXZpZXcudjEuSW1wb3J0TWFya2Vyc1JlcXVlc3QaJS50YW5rLnJldmlldy52MS5JbXBvcnRNYXJrZXJzUmVzcG9uc2UymAQKE1B1YmxpY1Jldmlld1NlcnZpY2USUwoKT3BlblJldmlldxIhLnRhbmsucmV2aWV3LnYxLk9wZW5SZXZpZXdSZXF1ZXN0GiIudGFuay5yZXZpZXcudjEuT3BlblJldmlld1Jlc3BvbnNlEmsKEkxpc3RSZXZpZXdDb21tZW50cxIpLnRhbmsucmV2aWV3LnYxLkxpc3RSZXZpZXdDb21tZW50c1JlcXVlc3QaKi50YW5rLnJldmlldy52MS5MaXN0UmV2aWV3Q29tbWVudHNSZXNwb25zZRJlChBBZGRSZXZpZXdDb21tZW50EicudGFuay5yZXZpZXcudjEuQWRkUmV2aWV3Q29tbWVudFJlcXVlc3QaKC50YW5rLnJldmlldy52MS5BZGRSZXZpZXdDb21tZW50UmVzcG9uc2USaAoRU2V0UmV2aWV3QXBwcm92YWwSKC50YW5rLnJldmlldy52MS5TZXRSZXZpZXdBcHByb3ZhbFJlcXVlc3QaKS50YW5rLnJldmlldy52MS5TZXRSZXZpZXdBcHByb3ZhbFJlc3BvbnNlEm4KE0dldFJldmlld1RyYW5zY3JpcHQSKi50YW5rLnJldmlldy52MS5HZXRSZXZpZXdUcmFuc2NyaXB0UmVxdWVzdBorLnRhbmsucmV2aWV3LnYxLkdldFJldmlld1RyYW5zY3JpcHRSZXNwb25zZULQAQoSY29tLnRhbmsucmV2aWV3LnYxQgtSZXZpZXdQcm90b1ABWlNnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL3Jldmlldy92MTtyZXZpZXd2MaICA1RSWKoCDlRhbmsuUmV2aWV3LlYxygIOVGFua1xSZXZpZXdcVjHiAhpUYW5rXFJldmlld1xWMVxHUEJNZXRhZGF0YeoCEFRhbms6OlJldmlldzo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+  fileDesc("Cht0YW5rL3Jldmlldy92MS9yZXZpZXcucHJvdG8SDnRhbmsucmV2aWV3LnYxIkQKBlN0cm9rZRIMCgR0b29sGAEgASgJEg0KBWNvbG9yGAIgASgJEg0KBXdpZHRoGAMgASgCEg4KBnBvaW50cxgEIAMoAiKqAwoHQ29tbWVudBIKCgJpZBgBIAEoCRIQCghhc3NldF9pZBgCIAEoCRIRCglwYXJlbnRfaWQYAyABKAkSDAoEYm9keRgEIAEoCRITCgt0aW1lY29kZV9tcxgFIAEoAxIOCgZlbmRfbXMYBiABKAMSJwoHc3Ryb2tlcxgHIAMoCzIWLnRhbmsucmV2aWV3LnYxLlN0cm9rZRIRCglhdXRob3JfaWQYCCABKAkSEwoLYXV0aG9yX25hbWUYCSABKAkSDQoFZ3Vlc3QYCiABKAgSEAoIcmVzb2x2ZWQYCyABKAgSLgoKY3JlYXRlZF9hdBgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgNIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDwoHdmVyc2lvbhgOIAEoBRIOCgZuZXVyYWwYDyABKAgSEAoIaW50ZXJuYWwYECABKAgSNgoLYXR0YWNobWVudHMYESADKAsyIS50YW5rLnJldmlldy52MS5Db21tZW50QXR0YWNobWVudCJcChFDb21tZW50QXR0YWNobWVudBIPCgdmaWxlX2lkGAEgASgJEgwKBG5hbWUYAiABKAkSFAoMY29udGVudF90eXBlGAMgASgJEhIKCnNpemVfYnl0ZXMYBCABKAMifQoIQXBwcm92YWwSEAoIYXNzZXRfaWQYASABKAkSDgoGc3RhdHVzGAIgASgJEg4KBnNldF9ieRgDIAEoCRITCgtzZXRfYnlfbmFtZRgEIAEoCRIqCgZzZXRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wItoBCgdWZXJzaW9uEg4KBm51bWJlchgBIAEoBRIQCghhc3NldF9pZBgCIAEoCRINCgV0aXRsZRgDIAEoCRIVCg10aHVtYm5haWxfdXJsGAQgASgJEhMKC2R1cmF0aW9uX21zGAUgASgDEhUKDWNvbW1lbnRfY291bnQYBiABKAUSFwoPYXBwcm92YWxfc3RhdHVzGAcgASgJEi4KCmNyZWF0ZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmNyZWF0ZWRfYnkYCSABKAkiRQoMVmVyc2lvblN0YWNrEgoKAmlkGAEgASgJEikKCHZlcnNpb25zGAIgAygLMhcudGFuay5yZXZpZXcudjEuVmVyc2lvbiKABAoJU2hhcmVMaW5rEgoKAmlkGAEgASgJEhQKDHdvcmtzcGFjZV9pZBgCIAEoCRIRCglhc3NldF9pZHMYAyADKAkSFQoNY29sbGVjdGlvbl9pZBgEIAEoCRIMCgRuYW1lGAUgASgJEgsKA3VybBgGIAEoCRIUCgxoYXNfcGFzc3dvcmQYByABKAgSLgoKZXhwaXJlc19hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFgoOYWxsb3dfY29tbWVudHMYCSABKAgSFgoOYWxsb3dfZG93bmxvYWQYCiABKAgSEQoJd2F0ZXJtYXJrGAsgASgIEhkKEXNob3dfYWxsX3ZlcnNpb25zGAwgASgIEg8KB3Jldm9rZWQYDSABKAgSEgoKdmlld19jb3VudBgOIAEoBRISCgpjcmVhdGVkX2J5GA8gASgJEi4KCmNyZWF0ZWRfYXQYECABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhcKD3JlY2lwaWVudF9lbWFpbBgRIAEoCRIyCg5sYXN0X3ZpZXdlZF9hdBgSIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFgoOd2F0ZXJtYXJrX21vZGUYEyABKAkSGgoSY2FwdHVyZV9kZXRlcnJlbmNlGBQgASgIIt0BCgVHdWVzdBIKCgJpZBgBIAEoCRIVCg1jb2xsZWN0aW9uX2lkGAIgASgJEg0KBWVtYWlsGAMgASgJEgwKBG5hbWUYBCABKAkSDAoEcm9sZRgFIAEoCRISCgppbnZpdGVkX2J5GAYgASgJEi4KCmludml0ZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjAKDGxhc3Rfc2Vlbl9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEAoIbGlua191cmwYCSABKAkiVAoRVHJhbnNjcmlwdFNlZ21lbnQSEAoIc3RhcnRfbXMYASABKAMSDgoGZW5kX21zGAIgASgDEgwKBHRleHQYAyABKAkSDwoHc3BlYWtlchgEIAEoCSI2ChNMaXN0Q29tbWVudHNSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJEg0KBXN0YWNrGAIgASgIIkEKFExpc3RDb21tZW50c1Jlc3BvbnNlEikKCGNvbW1lbnRzGAEgAygLMhcudGFuay5yZXZpZXcudjEuQ29tbWVudCK4AQoRQWRkQ29tbWVudFJlcXVlc3QSEAoIYXNzZXRfaWQYASABKAkSEQoJcGFyZW50X2lkGAIgASgJEgwKBGJvZHkYAyABKAkSEwoLdGltZWNvZGVfbXMYBCABKAMSDgoGZW5kX21zGAUgASgDEicKB3N0cm9rZXMYBiADKAsyFi50YW5rLnJldmlldy52MS5TdHJva2USEAoIaW50ZXJuYWwYByABKAgSEAoIZmlsZV9pZHMYCCADKAkiPgoSQWRkQ29tbWVudFJlc3BvbnNlEigKB2NvbW1lbnQYASABKAsyFy50YW5rLnJldmlldy52MS5Db21tZW50IloKFFVwZGF0ZUNvbW1lbnRSZXF1ZXN0EhIKCmNvbW1lbnRfaWQYASABKAkSDAoEYm9keRgCIAEoCRIQCghyZXNvbHZlZBgDIAEoCBIOCgZ1cGRhdGUYBCADKAkiQQoVVXBkYXRlQ29tbWVudFJlc3BvbnNlEigKB2NvbW1lbnQYASABKAsyFy50YW5rLnJldmlldy52MS5Db21tZW50IioKFERlbGV0ZUNvbW1lbnRSZXF1ZXN0EhIKCmNvbW1lbnRfaWQYASABKAkiFwoVRGVsZXRlQ29tbWVudFJlc3BvbnNlIjYKElNldEFwcHJvdmFsUmVxdWVzdBIQCghhc3NldF9pZBgBIAEoCRIOCgZzdGF0dXMYAiABKAkiQQoTU2V0QXBwcm92YWxSZXNwb25zZRIqCghhcHByb3ZhbBgBIAEoCzIYLnRhbmsucmV2aWV3LnYxLkFwcHJvdmFsIioKFkdldFZlcnNpb25TdGFja1JlcXVlc3QSEAoIYXNzZXRfaWQYASABKAkiRgoXR2V0VmVyc2lvblN0YWNrUmVzcG9uc2USKwoFc3RhY2sYASABKAsyHC50YW5rLnJldmlldy52MS5WZXJzaW9uU3RhY2siOwoRQWRkVmVyc2lvblJlcXVlc3QSEAoIYXNzZXRfaWQYASABKAkSFAoMbmV3X2Fzc2V0X2lkGAIgASgJIkEKEkFkZFZlcnNpb25SZXNwb25zZRIrCgVzdGFjaxgBIAEoCzIcLnRhbmsucmV2aWV3LnYxLlZlcnNpb25TdGFjayIoChRSZW1vdmVWZXJzaW9uUmVxdWVzdBIQCghhc3NldF9pZBgBIAEoCSJEChVSZW1vdmVWZXJzaW9uUmVzcG9uc2USKwoFc3RhY2sYASABKAsyHC50YW5rLnJldmlldy52MS5WZXJzaW9uU3RhY2siugIKFkNyZWF0ZVNoYXJlTGlua1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWFzc2V0X2lkcxgCIAMoCRIVCg1jb2xsZWN0aW9uX2lkGAMgASgJEgwKBG5hbWUYBCABKAkSEAoIcGFzc3dvcmQYBSABKAkSLgoKZXhwaXJlc19hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFgoOYWxsb3dfY29tbWVudHMYByABKAgSFgoOYWxsb3dfZG93bmxvYWQYCCABKAgSEQoJd2F0ZXJtYXJrGAkgASgIEhkKEXNob3dfYWxsX3ZlcnNpb25zGAogASgIEhYKDndhdGVybWFya19tb2RlGAsgASgJEhoKEmNhcHR1cmVfZGV0ZXJyZW5jZRgMIAEoCCJCChdDcmVhdGVTaGFyZUxpbmtSZXNwb25zZRInCgRsaW5rGAEgASgLMhkudGFuay5yZXZpZXcudjEuU2hhcmVMaW5rIj8KFUxpc3RTaGFyZUxpbmtzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEAoIYXNzZXRfaWQYAiABKAkiQgoWTGlzdFNoYXJlTGlua3NSZXNwb25zZRIoCgVsaW5rcxgBIAMoCzIZLnRhbmsucmV2aWV3LnYxLlNoYXJlTGluayKRAgoWVXBkYXRlU2hhcmVMaW5rUmVxdWVzdBIPCgdsaW5rX2lkGAEgASgJEgwKBG5hbWUYAiABKAkSEAoIcGFzc3dvcmQYAyABKAkSLgoKZXhwaXJlc19hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFgoOYWxsb3dfY29tbWVudHMYBSABKAgSFgoOYWxsb3dfZG93bmxvYWQYBiABKAgSEQoJd2F0ZXJtYXJrGAcgASgIEg8KB3Jldm9rZWQYCCABKAgSDgoGdXBkYXRlGAkgAygJEhYKDndhdGVybWFya19tb2RlGAogASgJEhoKEmNhcHR1cmVfZGV0ZXJyZW5jZRgLIAEoCCJCChdVcGRhdGVTaGFyZUxpbmtSZXNwb25zZRInCgRsaW5rGAEgASgLMhkudGFuay5yZXZpZXcudjEuU2hhcmVMaW5rImcKEkludml0ZUd1ZXN0UmVxdWVzdBIVCg1jb2xsZWN0aW9uX2lkGAEgASgJEg0KBWVtYWlsGAIgASgJEgwKBG5hbWUYAyABKAkSDAoEcm9sZRgEIAEoCRIPCgdtZXNzYWdlGAUgASgJIjsKE0ludml0ZUd1ZXN0UmVzcG9uc2USJAoFZ3Vlc3QYASABKAsyFS50YW5rLnJldmlldy52MS5HdWVzdCIqChFMaXN0R3Vlc3RzUmVxdWVzdBIVCg1jb2xsZWN0aW9uX2lkGAEgASgJIjsKEkxpc3RHdWVzdHNSZXNwb25zZRIlCgZndWVzdHMYASADKAsyFS50YW5rLnJldmlldy52MS5HdWVzdCI0ChJVcGRhdGVHdWVzdFJlcXVlc3QSEAoIZ3Vlc3RfaWQYASABKAkSDAoEcm9sZRgCIAEoCSI7ChNVcGRhdGVHdWVzdFJlc3BvbnNlEiQKBWd1ZXN0GAEgASgLMhUudGFuay5yZXZpZXcudjEuR3Vlc3QiJgoSUmVtb3ZlR3Vlc3RSZXF1ZXN0EhAKCGd1ZXN0X2lkGAEgASgJIhUKE1JlbW92ZUd1ZXN0UmVzcG9uc2UiKAoUR2V0VHJhbnNjcmlwdFJlcXVlc3QSEAoIYXNzZXRfaWQYASABKAkibQoVR2V0VHJhbnNjcmlwdFJlc3BvbnNlEjMKCHNlZ21lbnRzGAEgAygLMiEudGFuay5yZXZpZXcudjEuVHJhbnNjcmlwdFNlZ21lbnQSEAoIbGFuZ3VhZ2UYAiABKAkSDQoFc3RhdGUYAyABKAkiqgEKFEV4cG9ydE1hcmtlcnNSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJEiwKBmZvcm1hdBgCIAEoDjIcLnRhbmsucmV2aWV3LnYxLk1hcmtlckZvcm1hdBIYChBpbmNsdWRlX3Jlc29sdmVkGAMgASgIEg8KB2Zwc19udW0YBCABKAUSDwoHZnBzX2RlbhgFIAEoBRIWCg5zdGFydF90aW1lY29kZRgGIAEoCSJeChVFeHBvcnRNYXJrZXJzUmVzcG9uc2USEAoIZmlsZW5hbWUYASABKAkSDAoEbWltZRgCIAEoCRIPCgdjb250ZW50GAMgASgMEhQKDG1hcmtlcl9jb3VudBgEIAEoBSKAAQoUSW1wb3J0TWFya2Vyc1JlcXVlc3QSEAoIYXNzZXRfaWQYASABKAkSLAoGZm9ybWF0GAIgASgOMhwudGFuay5yZXZpZXcudjEuTWFya2VyRm9ybWF0Eg8KB2NvbnRlbnQYAyABKAwSFwoPc2tpcF9kdXBsaWNhdGVzGAQgASgIIlMKFUltcG9ydE1hcmtlcnNSZXNwb25zZRIpCghjb21tZW50cxgBIAMoCzIXLnRhbmsucmV2aWV3LnYxLkNvbW1lbnQSDwoHc2tpcHBlZBgCIAEoBSKCAgoLUmV2aWV3QXNzZXQSCgoCaWQYASABKAkSDQoFdGl0bGUYAiABKAkSDAoEa2luZBgDIAEoCRITCgtkdXJhdGlvbl9tcxgEIAEoAxINCgV3aWR0aBgFIAEoBRIOCgZoZWlnaHQYBiABKAUSFQoNdGh1bWJuYWlsX3VybBgHIAEoCRIUCgxwbGF5YmFja191cmwYCCABKAkSFAoMZG93bmxvYWRfdXJsGAkgASgJEhcKD2FwcHJvdmFsX3N0YXR1cxgKIAEoCRIpCgh2ZXJzaW9ucxgLIAMoCzIXLnRhbmsucmV2aWV3LnYxLlZlcnNpb24SDwoHdmVyc2lvbhgMIAEoBSJRChFPcGVuUmV2aWV3UmVxdWVzdBINCgV0b2tlbhgBIAEoCRIQCghwYXNzd29yZBgCIAEoCRIMCgRuYW1lGAMgASgJEg0KBWVtYWlsGAQgASgJIvUCChJPcGVuUmV2aWV3UmVzcG9uc2USFgoObmVlZHNfcGFzc3dvcmQYASABKAgSEgoKbmVlZHNfbmFtZRgCIAEoCBIPCgdzZXNzaW9uGAMgASgJEgwKBG5hbWUYBCABKAkSFgoOd29ya3NwYWNlX25hbWUYBSABKAkSKwoGYXNzZXRzGAYgAygLMhsudGFuay5yZXZpZXcudjEuUmV2aWV3QXNzZXQSFgoOYWxsb3dfY29tbWVudHMYByABKAgSFgoOYWxsb3dfZG93bmxvYWQYCCABKAgSEQoJd2F0ZXJtYXJrGAkgASgJEhMKC2Nhbl9hcHByb3ZlGAogASgIEi4KCmV4cGlyZXNfYXQYCyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhYKDndhdGVybWFya19tb2RlGAwgASgJEhoKEmNhcHR1cmVfZGV0ZXJyZW5jZRgNIAEoCBITCgt2aWV3ZXJfbWFyaxgOIAEoCSI+ChlMaXN0UmV2aWV3Q29tbWVudHNSZXF1ZXN0Eg8KB3Nlc3Npb24YASABKAkSEAoIYXNzZXRfaWQYAiABKAkiRwoaTGlzdFJldmlld0NvbW1lbnRzUmVzcG9uc2USKQoIY29tbWVudHMYASADKAsyFy50YW5rLnJldmlldy52MS5Db21tZW50IqsBChdBZGRSZXZpZXdDb21tZW50UmVxdWVzdBIPCgdzZXNzaW9uGAEgASgJEhAKCGFzc2V0X2lkGAIgASgJEhEKCXBhcmVudF9pZBgDIAEoCRIMCgRib2R5GAQgASgJEhMKC3RpbWVjb2RlX21zGAUgASgDEg4KBmVuZF9tcxgGIAEoAxInCgdzdHJva2VzGAcgAygLMhYudGFuay5yZXZpZXcudjEuU3Ryb2tlIkQKGEFkZFJldmlld0NvbW1lbnRSZXNwb25zZRIoCgdjb21tZW50GAEgASgLMhcudGFuay5yZXZpZXcudjEuQ29tbWVudCJNChhTZXRSZXZpZXdBcHByb3ZhbFJlcXVlc3QSDwoHc2Vzc2lvbhgBIAEoCRIQCghhc3NldF9pZBgCIAEoCRIOCgZzdGF0dXMYAyABKAkiRwoZU2V0UmV2aWV3QXBwcm92YWxSZXNwb25zZRIqCghhcHByb3ZhbBgBIAEoCzIYLnRhbmsucmV2aWV3LnYxLkFwcHJvdmFsIj8KGkdldFJldmlld1RyYW5zY3JpcHRSZXF1ZXN0Eg8KB3Nlc3Npb24YASABKAkSEAoIYXNzZXRfaWQYAiABKAkiUgobR2V0UmV2aWV3VHJhbnNjcmlwdFJlc3BvbnNlEjMKCHNlZ21lbnRzGAEgAygLMiEudGFuay5yZXZpZXcudjEuVHJhbnNjcmlwdFNlZ21lbnQqnQEKDE1hcmtlckZvcm1hdBIdChlNQVJLRVJfRk9STUFUX1VOU1BFQ0lGSUVEEAASGAoUTUFSS0VSX0ZPUk1BVF9GQ1BYTUwQARIeChpNQVJLRVJfRk9STUFUX1BSRU1JRVJFX1hNTBACEh0KGU1BUktFUl9GT1JNQVRfUkVTT0xWRV9FREwQAxIVChFNQVJLRVJfRk9STUFUX0NTVhAEMooNCg1SZXZpZXdTZXJ2aWNlElkKDExpc3RDb21tZW50cxIjLnRhbmsucmV2aWV3LnYxLkxpc3RDb21tZW50c1JlcXVlc3QaJC50YW5rLnJldmlldy52MS5MaXN0Q29tbWVudHNSZXNwb25zZRJTCgpBZGRDb21tZW50EiEudGFuay5yZXZpZXcudjEuQWRkQ29tbWVudFJlcXVlc3QaIi50YW5rLnJldmlldy52MS5BZGRDb21tZW50UmVzcG9uc2USXAoNVXBkYXRlQ29tbWVudBIkLnRhbmsucmV2aWV3LnYxLlVwZGF0ZUNvbW1lbnRSZXF1ZXN0GiUudGFuay5yZXZpZXcudjEuVXBkYXRlQ29tbWVudFJlc3BvbnNlElwKDURlbGV0ZUNvbW1lbnQSJC50YW5rLnJldmlldy52MS5EZWxldGVDb21tZW50UmVxdWVzdBolLnRhbmsucmV2aWV3LnYxLkRlbGV0ZUNvbW1lbnRSZXNwb25zZRJWCgtTZXRBcHByb3ZhbBIiLnRhbmsucmV2aWV3LnYxLlNldEFwcHJvdmFsUmVxdWVzdBojLnRhbmsucmV2aWV3LnYxLlNldEFwcHJvdmFsUmVzcG9uc2USYgoPR2V0VmVyc2lvblN0YWNrEiYudGFuay5yZXZpZXcudjEuR2V0VmVyc2lvblN0YWNrUmVxdWVzdBonLnRhbmsucmV2aWV3LnYxLkdldFZlcnNpb25TdGFja1Jlc3BvbnNlElMKCkFkZFZlcnNpb24SIS50YW5rLnJldmlldy52MS5BZGRWZXJzaW9uUmVxdWVzdBoiLnRhbmsucmV2aWV3LnYxLkFkZFZlcnNpb25SZXNwb25zZRJcCg1SZW1vdmVWZXJzaW9uEiQudGFuay5yZXZpZXcudjEuUmVtb3ZlVmVyc2lvblJlcXVlc3QaJS50YW5rLnJldmlldy52MS5SZW1vdmVWZXJzaW9uUmVzcG9uc2USYgoPQ3JlYXRlU2hhcmVMaW5rEiYudGFuay5yZXZpZXcudjEuQ3JlYXRlU2hhcmVMaW5rUmVxdWVzdBonLnRhbmsucmV2aWV3LnYxLkNyZWF0ZVNoYXJlTGlua1Jlc3BvbnNlEl8KDkxpc3RTaGFyZUxpbmtzEiUudGFuay5yZXZpZXcudjEuTGlzdFNoYXJlTGlua3NSZXF1ZXN0GiYudGFuay5yZXZpZXcudjEuTGlzdFNoYXJlTGlua3NSZXNwb25zZRJiCg9VcGRhdGVTaGFyZUxpbmsSJi50YW5rLnJldmlldy52MS5VcGRhdGVTaGFyZUxpbmtSZXF1ZXN0GicudGFuay5yZXZpZXcudjEuVXBkYXRlU2hhcmVMaW5rUmVzcG9uc2USVgoLSW52aXRlR3Vlc3QSIi50YW5rLnJldmlldy52MS5JbnZpdGVHdWVzdFJlcXVlc3QaIy50YW5rLnJldmlldy52MS5JbnZpdGVHdWVzdFJlc3BvbnNlElMKCkxpc3RHdWVzdHMSIS50YW5rLnJldmlldy52MS5MaXN0R3Vlc3RzUmVxdWVzdBoiLnRhbmsucmV2aWV3LnYxLkxpc3RHdWVzdHNSZXNwb25zZRJWCgtVcGRhdGVHdWVzdBIiLnRhbmsucmV2aWV3LnYxLlVwZGF0ZUd1ZXN0UmVxdWVzdBojLnRhbmsucmV2aWV3LnYxLlVwZGF0ZUd1ZXN0UmVzcG9uc2USVgoLUmVtb3ZlR3Vlc3QSIi50YW5rLnJldmlldy52MS5SZW1vdmVHdWVzdFJlcXVlc3QaIy50YW5rLnJldmlldy52MS5SZW1vdmVHdWVzdFJlc3BvbnNlElwKDUdldFRyYW5zY3JpcHQSJC50YW5rLnJldmlldy52MS5HZXRUcmFuc2NyaXB0UmVxdWVzdBolLnRhbmsucmV2aWV3LnYxLkdldFRyYW5zY3JpcHRSZXNwb25zZRJcCg1FeHBvcnRNYXJrZXJzEiQudGFuay5yZXZpZXcudjEuRXhwb3J0TWFya2Vyc1JlcXVlc3QaJS50YW5rLnJldmlldy52MS5FeHBvcnRNYXJrZXJzUmVzcG9uc2USXAoNSW1wb3J0TWFya2VycxIkLnRhbmsucmV2aWV3LnYxLkltcG9ydE1hcmtlcnNSZXF1ZXN0GiUudGFuay5yZXZpZXcudjEuSW1wb3J0TWFya2Vyc1Jlc3BvbnNlMpgEChNQdWJsaWNSZXZpZXdTZXJ2aWNlElMKCk9wZW5SZXZpZXcSIS50YW5rLnJldmlldy52MS5PcGVuUmV2aWV3UmVxdWVzdBoiLnRhbmsucmV2aWV3LnYxLk9wZW5SZXZpZXdSZXNwb25zZRJrChJMaXN0UmV2aWV3Q29tbWVudHMSKS50YW5rLnJldmlldy52MS5MaXN0UmV2aWV3Q29tbWVudHNSZXF1ZXN0GioudGFuay5yZXZpZXcudjEuTGlzdFJldmlld0NvbW1lbnRzUmVzcG9uc2USZQoQQWRkUmV2aWV3Q29tbWVudBInLnRhbmsucmV2aWV3LnYxLkFkZFJldmlld0NvbW1lbnRSZXF1ZXN0GigudGFuay5yZXZpZXcudjEuQWRkUmV2aWV3Q29tbWVudFJlc3BvbnNlEmgKEVNldFJldmlld0FwcHJvdmFsEigudGFuay5yZXZpZXcudjEuU2V0UmV2aWV3QXBwcm92YWxSZXF1ZXN0GikudGFuay5yZXZpZXcudjEuU2V0UmV2aWV3QXBwcm92YWxSZXNwb25zZRJuChNHZXRSZXZpZXdUcmFuc2NyaXB0EioudGFuay5yZXZpZXcudjEuR2V0UmV2aWV3VHJhbnNjcmlwdFJlcXVlc3QaKy50YW5rLnJldmlldy52MS5HZXRSZXZpZXdUcmFuc2NyaXB0UmVzcG9uc2VC0AEKEmNvbS50YW5rLnJldmlldy52MUILUmV2aWV3UHJvdG9QAVpTZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay9yZXZpZXcvdjE7cmV2aWV3djGiAgNUUliqAg5UYW5rLlJldmlldy5WMcoCDlRhbmtcUmV2aWV3XFYx4gIaVGFua1xSZXZpZXdcVjFcR1BCTWV0YWRhdGHqAhBUYW5rOjpSZXZpZXc6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
 
 /**
  * One stroke drawn on the frame, in coordinates normalised to the frame (0 to 1).
@@ -146,6 +146,20 @@ export type Comment = Message<"tank.review.v1.Comment"> & {
    * @generated from field: bool neural = 15;
    */
   neural: boolean;
+
+  /**
+   * Seen only by people in the workspace: never on a review link or by a guest.
+   *
+   * @generated from field: bool internal = 16;
+   */
+  internal: boolean;
+
+  /**
+   * Files attached to the comment (tank.files.v1 ids): a reference picture, a PDF of notes.
+   *
+   * @generated from field: repeated tank.review.v1.CommentAttachment attachments = 17;
+   */
+  attachments: CommentAttachment[];
 };
 
 /**
@@ -154,6 +168,40 @@ export type Comment = Message<"tank.review.v1.Comment"> & {
  */
 export const CommentSchema: GenMessage<Comment> = /*@__PURE__*/
   messageDesc(file_tank_review_v1_review, 1);
+
+/**
+ * A file on a comment. A reviewer on a link reads it through the link's session.
+ *
+ * @generated from message tank.review.v1.CommentAttachment
+ */
+export type CommentAttachment = Message<"tank.review.v1.CommentAttachment"> & {
+  /**
+   * @generated from field: string file_id = 1;
+   */
+  fileId: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string content_type = 3;
+   */
+  contentType: string;
+
+  /**
+   * @generated from field: int64 size_bytes = 4;
+   */
+  sizeBytes: bigint;
+};
+
+/**
+ * Describes the message tank.review.v1.CommentAttachment.
+ * Use `create(CommentAttachmentSchema)` to create a new message.
+ */
+export const CommentAttachmentSchema: GenMessage<CommentAttachment> = /*@__PURE__*/
+  messageDesc(file_tank_review_v1_review, 2);
 
 /**
  * none | in_progress | needs_review | changes_requested | approved
@@ -192,7 +240,7 @@ export type Approval = Message<"tank.review.v1.Approval"> & {
  * Use `create(ApprovalSchema)` to create a new message.
  */
 export const ApprovalSchema: GenMessage<Approval> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 2);
+  messageDesc(file_tank_review_v1_review, 3);
 
 /**
  * @generated from message tank.review.v1.Version
@@ -251,7 +299,7 @@ export type Version = Message<"tank.review.v1.Version"> & {
  * Use `create(VersionSchema)` to create a new message.
  */
 export const VersionSchema: GenMessage<Version> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 3);
+  messageDesc(file_tank_review_v1_review, 4);
 
 /**
  * A version stack: every asset uploaded or rendered as a new version of the same piece.
@@ -277,7 +325,7 @@ export type VersionStack = Message<"tank.review.v1.VersionStack"> & {
  * Use `create(VersionStackSchema)` to create a new message.
  */
 export const VersionStackSchema: GenMessage<VersionStack> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 4);
+  messageDesc(file_tank_review_v1_review, 5);
 
 /**
  * @generated from message tank.review.v1.ShareLink
@@ -382,6 +430,22 @@ export type ShareLink = Message<"tank.review.v1.ShareLink"> & {
    * @generated from field: google.protobuf.Timestamp last_viewed_at = 18;
    */
   lastViewedAt?: Timestamp;
+
+  /**
+   * none | visible (name and time, as watermark) | session (name, email, address and time,
+   * moving across the frame) | forensic (also an invisible per-viewer mark in the picture).
+   *
+   * @generated from field: string watermark_mode = 19;
+   */
+  watermarkMode: string;
+
+  /**
+   * Ask the viewer's browser to keep the picture off screen captures and recordings where it
+   * can (blur on lost focus, no picture-in-picture, no right-click save). A deterrent only.
+   *
+   * @generated from field: bool capture_deterrence = 20;
+   */
+  captureDeterrence: boolean;
 };
 
 /**
@@ -389,7 +453,7 @@ export type ShareLink = Message<"tank.review.v1.ShareLink"> & {
  * Use `create(ShareLinkSchema)` to create a new message.
  */
 export const ShareLinkSchema: GenMessage<ShareLink> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 5);
+  messageDesc(file_tank_review_v1_review, 6);
 
 /**
  * A person from outside the workspace invited to one project (a collection) with a role.
@@ -452,7 +516,7 @@ export type Guest = Message<"tank.review.v1.Guest"> & {
  * Use `create(GuestSchema)` to create a new message.
  */
 export const GuestSchema: GenMessage<Guest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 6);
+  messageDesc(file_tank_review_v1_review, 7);
 
 /**
  * @generated from message tank.review.v1.TranscriptSegment
@@ -484,7 +548,7 @@ export type TranscriptSegment = Message<"tank.review.v1.TranscriptSegment"> & {
  * Use `create(TranscriptSegmentSchema)` to create a new message.
  */
 export const TranscriptSegmentSchema: GenMessage<TranscriptSegment> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 7);
+  messageDesc(file_tank_review_v1_review, 8);
 
 /**
  * @generated from message tank.review.v1.ListCommentsRequest
@@ -508,7 +572,7 @@ export type ListCommentsRequest = Message<"tank.review.v1.ListCommentsRequest"> 
  * Use `create(ListCommentsRequestSchema)` to create a new message.
  */
 export const ListCommentsRequestSchema: GenMessage<ListCommentsRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 8);
+  messageDesc(file_tank_review_v1_review, 9);
 
 /**
  * @generated from message tank.review.v1.ListCommentsResponse
@@ -525,7 +589,7 @@ export type ListCommentsResponse = Message<"tank.review.v1.ListCommentsResponse"
  * Use `create(ListCommentsResponseSchema)` to create a new message.
  */
 export const ListCommentsResponseSchema: GenMessage<ListCommentsResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 9);
+  messageDesc(file_tank_review_v1_review, 10);
 
 /**
  * @generated from message tank.review.v1.AddCommentRequest
@@ -560,6 +624,18 @@ export type AddCommentRequest = Message<"tank.review.v1.AddCommentRequest"> & {
    * @generated from field: repeated tank.review.v1.Stroke strokes = 6;
    */
   strokes: Stroke[];
+
+  /**
+   * @generated from field: bool internal = 7;
+   */
+  internal: boolean;
+
+  /**
+   * Files already uploaded through tank.files.v1 (ready), at most 10.
+   *
+   * @generated from field: repeated string file_ids = 8;
+   */
+  fileIds: string[];
 };
 
 /**
@@ -567,7 +643,7 @@ export type AddCommentRequest = Message<"tank.review.v1.AddCommentRequest"> & {
  * Use `create(AddCommentRequestSchema)` to create a new message.
  */
 export const AddCommentRequestSchema: GenMessage<AddCommentRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 10);
+  messageDesc(file_tank_review_v1_review, 11);
 
 /**
  * @generated from message tank.review.v1.AddCommentResponse
@@ -584,7 +660,7 @@ export type AddCommentResponse = Message<"tank.review.v1.AddCommentResponse"> & 
  * Use `create(AddCommentResponseSchema)` to create a new message.
  */
 export const AddCommentResponseSchema: GenMessage<AddCommentResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 11);
+  messageDesc(file_tank_review_v1_review, 12);
 
 /**
  * @generated from message tank.review.v1.UpdateCommentRequest
@@ -618,7 +694,7 @@ export type UpdateCommentRequest = Message<"tank.review.v1.UpdateCommentRequest"
  * Use `create(UpdateCommentRequestSchema)` to create a new message.
  */
 export const UpdateCommentRequestSchema: GenMessage<UpdateCommentRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 12);
+  messageDesc(file_tank_review_v1_review, 13);
 
 /**
  * @generated from message tank.review.v1.UpdateCommentResponse
@@ -635,7 +711,7 @@ export type UpdateCommentResponse = Message<"tank.review.v1.UpdateCommentRespons
  * Use `create(UpdateCommentResponseSchema)` to create a new message.
  */
 export const UpdateCommentResponseSchema: GenMessage<UpdateCommentResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 13);
+  messageDesc(file_tank_review_v1_review, 14);
 
 /**
  * @generated from message tank.review.v1.DeleteCommentRequest
@@ -652,7 +728,7 @@ export type DeleteCommentRequest = Message<"tank.review.v1.DeleteCommentRequest"
  * Use `create(DeleteCommentRequestSchema)` to create a new message.
  */
 export const DeleteCommentRequestSchema: GenMessage<DeleteCommentRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 14);
+  messageDesc(file_tank_review_v1_review, 15);
 
 /**
  * @generated from message tank.review.v1.DeleteCommentResponse
@@ -665,7 +741,7 @@ export type DeleteCommentResponse = Message<"tank.review.v1.DeleteCommentRespons
  * Use `create(DeleteCommentResponseSchema)` to create a new message.
  */
 export const DeleteCommentResponseSchema: GenMessage<DeleteCommentResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 15);
+  messageDesc(file_tank_review_v1_review, 16);
 
 /**
  * @generated from message tank.review.v1.SetApprovalRequest
@@ -687,7 +763,7 @@ export type SetApprovalRequest = Message<"tank.review.v1.SetApprovalRequest"> & 
  * Use `create(SetApprovalRequestSchema)` to create a new message.
  */
 export const SetApprovalRequestSchema: GenMessage<SetApprovalRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 16);
+  messageDesc(file_tank_review_v1_review, 17);
 
 /**
  * @generated from message tank.review.v1.SetApprovalResponse
@@ -704,7 +780,7 @@ export type SetApprovalResponse = Message<"tank.review.v1.SetApprovalResponse"> 
  * Use `create(SetApprovalResponseSchema)` to create a new message.
  */
 export const SetApprovalResponseSchema: GenMessage<SetApprovalResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 17);
+  messageDesc(file_tank_review_v1_review, 18);
 
 /**
  * @generated from message tank.review.v1.GetVersionStackRequest
@@ -723,7 +799,7 @@ export type GetVersionStackRequest = Message<"tank.review.v1.GetVersionStackRequ
  * Use `create(GetVersionStackRequestSchema)` to create a new message.
  */
 export const GetVersionStackRequestSchema: GenMessage<GetVersionStackRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 18);
+  messageDesc(file_tank_review_v1_review, 19);
 
 /**
  * @generated from message tank.review.v1.GetVersionStackResponse
@@ -740,7 +816,7 @@ export type GetVersionStackResponse = Message<"tank.review.v1.GetVersionStackRes
  * Use `create(GetVersionStackResponseSchema)` to create a new message.
  */
 export const GetVersionStackResponseSchema: GenMessage<GetVersionStackResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 19);
+  messageDesc(file_tank_review_v1_review, 20);
 
 /**
  * Put an asset on top of another's stack as its newest version.
@@ -766,7 +842,7 @@ export type AddVersionRequest = Message<"tank.review.v1.AddVersionRequest"> & {
  * Use `create(AddVersionRequestSchema)` to create a new message.
  */
 export const AddVersionRequestSchema: GenMessage<AddVersionRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 20);
+  messageDesc(file_tank_review_v1_review, 21);
 
 /**
  * @generated from message tank.review.v1.AddVersionResponse
@@ -783,7 +859,7 @@ export type AddVersionResponse = Message<"tank.review.v1.AddVersionResponse"> & 
  * Use `create(AddVersionResponseSchema)` to create a new message.
  */
 export const AddVersionResponseSchema: GenMessage<AddVersionResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 21);
+  messageDesc(file_tank_review_v1_review, 22);
 
 /**
  * Take an asset out of its stack; it stays in the library on its own.
@@ -802,7 +878,7 @@ export type RemoveVersionRequest = Message<"tank.review.v1.RemoveVersionRequest"
  * Use `create(RemoveVersionRequestSchema)` to create a new message.
  */
 export const RemoveVersionRequestSchema: GenMessage<RemoveVersionRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 22);
+  messageDesc(file_tank_review_v1_review, 23);
 
 /**
  * @generated from message tank.review.v1.RemoveVersionResponse
@@ -819,7 +895,7 @@ export type RemoveVersionResponse = Message<"tank.review.v1.RemoveVersionRespons
  * Use `create(RemoveVersionResponseSchema)` to create a new message.
  */
 export const RemoveVersionResponseSchema: GenMessage<RemoveVersionResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 23);
+  messageDesc(file_tank_review_v1_review, 24);
 
 /**
  * @generated from message tank.review.v1.CreateShareLinkRequest
@@ -876,6 +952,16 @@ export type CreateShareLinkRequest = Message<"tank.review.v1.CreateShareLinkRequ
    * @generated from field: bool show_all_versions = 10;
    */
   showAllVersions: boolean;
+
+  /**
+   * @generated from field: string watermark_mode = 11;
+   */
+  watermarkMode: string;
+
+  /**
+   * @generated from field: bool capture_deterrence = 12;
+   */
+  captureDeterrence: boolean;
 };
 
 /**
@@ -883,7 +969,7 @@ export type CreateShareLinkRequest = Message<"tank.review.v1.CreateShareLinkRequ
  * Use `create(CreateShareLinkRequestSchema)` to create a new message.
  */
 export const CreateShareLinkRequestSchema: GenMessage<CreateShareLinkRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 24);
+  messageDesc(file_tank_review_v1_review, 25);
 
 /**
  * @generated from message tank.review.v1.CreateShareLinkResponse
@@ -900,7 +986,7 @@ export type CreateShareLinkResponse = Message<"tank.review.v1.CreateShareLinkRes
  * Use `create(CreateShareLinkResponseSchema)` to create a new message.
  */
 export const CreateShareLinkResponseSchema: GenMessage<CreateShareLinkResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 25);
+  messageDesc(file_tank_review_v1_review, 26);
 
 /**
  * @generated from message tank.review.v1.ListShareLinksRequest
@@ -924,7 +1010,7 @@ export type ListShareLinksRequest = Message<"tank.review.v1.ListShareLinksReques
  * Use `create(ListShareLinksRequestSchema)` to create a new message.
  */
 export const ListShareLinksRequestSchema: GenMessage<ListShareLinksRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 26);
+  messageDesc(file_tank_review_v1_review, 27);
 
 /**
  * @generated from message tank.review.v1.ListShareLinksResponse
@@ -941,7 +1027,7 @@ export type ListShareLinksResponse = Message<"tank.review.v1.ListShareLinksRespo
  * Use `create(ListShareLinksResponseSchema)` to create a new message.
  */
 export const ListShareLinksResponseSchema: GenMessage<ListShareLinksResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 27);
+  messageDesc(file_tank_review_v1_review, 28);
 
 /**
  * @generated from message tank.review.v1.UpdateShareLinkRequest
@@ -990,11 +1076,22 @@ export type UpdateShareLinkRequest = Message<"tank.review.v1.UpdateShareLinkRequ
   revoked: boolean;
 
   /**
-   * Which fields to apply: name, password, expires_at, allow_comments, allow_download, watermark, revoked.
+   * Which fields to apply: name, password, expires_at, allow_comments, allow_download, watermark,
+   * revoked, watermark_mode, capture_deterrence.
    *
    * @generated from field: repeated string update = 9;
    */
   update: string[];
+
+  /**
+   * @generated from field: string watermark_mode = 10;
+   */
+  watermarkMode: string;
+
+  /**
+   * @generated from field: bool capture_deterrence = 11;
+   */
+  captureDeterrence: boolean;
 };
 
 /**
@@ -1002,7 +1099,7 @@ export type UpdateShareLinkRequest = Message<"tank.review.v1.UpdateShareLinkRequ
  * Use `create(UpdateShareLinkRequestSchema)` to create a new message.
  */
 export const UpdateShareLinkRequestSchema: GenMessage<UpdateShareLinkRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 28);
+  messageDesc(file_tank_review_v1_review, 29);
 
 /**
  * @generated from message tank.review.v1.UpdateShareLinkResponse
@@ -1019,7 +1116,7 @@ export type UpdateShareLinkResponse = Message<"tank.review.v1.UpdateShareLinkRes
  * Use `create(UpdateShareLinkResponseSchema)` to create a new message.
  */
 export const UpdateShareLinkResponseSchema: GenMessage<UpdateShareLinkResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 29);
+  messageDesc(file_tank_review_v1_review, 30);
 
 /**
  * @generated from message tank.review.v1.InviteGuestRequest
@@ -1056,7 +1153,7 @@ export type InviteGuestRequest = Message<"tank.review.v1.InviteGuestRequest"> & 
  * Use `create(InviteGuestRequestSchema)` to create a new message.
  */
 export const InviteGuestRequestSchema: GenMessage<InviteGuestRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 30);
+  messageDesc(file_tank_review_v1_review, 31);
 
 /**
  * @generated from message tank.review.v1.InviteGuestResponse
@@ -1073,7 +1170,7 @@ export type InviteGuestResponse = Message<"tank.review.v1.InviteGuestResponse"> 
  * Use `create(InviteGuestResponseSchema)` to create a new message.
  */
 export const InviteGuestResponseSchema: GenMessage<InviteGuestResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 31);
+  messageDesc(file_tank_review_v1_review, 32);
 
 /**
  * @generated from message tank.review.v1.ListGuestsRequest
@@ -1090,7 +1187,7 @@ export type ListGuestsRequest = Message<"tank.review.v1.ListGuestsRequest"> & {
  * Use `create(ListGuestsRequestSchema)` to create a new message.
  */
 export const ListGuestsRequestSchema: GenMessage<ListGuestsRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 32);
+  messageDesc(file_tank_review_v1_review, 33);
 
 /**
  * @generated from message tank.review.v1.ListGuestsResponse
@@ -1107,7 +1204,7 @@ export type ListGuestsResponse = Message<"tank.review.v1.ListGuestsResponse"> & 
  * Use `create(ListGuestsResponseSchema)` to create a new message.
  */
 export const ListGuestsResponseSchema: GenMessage<ListGuestsResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 33);
+  messageDesc(file_tank_review_v1_review, 34);
 
 /**
  * @generated from message tank.review.v1.UpdateGuestRequest
@@ -1129,7 +1226,7 @@ export type UpdateGuestRequest = Message<"tank.review.v1.UpdateGuestRequest"> & 
  * Use `create(UpdateGuestRequestSchema)` to create a new message.
  */
 export const UpdateGuestRequestSchema: GenMessage<UpdateGuestRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 34);
+  messageDesc(file_tank_review_v1_review, 35);
 
 /**
  * @generated from message tank.review.v1.UpdateGuestResponse
@@ -1146,7 +1243,7 @@ export type UpdateGuestResponse = Message<"tank.review.v1.UpdateGuestResponse"> 
  * Use `create(UpdateGuestResponseSchema)` to create a new message.
  */
 export const UpdateGuestResponseSchema: GenMessage<UpdateGuestResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 35);
+  messageDesc(file_tank_review_v1_review, 36);
 
 /**
  * @generated from message tank.review.v1.RemoveGuestRequest
@@ -1163,7 +1260,7 @@ export type RemoveGuestRequest = Message<"tank.review.v1.RemoveGuestRequest"> & 
  * Use `create(RemoveGuestRequestSchema)` to create a new message.
  */
 export const RemoveGuestRequestSchema: GenMessage<RemoveGuestRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 36);
+  messageDesc(file_tank_review_v1_review, 37);
 
 /**
  * @generated from message tank.review.v1.RemoveGuestResponse
@@ -1176,7 +1273,7 @@ export type RemoveGuestResponse = Message<"tank.review.v1.RemoveGuestResponse"> 
  * Use `create(RemoveGuestResponseSchema)` to create a new message.
  */
 export const RemoveGuestResponseSchema: GenMessage<RemoveGuestResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 37);
+  messageDesc(file_tank_review_v1_review, 38);
 
 /**
  * @generated from message tank.review.v1.GetTranscriptRequest
@@ -1193,7 +1290,7 @@ export type GetTranscriptRequest = Message<"tank.review.v1.GetTranscriptRequest"
  * Use `create(GetTranscriptRequestSchema)` to create a new message.
  */
 export const GetTranscriptRequestSchema: GenMessage<GetTranscriptRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 38);
+  messageDesc(file_tank_review_v1_review, 39);
 
 /**
  * @generated from message tank.review.v1.GetTranscriptResponse
@@ -1222,7 +1319,7 @@ export type GetTranscriptResponse = Message<"tank.review.v1.GetTranscriptRespons
  * Use `create(GetTranscriptResponseSchema)` to create a new message.
  */
 export const GetTranscriptResponseSchema: GenMessage<GetTranscriptResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 39);
+  messageDesc(file_tank_review_v1_review, 40);
 
 /**
  * @generated from message tank.review.v1.ExportMarkersRequest
@@ -1266,7 +1363,7 @@ export type ExportMarkersRequest = Message<"tank.review.v1.ExportMarkersRequest"
  * Use `create(ExportMarkersRequestSchema)` to create a new message.
  */
 export const ExportMarkersRequestSchema: GenMessage<ExportMarkersRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 40);
+  messageDesc(file_tank_review_v1_review, 41);
 
 /**
  * @generated from message tank.review.v1.ExportMarkersResponse
@@ -1298,7 +1395,7 @@ export type ExportMarkersResponse = Message<"tank.review.v1.ExportMarkersRespons
  * Use `create(ExportMarkersResponseSchema)` to create a new message.
  */
 export const ExportMarkersResponseSchema: GenMessage<ExportMarkersResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 41);
+  messageDesc(file_tank_review_v1_review, 42);
 
 /**
  * @generated from message tank.review.v1.ImportMarkersRequest
@@ -1332,7 +1429,7 @@ export type ImportMarkersRequest = Message<"tank.review.v1.ImportMarkersRequest"
  * Use `create(ImportMarkersRequestSchema)` to create a new message.
  */
 export const ImportMarkersRequestSchema: GenMessage<ImportMarkersRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 42);
+  messageDesc(file_tank_review_v1_review, 43);
 
 /**
  * @generated from message tank.review.v1.ImportMarkersResponse
@@ -1354,7 +1451,7 @@ export type ImportMarkersResponse = Message<"tank.review.v1.ImportMarkersRespons
  * Use `create(ImportMarkersResponseSchema)` to create a new message.
  */
 export const ImportMarkersResponseSchema: GenMessage<ImportMarkersResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 43);
+  messageDesc(file_tank_review_v1_review, 44);
 
 /**
  * @generated from message tank.review.v1.ReviewAsset
@@ -1432,7 +1529,7 @@ export type ReviewAsset = Message<"tank.review.v1.ReviewAsset"> & {
  * Use `create(ReviewAssetSchema)` to create a new message.
  */
 export const ReviewAssetSchema: GenMessage<ReviewAsset> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 44);
+  messageDesc(file_tank_review_v1_review, 45);
 
 /**
  * @generated from message tank.review.v1.OpenReviewRequest
@@ -1466,7 +1563,7 @@ export type OpenReviewRequest = Message<"tank.review.v1.OpenReviewRequest"> & {
  * Use `create(OpenReviewRequestSchema)` to create a new message.
  */
 export const OpenReviewRequestSchema: GenMessage<OpenReviewRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 45);
+  messageDesc(file_tank_review_v1_review, 46);
 
 /**
  * @generated from message tank.review.v1.OpenReviewResponse
@@ -1538,6 +1635,26 @@ export type OpenReviewResponse = Message<"tank.review.v1.OpenReviewResponse"> & 
    * @generated from field: google.protobuf.Timestamp expires_at = 11;
    */
   expiresAt?: Timestamp;
+
+  /**
+   * How to draw the watermark (ShareLink.watermark_mode) and whether to deter capture.
+   *
+   * @generated from field: string watermark_mode = 12;
+   */
+  watermarkMode: string;
+
+  /**
+   * @generated from field: bool capture_deterrence = 13;
+   */
+  captureDeterrence: boolean;
+
+  /**
+   * The viewer's session mark for a session or forensic watermark: a short code the server
+   * can trace back to this session from a leaked frame.
+   *
+   * @generated from field: string viewer_mark = 14;
+   */
+  viewerMark: string;
 };
 
 /**
@@ -1545,7 +1662,7 @@ export type OpenReviewResponse = Message<"tank.review.v1.OpenReviewResponse"> & 
  * Use `create(OpenReviewResponseSchema)` to create a new message.
  */
 export const OpenReviewResponseSchema: GenMessage<OpenReviewResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 46);
+  messageDesc(file_tank_review_v1_review, 47);
 
 /**
  * @generated from message tank.review.v1.ListReviewCommentsRequest
@@ -1567,7 +1684,7 @@ export type ListReviewCommentsRequest = Message<"tank.review.v1.ListReviewCommen
  * Use `create(ListReviewCommentsRequestSchema)` to create a new message.
  */
 export const ListReviewCommentsRequestSchema: GenMessage<ListReviewCommentsRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 47);
+  messageDesc(file_tank_review_v1_review, 48);
 
 /**
  * @generated from message tank.review.v1.ListReviewCommentsResponse
@@ -1584,7 +1701,7 @@ export type ListReviewCommentsResponse = Message<"tank.review.v1.ListReviewComme
  * Use `create(ListReviewCommentsResponseSchema)` to create a new message.
  */
 export const ListReviewCommentsResponseSchema: GenMessage<ListReviewCommentsResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 48);
+  messageDesc(file_tank_review_v1_review, 49);
 
 /**
  * @generated from message tank.review.v1.AddReviewCommentRequest
@@ -1631,7 +1748,7 @@ export type AddReviewCommentRequest = Message<"tank.review.v1.AddReviewCommentRe
  * Use `create(AddReviewCommentRequestSchema)` to create a new message.
  */
 export const AddReviewCommentRequestSchema: GenMessage<AddReviewCommentRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 49);
+  messageDesc(file_tank_review_v1_review, 50);
 
 /**
  * @generated from message tank.review.v1.AddReviewCommentResponse
@@ -1648,7 +1765,7 @@ export type AddReviewCommentResponse = Message<"tank.review.v1.AddReviewCommentR
  * Use `create(AddReviewCommentResponseSchema)` to create a new message.
  */
 export const AddReviewCommentResponseSchema: GenMessage<AddReviewCommentResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 50);
+  messageDesc(file_tank_review_v1_review, 51);
 
 /**
  * @generated from message tank.review.v1.SetReviewApprovalRequest
@@ -1675,7 +1792,7 @@ export type SetReviewApprovalRequest = Message<"tank.review.v1.SetReviewApproval
  * Use `create(SetReviewApprovalRequestSchema)` to create a new message.
  */
 export const SetReviewApprovalRequestSchema: GenMessage<SetReviewApprovalRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 51);
+  messageDesc(file_tank_review_v1_review, 52);
 
 /**
  * @generated from message tank.review.v1.SetReviewApprovalResponse
@@ -1692,7 +1809,7 @@ export type SetReviewApprovalResponse = Message<"tank.review.v1.SetReviewApprova
  * Use `create(SetReviewApprovalResponseSchema)` to create a new message.
  */
 export const SetReviewApprovalResponseSchema: GenMessage<SetReviewApprovalResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 52);
+  messageDesc(file_tank_review_v1_review, 53);
 
 /**
  * @generated from message tank.review.v1.GetReviewTranscriptRequest
@@ -1714,7 +1831,7 @@ export type GetReviewTranscriptRequest = Message<"tank.review.v1.GetReviewTransc
  * Use `create(GetReviewTranscriptRequestSchema)` to create a new message.
  */
 export const GetReviewTranscriptRequestSchema: GenMessage<GetReviewTranscriptRequest> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 53);
+  messageDesc(file_tank_review_v1_review, 54);
 
 /**
  * @generated from message tank.review.v1.GetReviewTranscriptResponse
@@ -1731,7 +1848,7 @@ export type GetReviewTranscriptResponse = Message<"tank.review.v1.GetReviewTrans
  * Use `create(GetReviewTranscriptResponseSchema)` to create a new message.
  */
 export const GetReviewTranscriptResponseSchema: GenMessage<GetReviewTranscriptResponse> = /*@__PURE__*/
-  messageDesc(file_tank_review_v1_review, 54);
+  messageDesc(file_tank_review_v1_review, 55);
 
 /**
  * Comments as markers an editing application reads (2026-12-17): Final Cut Pro (FCPXML),
