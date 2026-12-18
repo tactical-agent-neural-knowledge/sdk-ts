@@ -15,6 +15,7 @@ export {
   timestampDate,
 } from "./aiReceipts.js";
 export { Backoff, type BackoffOptions } from "./backoff.js";
+export { deviceKindLabel, markerFormatOf, markerFormats, normalizePairingCode } from "./capture.js";
 export {
   type CreateChannelInput,
   type CreateTaskInput,

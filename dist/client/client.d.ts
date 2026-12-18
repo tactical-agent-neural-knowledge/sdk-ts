@@ -5,6 +5,7 @@ import { AssetsService } from "../contracts/tank/assets/v1/assets_pb.js";
 import { AuthService } from "../contracts/tank/auth/v1/auth_pb.js";
 import { BillingService } from "../contracts/tank/billing/v1/billing_pb.js";
 import type { BlockAction } from "../contracts/tank/blocks/v1/blocks_pb.js";
+import { CaptureDeviceService, CaptureService } from "../contracts/tank/capture/v1/capture_pb.js";
 import { ChannelBreakoutService } from "../contracts/tank/channel/v1/breakout_pb.js";
 import { type Channel, ChannelService, ChannelType, type ChannelView, type TreadGoal } from "../contracts/tank/channel/v1/channel_pb.js";
 import { ChannelConnectionService } from "../contracts/tank/channel/v1/connections_pb.js";
@@ -206,6 +207,10 @@ export declare class TankClient {
     readonly assets: Client<typeof AssetsService>;
     /** Review on library assets: timecoded comments, approvals, versions, review links, guests, transcripts. */
     readonly review: Client<typeof ReviewService>;
+    /** Cameras, recorders and editor plugins paired to the workspace by a short code (camera to cloud). */
+    readonly capture: Client<typeof CaptureService>;
+    /** What a paired device itself calls: pairing, status and clip uploads, with its own token. */
+    readonly captureDevice: Client<typeof CaptureDeviceService>;
     /** Another workspace connected into a channel. */
     readonly connections: Client<typeof ChannelConnectionService>;
     /** A channel and its content moved or forked into a workspace of its own. */

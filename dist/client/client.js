@@ -7,6 +7,7 @@ import { AiService } from "../contracts/tank/ai/v1/ai_pb.js";
 import { AssetsService } from "../contracts/tank/assets/v1/assets_pb.js";
 import { AuthService, PrincipalKind } from "../contracts/tank/auth/v1/auth_pb.js";
 import { BillingService } from "../contracts/tank/billing/v1/billing_pb.js";
+import { CaptureDeviceService, CaptureService } from "../contracts/tank/capture/v1/capture_pb.js";
 import { ChannelBreakoutService } from "../contracts/tank/channel/v1/breakout_pb.js";
 import { ChannelReadStateSchema, ChannelService, ChannelType, TreadGoalSchema, } from "../contracts/tank/channel/v1/channel_pb.js";
 import { ChannelConnectionService } from "../contracts/tank/channel/v1/connections_pb.js";
@@ -94,6 +95,10 @@ export class TankClient {
     assets;
     /** Review on library assets: timecoded comments, approvals, versions, review links, guests, transcripts. */
     review;
+    /** Cameras, recorders and editor plugins paired to the workspace by a short code (camera to cloud). */
+    capture;
+    /** What a paired device itself calls: pairing, status and clip uploads, with its own token. */
+    captureDevice;
     /** Another workspace connected into a channel. */
     connections;
     /** A channel and its content moved or forked into a workspace of its own. */
@@ -181,6 +186,8 @@ export class TankClient {
         this.media = createClient(MediaService, this.transport);
         this.assets = createClient(AssetsService, this.transport);
         this.review = createClient(ReviewService, this.transport);
+        this.capture = createClient(CaptureService, this.transport);
+        this.captureDevice = createClient(CaptureDeviceService, this.transport);
         this.connections = createClient(ChannelConnectionService, this.transport);
         this.breakout = createClient(ChannelBreakoutService, this.transport);
         this.agents = createClient(AgentService, this.transport);
