@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/assets/v1/neural_camera.proto.
  */
 export const file_tank_assets_v1_neural_camera: GenFile = /*@__PURE__*/
-  fileDesc("CiJ0YW5rL2Fzc2V0cy92MS9uZXVyYWxfY2FtZXJhLnByb3RvEg50YW5rLmFzc2V0cy52MSI1CghMaXZlTm90ZRINCgVhdF9tcxgBIAEoAxIMCgRraW5kGAIgASgJEgwKBHRleHQYAyABKAkiOQoLTGl2ZUNvbW1hbmQSDQoFYXRfbXMYASABKAMSDAoEa2luZBgCIAEoCRINCgV2YWx1ZRgDIAEoCSI+CgxTaG90TGlzdEl0ZW0SDAoEdGV4dBgBIAEoCRIMCgRzZWVuGAIgASgIEhIKCnNlZW5fYXRfbXMYAyABKAMiPQoKU2NyaXB0TGluZRINCgVpbmRleBgBIAEoBRIPCgdjb3ZlcmVkGAIgASgIEg8KB2ZsdWZmZWQYAyABKAgiiAEKEFN0YXJ0VGFrZVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSEQoJc2hvdF9saXN0GAMgAygJEg4KBnNjcmlwdBgEIAEoCRIZChFwcmV2aW91c19hc3NldF9pZBgFIAEoCRIMCgRtb2RlGAYgASgJImQKEVN0YXJ0VGFrZVJlc3BvbnNlEg8KB3Rha2VfaWQYASABKAkSKwoFc2hvdHMYAiADKAsyHC50YW5rLmFzc2V0cy52MS5TaG90TGlzdEl0ZW0SEQoJZ2hvc3RfdXJsGAMgASgJIlMKD1Rha2VUaWNrUmVxdWVzdBIPCgd0YWtlX2lkGAEgASgJEg0KBWF0X21zGAIgASgDEgwKBHRleHQYAyABKAkSEgoKZnJhbWVfanBlZxgEIAEoDCLmAQoQVGFrZVRpY2tSZXNwb25zZRInCgVub3RlcxgBIAMoCzIYLnRhbmsuYXNzZXRzLnYxLkxpdmVOb3RlEi0KCGNvbW1hbmRzGAIgAygLMhsudGFuay5hc3NldHMudjEuTGl2ZUNvbW1hbmQSKwoFc2hvdHMYAyADKAsyHC50YW5rLmFzc2V0cy52MS5TaG90TGlzdEl0ZW0SKQoFbGluZXMYBCADKAsyGi50YW5rLmFzc2V0cy52MS5TY3JpcHRMaW5lEhEKCWZvbGxvd191cBgFIAEoCRIPCgd3aGlzcGVyGAYgASgJInsKCVRha2VTY29yZRIOCgZlbmVyZ3kYASABKAISEAoIZGVsaXZlcnkYAiABKAISFAoMZmlsbGVyX3dvcmRzGAMgASgFEhQKDGV5ZXNfb25fbGVucxgEIAEoAhIPCgdvdmVyYWxsGAUgASgCEg8KB3N1bW1hcnkYBiABKAkiNgoRRmluaXNoVGFrZVJlcXVlc3QSDwoHdGFrZV9pZBgBIAEoCRIQCghhc3NldF9pZBgCIAEoCSJ6ChJGaW5pc2hUYWtlUmVzcG9uc2USKAoFc2NvcmUYASABKAsyGS50YW5rLmFzc2V0cy52MS5UYWtlU2NvcmUSJwoFbm90ZXMYAiADKAsyGC50YW5rLmFzc2V0cy52MS5MaXZlTm90ZRIRCgliZXN0X3Rha2UYAyABKAgyiwIKE05ldXJhbENhbWVyYVNlcnZpY2USUAoJU3RhcnRUYWtlEiAudGFuay5hc3NldHMudjEuU3RhcnRUYWtlUmVxdWVzdBohLnRhbmsuYXNzZXRzLnYxLlN0YXJ0VGFrZVJlc3BvbnNlEk0KCFRha2VUaWNrEh8udGFuay5hc3NldHMudjEuVGFrZVRpY2tSZXF1ZXN0GiAudGFuay5hc3NldHMudjEuVGFrZVRpY2tSZXNwb25zZRJTCgpGaW5pc2hUYWtlEiEudGFuay5hc3NldHMudjEuRmluaXNoVGFrZVJlcXVlc3QaIi50YW5rLmFzc2V0cy52MS5GaW5pc2hUYWtlUmVzcG9uc2VC1gEKEmNvbS50YW5rLmFzc2V0cy52MUIRTmV1cmFsQ2FtZXJhUHJvdG9QAVpTZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay9hc3NldHMvdjE7YXNzZXRzdjGiAgNUQViqAg5UYW5rLkFzc2V0cy5WMcoCDlRhbmtcQXNzZXRzXFYx4gIaVGFua1xBc3NldHNcVjFcR1BCTWV0YWRhdGHqAhBUYW5rOjpBc3NldHM6OlYxYgZwcm90bzM");
+  fileDesc("CiJ0YW5rL2Fzc2V0cy92MS9uZXVyYWxfY2FtZXJhLnByb3RvEg50YW5rLmFzc2V0cy52MSI1CghMaXZlTm90ZRINCgVhdF9tcxgBIAEoAxIMCgRraW5kGAIgASgJEgwKBHRleHQYAyABKAkiOQoLTGl2ZUNvbW1hbmQSDQoFYXRfbXMYASABKAMSDAoEa2luZBgCIAEoCRINCgV2YWx1ZRgDIAEoCSI+CgxTaG90TGlzdEl0ZW0SDAoEdGV4dBgBIAEoCRIMCgRzZWVuGAIgASgIEhIKCnNlZW5fYXRfbXMYAyABKAMiPQoKU2NyaXB0TGluZRINCgVpbmRleBgBIAEoBRIPCgdjb3ZlcmVkGAIgASgIEg8KB2ZsdWZmZWQYAyABKAgimgEKEFN0YXJ0VGFrZVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSEQoJc2hvdF9saXN0GAMgAygJEg4KBnNjcmlwdBgEIAEoCRIZChFwcmV2aW91c19hc3NldF9pZBgFIAEoCRIMCgRtb2RlGAYgASgJEhAKCHNob290X2lkGAcgASgJInYKEVN0YXJ0VGFrZVJlc3BvbnNlEg8KB3Rha2VfaWQYASABKAkSKwoFc2hvdHMYAiADKAsyHC50YW5rLmFzc2V0cy52MS5TaG90TGlzdEl0ZW0SEQoJZ2hvc3RfdXJsGAMgASgJEhAKCHNob290X2lkGAQgASgJIlMKD1Rha2VUaWNrUmVxdWVzdBIPCgd0YWtlX2lkGAEgASgJEg0KBWF0X21zGAIgASgDEgwKBHRleHQYAyABKAkSEgoKZnJhbWVfanBlZxgEIAEoDCKUAgoQVGFrZVRpY2tSZXNwb25zZRInCgVub3RlcxgBIAMoCzIYLnRhbmsuYXNzZXRzLnYxLkxpdmVOb3RlEi0KCGNvbW1hbmRzGAIgAygLMhsudGFuay5hc3NldHMudjEuTGl2ZUNvbW1hbmQSKwoFc2hvdHMYAyADKAsyHC50YW5rLmFzc2V0cy52MS5TaG90TGlzdEl0ZW0SKQoFbGluZXMYBCADKAsyGi50YW5rLmFzc2V0cy52MS5TY3JpcHRMaW5lEhEKCWZvbGxvd191cBgFIAEoCRIPCgd3aGlzcGVyGAYgASgJEhUKDW1pc3NpbmdfYW5nbGUYByABKAkSFQoNb3RoZXJfY2FtZXJhcxgIIAEoBSJqCglTY291dFNwb3QSDQoFYXRfbXMYASABKAMSDQoFcGxhY2UYAiABKAkSDQoFbGlnaHQYAyABKAkSDQoFbm9pc2UYBCABKAkSDQoFcG93ZXIYBSADKAkSEgoKYmVzdF9hbmdsZRgGIAEoCSJZCglTY291dFBsYW4SKAoFc3BvdHMYASADKAsyGS50YW5rLmFzc2V0cy52MS5TY291dFNwb3QSEQoJc2hvdF9saXN0GAIgAygJEg8KB3N1bW1hcnkYAyABKAkiewoJVGFrZVNjb3JlEg4KBmVuZXJneRgBIAEoAhIQCghkZWxpdmVyeRgCIAEoAhIUCgxmaWxsZXJfd29yZHMYAyABKAUSFAoMZXllc19vbl9sZW5zGAQgASgCEg8KB292ZXJhbGwYBSABKAISDwoHc3VtbWFyeRgGIAEoCSI2ChFGaW5pc2hUYWtlUmVxdWVzdBIPCgd0YWtlX2lkGAEgASgJEhAKCGFzc2V0X2lkGAIgASgJIqQBChJGaW5pc2hUYWtlUmVzcG9uc2USKAoFc2NvcmUYASABKAsyGS50YW5rLmFzc2V0cy52MS5UYWtlU2NvcmUSJwoFbm90ZXMYAiADKAsyGC50YW5rLmFzc2V0cy52MS5MaXZlTm90ZRIRCgliZXN0X3Rha2UYAyABKAgSKAoFc2NvdXQYBCABKAsyGS50YW5rLmFzc2V0cy52MS5TY291dFBsYW4yiwIKE05ldXJhbENhbWVyYVNlcnZpY2USUAoJU3RhcnRUYWtlEiAudGFuay5hc3NldHMudjEuU3RhcnRUYWtlUmVxdWVzdBohLnRhbmsuYXNzZXRzLnYxLlN0YXJ0VGFrZVJlc3BvbnNlEk0KCFRha2VUaWNrEh8udGFuay5hc3NldHMudjEuVGFrZVRpY2tSZXF1ZXN0GiAudGFuay5hc3NldHMudjEuVGFrZVRpY2tSZXNwb25zZRJTCgpGaW5pc2hUYWtlEiEudGFuay5hc3NldHMudjEuRmluaXNoVGFrZVJlcXVlc3QaIi50YW5rLmFzc2V0cy52MS5GaW5pc2hUYWtlUmVzcG9uc2VC1gEKEmNvbS50YW5rLmFzc2V0cy52MUIRTmV1cmFsQ2FtZXJhUHJvdG9QAVpTZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay9hc3NldHMvdjE7YXNzZXRzdjGiAgNUQViqAg5UYW5rLkFzc2V0cy5WMcoCDlRhbmtcQXNzZXRzXFYx4gIaVGFua1xBc3NldHNcVjFcR1BCTWV0YWRhdGHqAhBUYW5rOjpBc3NldHM6OlYxYgZwcm90bzM");
 
 /**
  * @generated from message tank.assets.v1.LiveNote
@@ -164,12 +164,21 @@ export type StartTakeRequest = Message<"tank.assets.v1.StartTakeRequest"> & {
   previousAssetId: string;
 
   /**
-   * notes | interview | presenter; turns on the interview copilot (idea 6) or the earpiece
-   * coach (idea 53) beside the notes every take gets.
+   * notes | interview | presenter | scout; turns on the interview copilot (idea 6), the earpiece
+   * coach (idea 53) or scouting a venue (idea 52) beside the notes every take gets.
    *
    * @generated from field: string mode = 6;
    */
   mode: string;
+
+  /**
+   * Idea 37: takes that share a shoot id are one shoot seen from several phones. Neural compares
+   * their frames and tells each phone which angle is still missing. Empty starts a new shoot;
+   * StartTakeResponse.shoot_id is the id to pass to the other phones.
+   *
+   * @generated from field: string shoot_id = 7;
+   */
+  shootId: string;
 };
 
 /**
@@ -199,6 +208,11 @@ export type StartTakeResponse = Message<"tank.assets.v1.StartTakeResponse"> & {
    * @generated from field: string ghost_url = 3;
    */
   ghostUrl: string;
+
+  /**
+   * @generated from field: string shoot_id = 4;
+   */
+  shootId: string;
 };
 
 /**
@@ -281,6 +295,20 @@ export type TakeTickResponse = Message<"tank.assets.v1.TakeTickResponse"> & {
    * @generated from field: string whisper = 6;
    */
   whisper: string;
+
+  /**
+   * Idea 37: what this phone should get that no other phone in the shoot has ("get the hands").
+   *
+   * @generated from field: string missing_angle = 7;
+   */
+  missingAngle: string;
+
+  /**
+   * Idea 37: the other phones recording in the same shoot now.
+   *
+   * @generated from field: int32 other_cameras = 8;
+   */
+  otherCameras: number;
 };
 
 /**
@@ -289,6 +317,89 @@ export type TakeTickResponse = Message<"tank.assets.v1.TakeTickResponse"> & {
  */
 export const TakeTickResponseSchema: GenMessage<TakeTickResponse> = /*@__PURE__*/
   messageDesc(file_tank_assets_v1_neural_camera, 7);
+
+/**
+ * Idea 52: one spot of a venue walked in scout mode.
+ *
+ * @generated from message tank.assets.v1.ScoutSpot
+ */
+export type ScoutSpot = Message<"tank.assets.v1.ScoutSpot"> & {
+  /**
+   * @generated from field: int64 at_ms = 1;
+   */
+  atMs: bigint;
+
+  /**
+   * where in the venue, from the frame ("by the east window")
+   *
+   * @generated from field: string place = 2;
+   */
+  place: string;
+
+  /**
+   * the light now and through the day, from window direction
+   *
+   * @generated from field: string light = 3;
+   */
+  light: string;
+
+  /**
+   * quiet | some | loud, with what makes it
+   *
+   * @generated from field: string noise = 4;
+   */
+  noise: string;
+
+  /**
+   * outlets and sockets seen
+   *
+   * @generated from field: repeated string power = 5;
+   */
+  power: string[];
+
+  /**
+   * @generated from field: string best_angle = 6;
+   */
+  bestAngle: string;
+};
+
+/**
+ * Describes the message tank.assets.v1.ScoutSpot.
+ * Use `create(ScoutSpotSchema)` to create a new message.
+ */
+export const ScoutSpotSchema: GenMessage<ScoutSpot> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_neural_camera, 8);
+
+/**
+ * Idea 52: the shot plan written from a scouting walk.
+ *
+ * @generated from message tank.assets.v1.ScoutPlan
+ */
+export type ScoutPlan = Message<"tank.assets.v1.ScoutPlan"> & {
+  /**
+   * @generated from field: repeated tank.assets.v1.ScoutSpot spots = 1;
+   */
+  spots: ScoutSpot[];
+
+  /**
+   * A shot list for the room, ready to pass as StartTakeRequest.shot_list.
+   *
+   * @generated from field: repeated string shot_list = 2;
+   */
+  shotList: string[];
+
+  /**
+   * @generated from field: string summary = 3;
+   */
+  summary: string;
+};
+
+/**
+ * Describes the message tank.assets.v1.ScoutPlan.
+ * Use `create(ScoutPlanSchema)` to create a new message.
+ */
+export const ScoutPlanSchema: GenMessage<ScoutPlan> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_neural_camera, 9);
 
 /**
  * Idea 54: how the take went, scored from its speech and frames.
@@ -334,7 +445,7 @@ export type TakeScore = Message<"tank.assets.v1.TakeScore"> & {
  * Use `create(TakeScoreSchema)` to create a new message.
  */
 export const TakeScoreSchema: GenMessage<TakeScore> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_neural_camera, 8);
+  messageDesc(file_tank_assets_v1_neural_camera, 10);
 
 /**
  * @generated from message tank.assets.v1.FinishTakeRequest
@@ -358,7 +469,7 @@ export type FinishTakeRequest = Message<"tank.assets.v1.FinishTakeRequest"> & {
  * Use `create(FinishTakeRequestSchema)` to create a new message.
  */
 export const FinishTakeRequestSchema: GenMessage<FinishTakeRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_neural_camera, 9);
+  messageDesc(file_tank_assets_v1_neural_camera, 11);
 
 /**
  * @generated from message tank.assets.v1.FinishTakeResponse
@@ -382,6 +493,13 @@ export type FinishTakeResponse = Message<"tank.assets.v1.FinishTakeResponse"> & 
    * @generated from field: bool best_take = 3;
    */
   bestTake: boolean;
+
+  /**
+   * Set for a take recorded in scout mode (idea 52).
+   *
+   * @generated from field: tank.assets.v1.ScoutPlan scout = 4;
+   */
+  scout?: ScoutPlan;
 };
 
 /**
@@ -389,7 +507,7 @@ export type FinishTakeResponse = Message<"tank.assets.v1.FinishTakeResponse"> & 
  * Use `create(FinishTakeResponseSchema)` to create a new message.
  */
 export const FinishTakeResponseSchema: GenMessage<FinishTakeResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_neural_camera, 10);
+  messageDesc(file_tank_assets_v1_neural_camera, 12);
 
 /**
  * @generated from service tank.assets.v1.NeuralCameraService

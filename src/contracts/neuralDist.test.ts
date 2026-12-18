@@ -12,7 +12,7 @@ const exportsOf = (path: string) =>
 
 describe("committed dist carries the Neural contracts", () => {
   it.each([
-    ["assets", ["neural_edit_pb.js", "neural_camera_pb.js"]],
+    ["assets", ["neural_edit_pb.js", "neural_camera_pb.js", "neural_studio_pb.js"]],
     ["review", ["neural_pb.js"]],
   ])("%s re-exports the Neural files in src order", (name, files) => {
     const dist = exportsOf(`dist/contracts/${name}.js`);

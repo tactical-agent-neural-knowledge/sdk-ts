@@ -7,6 +7,7 @@ import { AiService } from "../contracts/tank/ai/v1/ai_pb.js";
 import { AssetsService } from "../contracts/tank/assets/v1/assets_pb.js";
 import { NeuralCameraService } from "../contracts/tank/assets/v1/neural_camera_pb.js";
 import { NeuralEditService } from "../contracts/tank/assets/v1/neural_edit_pb.js";
+import { NeuralStudioService } from "../contracts/tank/assets/v1/neural_studio_pb.js";
 import { AuthService, PrincipalKind } from "../contracts/tank/auth/v1/auth_pb.js";
 import { BillingService } from "../contracts/tank/billing/v1/billing_pb.js";
 import { CaptureDeviceService, CaptureService } from "../contracts/tank/capture/v1/capture_pb.js";
@@ -104,6 +105,7 @@ export class TankClient {
     neuralEdit;
     /** The Neural camera: live notes, commands, shot list, coach and take scores while recording. */
     neuralCamera;
+    neuralStudio;
     /** Cameras, recorders and editor plugins paired to the workspace by a short code (camera to cloud). */
     capture;
     /** What a paired device itself calls: pairing, status and clip uploads, with its own token. */
@@ -198,6 +200,7 @@ export class TankClient {
         this.neuralReview = createClient(NeuralReviewService, this.transport);
         this.neuralEdit = createClient(NeuralEditService, this.transport);
         this.neuralCamera = createClient(NeuralCameraService, this.transport);
+        this.neuralStudio = createClient(NeuralStudioService, this.transport);
         this.capture = createClient(CaptureService, this.transport);
         this.captureDevice = createClient(CaptureDeviceService, this.transport);
         this.connections = createClient(ChannelConnectionService, this.transport);
