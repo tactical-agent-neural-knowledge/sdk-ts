@@ -56,6 +56,7 @@ import {
   type Typing,
   type UserGroupUpdated,
   type WorkspaceChannelGroupsUpdated,
+  type WorkspaceSetupUpdated,
 } from "../contracts/tank/events/v1/events_pb.js";
 import type { File } from "../contracts/tank/files/v1/files_pb.js";
 import type { Message, Reaction, ReadPosition } from "../contracts/tank/message/v1/message_pb.js";
@@ -69,6 +70,7 @@ import {
   PreparationState,
   type ThreadLiveStream,
   type Workspace,
+  type WorkspaceSetup,
 } from "../contracts/tank/workspace/v1/workspace_pb.js";
 import { uuidv7Time } from "./uuidv7.js";
 
@@ -244,6 +246,11 @@ export interface TankState {
   unreadNotificationCount: Record<string, number>;
   /** What each workspace's plan allows, from `GetBootstrap`. A hint for the UI; the server still decides. */
   entitlements: Record<string, Entitlements>;
+  /**
+   * workspaceId → Guide's tailored setup (`GetBootstrap.setup`), replaced whole by each
+   * `workspace_setup.updated`. Absent for a workspace that never went through setup.
+   */
+  setup: Record<string, WorkspaceSetup>;
   /** `${workspaceId}:${mode}` → paging state for `loadNotifications`. */
   notificationPaging: Record<string, NotificationPaging>;
   /** run id → Run (from `AgentRunUpdated` events, `ListRuns` and `GetRun`). */
@@ -296,6 +303,7 @@ export function initialState(): TankState {
     notificationIds: {},
     unreadNotificationCount: {},
     entitlements: {},
+    setup: {},
     notificationPaging: {},
     runsById: {},
     runsByThread: {},
@@ -318,6 +326,8 @@ export type Action =
       unreadNotificationCount?: number;
       /** `GetBootstrap.entitlements`; absent on an older server, which the UI reads as "assume free". */
       entitlements?: Entitlements | undefined;
+      /** `GetBootstrap.setup`; absent for an ordinary workspace or an older server, which leaves it alone. */
+      setup?: WorkspaceSetup | undefined;
       /**
        * Set on a bootstrap fresh from the server (never on a cached snapshot): the ids of this
        * workspace's channels the store held when the request went out. Any of them the server
@@ -419,6 +429,7 @@ export type Action =
   | { type: "notifications/settle"; workspaceId: string; unreadIds: string[]; readAt: Timestamp }
   | { type: "unreadNotificationCount/set"; workspaceId: string; count: number }
   | { type: "entitlements/set"; workspaceId: string; entitlements: Entitlements }
+  | { type: "setup/set"; workspaceId: string; setup: WorkspaceSetup }
   | {
       type: "notificationPaging/set";
       workspaceId: string;
@@ -803,6 +814,7 @@ export function reduce(state: TankState, action: Action): TankState {
       const entitlements = action.entitlements
         ? { ...state.entitlements, [action.workspace.id]: action.entitlements }
         : state.entitlements;
+      const setup = action.setup ? { ...state.setup, [action.workspace.id]: action.setup } : state.setup;
       const threadLiveStreams =
         action.threadLiveStreams === undefined
           ? state.threadLiveStreams
@@ -820,8 +832,11 @@ export function reduce(state: TankState, action: Action): TankState {
         threadReadStates,
         unreadNotificationCount,
         entitlements,
+        setup,
       };
     }
+    case "setup/set":
+      return { ...state, setup: { ...state.setup, [action.workspaceId]: action.setup } };
     case "entitlements/set":
       return {
         ...state,
@@ -1478,6 +1493,7 @@ export type KnownEventPayload =
   | ScheduledMessageSent
   | UserGroupUpdated
   | WorkspaceChannelGroupsUpdated
+  | WorkspaceSetupUpdated
   | HuddleStarted
   | HuddleParticipantsChanged
   | HuddleEnded
@@ -1626,6 +1642,11 @@ export function envelopeToActions(env: Envelope, now: number): Action[] {
       // A member's profile, status or timezone; the member row is the store's already.
       return payload.member
         ? [{ type: "members/upsert", workspaceId: env.workspaceId, members: [payload.member] }]
+        : [];
+    case "tank.events.v1.WorkspaceSetupUpdated":
+      // Guide built a piece or moved on: the whole setup, replacing what bootstrap gave.
+      return payload.setup && payload.workspaceId === env.workspaceId
+        ? [{ type: "setup/set", workspaceId: env.workspaceId, setup: payload.setup }]
         : [];
     case "tank.events.v1.PresenceChanged":
       return payload.presence ? [{ type: "presence/changed", presence: payload.presence }] : [];

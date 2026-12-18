@@ -2,13 +2,13 @@ import { type Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Run } from "../contracts/tank/agent/v1/agent_pb.js";
 import type { Principal } from "../contracts/tank/auth/v1/auth_pb.js";
 import type { Channel, ChannelReadState, ThreadReadState } from "../contracts/tank/channel/v1/channel_pb.js";
-import { type AgentRunUpdated, type AgentStatus, type AgentStreamDelta, type AppCommand, type BoardChanged, type BoardObjectsChanged, type BookmarkChanged, type CanvasBlockChanged, type CanvasChanged, type CardAction, type ChannelDeleted, type ChannelMembershipChanged, type ChannelPreferenceUpdated, type ChannelUpdated, type DraftUpdated, type EmojiChanged, type Envelope, type FileDeleted, type FileReady, type HuddleEnded, type HuddleParticipantsChanged, type HuddleStarted, type MemberUpdated, type MessageCreated, type MessageDeleted, type MessageEphemeral, type MessageUpdated, type MonitorWidgetUpdated, type NotificationCreated, type NotificationsRead, type PinChanged, type PreferencesUpdated, type PreparationUpdate, type PresenceChanged, type ReactionAdded, type ReactionRemoved, type ReadStateUpdated, type ScheduledMessageSent, type TaskChanged, type ThinkTankEnded, type ThinkTankParticipantsChanged, type ThinkTankRemoved, type ThinkTankStarted, type ThreadDeleted, type ThreadLiveStreamUpdated, type TopoMarkUpdated, type Typing, type UserGroupUpdated, type WorkspaceChannelGroupsUpdated } from "../contracts/tank/events/v1/events_pb.js";
+import { type AgentRunUpdated, type AgentStatus, type AgentStreamDelta, type AppCommand, type BoardChanged, type BoardObjectsChanged, type BookmarkChanged, type CanvasBlockChanged, type CanvasChanged, type CardAction, type ChannelDeleted, type ChannelMembershipChanged, type ChannelPreferenceUpdated, type ChannelUpdated, type DraftUpdated, type EmojiChanged, type Envelope, type FileDeleted, type FileReady, type HuddleEnded, type HuddleParticipantsChanged, type HuddleStarted, type MemberUpdated, type MessageCreated, type MessageDeleted, type MessageEphemeral, type MessageUpdated, type MonitorWidgetUpdated, type NotificationCreated, type NotificationsRead, type PinChanged, type PreferencesUpdated, type PreparationUpdate, type PresenceChanged, type ReactionAdded, type ReactionRemoved, type ReadStateUpdated, type ScheduledMessageSent, type TaskChanged, type ThinkTankEnded, type ThinkTankParticipantsChanged, type ThinkTankRemoved, type ThinkTankStarted, type ThreadDeleted, type ThreadLiveStreamUpdated, type TopoMarkUpdated, type Typing, type UserGroupUpdated, type WorkspaceChannelGroupsUpdated, type WorkspaceSetupUpdated } from "../contracts/tank/events/v1/events_pb.js";
 import type { File } from "../contracts/tank/files/v1/files_pb.js";
 import type { Message, ReadPosition } from "../contracts/tank/message/v1/message_pb.js";
 import { type Notification } from "../contracts/tank/notification/v1/notification_pb.js";
 import type { Presence } from "../contracts/tank/presence/v1/presence_pb.js";
 import type { Task } from "../contracts/tank/task/v1/task_pb.js";
-import { type Draft, type Entitlements, type Member, PreparationState, type ThreadLiveStream, type Workspace } from "../contracts/tank/workspace/v1/workspace_pb.js";
+import { type Draft, type Entitlements, type Member, PreparationState, type ThreadLiveStream, type Workspace, type WorkspaceSetup } from "../contracts/tank/workspace/v1/workspace_pb.js";
 export type ConnectionState = "idle" | "connecting" | "open" | "ready" | "reconnecting" | "closed";
 export interface PendingMessage {
     clientMsgId: string;
@@ -150,6 +150,11 @@ export interface TankState {
     unreadNotificationCount: Record<string, number>;
     /** What each workspace's plan allows, from `GetBootstrap`. A hint for the UI; the server still decides. */
     entitlements: Record<string, Entitlements>;
+    /**
+     * workspaceId → Guide's tailored setup (`GetBootstrap.setup`), replaced whole by each
+     * `workspace_setup.updated`. Absent for a workspace that never went through setup.
+     */
+    setup: Record<string, WorkspaceSetup>;
     /** `${workspaceId}:${mode}` → paging state for `loadNotifications`. */
     notificationPaging: Record<string, NotificationPaging>;
     /** run id → Run (from `AgentRunUpdated` events, `ListRuns` and `GetRun`). */
@@ -180,6 +185,8 @@ export type Action = {
     unreadNotificationCount?: number;
     /** `GetBootstrap.entitlements`; absent on an older server, which the UI reads as "assume free". */
     entitlements?: Entitlements | undefined;
+    /** `GetBootstrap.setup`; absent for an ordinary workspace or an older server, which leaves it alone. */
+    setup?: WorkspaceSetup | undefined;
     /**
      * Set on a bootstrap fresh from the server (never on a cached snapshot): the ids of this
      * workspace's channels the store held when the request went out. Any of them the server
@@ -400,6 +407,10 @@ export type Action = {
     workspaceId: string;
     entitlements: Entitlements;
 } | {
+    type: "setup/set";
+    workspaceId: string;
+    setup: WorkspaceSetup;
+} | {
     type: "notificationPaging/set";
     workspaceId: string;
     mode: NotificationMode;
@@ -459,7 +470,7 @@ export declare function typingKey(channelId: string, threadRootId?: string): str
 export declare const AGENT_STREAM_STEPS = 6;
 export declare function reduce(state: TankState, action: Action): TankState;
 /** Every `tank.events.v1` payload this SDK's vendored contracts know how to decode. */
-export type KnownEventPayload = MessageCreated | MessageUpdated | MessageDeleted | ThreadDeleted | ReactionAdded | ReactionRemoved | ReadStateUpdated | ChannelUpdated | ChannelDeleted | ChannelMembershipChanged | ChannelPreferenceUpdated | MemberUpdated | PinChanged | BookmarkChanged | DraftUpdated | EmojiChanged | PreferencesUpdated | ScheduledMessageSent | UserGroupUpdated | WorkspaceChannelGroupsUpdated | HuddleStarted | HuddleParticipantsChanged | HuddleEnded | ThinkTankStarted | ThinkTankParticipantsChanged | ThinkTankEnded | ThinkTankRemoved | CardAction | AppCommand | PresenceChanged | Typing | AgentStatus | FileReady | FileDeleted | MessageEphemeral | NotificationsRead | AgentRunUpdated | NotificationCreated | TopoMarkUpdated | MonitorWidgetUpdated | CanvasBlockChanged | CanvasChanged | BoardObjectsChanged | BoardChanged | TaskChanged | ThreadLiveStreamUpdated;
+export type KnownEventPayload = MessageCreated | MessageUpdated | MessageDeleted | ThreadDeleted | ReactionAdded | ReactionRemoved | ReadStateUpdated | ChannelUpdated | ChannelDeleted | ChannelMembershipChanged | ChannelPreferenceUpdated | MemberUpdated | PinChanged | BookmarkChanged | DraftUpdated | EmojiChanged | PreferencesUpdated | ScheduledMessageSent | UserGroupUpdated | WorkspaceChannelGroupsUpdated | WorkspaceSetupUpdated | HuddleStarted | HuddleParticipantsChanged | HuddleEnded | ThinkTankStarted | ThinkTankParticipantsChanged | ThinkTankEnded | ThinkTankRemoved | CardAction | AppCommand | PresenceChanged | Typing | AgentStatus | FileReady | FileDeleted | MessageEphemeral | NotificationsRead | AgentRunUpdated | NotificationCreated | TopoMarkUpdated | MonitorWidgetUpdated | CanvasBlockChanged | CanvasChanged | BoardObjectsChanged | BoardChanged | TaskChanged | ThreadLiveStreamUpdated;
 /**
  * A payload whose type is not in the vendored contracts (a newer event than this SDK build). The
  * `$typeName` is the literal `"unknown"` so a `switch ($typeName)` still narrows every known case and

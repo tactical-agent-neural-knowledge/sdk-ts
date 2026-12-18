@@ -67,6 +67,7 @@ export function initialState() {
         notificationIds: {},
         unreadNotificationCount: {},
         entitlements: {},
+        setup: {},
         notificationPaging: {},
         runsById: {},
         runsByThread: {},
@@ -419,6 +420,7 @@ export function reduce(state, action) {
             const entitlements = action.entitlements
                 ? { ...state.entitlements, [action.workspace.id]: action.entitlements }
                 : state.entitlements;
+            const setup = action.setup ? { ...state.setup, [action.workspace.id]: action.setup } : state.setup;
             const threadLiveStreams = action.threadLiveStreams === undefined
                 ? state.threadLiveStreams
                 : threadLiveStreamsFrom(action.threadLiveStreams);
@@ -435,8 +437,11 @@ export function reduce(state, action) {
                 threadReadStates,
                 unreadNotificationCount,
                 entitlements,
+                setup,
             };
         }
+        case "setup/set":
+            return { ...state, setup: { ...state.setup, [action.workspaceId]: action.setup } };
         case "entitlements/set":
             return {
                 ...state,
@@ -1231,6 +1236,11 @@ export function envelopeToActions(env, now) {
             // A member's profile, status or timezone; the member row is the store's already.
             return payload.member
                 ? [{ type: "members/upsert", workspaceId: env.workspaceId, members: [payload.member] }]
+                : [];
+        case "tank.events.v1.WorkspaceSetupUpdated":
+            // Guide built a piece or moved on: the whole setup, replacing what bootstrap gave.
+            return payload.setup && payload.workspaceId === env.workspaceId
+                ? [{ type: "setup/set", workspaceId: env.workspaceId, setup: payload.setup }]
                 : [];
         case "tank.events.v1.PresenceChanged":
             return payload.presence ? [{ type: "presence/changed", presence: payload.presence }] : [];
