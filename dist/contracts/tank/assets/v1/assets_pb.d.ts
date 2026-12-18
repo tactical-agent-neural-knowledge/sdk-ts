@@ -899,6 +899,17 @@ export type CutClip = Message<"tank.assets.v1.CutClip"> & {
      * @generated from field: int64 out_ms = 3;
      */
     outMs: bigint;
+    /**
+     * Where the subject is in the source frame (0 to 1), so a render to another aspect keeps
+     * it in frame (idea 25). Unset centres the crop.
+     *
+     * @generated from field: optional float focus_x = 4;
+     */
+    focusX?: number;
+    /**
+     * @generated from field: optional float focus_y = 5;
+     */
+    focusY?: number;
 };
 /**
  * Describes the message tank.assets.v1.CutClip.
@@ -943,6 +954,12 @@ export type RenderCutRequest = Message<"tank.assets.v1.RenderCutRequest"> & {
      * @generated from field: string version_of_asset_id = 7;
      */
     versionOfAssetId: string;
+    /**
+     * 16:9 | 9:16 | 1:1 | 4:5; empty keeps the sources' own shape.
+     *
+     * @generated from field: string aspect = 8;
+     */
+    aspect: string;
 };
 /**
  * Describes the message tank.assets.v1.RenderCutRequest.

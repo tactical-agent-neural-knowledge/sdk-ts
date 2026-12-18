@@ -19,7 +19,7 @@ export { framesAsPage, opensAsPage, previewable } from "./previewable.js";
 export { browserOnlineSignal, isServerId, RealtimeClient, } from "./realtime.js";
 export { benchAt, frameAtFraction, liveAt, replayClock, replayEnding } from "./replay.js";
 export { nextReveal, REVEAL_TICK_MS, revealSteps } from "./reveal.js";
-export { APPROVAL_STATUSES, approvalLabel, createPublicReviewClient, formatTimecode, GUEST_ROLES, guestRoleText, reviewTokenFromPath, } from "./review.js";
+export { APPROVAL_STATUSES, approvalLabel, createPublicNeuralReviewClient, createPublicReviewClient, formatTimecode, GUEST_ROLES, guestRoleText, reviewTokenFromPath, } from "./review.js";
 export { expandShortcodes } from "./shortcodes.js";
 export * from "./sidebarLayout.js";
 export { NEURAL_STARTERS, pickStarters, } from "./starters.js";

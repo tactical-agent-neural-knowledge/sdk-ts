@@ -1,4 +1,5 @@
 import { type Client } from "@connectrpc/connect";
+import { PublicNeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { PublicReviewService } from "../contracts/tank/review/v1/review_pb.js";
 /**
  * A client for a reviewer on a review link (2026-12-17). Reviewers have no account: the
@@ -9,6 +10,11 @@ export declare function createPublicReviewClient(opts: {
     baseUrl: string;
     fetch?: typeof globalThis.fetch;
 }): Client<typeof PublicReviewService>;
+/** Neural's answers for a reviewer on a review link (ask the video), with the same cookieless transport. */
+export declare function createPublicNeuralReviewClient(opts: {
+    baseUrl: string;
+    fetch?: typeof globalThis.fetch;
+}): Client<typeof PublicNeuralReviewService>;
 /** The token in a review link, https://app.tank.chat/r/<token>; "" when the path is not one. */
 export declare function reviewTokenFromPath(path: string): string;
 /** The approval statuses an asset can carry, in the order a picker lists them. */
