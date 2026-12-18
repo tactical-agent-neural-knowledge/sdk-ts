@@ -6,7 +6,7 @@ import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 /**
  * Describes the file tank/assets/v1/assets.proto.
  */
-export const file_tank_assets_v1_assets = /*@__PURE__*/ fileDesc("Cht0YW5rL2Fzc2V0cy92MS9hc3NldHMucHJvdG8SDnRhbmsuYXNzZXRzLnYxIigKCkZpZWxkVmFsdWUSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJIv8ECgVBc3NldBIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSEgoKY2hhbm5lbF9pZBgDIAEoCRIPCgdmaWxlX2lkGAQgASgJEgwKBGtpbmQYBSABKAkSDQoFdGl0bGUYBiABKAkSDAoEdGFncxgHIAMoCRIqCgZmaWVsZHMYCCADKAsyGi50YW5rLmFzc2V0cy52MS5GaWVsZFZhbHVlEhYKDmNvbGxlY3Rpb25faWRzGAkgAygJEhIKCmNyZWF0ZWRfYnkYCiABKAkSLgoKY3JlYXRlZF9hdBgLIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDAoEc2l6ZRgNIAEoAxITCgtkdXJhdGlvbl9tcxgOIAEoAxINCgV3aWR0aBgPIAEoBRIOCgZoZWlnaHQYECABKAUSDAoEbWltZRgRIAEoCRIVCg10aHVtYm5haWxfdXJsGBIgASgJEhMKC3Byb3h5X3N0YXRlGBMgASgJEhYKDnN1Z2dlc3RlZF90YWdzGBQgAygJEhcKD3NvdXJjZV9hc3NldF9pZBgVIAEoCRIVCg1tYXRjaF9zbmlwcGV0GBYgASgJEhcKD2FwcHJvdmFsX3N0YXR1cxgXIAEoCRIVCg1jb21tZW50X2NvdW50GBggASgFEhgKEHZlcnNpb25fc3RhY2tfaWQYGSABKAkSDwoHdmVyc2lvbhgaIAEoBRIVCg12ZXJzaW9uX2NvdW50GBsgASgFEhYKDmxpdmVfdmlkZW9fdXJsGBwgASgJIkUKCEZpZWxkRGVmEgsKA2tleRgBIAEoCRINCgVsYWJlbBgCIAEoCRIMCgR0eXBlGAMgASgJEg8KB2Nob2ljZXMYBCADKAkilQEKCkNvbGxlY3Rpb24SCgoCaWQYASABKAkSFAoMd29ya3NwYWNlX2lkGAIgASgJEhIKCmNoYW5uZWxfaWQYAyABKAkSDAoEbmFtZRgEIAEoCRITCgthc3NldF9jb3VudBgFIAEoBRIuCgpjcmVhdGVkX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKPAQoLQXNzZXRGaWx0ZXISDQoFcXVlcnkYASABKAkSDAoEdGFncxgCIAMoCRIMCgRraW5kGAMgASgJEhIKCmNoYW5uZWxfaWQYBCABKAkSFQoNY29sbGVjdGlvbl9pZBgFIAEoCRIqCgZmaWVsZHMYBiADKAsyGi50YW5rLmFzc2V0cy52MS5GaWVsZFZhbHVlInwKCVNhdmVkVmlldxIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSDAoEbmFtZRgDIAEoCRIrCgZmaWx0ZXIYBCABKAsyGy50YW5rLmFzc2V0cy52MS5Bc3NldEZpbHRlchISCgpjcmVhdGVkX2J5GAUgASgJIpkBChJDcmVhdGVBc3NldFJlcXVlc3QSDwoHZmlsZV9pZBgBIAEoCRISCgpjaGFubmVsX2lkGAIgASgJEg0KBXRpdGxlGAMgASgJEgwKBHRhZ3MYBCADKAkSKgoGZmllbGRzGAUgAygLMhoudGFuay5hc3NldHMudjEuRmllbGRWYWx1ZRIVCg1jb2xsZWN0aW9uX2lkGAYgASgJIjsKE0NyZWF0ZUFzc2V0UmVzcG9uc2USJAoFYXNzZXQYASABKAsyFS50YW5rLmFzc2V0cy52MS5Bc3NldCIjCg9HZXRBc3NldFJlcXVlc3QSEAoIYXNzZXRfaWQYASABKAkiOAoQR2V0QXNzZXRSZXNwb25zZRIkCgVhc3NldBgBIAEoCzIVLnRhbmsuYXNzZXRzLnYxLkFzc2V0IncKE1NlYXJjaEFzc2V0c1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEisKBmZpbHRlchgCIAEoCzIbLnRhbmsuYXNzZXRzLnYxLkFzc2V0RmlsdGVyEg4KBmN1cnNvchgDIAEoCRINCgVsaW1pdBgEIAEoBSLcAQoUU2VhcmNoQXNzZXRzUmVzcG9uc2USJQoGYXNzZXRzGAEgAygLMhUudGFuay5hc3NldHMudjEuQXNzZXQSEwoLbmV4dF9jdXJzb3IYAiABKAkSRwoKdGFnX2NvdW50cxgDIAMoCzIzLnRhbmsuYXNzZXRzLnYxLlNlYXJjaEFzc2V0c1Jlc3BvbnNlLlRhZ0NvdW50c0VudHJ5Eg0KBXRvdGFsGAQgASgFGjAKDlRhZ0NvdW50c0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoBToCOAEicQoSVXBkYXRlQXNzZXRSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEioKBmZpZWxkcxgDIAMoCzIaLnRhbmsuYXNzZXRzLnYxLkZpZWxkVmFsdWUSDgoGdXBkYXRlGAQgAygJIjsKE1VwZGF0ZUFzc2V0UmVzcG9uc2USJAoFYXNzZXQYASABKAsyFS50YW5rLmFzc2V0cy52MS5Bc3NldCJdChBUYWdBc3NldHNSZXF1ZXN0EhEKCWFzc2V0X2lkcxgBIAMoCRILCgNhZGQYAiADKAkSDgoGcmVtb3ZlGAMgAygJEhkKEWRpc21pc3Nfc3VnZ2VzdGVkGAQgAygJIjoKEVRhZ0Fzc2V0c1Jlc3BvbnNlEiUKBmFzc2V0cxgBIAMoCzIVLnRhbmsuYXNzZXRzLnYxLkFzc2V0IiYKEkRlbGV0ZUFzc2V0UmVxdWVzdBIQCghhc3NldF9pZBgBIAEoCSIVChNEZWxldGVBc3NldFJlc3BvbnNlIiwKFExpc3RGaWVsZERlZnNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCSJBChVMaXN0RmllbGREZWZzUmVzcG9uc2USKAoGZmllbGRzGAEgAygLMhgudGFuay5hc3NldHMudjEuRmllbGREZWYiVQoTU2V0RmllbGREZWZzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSKAoGZmllbGRzGAIgAygLMhgudGFuay5hc3NldHMudjEuRmllbGREZWYiQAoUU2V0RmllbGREZWZzUmVzcG9uc2USKAoGZmllbGRzGAEgAygLMhgudGFuay5hc3NldHMudjEuRmllbGREZWYiUQoXQ3JlYXRlQ29sbGVjdGlvblJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDAoEbmFtZRgDIAEoCSJKChhDcmVhdGVDb2xsZWN0aW9uUmVzcG9uc2USLgoKY29sbGVjdGlvbhgBIAEoCzIaLnRhbmsuYXNzZXRzLnYxLkNvbGxlY3Rpb24iQgoWTGlzdENvbGxlY3Rpb25zUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEgoKY2hhbm5lbF9pZBgCIAEoCSJKChdMaXN0Q29sbGVjdGlvbnNSZXNwb25zZRIvCgtjb2xsZWN0aW9ucxgBIAMoCzIaLnRhbmsuYXNzZXRzLnYxLkNvbGxlY3Rpb24iUAoaU2V0Q29sbGVjdGlvbkFzc2V0c1JlcXVlc3QSFQoNY29sbGVjdGlvbl9pZBgBIAEoCRILCgNhZGQYAiADKAkSDgoGcmVtb3ZlGAMgAygJIk0KG1NldENvbGxlY3Rpb25Bc3NldHNSZXNwb25zZRIuCgpjb2xsZWN0aW9uGAEgASgLMhoudGFuay5hc3NldHMudjEuQ29sbGVjdGlvbiIwChdEZWxldGVDb2xsZWN0aW9uUmVxdWVzdBIVCg1jb2xsZWN0aW9uX2lkGAEgASgJIhoKGERlbGV0ZUNvbGxlY3Rpb25SZXNwb25zZSJiCg9TYXZlVmlld1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEgwKBG5hbWUYAiABKAkSKwoGZmlsdGVyGAMgASgLMhsudGFuay5hc3NldHMudjEuQXNzZXRGaWx0ZXIiOwoQU2F2ZVZpZXdSZXNwb25zZRInCgR2aWV3GAEgASgLMhkudGFuay5hc3NldHMudjEuU2F2ZWRWaWV3IigKEExpc3RWaWV3c1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIj0KEUxpc3RWaWV3c1Jlc3BvbnNlEigKBXZpZXdzGAEgAygLMhkudGFuay5hc3NldHMudjEuU2F2ZWRWaWV3IiQKEURlbGV0ZVZpZXdSZXF1ZXN0Eg8KB3ZpZXdfaWQYASABKAkiFAoSRGVsZXRlVmlld1Jlc3BvbnNlIjoKB0N1dENsaXASEAoIYXNzZXRfaWQYASABKAkSDQoFaW5fbXMYAiABKAMSDgoGb3V0X21zGAMgASgDIrUBChBSZW5kZXJDdXRSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRISCgpjaGFubmVsX2lkGAIgASgJEg0KBXRpdGxlGAMgASgJEiYKBWNsaXBzGAQgAygLMhcudGFuay5hc3NldHMudjEuQ3V0Q2xpcBIQCghib2FyZF9pZBgFIAEoCRIRCglvYmplY3RfaWQYBiABKAkSGwoTdmVyc2lvbl9vZl9hc3NldF9pZBgHIAEoCSI7ChFSZW5kZXJDdXRSZXNwb25zZRImCgNqb2IYASABKAsyGS50YW5rLmFzc2V0cy52MS5SZW5kZXJKb2IiiAEKCVJlbmRlckpvYhIKCgJpZBgBIAEoCRINCgVzdGF0ZRgCIAEoCRIPCgdwZXJjZW50GAMgASgFEhAKCGFzc2V0X2lkGAQgASgJEg0KBWVycm9yGAUgASgJEi4KCmNyZWF0ZWRfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIiUKE0dldFJlbmRlckpvYlJlcXVlc3QSDgoGam9iX2lkGAEgASgJIj4KFEdldFJlbmRlckpvYlJlc3BvbnNlEiYKA2pvYhgBIAEoCzIZLnRhbmsuYXNzZXRzLnYxLlJlbmRlckpvYjKRDAoNQXNzZXRzU2VydmljZRJWCgtDcmVhdGVBc3NldBIiLnRhbmsuYXNzZXRzLnYxLkNyZWF0ZUFzc2V0UmVxdWVzdBojLnRhbmsuYXNzZXRzLnYxLkNyZWF0ZUFzc2V0UmVzcG9uc2USTQoIR2V0QXNzZXQSHy50YW5rLmFzc2V0cy52MS5HZXRBc3NldFJlcXVlc3QaIC50YW5rLmFzc2V0cy52MS5HZXRBc3NldFJlc3BvbnNlElkKDFNlYXJjaEFzc2V0cxIjLnRhbmsuYXNzZXRzLnYxLlNlYXJjaEFzc2V0c1JlcXVlc3QaJC50YW5rLmFzc2V0cy52MS5TZWFyY2hBc3NldHNSZXNwb25zZRJWCgtVcGRhdGVBc3NldBIiLnRhbmsuYXNzZXRzLnYxLlVwZGF0ZUFzc2V0UmVxdWVzdBojLnRhbmsuYXNzZXRzLnYxLlVwZGF0ZUFzc2V0UmVzcG9uc2USUAoJVGFnQXNzZXRzEiAudGFuay5hc3NldHMudjEuVGFnQXNzZXRzUmVxdWVzdBohLnRhbmsuYXNzZXRzLnYxLlRhZ0Fzc2V0c1Jlc3BvbnNlElYKC0RlbGV0ZUFzc2V0EiIudGFuay5hc3NldHMudjEuRGVsZXRlQXNzZXRSZXF1ZXN0GiMudGFuay5hc3NldHMudjEuRGVsZXRlQXNzZXRSZXNwb25zZRJcCg1MaXN0RmllbGREZWZzEiQudGFuay5hc3NldHMudjEuTGlzdEZpZWxkRGVmc1JlcXVlc3QaJS50YW5rLmFzc2V0cy52MS5MaXN0RmllbGREZWZzUmVzcG9uc2USWQoMU2V0RmllbGREZWZzEiMudGFuay5hc3NldHMudjEuU2V0RmllbGREZWZzUmVxdWVzdBokLnRhbmsuYXNzZXRzLnYxLlNldEZpZWxkRGVmc1Jlc3BvbnNlEmUKEENyZWF0ZUNvbGxlY3Rpb24SJy50YW5rLmFzc2V0cy52MS5DcmVhdGVDb2xsZWN0aW9uUmVxdWVzdBooLnRhbmsuYXNzZXRzLnYxLkNyZWF0ZUNvbGxlY3Rpb25SZXNwb25zZRJiCg9MaXN0Q29sbGVjdGlvbnMSJi50YW5rLmFzc2V0cy52MS5MaXN0Q29sbGVjdGlvbnNSZXF1ZXN0GicudGFuay5hc3NldHMudjEuTGlzdENvbGxlY3Rpb25zUmVzcG9uc2USbgoTU2V0Q29sbGVjdGlvbkFzc2V0cxIqLnRhbmsuYXNzZXRzLnYxLlNldENvbGxlY3Rpb25Bc3NldHNSZXF1ZXN0GisudGFuay5hc3NldHMudjEuU2V0Q29sbGVjdGlvbkFzc2V0c1Jlc3BvbnNlEmUKEERlbGV0ZUNvbGxlY3Rpb24SJy50YW5rLmFzc2V0cy52MS5EZWxldGVDb2xsZWN0aW9uUmVxdWVzdBooLnRhbmsuYXNzZXRzLnYxLkRlbGV0ZUNvbGxlY3Rpb25SZXNwb25zZRJNCghTYXZlVmlldxIfLnRhbmsuYXNzZXRzLnYxLlNhdmVWaWV3UmVxdWVzdBogLnRhbmsuYXNzZXRzLnYxLlNhdmVWaWV3UmVzcG9uc2USUAoJTGlzdFZpZXdzEiAudGFuay5hc3NldHMudjEuTGlzdFZpZXdzUmVxdWVzdBohLnRhbmsuYXNzZXRzLnYxLkxpc3RWaWV3c1Jlc3BvbnNlElMKCkRlbGV0ZVZpZXcSIS50YW5rLmFzc2V0cy52MS5EZWxldGVWaWV3UmVxdWVzdBoiLnRhbmsuYXNzZXRzLnYxLkRlbGV0ZVZpZXdSZXNwb25zZRJQCglSZW5kZXJDdXQSIC50YW5rLmFzc2V0cy52MS5SZW5kZXJDdXRSZXF1ZXN0GiEudGFuay5hc3NldHMudjEuUmVuZGVyQ3V0UmVzcG9uc2USWQoMR2V0UmVuZGVySm9iEiMudGFuay5hc3NldHMudjEuR2V0UmVuZGVySm9iUmVxdWVzdBokLnRhbmsuYXNzZXRzLnYxLkdldFJlbmRlckpvYlJlc3BvbnNlQtABChJjb20udGFuay5hc3NldHMudjFCC0Fzc2V0c1Byb3RvUAFaU2dpdGh1Yi5jb20vdGFjdGljYWwtYWdlbnQtbmV1cmFsLWtub3dsZWRnZS9jb250cmFjdHMvZ2VuL2dvL3RhbmsvYXNzZXRzL3YxO2Fzc2V0c3YxogIDVEFYqgIOVGFuay5Bc3NldHMuVjHKAg5UYW5rXEFzc2V0c1xWMeICGlRhbmtcQXNzZXRzXFYxXEdQQk1ldGFkYXRh6gIQVGFuazo6QXNzZXRzOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+export const file_tank_assets_v1_assets = /*@__PURE__*/ fileDesc("Cht0YW5rL2Fzc2V0cy92MS9hc3NldHMucHJvdG8SDnRhbmsuYXNzZXRzLnYxIigKCkZpZWxkVmFsdWUSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJIrsGCgVBc3NldBIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSEgoKY2hhbm5lbF9pZBgDIAEoCRIPCgdmaWxlX2lkGAQgASgJEgwKBGtpbmQYBSABKAkSDQoFdGl0bGUYBiABKAkSDAoEdGFncxgHIAMoCRIqCgZmaWVsZHMYCCADKAsyGi50YW5rLmFzc2V0cy52MS5GaWVsZFZhbHVlEhYKDmNvbGxlY3Rpb25faWRzGAkgAygJEhIKCmNyZWF0ZWRfYnkYCiABKAkSLgoKY3JlYXRlZF9hdBgLIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDAoEc2l6ZRgNIAEoAxITCgtkdXJhdGlvbl9tcxgOIAEoAxINCgV3aWR0aBgPIAEoBRIOCgZoZWlnaHQYECABKAUSDAoEbWltZRgRIAEoCRIVCg10aHVtYm5haWxfdXJsGBIgASgJEhMKC3Byb3h5X3N0YXRlGBMgASgJEhYKDnN1Z2dlc3RlZF90YWdzGBQgAygJEhcKD3NvdXJjZV9hc3NldF9pZBgVIAEoCRIVCg1tYXRjaF9zbmlwcGV0GBYgASgJEhcKD2FwcHJvdmFsX3N0YXR1cxgXIAEoCRIVCg1jb21tZW50X2NvdW50GBggASgFEhgKEHZlcnNpb25fc3RhY2tfaWQYGSABKAkSDwoHdmVyc2lvbhgaIAEoBRIVCg12ZXJzaW9uX2NvdW50GBsgASgFEhYKDmxpdmVfdmlkZW9fdXJsGBwgASgJEhMKC2Rlc2NyaXB0aW9uGB4gASgJEhgKEGRlc2NyaXB0aW9uX2xvbmcYHyABKAkSLgoIc2hvdF9sb2cYICADKAsyHC50YW5rLmFzc2V0cy52MS5TaG90TG9nRW50cnkSFAoMbmV1cmFsX3N0YXRlGCEgASgJEhYKDm1hdGNoX3N0YXJ0X21zGCIgASgDEhIKCm1hdGNoX2tpbmQYIyABKAkSGQoRc2ltaWxhcl9hc3NldF9pZHMYJCADKAkiLgoMU2hvdExvZ0VudHJ5EhAKCHN0YXJ0X21zGAEgASgDEgwKBHRleHQYAiABKAkiRQoIRmllbGREZWYSCwoDa2V5GAEgASgJEg0KBWxhYmVsGAIgASgJEgwKBHR5cGUYAyABKAkSDwoHY2hvaWNlcxgEIAMoCSKVAQoKQ29sbGVjdGlvbhIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSEgoKY2hhbm5lbF9pZBgDIAEoCRIMCgRuYW1lGAQgASgJEhMKC2Fzc2V0X2NvdW50GAUgASgFEi4KCmNyZWF0ZWRfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIo8BCgtBc3NldEZpbHRlchINCgVxdWVyeRgBIAEoCRIMCgR0YWdzGAIgAygJEgwKBGtpbmQYAyABKAkSEgoKY2hhbm5lbF9pZBgEIAEoCRIVCg1jb2xsZWN0aW9uX2lkGAUgASgJEioKBmZpZWxkcxgGIAMoCzIaLnRhbmsuYXNzZXRzLnYxLkZpZWxkVmFsdWUifAoJU2F2ZWRWaWV3EgoKAmlkGAEgASgJEhQKDHdvcmtzcGFjZV9pZBgCIAEoCRIMCgRuYW1lGAMgASgJEisKBmZpbHRlchgEIAEoCzIbLnRhbmsuYXNzZXRzLnYxLkFzc2V0RmlsdGVyEhIKCmNyZWF0ZWRfYnkYBSABKAkimQEKEkNyZWF0ZUFzc2V0UmVxdWVzdBIPCgdmaWxlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSDAoEdGFncxgEIAMoCRIqCgZmaWVsZHMYBSADKAsyGi50YW5rLmFzc2V0cy52MS5GaWVsZFZhbHVlEhUKDWNvbGxlY3Rpb25faWQYBiABKAkiOwoTQ3JlYXRlQXNzZXRSZXNwb25zZRIkCgVhc3NldBgBIAEoCzIVLnRhbmsuYXNzZXRzLnYxLkFzc2V0IiMKD0dldEFzc2V0UmVxdWVzdBIQCghhc3NldF9pZBgBIAEoCSI4ChBHZXRBc3NldFJlc3BvbnNlEiQKBWFzc2V0GAEgASgLMhUudGFuay5hc3NldHMudjEuQXNzZXQidwoTU2VhcmNoQXNzZXRzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSKwoGZmlsdGVyGAIgASgLMhsudGFuay5hc3NldHMudjEuQXNzZXRGaWx0ZXISDgoGY3Vyc29yGAMgASgJEg0KBWxpbWl0GAQgASgFItwBChRTZWFyY2hBc3NldHNSZXNwb25zZRIlCgZhc3NldHMYASADKAsyFS50YW5rLmFzc2V0cy52MS5Bc3NldBITCgtuZXh0X2N1cnNvchgCIAEoCRJHCgp0YWdfY291bnRzGAMgAygLMjMudGFuay5hc3NldHMudjEuU2VhcmNoQXNzZXRzUmVzcG9uc2UuVGFnQ291bnRzRW50cnkSDQoFdG90YWwYBCABKAUaMAoOVGFnQ291bnRzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgFOgI4ASKgAQoSVXBkYXRlQXNzZXRSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEioKBmZpZWxkcxgDIAMoCzIaLnRhbmsuYXNzZXRzLnYxLkZpZWxkVmFsdWUSDgoGdXBkYXRlGAQgAygJEhMKC2Rlc2NyaXB0aW9uGAUgASgJEhgKEGRlc2NyaXB0aW9uX2xvbmcYBiABKAkiOwoTVXBkYXRlQXNzZXRSZXNwb25zZRIkCgVhc3NldBgBIAEoCzIVLnRhbmsuYXNzZXRzLnYxLkFzc2V0Il0KEFRhZ0Fzc2V0c1JlcXVlc3QSEQoJYXNzZXRfaWRzGAEgAygJEgsKA2FkZBgCIAMoCRIOCgZyZW1vdmUYAyADKAkSGQoRZGlzbWlzc19zdWdnZXN0ZWQYBCADKAkiOgoRVGFnQXNzZXRzUmVzcG9uc2USJQoGYXNzZXRzGAEgAygLMhUudGFuay5hc3NldHMudjEuQXNzZXQiJgoSRGVsZXRlQXNzZXRSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJIhUKE0RlbGV0ZUFzc2V0UmVzcG9uc2UiLAoUTGlzdEZpZWxkRGVmc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIkEKFUxpc3RGaWVsZERlZnNSZXNwb25zZRIoCgZmaWVsZHMYASADKAsyGC50YW5rLmFzc2V0cy52MS5GaWVsZERlZiJVChNTZXRGaWVsZERlZnNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIoCgZmaWVsZHMYAiADKAsyGC50YW5rLmFzc2V0cy52MS5GaWVsZERlZiJAChRTZXRGaWVsZERlZnNSZXNwb25zZRIoCgZmaWVsZHMYASADKAsyGC50YW5rLmFzc2V0cy52MS5GaWVsZERlZiJRChdDcmVhdGVDb2xsZWN0aW9uUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEgoKY2hhbm5lbF9pZBgCIAEoCRIMCgRuYW1lGAMgASgJIkoKGENyZWF0ZUNvbGxlY3Rpb25SZXNwb25zZRIuCgpjb2xsZWN0aW9uGAEgASgLMhoudGFuay5hc3NldHMudjEuQ29sbGVjdGlvbiJCChZMaXN0Q29sbGVjdGlvbnNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRISCgpjaGFubmVsX2lkGAIgASgJIkoKF0xpc3RDb2xsZWN0aW9uc1Jlc3BvbnNlEi8KC2NvbGxlY3Rpb25zGAEgAygLMhoudGFuay5hc3NldHMudjEuQ29sbGVjdGlvbiJQChpTZXRDb2xsZWN0aW9uQXNzZXRzUmVxdWVzdBIVCg1jb2xsZWN0aW9uX2lkGAEgASgJEgsKA2FkZBgCIAMoCRIOCgZyZW1vdmUYAyADKAkiTQobU2V0Q29sbGVjdGlvbkFzc2V0c1Jlc3BvbnNlEi4KCmNvbGxlY3Rpb24YASABKAsyGi50YW5rLmFzc2V0cy52MS5Db2xsZWN0aW9uIjAKF0RlbGV0ZUNvbGxlY3Rpb25SZXF1ZXN0EhUKDWNvbGxlY3Rpb25faWQYASABKAkiGgoYRGVsZXRlQ29sbGVjdGlvblJlc3BvbnNlImIKD1NhdmVWaWV3UmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSDAoEbmFtZRgCIAEoCRIrCgZmaWx0ZXIYAyABKAsyGy50YW5rLmFzc2V0cy52MS5Bc3NldEZpbHRlciI7ChBTYXZlVmlld1Jlc3BvbnNlEicKBHZpZXcYASABKAsyGS50YW5rLmFzc2V0cy52MS5TYXZlZFZpZXciKAoQTGlzdFZpZXdzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkiPQoRTGlzdFZpZXdzUmVzcG9uc2USKAoFdmlld3MYASADKAsyGS50YW5rLmFzc2V0cy52MS5TYXZlZFZpZXciJAoRRGVsZXRlVmlld1JlcXVlc3QSDwoHdmlld19pZBgBIAEoCSIUChJEZWxldGVWaWV3UmVzcG9uc2UiOgoHQ3V0Q2xpcBIQCghhc3NldF9pZBgBIAEoCRINCgVpbl9tcxgCIAEoAxIOCgZvdXRfbXMYAyABKAMitQEKEFJlbmRlckN1dFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSJgoFY2xpcHMYBCADKAsyFy50YW5rLmFzc2V0cy52MS5DdXRDbGlwEhAKCGJvYXJkX2lkGAUgASgJEhEKCW9iamVjdF9pZBgGIAEoCRIbChN2ZXJzaW9uX29mX2Fzc2V0X2lkGAcgASgJIjsKEVJlbmRlckN1dFJlc3BvbnNlEiYKA2pvYhgBIAEoCzIZLnRhbmsuYXNzZXRzLnYxLlJlbmRlckpvYiKIAQoJUmVuZGVySm9iEgoKAmlkGAEgASgJEg0KBXN0YXRlGAIgASgJEg8KB3BlcmNlbnQYAyABKAUSEAoIYXNzZXRfaWQYBCABKAkSDQoFZXJyb3IYBSABKAkSLgoKY3JlYXRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiJQoTR2V0UmVuZGVySm9iUmVxdWVzdBIOCgZqb2JfaWQYASABKAkiPgoUR2V0UmVuZGVySm9iUmVzcG9uc2USJgoDam9iGAEgASgLMhkudGFuay5hc3NldHMudjEuUmVuZGVySm9iIjwKDlZvY2FidWxhcnlUZXJtEgwKBHRlcm0YASABKAkSDgoGc291cmNlGAIgASgJEgwKBHVzZXMYAyABKAUiLAoUR2V0Vm9jYWJ1bGFyeVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIkYKFUdldFZvY2FidWxhcnlSZXNwb25zZRItCgV0ZXJtcxgBIAMoCzIeLnRhbmsuYXNzZXRzLnYxLlZvY2FidWxhcnlUZXJtIjsKFFNldFZvY2FidWxhcnlSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRINCgV0ZXJtcxgCIAMoCSJGChVTZXRWb2NhYnVsYXJ5UmVzcG9uc2USLQoFdGVybXMYASADKAsyHi50YW5rLmFzc2V0cy52MS5Wb2NhYnVsYXJ5VGVybSInChNBbmFseXplQXNzZXRSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJIjwKFEFuYWx5emVBc3NldFJlc3BvbnNlEiQKBWFzc2V0GAEgASgLMhUudGFuay5hc3NldHMudjEuQXNzZXQyqA4KDUFzc2V0c1NlcnZpY2USVgoLQ3JlYXRlQXNzZXQSIi50YW5rLmFzc2V0cy52MS5DcmVhdGVBc3NldFJlcXVlc3QaIy50YW5rLmFzc2V0cy52MS5DcmVhdGVBc3NldFJlc3BvbnNlEk0KCEdldEFzc2V0Eh8udGFuay5hc3NldHMudjEuR2V0QXNzZXRSZXF1ZXN0GiAudGFuay5hc3NldHMudjEuR2V0QXNzZXRSZXNwb25zZRJZCgxTZWFyY2hBc3NldHMSIy50YW5rLmFzc2V0cy52MS5TZWFyY2hBc3NldHNSZXF1ZXN0GiQudGFuay5hc3NldHMudjEuU2VhcmNoQXNzZXRzUmVzcG9uc2USVgoLVXBkYXRlQXNzZXQSIi50YW5rLmFzc2V0cy52MS5VcGRhdGVBc3NldFJlcXVlc3QaIy50YW5rLmFzc2V0cy52MS5VcGRhdGVBc3NldFJlc3BvbnNlElAKCVRhZ0Fzc2V0cxIgLnRhbmsuYXNzZXRzLnYxLlRhZ0Fzc2V0c1JlcXVlc3QaIS50YW5rLmFzc2V0cy52MS5UYWdBc3NldHNSZXNwb25zZRJWCgtEZWxldGVBc3NldBIiLnRhbmsuYXNzZXRzLnYxLkRlbGV0ZUFzc2V0UmVxdWVzdBojLnRhbmsuYXNzZXRzLnYxLkRlbGV0ZUFzc2V0UmVzcG9uc2USXAoNTGlzdEZpZWxkRGVmcxIkLnRhbmsuYXNzZXRzLnYxLkxpc3RGaWVsZERlZnNSZXF1ZXN0GiUudGFuay5hc3NldHMudjEuTGlzdEZpZWxkRGVmc1Jlc3BvbnNlElkKDFNldEZpZWxkRGVmcxIjLnRhbmsuYXNzZXRzLnYxLlNldEZpZWxkRGVmc1JlcXVlc3QaJC50YW5rLmFzc2V0cy52MS5TZXRGaWVsZERlZnNSZXNwb25zZRJlChBDcmVhdGVDb2xsZWN0aW9uEicudGFuay5hc3NldHMudjEuQ3JlYXRlQ29sbGVjdGlvblJlcXVlc3QaKC50YW5rLmFzc2V0cy52MS5DcmVhdGVDb2xsZWN0aW9uUmVzcG9uc2USYgoPTGlzdENvbGxlY3Rpb25zEiYudGFuay5hc3NldHMudjEuTGlzdENvbGxlY3Rpb25zUmVxdWVzdBonLnRhbmsuYXNzZXRzLnYxLkxpc3RDb2xsZWN0aW9uc1Jlc3BvbnNlEm4KE1NldENvbGxlY3Rpb25Bc3NldHMSKi50YW5rLmFzc2V0cy52MS5TZXRDb2xsZWN0aW9uQXNzZXRzUmVxdWVzdBorLnRhbmsuYXNzZXRzLnYxLlNldENvbGxlY3Rpb25Bc3NldHNSZXNwb25zZRJlChBEZWxldGVDb2xsZWN0aW9uEicudGFuay5hc3NldHMudjEuRGVsZXRlQ29sbGVjdGlvblJlcXVlc3QaKC50YW5rLmFzc2V0cy52MS5EZWxldGVDb2xsZWN0aW9uUmVzcG9uc2USTQoIU2F2ZVZpZXcSHy50YW5rLmFzc2V0cy52MS5TYXZlVmlld1JlcXVlc3QaIC50YW5rLmFzc2V0cy52MS5TYXZlVmlld1Jlc3BvbnNlElAKCUxpc3RWaWV3cxIgLnRhbmsuYXNzZXRzLnYxLkxpc3RWaWV3c1JlcXVlc3QaIS50YW5rLmFzc2V0cy52MS5MaXN0Vmlld3NSZXNwb25zZRJTCgpEZWxldGVWaWV3EiEudGFuay5hc3NldHMudjEuRGVsZXRlVmlld1JlcXVlc3QaIi50YW5rLmFzc2V0cy52MS5EZWxldGVWaWV3UmVzcG9uc2USUAoJUmVuZGVyQ3V0EiAudGFuay5hc3NldHMudjEuUmVuZGVyQ3V0UmVxdWVzdBohLnRhbmsuYXNzZXRzLnYxLlJlbmRlckN1dFJlc3BvbnNlElkKDEdldFJlbmRlckpvYhIjLnRhbmsuYXNzZXRzLnYxLkdldFJlbmRlckpvYlJlcXVlc3QaJC50YW5rLmFzc2V0cy52MS5HZXRSZW5kZXJKb2JSZXNwb25zZRJcCg1HZXRWb2NhYnVsYXJ5EiQudGFuay5hc3NldHMudjEuR2V0Vm9jYWJ1bGFyeVJlcXVlc3QaJS50YW5rLmFzc2V0cy52MS5HZXRWb2NhYnVsYXJ5UmVzcG9uc2USXAoNU2V0Vm9jYWJ1bGFyeRIkLnRhbmsuYXNzZXRzLnYxLlNldFZvY2FidWxhcnlSZXF1ZXN0GiUudGFuay5hc3NldHMudjEuU2V0Vm9jYWJ1bGFyeVJlc3BvbnNlElkKDEFuYWx5emVBc3NldBIjLnRhbmsuYXNzZXRzLnYxLkFuYWx5emVBc3NldFJlcXVlc3QaJC50YW5rLmFzc2V0cy52MS5BbmFseXplQXNzZXRSZXNwb25zZULQAQoSY29tLnRhbmsuYXNzZXRzLnYxQgtBc3NldHNQcm90b1ABWlNnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL2Fzc2V0cy92MTthc3NldHN2MaICA1RBWKoCDlRhbmsuQXNzZXRzLlYxygIOVGFua1xBc3NldHNcVjHiAhpUYW5rXEFzc2V0c1xWMVxHUEJNZXRhZGF0YeoCEFRhbms6OkFzc2V0czo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
 /**
  * Describes the message tank.assets.v1.FieldValue.
  * Use `create(FieldValueSchema)` to create a new message.
@@ -18,205 +18,245 @@ export const FieldValueSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_as
  */
 export const AssetSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 1);
 /**
+ * Describes the message tank.assets.v1.ShotLogEntry.
+ * Use `create(ShotLogEntrySchema)` to create a new message.
+ */
+export const ShotLogEntrySchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 2);
+/**
  * Describes the message tank.assets.v1.FieldDef.
  * Use `create(FieldDefSchema)` to create a new message.
  */
-export const FieldDefSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 2);
+export const FieldDefSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 3);
 /**
  * Describes the message tank.assets.v1.Collection.
  * Use `create(CollectionSchema)` to create a new message.
  */
-export const CollectionSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 3);
+export const CollectionSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 4);
 /**
  * Describes the message tank.assets.v1.AssetFilter.
  * Use `create(AssetFilterSchema)` to create a new message.
  */
-export const AssetFilterSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 4);
+export const AssetFilterSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 5);
 /**
  * Describes the message tank.assets.v1.SavedView.
  * Use `create(SavedViewSchema)` to create a new message.
  */
-export const SavedViewSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 5);
+export const SavedViewSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 6);
 /**
  * Describes the message tank.assets.v1.CreateAssetRequest.
  * Use `create(CreateAssetRequestSchema)` to create a new message.
  */
-export const CreateAssetRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 6);
+export const CreateAssetRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 7);
 /**
  * Describes the message tank.assets.v1.CreateAssetResponse.
  * Use `create(CreateAssetResponseSchema)` to create a new message.
  */
-export const CreateAssetResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 7);
+export const CreateAssetResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 8);
 /**
  * Describes the message tank.assets.v1.GetAssetRequest.
  * Use `create(GetAssetRequestSchema)` to create a new message.
  */
-export const GetAssetRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 8);
+export const GetAssetRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 9);
 /**
  * Describes the message tank.assets.v1.GetAssetResponse.
  * Use `create(GetAssetResponseSchema)` to create a new message.
  */
-export const GetAssetResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 9);
+export const GetAssetResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 10);
 /**
  * Describes the message tank.assets.v1.SearchAssetsRequest.
  * Use `create(SearchAssetsRequestSchema)` to create a new message.
  */
-export const SearchAssetsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 10);
+export const SearchAssetsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 11);
 /**
  * Describes the message tank.assets.v1.SearchAssetsResponse.
  * Use `create(SearchAssetsResponseSchema)` to create a new message.
  */
-export const SearchAssetsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 11);
+export const SearchAssetsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 12);
 /**
  * Describes the message tank.assets.v1.UpdateAssetRequest.
  * Use `create(UpdateAssetRequestSchema)` to create a new message.
  */
-export const UpdateAssetRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 12);
+export const UpdateAssetRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 13);
 /**
  * Describes the message tank.assets.v1.UpdateAssetResponse.
  * Use `create(UpdateAssetResponseSchema)` to create a new message.
  */
-export const UpdateAssetResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 13);
+export const UpdateAssetResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 14);
 /**
  * Describes the message tank.assets.v1.TagAssetsRequest.
  * Use `create(TagAssetsRequestSchema)` to create a new message.
  */
-export const TagAssetsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 14);
+export const TagAssetsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 15);
 /**
  * Describes the message tank.assets.v1.TagAssetsResponse.
  * Use `create(TagAssetsResponseSchema)` to create a new message.
  */
-export const TagAssetsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 15);
+export const TagAssetsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 16);
 /**
  * Describes the message tank.assets.v1.DeleteAssetRequest.
  * Use `create(DeleteAssetRequestSchema)` to create a new message.
  */
-export const DeleteAssetRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 16);
+export const DeleteAssetRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 17);
 /**
  * Describes the message tank.assets.v1.DeleteAssetResponse.
  * Use `create(DeleteAssetResponseSchema)` to create a new message.
  */
-export const DeleteAssetResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 17);
+export const DeleteAssetResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 18);
 /**
  * Describes the message tank.assets.v1.ListFieldDefsRequest.
  * Use `create(ListFieldDefsRequestSchema)` to create a new message.
  */
-export const ListFieldDefsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 18);
+export const ListFieldDefsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 19);
 /**
  * Describes the message tank.assets.v1.ListFieldDefsResponse.
  * Use `create(ListFieldDefsResponseSchema)` to create a new message.
  */
-export const ListFieldDefsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 19);
+export const ListFieldDefsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 20);
 /**
  * Describes the message tank.assets.v1.SetFieldDefsRequest.
  * Use `create(SetFieldDefsRequestSchema)` to create a new message.
  */
-export const SetFieldDefsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 20);
+export const SetFieldDefsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 21);
 /**
  * Describes the message tank.assets.v1.SetFieldDefsResponse.
  * Use `create(SetFieldDefsResponseSchema)` to create a new message.
  */
-export const SetFieldDefsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 21);
+export const SetFieldDefsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 22);
 /**
  * Describes the message tank.assets.v1.CreateCollectionRequest.
  * Use `create(CreateCollectionRequestSchema)` to create a new message.
  */
-export const CreateCollectionRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 22);
+export const CreateCollectionRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 23);
 /**
  * Describes the message tank.assets.v1.CreateCollectionResponse.
  * Use `create(CreateCollectionResponseSchema)` to create a new message.
  */
-export const CreateCollectionResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 23);
+export const CreateCollectionResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 24);
 /**
  * Describes the message tank.assets.v1.ListCollectionsRequest.
  * Use `create(ListCollectionsRequestSchema)` to create a new message.
  */
-export const ListCollectionsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 24);
+export const ListCollectionsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 25);
 /**
  * Describes the message tank.assets.v1.ListCollectionsResponse.
  * Use `create(ListCollectionsResponseSchema)` to create a new message.
  */
-export const ListCollectionsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 25);
+export const ListCollectionsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 26);
 /**
  * Describes the message tank.assets.v1.SetCollectionAssetsRequest.
  * Use `create(SetCollectionAssetsRequestSchema)` to create a new message.
  */
-export const SetCollectionAssetsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 26);
+export const SetCollectionAssetsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 27);
 /**
  * Describes the message tank.assets.v1.SetCollectionAssetsResponse.
  * Use `create(SetCollectionAssetsResponseSchema)` to create a new message.
  */
-export const SetCollectionAssetsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 27);
+export const SetCollectionAssetsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 28);
 /**
  * Describes the message tank.assets.v1.DeleteCollectionRequest.
  * Use `create(DeleteCollectionRequestSchema)` to create a new message.
  */
-export const DeleteCollectionRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 28);
+export const DeleteCollectionRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 29);
 /**
  * Describes the message tank.assets.v1.DeleteCollectionResponse.
  * Use `create(DeleteCollectionResponseSchema)` to create a new message.
  */
-export const DeleteCollectionResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 29);
+export const DeleteCollectionResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 30);
 /**
  * Describes the message tank.assets.v1.SaveViewRequest.
  * Use `create(SaveViewRequestSchema)` to create a new message.
  */
-export const SaveViewRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 30);
+export const SaveViewRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 31);
 /**
  * Describes the message tank.assets.v1.SaveViewResponse.
  * Use `create(SaveViewResponseSchema)` to create a new message.
  */
-export const SaveViewResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 31);
+export const SaveViewResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 32);
 /**
  * Describes the message tank.assets.v1.ListViewsRequest.
  * Use `create(ListViewsRequestSchema)` to create a new message.
  */
-export const ListViewsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 32);
+export const ListViewsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 33);
 /**
  * Describes the message tank.assets.v1.ListViewsResponse.
  * Use `create(ListViewsResponseSchema)` to create a new message.
  */
-export const ListViewsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 33);
+export const ListViewsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 34);
 /**
  * Describes the message tank.assets.v1.DeleteViewRequest.
  * Use `create(DeleteViewRequestSchema)` to create a new message.
  */
-export const DeleteViewRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 34);
+export const DeleteViewRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 35);
 /**
  * Describes the message tank.assets.v1.DeleteViewResponse.
  * Use `create(DeleteViewResponseSchema)` to create a new message.
  */
-export const DeleteViewResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 35);
+export const DeleteViewResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 36);
 /**
  * Describes the message tank.assets.v1.CutClip.
  * Use `create(CutClipSchema)` to create a new message.
  */
-export const CutClipSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 36);
+export const CutClipSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 37);
 /**
  * Describes the message tank.assets.v1.RenderCutRequest.
  * Use `create(RenderCutRequestSchema)` to create a new message.
  */
-export const RenderCutRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 37);
+export const RenderCutRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 38);
 /**
  * Describes the message tank.assets.v1.RenderCutResponse.
  * Use `create(RenderCutResponseSchema)` to create a new message.
  */
-export const RenderCutResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 38);
+export const RenderCutResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 39);
 /**
  * Describes the message tank.assets.v1.RenderJob.
  * Use `create(RenderJobSchema)` to create a new message.
  */
-export const RenderJobSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 39);
+export const RenderJobSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 40);
 /**
  * Describes the message tank.assets.v1.GetRenderJobRequest.
  * Use `create(GetRenderJobRequestSchema)` to create a new message.
  */
-export const GetRenderJobRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 40);
+export const GetRenderJobRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 41);
 /**
  * Describes the message tank.assets.v1.GetRenderJobResponse.
  * Use `create(GetRenderJobResponseSchema)` to create a new message.
  */
-export const GetRenderJobResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 41);
+export const GetRenderJobResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 42);
+/**
+ * Describes the message tank.assets.v1.VocabularyTerm.
+ * Use `create(VocabularyTermSchema)` to create a new message.
+ */
+export const VocabularyTermSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 43);
+/**
+ * Describes the message tank.assets.v1.GetVocabularyRequest.
+ * Use `create(GetVocabularyRequestSchema)` to create a new message.
+ */
+export const GetVocabularyRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 44);
+/**
+ * Describes the message tank.assets.v1.GetVocabularyResponse.
+ * Use `create(GetVocabularyResponseSchema)` to create a new message.
+ */
+export const GetVocabularyResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 45);
+/**
+ * Describes the message tank.assets.v1.SetVocabularyRequest.
+ * Use `create(SetVocabularyRequestSchema)` to create a new message.
+ */
+export const SetVocabularyRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 46);
+/**
+ * Describes the message tank.assets.v1.SetVocabularyResponse.
+ * Use `create(SetVocabularyResponseSchema)` to create a new message.
+ */
+export const SetVocabularyResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 47);
+/**
+ * Describes the message tank.assets.v1.AnalyzeAssetRequest.
+ * Use `create(AnalyzeAssetRequestSchema)` to create a new message.
+ */
+export const AnalyzeAssetRequestSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 48);
+/**
+ * Describes the message tank.assets.v1.AnalyzeAssetResponse.
+ * Use `create(AnalyzeAssetResponseSchema)` to create a new message.
+ */
+export const AnalyzeAssetResponseSchema = /*@__PURE__*/ messageDesc(file_tank_assets_v1_assets, 49);
 /**
  * @generated from service tank.assets.v1.AssetsService
  */

@@ -157,12 +157,73 @@ export type Asset = Message<"tank.assets.v1.Asset"> & {
      * @generated from field: string live_video_url = 28;
      */
     liveVideoUrl: string;
+    /**
+     * Neural (2026-12-18): what Neural wrote about the asset from its transcript and frames.
+     * A one-line caption, a paragraph for the catalogue and a shot-by-shot log. People may edit
+     * the first two through UpdateAsset; Neural does not write over an edited one.
+     *
+     * @generated from field: string description = 30;
+     */
+    description: string;
+    /**
+     * @generated from field: string description_long = 31;
+     */
+    descriptionLong: string;
+    /**
+     * @generated from field: repeated tank.assets.v1.ShotLogEntry shot_log = 32;
+     */
+    shotLog: ShotLogEntry[];
+    /**
+     * none | pending | ready | failed: whether Neural has read the asset yet.
+     *
+     * @generated from field: string neural_state = 33;
+     */
+    neuralState: string;
+    /**
+     * Where in the asset a search matched by meaning, so the player opens at that second.
+     * Zero with match_kind "words" or "".
+     *
+     * @generated from field: int64 match_start_ms = 34;
+     */
+    matchStartMs: bigint;
+    /**
+     * "words" when the search words are in the asset, "meaning" when it matched by meaning.
+     *
+     * @generated from field: string match_kind = 35;
+     */
+    matchKind: string;
+    /**
+     * Assets in the library that look and sound nearly the same ("you already shot this").
+     *
+     * @generated from field: repeated string similar_asset_ids = 36;
+     */
+    similarAssetIds: string[];
 };
 /**
  * Describes the message tank.assets.v1.Asset.
  * Use `create(AssetSchema)` to create a new message.
  */
 export declare const AssetSchema: GenMessage<Asset>;
+/**
+ * One line of an asset's shot log: what is seen or said from start_ms.
+ *
+ * @generated from message tank.assets.v1.ShotLogEntry
+ */
+export type ShotLogEntry = Message<"tank.assets.v1.ShotLogEntry"> & {
+    /**
+     * @generated from field: int64 start_ms = 1;
+     */
+    startMs: bigint;
+    /**
+     * @generated from field: string text = 2;
+     */
+    text: string;
+};
+/**
+ * Describes the message tank.assets.v1.ShotLogEntry.
+ * Use `create(ShotLogEntrySchema)` to create a new message.
+ */
+export declare const ShotLogEntrySchema: GenMessage<ShotLogEntry>;
 /**
  * A custom field the workspace defines for its assets: client, shoot date, location, rights expiry.
  *
@@ -446,11 +507,19 @@ export type UpdateAssetRequest = Message<"tank.assets.v1.UpdateAssetRequest"> & 
      */
     fields: FieldValue[];
     /**
-     * Which of the fields above to apply: "title", "fields".
+     * Which of the fields above to apply: "title", "fields", "description", "description_long".
      *
      * @generated from field: repeated string update = 4;
      */
     update: string[];
+    /**
+     * @generated from field: string description = 5;
+     */
+    description: string;
+    /**
+     * @generated from field: string description_long = 6;
+     */
+    descriptionLong: string;
 };
 /**
  * Describes the message tank.assets.v1.UpdateAssetRequest.
@@ -961,6 +1030,120 @@ export type GetRenderJobResponse = Message<"tank.assets.v1.GetRenderJobResponse"
  */
 export declare const GetRenderJobResponseSchema: GenMessage<GetRenderJobResponse>;
 /**
+ * @generated from message tank.assets.v1.VocabularyTerm
+ */
+export type VocabularyTerm = Message<"tank.assets.v1.VocabularyTerm"> & {
+    /**
+     * @generated from field: string term = 1;
+     */
+    term: string;
+    /**
+     * "added" by a person, or "learned" from tags and fields.
+     *
+     * @generated from field: string source = 2;
+     */
+    source: string;
+    /**
+     * @generated from field: int32 uses = 3;
+     */
+    uses: number;
+};
+/**
+ * Describes the message tank.assets.v1.VocabularyTerm.
+ * Use `create(VocabularyTermSchema)` to create a new message.
+ */
+export declare const VocabularyTermSchema: GenMessage<VocabularyTerm>;
+/**
+ * @generated from message tank.assets.v1.GetVocabularyRequest
+ */
+export type GetVocabularyRequest = Message<"tank.assets.v1.GetVocabularyRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+};
+/**
+ * Describes the message tank.assets.v1.GetVocabularyRequest.
+ * Use `create(GetVocabularyRequestSchema)` to create a new message.
+ */
+export declare const GetVocabularyRequestSchema: GenMessage<GetVocabularyRequest>;
+/**
+ * @generated from message tank.assets.v1.GetVocabularyResponse
+ */
+export type GetVocabularyResponse = Message<"tank.assets.v1.GetVocabularyResponse"> & {
+    /**
+     * @generated from field: repeated tank.assets.v1.VocabularyTerm terms = 1;
+     */
+    terms: VocabularyTerm[];
+};
+/**
+ * Describes the message tank.assets.v1.GetVocabularyResponse.
+ * Use `create(GetVocabularyResponseSchema)` to create a new message.
+ */
+export declare const GetVocabularyResponseSchema: GenMessage<GetVocabularyResponse>;
+/**
+ * Replaces the terms people added; learned terms are kept.
+ *
+ * @generated from message tank.assets.v1.SetVocabularyRequest
+ */
+export type SetVocabularyRequest = Message<"tank.assets.v1.SetVocabularyRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: repeated string terms = 2;
+     */
+    terms: string[];
+};
+/**
+ * Describes the message tank.assets.v1.SetVocabularyRequest.
+ * Use `create(SetVocabularyRequestSchema)` to create a new message.
+ */
+export declare const SetVocabularyRequestSchema: GenMessage<SetVocabularyRequest>;
+/**
+ * @generated from message tank.assets.v1.SetVocabularyResponse
+ */
+export type SetVocabularyResponse = Message<"tank.assets.v1.SetVocabularyResponse"> & {
+    /**
+     * @generated from field: repeated tank.assets.v1.VocabularyTerm terms = 1;
+     */
+    terms: VocabularyTerm[];
+};
+/**
+ * Describes the message tank.assets.v1.SetVocabularyResponse.
+ * Use `create(SetVocabularyResponseSchema)` to create a new message.
+ */
+export declare const SetVocabularyResponseSchema: GenMessage<SetVocabularyResponse>;
+/**
+ * @generated from message tank.assets.v1.AnalyzeAssetRequest
+ */
+export type AnalyzeAssetRequest = Message<"tank.assets.v1.AnalyzeAssetRequest"> & {
+    /**
+     * @generated from field: string asset_id = 1;
+     */
+    assetId: string;
+};
+/**
+ * Describes the message tank.assets.v1.AnalyzeAssetRequest.
+ * Use `create(AnalyzeAssetRequestSchema)` to create a new message.
+ */
+export declare const AnalyzeAssetRequestSchema: GenMessage<AnalyzeAssetRequest>;
+/**
+ * @generated from message tank.assets.v1.AnalyzeAssetResponse
+ */
+export type AnalyzeAssetResponse = Message<"tank.assets.v1.AnalyzeAssetResponse"> & {
+    /**
+     * @generated from field: tank.assets.v1.Asset asset = 1;
+     */
+    asset?: Asset;
+};
+/**
+ * Describes the message tank.assets.v1.AnalyzeAssetResponse.
+ * Use `create(AnalyzeAssetResponseSchema)` to create a new message.
+ */
+export declare const AnalyzeAssetResponseSchema: GenMessage<AnalyzeAssetResponse>;
+/**
  * @generated from service tank.assets.v1.AssetsService
  */
 export declare const AssetsService: GenService<{
@@ -1099,5 +1282,34 @@ export declare const AssetsService: GenService<{
         methodKind: "unary";
         input: typeof GetRenderJobRequestSchema;
         output: typeof GetRenderJobResponseSchema;
+    };
+    /**
+     * The workspace's own words that Neural uses when it tags, describes and transcribes: its
+     * names, products and places, learned from accepted tags and field values, plus terms people add.
+     *
+     * @generated from rpc tank.assets.v1.AssetsService.GetVocabulary
+     */
+    getVocabulary: {
+        methodKind: "unary";
+        input: typeof GetVocabularyRequestSchema;
+        output: typeof GetVocabularyResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.assets.v1.AssetsService.SetVocabulary
+     */
+    setVocabulary: {
+        methodKind: "unary";
+        input: typeof SetVocabularyRequestSchema;
+        output: typeof SetVocabularyResponseSchema;
+    };
+    /**
+     * Read the asset again with Neural: description, tags, transcript and search by meaning.
+     *
+     * @generated from rpc tank.assets.v1.AssetsService.AnalyzeAsset
+     */
+    analyzeAsset: {
+        methodKind: "unary";
+        input: typeof AnalyzeAssetRequestSchema;
+        output: typeof AnalyzeAssetResponseSchema;
     };
 }>;
