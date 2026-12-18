@@ -644,6 +644,244 @@ export type MorningReportResponse = Message<"tank.assets.v1.MorningReportRespons
  */
 export declare const MorningReportResponseSchema: GenMessage<MorningReportResponse>;
 /**
+ * Idea 13: something in a frame or the sound to check before sharing outside.
+ *
+ * @generated from message tank.assets.v1.RiskFlag
+ */
+export type RiskFlag = Message<"tank.assets.v1.RiskFlag"> & {
+    /**
+     * @generated from field: int64 at_ms = 1;
+     */
+    atMs: bigint;
+    /**
+     * logo | plate | screen | minor | music | other
+     *
+     * @generated from field: string kind = 2;
+     */
+    kind: string;
+    /**
+     * @generated from field: string text = 3;
+     */
+    text: string;
+};
+/**
+ * Describes the message tank.assets.v1.RiskFlag.
+ * Use `create(RiskFlagSchema)` to create a new message.
+ */
+export declare const RiskFlagSchema: GenMessage<RiskFlag>;
+/**
+ * @generated from message tank.assets.v1.CheckRisksRequest
+ */
+export type CheckRisksRequest = Message<"tank.assets.v1.CheckRisksRequest"> & {
+    /**
+     * @generated from field: string asset_id = 1;
+     */
+    assetId: string;
+};
+/**
+ * Describes the message tank.assets.v1.CheckRisksRequest.
+ * Use `create(CheckRisksRequestSchema)` to create a new message.
+ */
+export declare const CheckRisksRequestSchema: GenMessage<CheckRisksRequest>;
+/**
+ * @generated from message tank.assets.v1.CheckRisksResponse
+ */
+export type CheckRisksResponse = Message<"tank.assets.v1.CheckRisksResponse"> & {
+    /**
+     * @generated from field: repeated tank.assets.v1.RiskFlag flags = 1;
+     */
+    flags: RiskFlag[];
+    /**
+     * No flag would stop it going on a review link.
+     *
+     * @generated from field: bool safe_to_share = 2;
+     */
+    safeToShare: boolean;
+};
+/**
+ * Describes the message tank.assets.v1.CheckRisksResponse.
+ * Use `create(CheckRisksResponseSchema)` to create a new message.
+ */
+export declare const CheckRisksResponseSchema: GenMessage<CheckRisksResponse>;
+/**
+ * Idea 15: takes that are the same shot, and the one to keep.
+ *
+ * @generated from message tank.assets.v1.DuplicateGroup
+ */
+export type DuplicateGroup = Message<"tank.assets.v1.DuplicateGroup"> & {
+    /**
+     * @generated from field: repeated string asset_ids = 1;
+     */
+    assetIds: string[];
+    /**
+     * @generated from field: string keep_asset_id = 2;
+     */
+    keepAssetId: string;
+    /**
+     * @generated from field: string reason = 3;
+     */
+    reason: string;
+    /**
+     * What deleting the others would free.
+     *
+     * @generated from field: int64 bytes_saved = 4;
+     */
+    bytesSaved: bigint;
+};
+/**
+ * Describes the message tank.assets.v1.DuplicateGroup.
+ * Use `create(DuplicateGroupSchema)` to create a new message.
+ */
+export declare const DuplicateGroupSchema: GenMessage<DuplicateGroup>;
+/**
+ * @generated from message tank.assets.v1.FindDuplicatesRequest
+ */
+export type FindDuplicatesRequest = Message<"tank.assets.v1.FindDuplicatesRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string channel_id = 2;
+     */
+    channelId: string;
+};
+/**
+ * Describes the message tank.assets.v1.FindDuplicatesRequest.
+ * Use `create(FindDuplicatesRequestSchema)` to create a new message.
+ */
+export declare const FindDuplicatesRequestSchema: GenMessage<FindDuplicatesRequest>;
+/**
+ * @generated from message tank.assets.v1.FindDuplicatesResponse
+ */
+export type FindDuplicatesResponse = Message<"tank.assets.v1.FindDuplicatesResponse"> & {
+    /**
+     * @generated from field: repeated tank.assets.v1.DuplicateGroup groups = 1;
+     */
+    groups: DuplicateGroup[];
+};
+/**
+ * Describes the message tank.assets.v1.FindDuplicatesResponse.
+ * Use `create(FindDuplicatesResponseSchema)` to create a new message.
+ */
+export declare const FindDuplicatesResponseSchema: GenMessage<FindDuplicatesResponse>;
+/**
+ * Idea 16: a question to the library in plain words.
+ *
+ * @generated from message tank.assets.v1.AskLibraryRequest
+ */
+export type AskLibraryRequest = Message<"tank.assets.v1.AskLibraryRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string channel_id = 2;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string question = 3;
+     */
+    question: string;
+    /**
+     * When the answer is a set of clips, keep them as a collection with this name.
+     *
+     * @generated from field: string collection_name = 4;
+     */
+    collectionName: string;
+};
+/**
+ * Describes the message tank.assets.v1.AskLibraryRequest.
+ * Use `create(AskLibraryRequestSchema)` to create a new message.
+ */
+export declare const AskLibraryRequestSchema: GenMessage<AskLibraryRequest>;
+/**
+ * @generated from message tank.assets.v1.AskLibraryResponse
+ */
+export type AskLibraryResponse = Message<"tank.assets.v1.AskLibraryResponse"> & {
+    /**
+     * @generated from field: string answer = 1;
+     */
+    answer: string;
+    /**
+     * @generated from field: repeated tank.assets.v1.CutChoice clips = 2;
+     */
+    clips: CutChoice[];
+    /**
+     * Set when collection_name made one.
+     *
+     * @generated from field: string collection_id = 3;
+     */
+    collectionId: string;
+};
+/**
+ * Describes the message tank.assets.v1.AskLibraryResponse.
+ * Use `create(AskLibraryResponseSchema)` to create a new message.
+ */
+export declare const AskLibraryResponseSchema: GenMessage<AskLibraryResponse>;
+/**
+ * Idea 46: a draft in progress that a new clip fits.
+ *
+ * @generated from message tank.assets.v1.ClipUse
+ */
+export type ClipUse = Message<"tank.assets.v1.ClipUse"> & {
+    /**
+     * A living cut or an unapproved cut the clip could go into.
+     *
+     * @generated from field: string cut_asset_id = 1;
+     */
+    cutAssetId: string;
+    /**
+     * @generated from field: string living_cut_id = 2;
+     */
+    livingCutId: string;
+    /**
+     * @generated from field: string title = 3;
+     */
+    title: string;
+    /**
+     * @generated from field: string reason = 4;
+     */
+    reason: string;
+    /**
+     * @generated from field: tank.assets.v1.CutChoice choice = 5;
+     */
+    choice?: CutChoice;
+};
+/**
+ * Describes the message tank.assets.v1.ClipUse.
+ * Use `create(ClipUseSchema)` to create a new message.
+ */
+export declare const ClipUseSchema: GenMessage<ClipUse>;
+/**
+ * @generated from message tank.assets.v1.FindUsesRequest
+ */
+export type FindUsesRequest = Message<"tank.assets.v1.FindUsesRequest"> & {
+    /**
+     * @generated from field: string asset_id = 1;
+     */
+    assetId: string;
+};
+/**
+ * Describes the message tank.assets.v1.FindUsesRequest.
+ * Use `create(FindUsesRequestSchema)` to create a new message.
+ */
+export declare const FindUsesRequestSchema: GenMessage<FindUsesRequest>;
+/**
+ * @generated from message tank.assets.v1.FindUsesResponse
+ */
+export type FindUsesResponse = Message<"tank.assets.v1.FindUsesResponse"> & {
+    /**
+     * @generated from field: repeated tank.assets.v1.ClipUse uses = 1;
+     */
+    uses: ClipUse[];
+};
+/**
+ * Describes the message tank.assets.v1.FindUsesResponse.
+ * Use `create(FindUsesResponseSchema)` to create a new message.
+ */
+export declare const FindUsesResponseSchema: GenMessage<FindUsesResponse>;
+/**
  * @generated from service tank.assets.v1.NeuralStudioService
  */
 export declare const NeuralStudioService: GenService<{
@@ -734,5 +972,42 @@ export declare const NeuralStudioService: GenService<{
         methodKind: "unary";
         input: typeof MorningReportRequestSchema;
         output: typeof MorningReportResponseSchema;
+    };
+}>;
+/**
+ * @generated from service tank.assets.v1.NeuralLibraryService
+ */
+export declare const NeuralLibraryService: GenService<{
+    /**
+     * @generated from rpc tank.assets.v1.NeuralLibraryService.CheckRisks
+     */
+    checkRisks: {
+        methodKind: "unary";
+        input: typeof CheckRisksRequestSchema;
+        output: typeof CheckRisksResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.assets.v1.NeuralLibraryService.FindDuplicates
+     */
+    findDuplicates: {
+        methodKind: "unary";
+        input: typeof FindDuplicatesRequestSchema;
+        output: typeof FindDuplicatesResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.assets.v1.NeuralLibraryService.AskLibrary
+     */
+    askLibrary: {
+        methodKind: "unary";
+        input: typeof AskLibraryRequestSchema;
+        output: typeof AskLibraryResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.assets.v1.NeuralLibraryService.FindUses
+     */
+    findUses: {
+        methodKind: "unary";
+        input: typeof FindUsesRequestSchema;
+        output: typeof FindUsesResponseSchema;
     };
 }>;

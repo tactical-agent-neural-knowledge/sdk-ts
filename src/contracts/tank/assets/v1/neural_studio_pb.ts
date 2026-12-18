@@ -16,7 +16,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/assets/v1/neural_studio.proto.
  */
 export const file_tank_assets_v1_neural_studio: GenFile = /*@__PURE__*/
-  fileDesc("CiJ0YW5rL2Fzc2V0cy92MS9uZXVyYWxfc3R1ZGlvLnByb3RvEg50YW5rLmFzc2V0cy52MSI+ChBCZXN0RnJhbWVSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJEhgKEHVzZV9hc190aHVtYm5haWwYAiABKAgiSQoRQmVzdEZyYW1lUmVzcG9uc2USDQoFYXRfbXMYASABKAMSDgoGcmVhc29uGAIgASgJEhUKDXRodW1ibmFpbF91cmwYAyABKAkibwoORGF5UmVlbFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSCwoDZGF5GAMgASgJEhYKDnRhcmdldF9zZWNvbmRzGAQgASgFEg4KBnJlbmRlchgFIAEoCCJhCg9EYXlSZWVsUmVzcG9uc2USJgoDY3V0GAEgASgLMhkudGFuay5hc3NldHMudjEuTmV1cmFsQ3V0EiYKA2pvYhgCIAEoCzIZLnRhbmsuYXNzZXRzLnYxLlJlbmRlckpvYiI5ChRQbGFuRnJvbUJyaWVmUmVxdWVzdBISCgpjaGFubmVsX2lkGAEgASgJEg0KBWJyaWVmGAIgASgJInkKFVBsYW5Gcm9tQnJpZWZSZXNwb25zZRIRCglzaG90X2xpc3QYASADKAkSDgoGc2NyaXB0GAIgASgJEhEKCXF1ZXN0aW9ucxgDIAMoCRISCgpjdXRfcHJvbXB0GAQgASgJEhYKDnRhcmdldF9zZWNvbmRzGAUgASgFIo0BCgtBc3NldFJpZ2h0cxIQCghhc3NldF9pZBgBIAEoCRIWCg50YWxlbnRfcmVsZWFzZRgCIAEoCRIVCg1tdXNpY19saWNlbmNlGAMgASgJEg0KBW5vdGVzGAQgASgJEi4KCmV4cGlyZXNfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIiQKEEdldFJpZ2h0c1JlcXVlc3QSEAoIYXNzZXRfaWQYASABKAkiQAoRR2V0UmlnaHRzUmVzcG9uc2USKwoGcmlnaHRzGAEgASgLMhsudGFuay5hc3NldHMudjEuQXNzZXRSaWdodHMiPwoQU2V0UmlnaHRzUmVxdWVzdBIrCgZyaWdodHMYASABKAsyGy50YW5rLmFzc2V0cy52MS5Bc3NldFJpZ2h0cyJAChFTZXRSaWdodHNSZXNwb25zZRIrCgZyaWdodHMYASABKAsyGy50YW5rLmFzc2V0cy52MS5Bc3NldFJpZ2h0cyK/AQoLUmlnaHRzQWxlcnQSKwoGcmlnaHRzGAEgASgLMhsudGFuay5hc3NldHMudjEuQXNzZXRSaWdodHMSDQoFdGl0bGUYAiABKAkSDwoHZXhwaXJlZBgDIAEoCBIZChF1c2VkX2luX2Fzc2V0X2lkcxgEIAMoCRIXCg9yZXZpZXdfbGlua19pZHMYBSADKAkSLwoMcmVwbGFjZW1lbnRzGAYgAygLMhkudGFuay5hc3NldHMudjEuQ3V0Q2hvaWNlIkIKF0xpc3RSaWdodHNBbGVydHNSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSEwoLd2l0aGluX2RheXMYAiABKAUiRwoYTGlzdFJpZ2h0c0FsZXJ0c1Jlc3BvbnNlEisKBmFsZXJ0cxgBIAMoCzIbLnRhbmsuYXNzZXRzLnYxLlJpZ2h0c0FsZXJ0IsABChJUaW1lTWFjaGluZVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDQoFcGxhY2UYAyABKAkSKAoEZnJvbRgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASJgoCdG8YBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB2NsaXBfbXMYBiABKAMSDgoGcmVuZGVyGAcgASgIImsKEVRpbWVNYWNoaW5lTW9tZW50EikKBmNob2ljZRgBIAEoCzIZLnRhbmsuYXNzZXRzLnYxLkN1dENob2ljZRIrCgdzaG90X2F0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKZAQoTVGltZU1hY2hpbmVSZXNwb25zZRIyCgdtb21lbnRzGAEgAygLMiEudGFuay5hc3NldHMudjEuVGltZU1hY2hpbmVNb21lbnQSJgoDY3V0GAIgASgLMhkudGFuay5hc3NldHMudjEuTmV1cmFsQ3V0EiYKA2pvYhgDIAEoCzIZLnRhbmsuYXNzZXRzLnYxLlJlbmRlckpvYiLKAQoJTGl2aW5nQ3V0EgoKAmlkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSEAoIYXNzZXRfaWQYAyABKAkSDgoGcHJvbXB0GAQgASgJEhYKDnRhcmdldF9zZWNvbmRzGAUgASgFEg4KBmFzcGVjdBgGIAEoCRIOCgZwYXVzZWQYByABKAgSMQoNbGFzdF9yZWN1dF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEAoIdmVyc2lvbnMYCSABKAUiQAoTU2V0TGl2aW5nQ3V0UmVxdWVzdBIpCgZsaXZpbmcYASABKAsyGS50YW5rLmFzc2V0cy52MS5MaXZpbmdDdXQiQQoUU2V0TGl2aW5nQ3V0UmVzcG9uc2USKQoGbGl2aW5nGAEgASgLMhkudGFuay5hc3NldHMudjEuTGl2aW5nQ3V0IisKFUxpc3RMaXZpbmdDdXRzUmVxdWVzdBISCgpjaGFubmVsX2lkGAEgASgJIkMKFkxpc3RMaXZpbmdDdXRzUmVzcG9uc2USKQoGbGl2aW5nGAEgAygLMhkudGFuay5hc3NldHMudjEuTGl2aW5nQ3V0Ih0KD1JlY3V0Tm93UmVxdWVzdBIKCgJpZBgBIAEoCSI6ChBSZWN1dE5vd1Jlc3BvbnNlEiYKA2pvYhgBIAEoCzIZLnRhbmsuYXNzZXRzLnYxLlJlbmRlckpvYiJMChFNb3JuaW5nUmVwb3J0SXRlbRIpCgZjaG9pY2UYASABKAsyGS50YW5rLmFzc2V0cy52MS5DdXRDaG9pY2USDAoEa2luZBgCIAEoCSLoAQoNTW9ybmluZ1JlcG9ydBISCgpjaGFubmVsX2lkGAEgASgJEikKBXNpbmNlGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBISCgpuZXdfYXNzZXRzGAMgASgFEi8KBGJlc3QYBCADKAsyIS50YW5rLmFzc2V0cy52MS5Nb3JuaW5nUmVwb3J0SXRlbRIxCgZ1bnVzZWQYBSADKAsyIS50YW5rLmFzc2V0cy52MS5Nb3JuaW5nUmVwb3J0SXRlbRIPCgdtaXNzaW5nGAYgAygJEg8KB3N1bW1hcnkYByABKAkiOAoUTW9ybmluZ1JlcG9ydFJlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRIMCgRwb3N0GAIgASgIIkYKFU1vcm5pbmdSZXBvcnRSZXNwb25zZRItCgZyZXBvcnQYASABKAsyHS50YW5rLmFzc2V0cy52MS5Nb3JuaW5nUmVwb3J0Mt0HChNOZXVyYWxTdHVkaW9TZXJ2aWNlElAKCUJlc3RGcmFtZRIgLnRhbmsuYXNzZXRzLnYxLkJlc3RGcmFtZVJlcXVlc3QaIS50YW5rLmFzc2V0cy52MS5CZXN0RnJhbWVSZXNwb25zZRJKCgdEYXlSZWVsEh4udGFuay5hc3NldHMudjEuRGF5UmVlbFJlcXVlc3QaHy50YW5rLmFzc2V0cy52MS5EYXlSZWVsUmVzcG9uc2USXAoNUGxhbkZyb21CcmllZhIkLnRhbmsuYXNzZXRzLnYxLlBsYW5Gcm9tQnJpZWZSZXF1ZXN0GiUudGFuay5hc3NldHMudjEuUGxhbkZyb21CcmllZlJlc3BvbnNlElAKCUdldFJpZ2h0cxIgLnRhbmsuYXNzZXRzLnYxLkdldFJpZ2h0c1JlcXVlc3QaIS50YW5rLmFzc2V0cy52MS5HZXRSaWdodHNSZXNwb25zZRJQCglTZXRSaWdodHMSIC50YW5rLmFzc2V0cy52MS5TZXRSaWdodHNSZXF1ZXN0GiEudGFuay5hc3NldHMudjEuU2V0UmlnaHRzUmVzcG9uc2USZQoQTGlzdFJpZ2h0c0FsZXJ0cxInLnRhbmsuYXNzZXRzLnYxLkxpc3RSaWdodHNBbGVydHNSZXF1ZXN0GigudGFuay5hc3NldHMudjEuTGlzdFJpZ2h0c0FsZXJ0c1Jlc3BvbnNlElYKC1RpbWVNYWNoaW5lEiIudGFuay5hc3NldHMudjEuVGltZU1hY2hpbmVSZXF1ZXN0GiMudGFuay5hc3NldHMudjEuVGltZU1hY2hpbmVSZXNwb25zZRJZCgxTZXRMaXZpbmdDdXQSIy50YW5rLmFzc2V0cy52MS5TZXRMaXZpbmdDdXRSZXF1ZXN0GiQudGFuay5hc3NldHMudjEuU2V0TGl2aW5nQ3V0UmVzcG9uc2USXwoOTGlzdExpdmluZ0N1dHMSJS50YW5rLmFzc2V0cy52MS5MaXN0TGl2aW5nQ3V0c1JlcXVlc3QaJi50YW5rLmFzc2V0cy52MS5MaXN0TGl2aW5nQ3V0c1Jlc3BvbnNlEk0KCFJlY3V0Tm93Eh8udGFuay5hc3NldHMudjEuUmVjdXROb3dSZXF1ZXN0GiAudGFuay5hc3NldHMudjEuUmVjdXROb3dSZXNwb25zZRJcCg1Nb3JuaW5nUmVwb3J0EiQudGFuay5hc3NldHMudjEuTW9ybmluZ1JlcG9ydFJlcXVlc3QaJS50YW5rLmFzc2V0cy52MS5Nb3JuaW5nUmVwb3J0UmVzcG9uc2VC1gEKEmNvbS50YW5rLmFzc2V0cy52MUIRTmV1cmFsU3R1ZGlvUHJvdG9QAVpTZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay9hc3NldHMvdjE7YXNzZXRzdjGiAgNUQViqAg5UYW5rLkFzc2V0cy5WMcoCDlRhbmtcQXNzZXRzXFYx4gIaVGFua1xBc3NldHNcVjFcR1BCTWV0YWRhdGHqAhBUYW5rOjpBc3NldHM6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp, file_tank_assets_v1_assets, file_tank_assets_v1_neural_edit]);
+  fileDesc("CiJ0YW5rL2Fzc2V0cy92MS9uZXVyYWxfc3R1ZGlvLnByb3RvEg50YW5rLmFzc2V0cy52MSI+ChBCZXN0RnJhbWVSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJEhgKEHVzZV9hc190aHVtYm5haWwYAiABKAgiSQoRQmVzdEZyYW1lUmVzcG9uc2USDQoFYXRfbXMYASABKAMSDgoGcmVhc29uGAIgASgJEhUKDXRodW1ibmFpbF91cmwYAyABKAkibwoORGF5UmVlbFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSCwoDZGF5GAMgASgJEhYKDnRhcmdldF9zZWNvbmRzGAQgASgFEg4KBnJlbmRlchgFIAEoCCJhCg9EYXlSZWVsUmVzcG9uc2USJgoDY3V0GAEgASgLMhkudGFuay5hc3NldHMudjEuTmV1cmFsQ3V0EiYKA2pvYhgCIAEoCzIZLnRhbmsuYXNzZXRzLnYxLlJlbmRlckpvYiI5ChRQbGFuRnJvbUJyaWVmUmVxdWVzdBISCgpjaGFubmVsX2lkGAEgASgJEg0KBWJyaWVmGAIgASgJInkKFVBsYW5Gcm9tQnJpZWZSZXNwb25zZRIRCglzaG90X2xpc3QYASADKAkSDgoGc2NyaXB0GAIgASgJEhEKCXF1ZXN0aW9ucxgDIAMoCRISCgpjdXRfcHJvbXB0GAQgASgJEhYKDnRhcmdldF9zZWNvbmRzGAUgASgFIo0BCgtBc3NldFJpZ2h0cxIQCghhc3NldF9pZBgBIAEoCRIWCg50YWxlbnRfcmVsZWFzZRgCIAEoCRIVCg1tdXNpY19saWNlbmNlGAMgASgJEg0KBW5vdGVzGAQgASgJEi4KCmV4cGlyZXNfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIiQKEEdldFJpZ2h0c1JlcXVlc3QSEAoIYXNzZXRfaWQYASABKAkiQAoRR2V0UmlnaHRzUmVzcG9uc2USKwoGcmlnaHRzGAEgASgLMhsudGFuay5hc3NldHMudjEuQXNzZXRSaWdodHMiPwoQU2V0UmlnaHRzUmVxdWVzdBIrCgZyaWdodHMYASABKAsyGy50YW5rLmFzc2V0cy52MS5Bc3NldFJpZ2h0cyJAChFTZXRSaWdodHNSZXNwb25zZRIrCgZyaWdodHMYASABKAsyGy50YW5rLmFzc2V0cy52MS5Bc3NldFJpZ2h0cyK/AQoLUmlnaHRzQWxlcnQSKwoGcmlnaHRzGAEgASgLMhsudGFuay5hc3NldHMudjEuQXNzZXRSaWdodHMSDQoFdGl0bGUYAiABKAkSDwoHZXhwaXJlZBgDIAEoCBIZChF1c2VkX2luX2Fzc2V0X2lkcxgEIAMoCRIXCg9yZXZpZXdfbGlua19pZHMYBSADKAkSLwoMcmVwbGFjZW1lbnRzGAYgAygLMhkudGFuay5hc3NldHMudjEuQ3V0Q2hvaWNlIkIKF0xpc3RSaWdodHNBbGVydHNSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSEwoLd2l0aGluX2RheXMYAiABKAUiRwoYTGlzdFJpZ2h0c0FsZXJ0c1Jlc3BvbnNlEisKBmFsZXJ0cxgBIAMoCzIbLnRhbmsuYXNzZXRzLnYxLlJpZ2h0c0FsZXJ0IsABChJUaW1lTWFjaGluZVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDQoFcGxhY2UYAyABKAkSKAoEZnJvbRgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASJgoCdG8YBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB2NsaXBfbXMYBiABKAMSDgoGcmVuZGVyGAcgASgIImsKEVRpbWVNYWNoaW5lTW9tZW50EikKBmNob2ljZRgBIAEoCzIZLnRhbmsuYXNzZXRzLnYxLkN1dENob2ljZRIrCgdzaG90X2F0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKZAQoTVGltZU1hY2hpbmVSZXNwb25zZRIyCgdtb21lbnRzGAEgAygLMiEudGFuay5hc3NldHMudjEuVGltZU1hY2hpbmVNb21lbnQSJgoDY3V0GAIgASgLMhkudGFuay5hc3NldHMudjEuTmV1cmFsQ3V0EiYKA2pvYhgDIAEoCzIZLnRhbmsuYXNzZXRzLnYxLlJlbmRlckpvYiLKAQoJTGl2aW5nQ3V0EgoKAmlkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSEAoIYXNzZXRfaWQYAyABKAkSDgoGcHJvbXB0GAQgASgJEhYKDnRhcmdldF9zZWNvbmRzGAUgASgFEg4KBmFzcGVjdBgGIAEoCRIOCgZwYXVzZWQYByABKAgSMQoNbGFzdF9yZWN1dF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEAoIdmVyc2lvbnMYCSABKAUiQAoTU2V0TGl2aW5nQ3V0UmVxdWVzdBIpCgZsaXZpbmcYASABKAsyGS50YW5rLmFzc2V0cy52MS5MaXZpbmdDdXQiQQoUU2V0TGl2aW5nQ3V0UmVzcG9uc2USKQoGbGl2aW5nGAEgASgLMhkudGFuay5hc3NldHMudjEuTGl2aW5nQ3V0IisKFUxpc3RMaXZpbmdDdXRzUmVxdWVzdBISCgpjaGFubmVsX2lkGAEgASgJIkMKFkxpc3RMaXZpbmdDdXRzUmVzcG9uc2USKQoGbGl2aW5nGAEgAygLMhkudGFuay5hc3NldHMudjEuTGl2aW5nQ3V0Ih0KD1JlY3V0Tm93UmVxdWVzdBIKCgJpZBgBIAEoCSI6ChBSZWN1dE5vd1Jlc3BvbnNlEiYKA2pvYhgBIAEoCzIZLnRhbmsuYXNzZXRzLnYxLlJlbmRlckpvYiJMChFNb3JuaW5nUmVwb3J0SXRlbRIpCgZjaG9pY2UYASABKAsyGS50YW5rLmFzc2V0cy52MS5DdXRDaG9pY2USDAoEa2luZBgCIAEoCSLoAQoNTW9ybmluZ1JlcG9ydBISCgpjaGFubmVsX2lkGAEgASgJEikKBXNpbmNlGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBISCgpuZXdfYXNzZXRzGAMgASgFEi8KBGJlc3QYBCADKAsyIS50YW5rLmFzc2V0cy52MS5Nb3JuaW5nUmVwb3J0SXRlbRIxCgZ1bnVzZWQYBSADKAsyIS50YW5rLmFzc2V0cy52MS5Nb3JuaW5nUmVwb3J0SXRlbRIPCgdtaXNzaW5nGAYgAygJEg8KB3N1bW1hcnkYByABKAkiOAoUTW9ybmluZ1JlcG9ydFJlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRIMCgRwb3N0GAIgASgIIkYKFU1vcm5pbmdSZXBvcnRSZXNwb25zZRItCgZyZXBvcnQYASABKAsyHS50YW5rLmFzc2V0cy52MS5Nb3JuaW5nUmVwb3J0IjUKCFJpc2tGbGFnEg0KBWF0X21zGAEgASgDEgwKBGtpbmQYAiABKAkSDAoEdGV4dBgDIAEoCSIlChFDaGVja1Jpc2tzUmVxdWVzdBIQCghhc3NldF9pZBgBIAEoCSJUChJDaGVja1Jpc2tzUmVzcG9uc2USJwoFZmxhZ3MYASADKAsyGC50YW5rLmFzc2V0cy52MS5SaXNrRmxhZxIVCg1zYWZlX3RvX3NoYXJlGAIgASgIIl8KDkR1cGxpY2F0ZUdyb3VwEhEKCWFzc2V0X2lkcxgBIAMoCRIVCg1rZWVwX2Fzc2V0X2lkGAIgASgJEg4KBnJlYXNvbhgDIAEoCRITCgtieXRlc19zYXZlZBgEIAEoAyJBChVGaW5kRHVwbGljYXRlc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkiSAoWRmluZER1cGxpY2F0ZXNSZXNwb25zZRIuCgZncm91cHMYASADKAsyHi50YW5rLmFzc2V0cy52MS5EdXBsaWNhdGVHcm91cCJoChFBc2tMaWJyYXJ5UmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEgoKY2hhbm5lbF9pZBgCIAEoCRIQCghxdWVzdGlvbhgDIAEoCRIXCg9jb2xsZWN0aW9uX25hbWUYBCABKAkiZQoSQXNrTGlicmFyeVJlc3BvbnNlEg4KBmFuc3dlchgBIAEoCRIoCgVjbGlwcxgCIAMoCzIZLnRhbmsuYXNzZXRzLnYxLkN1dENob2ljZRIVCg1jb2xsZWN0aW9uX2lkGAMgASgJIoABCgdDbGlwVXNlEhQKDGN1dF9hc3NldF9pZBgBIAEoCRIVCg1saXZpbmdfY3V0X2lkGAIgASgJEg0KBXRpdGxlGAMgASgJEg4KBnJlYXNvbhgEIAEoCRIpCgZjaG9pY2UYBSABKAsyGS50YW5rLmFzc2V0cy52MS5DdXRDaG9pY2UiIwoPRmluZFVzZXNSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJIjkKEEZpbmRVc2VzUmVzcG9uc2USJQoEdXNlcxgBIAMoCzIXLnRhbmsuYXNzZXRzLnYxLkNsaXBVc2Uy3QcKE05ldXJhbFN0dWRpb1NlcnZpY2USUAoJQmVzdEZyYW1lEiAudGFuay5hc3NldHMudjEuQmVzdEZyYW1lUmVxdWVzdBohLnRhbmsuYXNzZXRzLnYxLkJlc3RGcmFtZVJlc3BvbnNlEkoKB0RheVJlZWwSHi50YW5rLmFzc2V0cy52MS5EYXlSZWVsUmVxdWVzdBofLnRhbmsuYXNzZXRzLnYxLkRheVJlZWxSZXNwb25zZRJcCg1QbGFuRnJvbUJyaWVmEiQudGFuay5hc3NldHMudjEuUGxhbkZyb21CcmllZlJlcXVlc3QaJS50YW5rLmFzc2V0cy52MS5QbGFuRnJvbUJyaWVmUmVzcG9uc2USUAoJR2V0UmlnaHRzEiAudGFuay5hc3NldHMudjEuR2V0UmlnaHRzUmVxdWVzdBohLnRhbmsuYXNzZXRzLnYxLkdldFJpZ2h0c1Jlc3BvbnNlElAKCVNldFJpZ2h0cxIgLnRhbmsuYXNzZXRzLnYxLlNldFJpZ2h0c1JlcXVlc3QaIS50YW5rLmFzc2V0cy52MS5TZXRSaWdodHNSZXNwb25zZRJlChBMaXN0UmlnaHRzQWxlcnRzEicudGFuay5hc3NldHMudjEuTGlzdFJpZ2h0c0FsZXJ0c1JlcXVlc3QaKC50YW5rLmFzc2V0cy52MS5MaXN0UmlnaHRzQWxlcnRzUmVzcG9uc2USVgoLVGltZU1hY2hpbmUSIi50YW5rLmFzc2V0cy52MS5UaW1lTWFjaGluZVJlcXVlc3QaIy50YW5rLmFzc2V0cy52MS5UaW1lTWFjaGluZVJlc3BvbnNlElkKDFNldExpdmluZ0N1dBIjLnRhbmsuYXNzZXRzLnYxLlNldExpdmluZ0N1dFJlcXVlc3QaJC50YW5rLmFzc2V0cy52MS5TZXRMaXZpbmdDdXRSZXNwb25zZRJfCg5MaXN0TGl2aW5nQ3V0cxIlLnRhbmsuYXNzZXRzLnYxLkxpc3RMaXZpbmdDdXRzUmVxdWVzdBomLnRhbmsuYXNzZXRzLnYxLkxpc3RMaXZpbmdDdXRzUmVzcG9uc2USTQoIUmVjdXROb3cSHy50YW5rLmFzc2V0cy52MS5SZWN1dE5vd1JlcXVlc3QaIC50YW5rLmFzc2V0cy52MS5SZWN1dE5vd1Jlc3BvbnNlElwKDU1vcm5pbmdSZXBvcnQSJC50YW5rLmFzc2V0cy52MS5Nb3JuaW5nUmVwb3J0UmVxdWVzdBolLnRhbmsuYXNzZXRzLnYxLk1vcm5pbmdSZXBvcnRSZXNwb25zZTLwAgoUTmV1cmFsTGlicmFyeVNlcnZpY2USUwoKQ2hlY2tSaXNrcxIhLnRhbmsuYXNzZXRzLnYxLkNoZWNrUmlza3NSZXF1ZXN0GiIudGFuay5hc3NldHMudjEuQ2hlY2tSaXNrc1Jlc3BvbnNlEl8KDkZpbmREdXBsaWNhdGVzEiUudGFuay5hc3NldHMudjEuRmluZER1cGxpY2F0ZXNSZXF1ZXN0GiYudGFuay5hc3NldHMudjEuRmluZER1cGxpY2F0ZXNSZXNwb25zZRJTCgpBc2tMaWJyYXJ5EiEudGFuay5hc3NldHMudjEuQXNrTGlicmFyeVJlcXVlc3QaIi50YW5rLmFzc2V0cy52MS5Bc2tMaWJyYXJ5UmVzcG9uc2USTQoIRmluZFVzZXMSHy50YW5rLmFzc2V0cy52MS5GaW5kVXNlc1JlcXVlc3QaIC50YW5rLmFzc2V0cy52MS5GaW5kVXNlc1Jlc3BvbnNlQtYBChJjb20udGFuay5hc3NldHMudjFCEU5ldXJhbFN0dWRpb1Byb3RvUAFaU2dpdGh1Yi5jb20vdGFjdGljYWwtYWdlbnQtbmV1cmFsLWtub3dsZWRnZS9jb250cmFjdHMvZ2VuL2dvL3RhbmsvYXNzZXRzL3YxO2Fzc2V0c3YxogIDVEFYqgIOVGFuay5Bc3NldHMuVjHKAg5UYW5rXEFzc2V0c1xWMeICGlRhbmtcQXNzZXRzXFYxXEdQQk1ldGFkYXRh6gIQVGFuazo6QXNzZXRzOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp, file_tank_assets_v1_assets, file_tank_assets_v1_neural_edit]);
 
 /**
  * Idea 7: the best frame of a Live Photo's motion clip.
@@ -787,6 +787,293 @@ export const MorningReportResponseSchema: GenMessage<MorningReportResponse> = /*
   messageDesc(file_tank_assets_v1_neural_studio, 27);
 
 /**
+ * Idea 13: something in a frame or the sound to check before sharing outside.
+ *
+ * @generated from message tank.assets.v1.RiskFlag
+ */
+export type RiskFlag = Message<"tank.assets.v1.RiskFlag"> & {
+  /**
+   * @generated from field: int64 at_ms = 1;
+   */
+  atMs: bigint;
+
+  /**
+   * logo | plate | screen | minor | music | other
+   *
+   * @generated from field: string kind = 2;
+   */
+  kind: string;
+
+  /**
+   * @generated from field: string text = 3;
+   */
+  text: string;
+};
+
+/**
+ * Describes the message tank.assets.v1.RiskFlag.
+ * Use `create(RiskFlagSchema)` to create a new message.
+ */
+export const RiskFlagSchema: GenMessage<RiskFlag> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_neural_studio, 28);
+
+/**
+ * @generated from message tank.assets.v1.CheckRisksRequest
+ */
+export type CheckRisksRequest = Message<"tank.assets.v1.CheckRisksRequest"> & {
+  /**
+   * @generated from field: string asset_id = 1;
+   */
+  assetId: string;
+};
+
+/**
+ * Describes the message tank.assets.v1.CheckRisksRequest.
+ * Use `create(CheckRisksRequestSchema)` to create a new message.
+ */
+export const CheckRisksRequestSchema: GenMessage<CheckRisksRequest> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_neural_studio, 29);
+
+/**
+ * @generated from message tank.assets.v1.CheckRisksResponse
+ */
+export type CheckRisksResponse = Message<"tank.assets.v1.CheckRisksResponse"> & {
+  /**
+   * @generated from field: repeated tank.assets.v1.RiskFlag flags = 1;
+   */
+  flags: RiskFlag[];
+
+  /**
+   * No flag would stop it going on a review link.
+   *
+   * @generated from field: bool safe_to_share = 2;
+   */
+  safeToShare: boolean;
+};
+
+/**
+ * Describes the message tank.assets.v1.CheckRisksResponse.
+ * Use `create(CheckRisksResponseSchema)` to create a new message.
+ */
+export const CheckRisksResponseSchema: GenMessage<CheckRisksResponse> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_neural_studio, 30);
+
+/**
+ * Idea 15: takes that are the same shot, and the one to keep.
+ *
+ * @generated from message tank.assets.v1.DuplicateGroup
+ */
+export type DuplicateGroup = Message<"tank.assets.v1.DuplicateGroup"> & {
+  /**
+   * @generated from field: repeated string asset_ids = 1;
+   */
+  assetIds: string[];
+
+  /**
+   * @generated from field: string keep_asset_id = 2;
+   */
+  keepAssetId: string;
+
+  /**
+   * @generated from field: string reason = 3;
+   */
+  reason: string;
+
+  /**
+   * What deleting the others would free.
+   *
+   * @generated from field: int64 bytes_saved = 4;
+   */
+  bytesSaved: bigint;
+};
+
+/**
+ * Describes the message tank.assets.v1.DuplicateGroup.
+ * Use `create(DuplicateGroupSchema)` to create a new message.
+ */
+export const DuplicateGroupSchema: GenMessage<DuplicateGroup> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_neural_studio, 31);
+
+/**
+ * @generated from message tank.assets.v1.FindDuplicatesRequest
+ */
+export type FindDuplicatesRequest = Message<"tank.assets.v1.FindDuplicatesRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: string channel_id = 2;
+   */
+  channelId: string;
+};
+
+/**
+ * Describes the message tank.assets.v1.FindDuplicatesRequest.
+ * Use `create(FindDuplicatesRequestSchema)` to create a new message.
+ */
+export const FindDuplicatesRequestSchema: GenMessage<FindDuplicatesRequest> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_neural_studio, 32);
+
+/**
+ * @generated from message tank.assets.v1.FindDuplicatesResponse
+ */
+export type FindDuplicatesResponse = Message<"tank.assets.v1.FindDuplicatesResponse"> & {
+  /**
+   * @generated from field: repeated tank.assets.v1.DuplicateGroup groups = 1;
+   */
+  groups: DuplicateGroup[];
+};
+
+/**
+ * Describes the message tank.assets.v1.FindDuplicatesResponse.
+ * Use `create(FindDuplicatesResponseSchema)` to create a new message.
+ */
+export const FindDuplicatesResponseSchema: GenMessage<FindDuplicatesResponse> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_neural_studio, 33);
+
+/**
+ * Idea 16: a question to the library in plain words.
+ *
+ * @generated from message tank.assets.v1.AskLibraryRequest
+ */
+export type AskLibraryRequest = Message<"tank.assets.v1.AskLibraryRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: string channel_id = 2;
+   */
+  channelId: string;
+
+  /**
+   * @generated from field: string question = 3;
+   */
+  question: string;
+
+  /**
+   * When the answer is a set of clips, keep them as a collection with this name.
+   *
+   * @generated from field: string collection_name = 4;
+   */
+  collectionName: string;
+};
+
+/**
+ * Describes the message tank.assets.v1.AskLibraryRequest.
+ * Use `create(AskLibraryRequestSchema)` to create a new message.
+ */
+export const AskLibraryRequestSchema: GenMessage<AskLibraryRequest> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_neural_studio, 34);
+
+/**
+ * @generated from message tank.assets.v1.AskLibraryResponse
+ */
+export type AskLibraryResponse = Message<"tank.assets.v1.AskLibraryResponse"> & {
+  /**
+   * @generated from field: string answer = 1;
+   */
+  answer: string;
+
+  /**
+   * @generated from field: repeated tank.assets.v1.CutChoice clips = 2;
+   */
+  clips: CutChoice[];
+
+  /**
+   * Set when collection_name made one.
+   *
+   * @generated from field: string collection_id = 3;
+   */
+  collectionId: string;
+};
+
+/**
+ * Describes the message tank.assets.v1.AskLibraryResponse.
+ * Use `create(AskLibraryResponseSchema)` to create a new message.
+ */
+export const AskLibraryResponseSchema: GenMessage<AskLibraryResponse> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_neural_studio, 35);
+
+/**
+ * Idea 46: a draft in progress that a new clip fits.
+ *
+ * @generated from message tank.assets.v1.ClipUse
+ */
+export type ClipUse = Message<"tank.assets.v1.ClipUse"> & {
+  /**
+   * A living cut or an unapproved cut the clip could go into.
+   *
+   * @generated from field: string cut_asset_id = 1;
+   */
+  cutAssetId: string;
+
+  /**
+   * @generated from field: string living_cut_id = 2;
+   */
+  livingCutId: string;
+
+  /**
+   * @generated from field: string title = 3;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string reason = 4;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: tank.assets.v1.CutChoice choice = 5;
+   */
+  choice?: CutChoice;
+};
+
+/**
+ * Describes the message tank.assets.v1.ClipUse.
+ * Use `create(ClipUseSchema)` to create a new message.
+ */
+export const ClipUseSchema: GenMessage<ClipUse> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_neural_studio, 36);
+
+/**
+ * @generated from message tank.assets.v1.FindUsesRequest
+ */
+export type FindUsesRequest = Message<"tank.assets.v1.FindUsesRequest"> & {
+  /**
+   * @generated from field: string asset_id = 1;
+   */
+  assetId: string;
+};
+
+/**
+ * Describes the message tank.assets.v1.FindUsesRequest.
+ * Use `create(FindUsesRequestSchema)` to create a new message.
+ */
+export const FindUsesRequestSchema: GenMessage<FindUsesRequest> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_neural_studio, 37);
+
+/**
+ * @generated from message tank.assets.v1.FindUsesResponse
+ */
+export type FindUsesResponse = Message<"tank.assets.v1.FindUsesResponse"> & {
+  /**
+   * @generated from field: repeated tank.assets.v1.ClipUse uses = 1;
+   */
+  uses: ClipUse[];
+};
+
+/**
+ * Describes the message tank.assets.v1.FindUsesResponse.
+ * Use `create(FindUsesResponseSchema)` to create a new message.
+ */
+export const FindUsesResponseSchema: GenMessage<FindUsesResponse> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_neural_studio, 38);
+
+/**
  * @generated from service tank.assets.v1.NeuralStudioService
  */
 export const NeuralStudioService: GenService<{
@@ -880,4 +1167,43 @@ export const NeuralStudioService: GenService<{
   },
 }> = /*@__PURE__*/
   serviceDesc(file_tank_assets_v1_neural_studio, 0);
+
+/**
+ * @generated from service tank.assets.v1.NeuralLibraryService
+ */
+export const NeuralLibraryService: GenService<{
+  /**
+   * @generated from rpc tank.assets.v1.NeuralLibraryService.CheckRisks
+   */
+  checkRisks: {
+    methodKind: "unary";
+    input: typeof CheckRisksRequestSchema;
+    output: typeof CheckRisksResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.assets.v1.NeuralLibraryService.FindDuplicates
+   */
+  findDuplicates: {
+    methodKind: "unary";
+    input: typeof FindDuplicatesRequestSchema;
+    output: typeof FindDuplicatesResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.assets.v1.NeuralLibraryService.AskLibrary
+   */
+  askLibrary: {
+    methodKind: "unary";
+    input: typeof AskLibraryRequestSchema;
+    output: typeof AskLibraryResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.assets.v1.NeuralLibraryService.FindUses
+   */
+  findUses: {
+    methodKind: "unary";
+    input: typeof FindUsesRequestSchema;
+    output: typeof FindUsesResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_tank_assets_v1_neural_studio, 1);
 
