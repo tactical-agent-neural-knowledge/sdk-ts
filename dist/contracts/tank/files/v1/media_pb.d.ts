@@ -36,6 +36,13 @@ export type CreateMediaUploadRequest = Message<"tank.files.v1.CreateMediaUploadR
      * @generated from field: string relative_path = 6;
      */
     relativePath: string;
+    /**
+     * The still of a Live Photo this upload is the motion clip of: the clip is kept with that
+     * still's library entry instead of becoming one of its own.
+     *
+     * @generated from field: string live_photo_of_file_id = 7;
+     */
+    livePhotoOfFileId: string;
 };
 /**
  * Describes the message tank.files.v1.CreateMediaUploadRequest.

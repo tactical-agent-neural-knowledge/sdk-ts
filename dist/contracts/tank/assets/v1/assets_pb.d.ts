@@ -151,6 +151,12 @@ export type Asset = Message<"tank.assets.v1.Asset"> & {
      * @generated from field: int32 version_count = 27;
      */
     versionCount: number;
+    /**
+     * A Live Photo: a signed link to the motion clip taken with the still (empty for anything else).
+     *
+     * @generated from field: string live_video_url = 28;
+     */
+    liveVideoUrl: string;
 };
 /**
  * Describes the message tank.assets.v1.Asset.
