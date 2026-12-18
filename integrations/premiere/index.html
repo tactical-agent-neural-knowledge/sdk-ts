@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section id="signin" hidden>
+      <h1>TANK Review</h1>
+      <p>Pair this panel with your TANK workspace.</p>
+      <button id="pair">Get a pairing code</button>
+      <div id="code" hidden>
+        <p>Open <a id="verify" href="#">the pairing page</a> and enter</p>
+        <p class="code" id="user-code"></p>
+        <p class="muted">Waiting for approval…</p>
+      </div>
+    </section>
+
+    <section id="main" hidden>
+      <nav>
+        <button data-tab="library" class="on">Library</button>
+        <button data-tab="comments">Comments</button>
+        <button id="signout" class="link">Sign out</button>
+      </nav>
+
+      <div id="tab-library">
+        <form id="search"><input id="query" type="search" placeholder="Search Library" /></form>
+        <ul id="assets" class="list"></ul>
+      </div>
+
+      <div id="tab-comments" hidden>
+        <p id="linked" class="muted"></p>
+        <div class="row">
+          <button id="refresh">Refresh</button>
+          <button id="pull">Comments → markers</button>
+          <button id="push">Markers → comments</button>
+        </div>
+        <ul id="comments" class="list"></ul>
+        <form id="new-comment"><input id="body" placeholder="Comment at the playhead…" /></form>
+        <div class="row">
+          <select id="approval">
+            <option value="">Approval…</option>
+            <option value="in_progress">In progress</option>
+            <option value="needs_review">Needs review</option>
+            <option value="changes_requested">Changes requested</option>
+            <option value="approved">Approved</option>
+          </select>
+          <button id="upload">Export &amp; upload version</button>
+        </div>
+        <progress id="progress" max="1" value="0" hidden></progress>
+      </div>
+      <p id="status" class="muted"></p>
+    </section>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

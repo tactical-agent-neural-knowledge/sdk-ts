@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BlackmagicDesign>
+    <Plugin>
+        <Id>chat.tank.review.resolve</Id>
+        <Name>TANK Review</Name>
+        <Version>0.1.0</Version>
+        <Description>Comments from TANK's Library as timeline markers, markers back as comments, and renders uploaded as new versions.</Description>
+        <FilePath>main.js</FilePath>
+    </Plugin>
+</BlackmagicDesign>
