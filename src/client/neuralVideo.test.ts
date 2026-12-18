@@ -5,6 +5,7 @@ import {
   NeuralLibraryService,
   NeuralStudioService,
   RoughCutRequestSchema,
+  ScreenStudioService,
 } from "../contracts/assets.js";
 import { NeuralReviewService, PublicNeuralReviewService } from "../contracts/review.js";
 import { createPublicNeuralReviewClient, createTankClient } from "./index.js";
@@ -21,6 +22,8 @@ describe("Neural video services", () => {
     expect(typeof c.neuralCamera.takeTick).toBe("function");
     expect(typeof c.neuralStudio.morningReport).toBe("function");
     expect(typeof c.neuralLibrary.askLibrary).toBe("function");
+    expect(typeof c.screenStudio.startRecording).toBe("function");
+    expect(ScreenStudioService.typeName).toBe("tank.assets.v1.ScreenStudioService");
     expect(NeuralLibraryService.typeName).toBe("tank.assets.v1.NeuralLibraryService");
     expect(NeuralStudioService.typeName).toBe("tank.assets.v1.NeuralStudioService");
     expect(NeuralReviewService.typeName).toBe("tank.review.v1.NeuralReviewService");
