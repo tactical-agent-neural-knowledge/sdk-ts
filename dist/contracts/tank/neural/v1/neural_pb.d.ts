@@ -228,6 +228,13 @@ export type UsageDay = Message<"tank.neural.v1.UsageDay"> & {
      * @generated from field: string application = 7;
      */
     application: string;
+    /**
+     * What the calls were: "chat" (recorded calls included) or "embed". Embeddings count input
+     * tokens only.
+     *
+     * @generated from field: string kind = 8;
+     */
+    kind: string;
 };
 /**
  * Describes the message tank.neural.v1.UsageDay.
@@ -567,6 +574,103 @@ export type ChatResult = Message<"tank.neural.v1.ChatResult"> & {
  * Use `create(ChatResultSchema)` to create a new message.
  */
 export declare const ChatResultSchema: GenMessage<ChatResult>;
+/**
+ * Embeddings (Robby, 2026-12-17): vectors for a caller's own search, from Amazon Titan Text
+ * Embeddings v2 on Bedrock, the one exception to TANK's own models. Callers name it
+ * "neural-embed-1". Vectors are normalized, so cosine and dot product rank the same. Charged on
+ * input tokens only, under the key and the application, and stopped at the monthly cap.
+ * Changing the model behind a name means every caller embeds its corpus again, so a new model
+ * gets a new name.
+ *
+ * @generated from message tank.neural.v1.EmbedRequest
+ */
+export type EmbedRequest = Message<"tank.neural.v1.EmbedRequest"> & {
+    /**
+     * 1 to 96 texts, each at most 20000 characters. Empty texts are refused.
+     *
+     * @generated from field: repeated string inputs = 1;
+     */
+    inputs: string[];
+    /**
+     * "neural-embed-1" (default when empty).
+     *
+     * @generated from field: string model = 2;
+     */
+    model: string;
+    /**
+     * 256, 512 or 1024; 0 = 1024.
+     *
+     * @generated from field: int32 dimensions = 3;
+     */
+    dimensions: number;
+    /**
+     * "document" (default) for what is stored, "query" for what is searched with.
+     *
+     * @generated from field: string input_type = 4;
+     */
+    inputType: string;
+    /**
+     * As in ChatRequest: for the caller's own bookkeeping, at most 64 characters.
+     *
+     * @generated from field: string application = 5;
+     */
+    application: string;
+};
+/**
+ * Describes the message tank.neural.v1.EmbedRequest.
+ * Use `create(EmbedRequestSchema)` to create a new message.
+ */
+export declare const EmbedRequestSchema: GenMessage<EmbedRequest>;
+/**
+ * One input's vector.
+ *
+ * @generated from message tank.neural.v1.Embedding
+ */
+export type Embedding = Message<"tank.neural.v1.Embedding"> & {
+    /**
+     * the input's position in EmbedRequest.inputs
+     *
+     * @generated from field: int32 index = 1;
+     */
+    index: number;
+    /**
+     * @generated from field: repeated float values = 2;
+     */
+    values: number[];
+};
+/**
+ * Describes the message tank.neural.v1.Embedding.
+ * Use `create(EmbeddingSchema)` to create a new message.
+ */
+export declare const EmbeddingSchema: GenMessage<Embedding>;
+/**
+ * @generated from message tank.neural.v1.EmbedResponse
+ */
+export type EmbedResponse = Message<"tank.neural.v1.EmbedResponse"> & {
+    /**
+     * One per input, in the order of inputs.
+     *
+     * @generated from field: repeated tank.neural.v1.Embedding data = 1;
+     */
+    data: Embedding[];
+    /**
+     * @generated from field: string model = 2;
+     */
+    model: string;
+    /**
+     * @generated from field: int32 input_tokens = 3;
+     */
+    inputTokens: number;
+    /**
+     * @generated from field: double charge_usd = 4;
+     */
+    chargeUsd: number;
+};
+/**
+ * Describes the message tank.neural.v1.EmbedResponse.
+ * Use `create(EmbedResponseSchema)` to create a new message.
+ */
+export declare const EmbedResponseSchema: GenMessage<EmbedResponse>;
 /**
  * A recorded call (Robby, 2026-12-10): a voice or video call a developer's own project already
  * records, uploaded with the same key (FilesService CreateUpload / CompleteUpload) and named by
@@ -983,5 +1087,16 @@ export declare const NeuralService: GenService<{
         methodKind: "unary";
         input: typeof GetCallRequestSchema;
         output: typeof GetCallResponseSchema;
+    };
+    /**
+     * Needs a key with the neural:embed scope. Also served as POST /neural/v1/embeddings in
+     * OpenAI's request and response shape.
+     *
+     * @generated from rpc tank.neural.v1.NeuralService.Embed
+     */
+    embed: {
+        methodKind: "unary";
+        input: typeof EmbedRequestSchema;
+        output: typeof EmbedResponseSchema;
     };
 }>;
