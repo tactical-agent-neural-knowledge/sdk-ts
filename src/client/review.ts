@@ -1,5 +1,6 @@
 import { type Client, createClient } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";
+import { PublicNeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { PublicReviewService } from "../contracts/tank/review/v1/review_pb.js";
 
 /**
@@ -14,6 +15,22 @@ export function createPublicReviewClient(opts: {
   const baseFetch = opts.fetch ?? globalThis.fetch;
   return createClient(
     PublicReviewService,
+    createConnectTransport({
+      baseUrl: opts.baseUrl.replace(/\/$/, ""),
+      useBinaryFormat: true,
+      fetch: (input, init) => baseFetch(input, { ...init, credentials: "omit" }),
+    }),
+  );
+}
+
+/** Neural's answers for a reviewer on a review link (ask the video), with the same cookieless transport. */
+export function createPublicNeuralReviewClient(opts: {
+  baseUrl: string;
+  fetch?: typeof globalThis.fetch;
+}): Client<typeof PublicNeuralReviewService> {
+  const baseFetch = opts.fetch ?? globalThis.fetch;
+  return createClient(
+    PublicNeuralReviewService,
     createConnectTransport({
       baseUrl: opts.baseUrl.replace(/\/$/, ""),
       useBinaryFormat: true,

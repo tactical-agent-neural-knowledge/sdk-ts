@@ -12,6 +12,8 @@ import { isTerminalRunState } from "../blocks/runTone.js";
 import { AgentService, type Run } from "../contracts/tank/agent/v1/agent_pb.js";
 import { AiService } from "../contracts/tank/ai/v1/ai_pb.js";
 import { AssetsService } from "../contracts/tank/assets/v1/assets_pb.js";
+import { NeuralCameraService } from "../contracts/tank/assets/v1/neural_camera_pb.js";
+import { NeuralEditService } from "../contracts/tank/assets/v1/neural_edit_pb.js";
 import { AuthService, PrincipalKind } from "../contracts/tank/auth/v1/auth_pb.js";
 import { BillingService } from "../contracts/tank/billing/v1/billing_pb.js";
 import type { BlockAction } from "../contracts/tank/blocks/v1/blocks_pb.js";
@@ -51,6 +53,7 @@ import {
   PresenceService,
   type PresenceStatus,
 } from "../contracts/tank/presence/v1/presence_pb.js";
+import { NeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { ReviewService } from "../contracts/tank/review/v1/review_pb.js";
 import {
   type CheckReason,
@@ -356,6 +359,12 @@ export class TankClient {
   readonly assets: Client<typeof AssetsService>;
   /** Review on library assets: timecoded comments, approvals, versions, review links, guests, transcripts. */
   readonly review: Client<typeof ReviewService>;
+  /** Neural in review: first reviewer, spoken notes, roll-up, fix check, subtitles, practice audience, ask the video. */
+  readonly neuralReview: Client<typeof NeuralReviewService>;
+  /** Neural editing in Blueprint: rough cuts, selects, reframe, beats, B-roll, chapters, ordered cuts. */
+  readonly neuralEdit: Client<typeof NeuralEditService>;
+  /** The Neural camera: live notes, commands, shot list, coach and take scores while recording. */
+  readonly neuralCamera: Client<typeof NeuralCameraService>;
   /** Cameras, recorders and editor plugins paired to the workspace by a short code (camera to cloud). */
   readonly capture: Client<typeof CaptureService>;
   /** What a paired device itself calls: pairing, status and clip uploads, with its own token. */
@@ -449,6 +458,9 @@ export class TankClient {
     this.media = createClient(MediaService, this.transport);
     this.assets = createClient(AssetsService, this.transport);
     this.review = createClient(ReviewService, this.transport);
+    this.neuralReview = createClient(NeuralReviewService, this.transport);
+    this.neuralEdit = createClient(NeuralEditService, this.transport);
+    this.neuralCamera = createClient(NeuralCameraService, this.transport);
     this.capture = createClient(CaptureService, this.transport);
     this.captureDevice = createClient(CaptureDeviceService, this.transport);
     this.connections = createClient(ChannelConnectionService, this.transport);

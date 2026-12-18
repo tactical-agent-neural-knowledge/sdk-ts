@@ -111,6 +111,12 @@ export type Comment = Message<"tank.review.v1.Comment"> & {
      * @generated from field: int32 version = 14;
      */
     version: number;
+    /**
+     * Left by Neural (FirstReview, SplitNotes drafts), not by a person.
+     *
+     * @generated from field: bool neural = 15;
+     */
+    neural: boolean;
 };
 /**
  * Describes the message tank.review.v1.Comment.
