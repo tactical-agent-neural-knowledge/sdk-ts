@@ -1,5 +1,6 @@
 import { createClient } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";
+import { PublicCollabService } from "../contracts/tank/review/v1/collab_pb.js";
 import { PublicNeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { PublicReviewService } from "../contracts/tank/review/v1/review_pb.js";
 /**
@@ -19,6 +20,15 @@ export function createPublicReviewClient(opts) {
 export function createPublicNeuralReviewClient(opts) {
     const baseFetch = opts.fetch ?? globalThis.fetch;
     return createClient(PublicNeuralReviewService, createConnectTransport({
+        baseUrl: opts.baseUrl.replace(/\/$/, ""),
+        useBinaryFormat: true,
+        fetch: (input, init) => baseFetch(input, { ...init, credentials: "omit" }),
+    }));
+}
+/** Upload links and presentations for outsiders, with the same cookieless transport. */
+export function createPublicCollabClient(opts) {
+    const baseFetch = opts.fetch ?? globalThis.fetch;
+    return createClient(PublicCollabService, createConnectTransport({
         baseUrl: opts.baseUrl.replace(/\/$/, ""),
         useBinaryFormat: true,
         fetch: (input, init) => baseFetch(input, { ...init, credentials: "omit" }),

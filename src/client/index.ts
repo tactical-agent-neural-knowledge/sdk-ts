@@ -116,6 +116,7 @@ export {
   APPROVAL_STATUSES,
   type ApprovalStatus,
   approvalLabel,
+  createPublicCollabClient,
   createPublicNeuralReviewClient,
   createPublicReviewClient,
   formatTimecode,

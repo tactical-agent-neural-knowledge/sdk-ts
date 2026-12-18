@@ -54,6 +54,7 @@ import {
   PresenceService,
   type PresenceStatus,
 } from "../contracts/tank/presence/v1/presence_pb.js";
+import { CollabService } from "../contracts/tank/review/v1/collab_pb.js";
 import { NeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { ReviewService } from "../contracts/tank/review/v1/review_pb.js";
 import {
@@ -362,6 +363,8 @@ export class TankClient {
   readonly review: Client<typeof ReviewService>;
   /** Neural in review: first reviewer, spoken notes, roll-up, fix check, subtitles, practice audience, ask the video. */
   readonly neuralReview: Client<typeof NeuralReviewService>;
+  /** Collaboration on Keyframe: upload links, presentations, asset tasks, retention, your own bucket, mounted drive. */
+  readonly collab: Client<typeof CollabService>;
   /** Neural editing in Blueprint: rough cuts, selects, reframe, beats, B-roll, chapters, ordered cuts. */
   readonly neuralEdit: Client<typeof NeuralEditService>;
   /** The Neural camera: live notes, commands, shot list, coach and take scores while recording. */
@@ -463,6 +466,7 @@ export class TankClient {
     this.assets = createClient(AssetsService, this.transport);
     this.review = createClient(ReviewService, this.transport);
     this.neuralReview = createClient(NeuralReviewService, this.transport);
+    this.collab = createClient(CollabService, this.transport);
     this.neuralEdit = createClient(NeuralEditService, this.transport);
     this.neuralCamera = createClient(NeuralCameraService, this.transport);
     this.neuralStudio = createClient(NeuralStudioService, this.transport);

@@ -25,6 +25,7 @@ import { ChatService, MessageKind, MessageSchema, PostMessageRequestSchema, } fr
 import { MonitorService } from "../contracts/tank/monitor/v1/monitor_pb.js";
 import { NotificationService } from "../contracts/tank/notification/v1/notification_pb.js";
 import { PresenceSchema, PresenceService, } from "../contracts/tank/presence/v1/presence_pb.js";
+import { CollabService } from "../contracts/tank/review/v1/collab_pb.js";
 import { NeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { ReviewService } from "../contracts/tank/review/v1/review_pb.js";
 import { TaskSort as TaskListSort, TaskNotifySchema, TaskService, } from "../contracts/tank/task/v1/task_pb.js";
@@ -101,6 +102,8 @@ export class TankClient {
     review;
     /** Neural in review: first reviewer, spoken notes, roll-up, fix check, subtitles, practice audience, ask the video. */
     neuralReview;
+    /** Collaboration on Keyframe: upload links, presentations, asset tasks, retention, your own bucket, mounted drive. */
+    collab;
     /** Neural editing in Blueprint: rough cuts, selects, reframe, beats, B-roll, chapters, ordered cuts. */
     neuralEdit;
     /** The Neural camera: live notes, commands, shot list, coach and take scores while recording. */
@@ -200,6 +203,7 @@ export class TankClient {
         this.assets = createClient(AssetsService, this.transport);
         this.review = createClient(ReviewService, this.transport);
         this.neuralReview = createClient(NeuralReviewService, this.transport);
+        this.collab = createClient(CollabService, this.transport);
         this.neuralEdit = createClient(NeuralEditService, this.transport);
         this.neuralCamera = createClient(NeuralCameraService, this.transport);
         this.neuralStudio = createClient(NeuralStudioService, this.transport);
