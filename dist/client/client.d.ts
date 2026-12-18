@@ -29,7 +29,7 @@ import { NeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { ReviewService } from "../contracts/tank/review/v1/review_pb.js";
 import { type CheckReason, type ListTasksResponse, type Task, TaskSort as TaskListSort, TaskService, type TaskStage, type TaskSurface } from "../contracts/tank/task/v1/task_pb.js";
 import { type Mark, type MarkType, TopoService } from "../contracts/tank/topo/v1/topo_pb.js";
-import { type Draft, type GetBootstrapResponse, type Invite, type Member, type PendingInvite, Role, type Workspace, WorkspaceService } from "../contracts/tank/workspace/v1/workspace_pb.js";
+import { type Draft, type GetBootstrapResponse, type Invite, type Member, type PendingInvite, type ProductTrial, Role, type Workspace, WorkspaceService } from "../contracts/tank/workspace/v1/workspace_pb.js";
 import { Emitter } from "./emitter.js";
 import { RealtimeClient, type RealtimeOptions, type WebSocketCtor } from "./realtime.js";
 import { type SidebarGroup, type SidebarLayoutData } from "./sidebarLayout.js";
@@ -438,6 +438,12 @@ export declare class TankClient {
      * up alone in workspaces of their own while their invites sat unopened.
      */
     myInvites(): Promise<PendingInvite[]>;
+    /**
+     * Starts a week's free trial of an add-on Guide offered (`blueprint`, `atlas`, `keyframe`):
+     * the server grants it for seven days and it lapses by itself. The trial lands in the stored
+     * setup at once; `workspace_setup.updated` brings the server's whole setup right after.
+     */
+    startProductTrial(workspaceId: string, addon: string): Promise<ProductTrial | undefined>;
     /** Joins a workspace already expecting you. Matched on your own address, so it needs no token. */
     acceptInvite(workspaceId: string): Promise<Workspace | undefined>;
     addReaction(messageId: string, emoji: string): Promise<unknown>;

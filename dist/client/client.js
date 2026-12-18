@@ -434,6 +434,7 @@ export class TankClient {
                 members: res.members,
                 unreadNotificationCount: res.unreadNotificationCount,
                 entitlements: res.entitlements,
+                setup: res.setup,
                 pruneIfAbsent: known,
             });
             // Archived Treads are never in a bootstrap, so their absence proves nothing: ask
@@ -894,6 +895,20 @@ export class TankClient {
     async myInvites() {
         const res = await this.workspaces.listMyInvites({});
         return res.invites;
+    }
+    /**
+     * Starts a week's free trial of an add-on Guide offered (`blueprint`, `atlas`, `keyframe`):
+     * the server grants it for seven days and it lapses by itself. The trial lands in the stored
+     * setup at once; `workspace_setup.updated` brings the server's whole setup right after.
+     */
+    async startProductTrial(workspaceId, addon) {
+        const res = await this.workspaces.startProductTrial({ workspaceId, addon });
+        const setup = this.store.getState().setup[workspaceId];
+        if (res.trial && setup) {
+            const trials = [...setup.trials.filter((t) => t.addon !== res.trial?.addon), res.trial];
+            this.store.dispatch({ type: "setup/set", workspaceId, setup: { ...setup, trials } });
+        }
+        return res.trial;
     }
     /** Joins a workspace already expecting you. Matched on your own address, so it needs no token. */
     async acceptInvite(workspaceId) {
@@ -1824,6 +1839,7 @@ export class TankClient {
                         members: res.members,
                         unreadNotificationCount: res.unreadNotificationCount,
                         entitlements: res.entitlements,
+                        setup: res.setup,
                     });
                 }
             }

@@ -48,7 +48,12 @@ import type { Notification } from "../contracts/tank/notification/v1/notificatio
 import type { Presence } from "../contracts/tank/presence/v1/presence_pb.js";
 import type { Task } from "../contracts/tank/task/v1/task_pb.js";
 import type { Mark, MarkType, WaitingDirection, WaitingOnItem } from "../contracts/tank/topo/v1/topo_pb.js";
-import type { Entitlements, Preferences, Workspace } from "../contracts/tank/workspace/v1/workspace_pb.js";
+import type {
+  Entitlements,
+  Preferences,
+  Workspace,
+  WorkspaceSetup,
+} from "../contracts/tank/workspace/v1/workspace_pb.js";
 import {
   PreferencesSchema,
   PreparationState,
@@ -718,6 +723,17 @@ export function useEntitlements(workspaceId: string): Entitlements | undefined {
   return useTankSelector(
     useCallback((s: TankStore) => s.getState().entitlements[workspaceId], [workspaceId]),
   );
+}
+
+// ---------------------------------------------------------------- setup
+
+/**
+ * Guide's tailored setup for this workspace: where the conversation stands, the pieces built so
+ * far and the trials running. Undefined for a workspace that never went through setup (and until
+ * bootstrap lands); it updates live as each `workspace_setup.updated` arrives.
+ */
+export function useWorkspaceSetup(workspaceId: string): WorkspaceSetup | undefined {
+  return useTankSelector(useCallback((s: TankStore) => s.getState().setup[workspaceId], [workspaceId]));
 }
 
 // ---------------------------------------------------------------- agent runs

@@ -11,7 +11,7 @@ import type { Notification } from "../contracts/tank/notification/v1/notificatio
 import type { Presence } from "../contracts/tank/presence/v1/presence_pb.js";
 import type { Task } from "../contracts/tank/task/v1/task_pb.js";
 import type { Mark, MarkType, WaitingDirection, WaitingOnItem } from "../contracts/tank/topo/v1/topo_pb.js";
-import type { Entitlements, Workspace } from "../contracts/tank/workspace/v1/workspace_pb.js";
+import type { Entitlements, Workspace, WorkspaceSetup } from "../contracts/tank/workspace/v1/workspace_pb.js";
 import { PreparationState } from "../contracts/tank/workspace/v1/workspace_pb.js";
 export { noRecall, type Recall, type RecallStep, recallStep, recentOwn } from "./history.js";
 export interface TankProviderProps {
@@ -183,6 +183,12 @@ export declare function useUnreadNotificationCount(workspaceId: string): number;
  * so a caller treats `undefined` as "assume free and let the server decide" rather than unlocking.
  */
 export declare function useEntitlements(workspaceId: string): Entitlements | undefined;
+/**
+ * Guide's tailored setup for this workspace: where the conversation stands, the pieces built so
+ * far and the trials running. Undefined for a workspace that never went through setup (and until
+ * bootstrap lands); it updates live as each `workspace_setup.updated` arrives.
+ */
+export declare function useWorkspaceSetup(workspaceId: string): WorkspaceSetup | undefined;
 /** One run by id; fetched with `GetRun` on mount when the store does not have it. */
 export declare function useRun(runId: string, opts?: {
     load?: boolean;
