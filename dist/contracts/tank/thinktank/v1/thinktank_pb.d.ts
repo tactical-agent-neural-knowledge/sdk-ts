@@ -2611,6 +2611,60 @@ export type GetGuestSharedBoardResponse = Message<"tank.thinktank.v1.GetGuestSha
  */
 export declare const GetGuestSharedBoardResponseSchema: GenMessage<GetGuestSharedBoardResponse>;
 /**
+ * An admitted guest's view of the Library clip on the stage: watch only, polled while the
+ * meeting runs. A guest cannot read the Library, so the reply carries the clip's own signed
+ * playback, and server_time lets the guest place the playhead without trusting its clock.
+ *
+ * @generated from message tank.thinktank.v1.GetGuestSharedAssetRequest
+ */
+export type GetGuestSharedAssetRequest = Message<"tank.thinktank.v1.GetGuestSharedAssetRequest"> & {
+    /**
+     * @generated from field: string token = 1;
+     */
+    token: string;
+};
+/**
+ * Describes the message tank.thinktank.v1.GetGuestSharedAssetRequest.
+ * Use `create(GetGuestSharedAssetRequestSchema)` to create a new message.
+ */
+export declare const GetGuestSharedAssetRequestSchema: GenMessage<GetGuestSharedAssetRequest>;
+/**
+ * @generated from message tank.thinktank.v1.GetGuestSharedAssetResponse
+ */
+export type GetGuestSharedAssetResponse = Message<"tank.thinktank.v1.GetGuestSharedAssetResponse"> & {
+    /**
+     * empty when no clip is on the stage
+     *
+     * @generated from field: tank.thinktank.v1.SharedAsset shared_asset = 1;
+     */
+    sharedAsset?: SharedAsset;
+    /**
+     * signed HLS, short-lived; ask again before expires_at
+     *
+     * @generated from field: string playback_url = 2;
+     */
+    playbackUrl: string;
+    /**
+     * @generated from field: string thumbnail_url = 3;
+     */
+    thumbnailUrl: string;
+    /**
+     * when playback_url stops working
+     *
+     * @generated from field: google.protobuf.Timestamp expires_at = 4;
+     */
+    expiresAt?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp server_time = 5;
+     */
+    serverTime?: Timestamp;
+};
+/**
+ * Describes the message tank.thinktank.v1.GetGuestSharedAssetResponse.
+ * Use `create(GetGuestSharedAssetResponseSchema)` to create a new message.
+ */
+export declare const GetGuestSharedAssetResponseSchema: GenMessage<GetGuestSharedAssetResponse>;
+/**
  * @generated from message tank.thinktank.v1.BoardPresence
  */
 export type BoardPresence = Message<"tank.thinktank.v1.BoardPresence"> & {
@@ -4628,5 +4682,13 @@ export declare const GuestService: GenService<{
         methodKind: "unary";
         input: typeof GetGuestSharedBoardRequestSchema;
         output: typeof GetGuestSharedBoardResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.thinktank.v1.GuestService.GetGuestSharedAsset
+     */
+    getGuestSharedAsset: {
+        methodKind: "unary";
+        input: typeof GetGuestSharedAssetRequestSchema;
+        output: typeof GetGuestSharedAssetResponseSchema;
     };
 }>;
