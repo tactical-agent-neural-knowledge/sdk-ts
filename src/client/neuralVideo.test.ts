@@ -5,7 +5,11 @@ import { createPublicNeuralReviewClient, createTankClient } from "./index.js";
 
 describe("Neural video services", () => {
   it("are on the client and the flat contracts", () => {
-    const c = createTankClient({ baseUrl: "https://api.tank.chat", wsUrl: "wss://api.tank.chat/ws", auth: "cookie" });
+    const c = createTankClient({
+      baseUrl: "https://api.tank.chat",
+      wsUrl: "wss://api.tank.chat/ws",
+      auth: "cookie",
+    });
     expect(typeof c.neuralReview.firstReview).toBe("function");
     expect(typeof c.neuralEdit.roughCut).toBe("function");
     expect(typeof c.neuralCamera.takeTick).toBe("function");
