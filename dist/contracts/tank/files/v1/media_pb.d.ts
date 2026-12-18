@@ -442,12 +442,104 @@ export type GetStorageUsageResponse = Message<"tank.files.v1.GetStorageUsageResp
      * @generated from field: int64 overage_bytes = 6;
      */
     overageBytes: bigint;
+    /**
+     * The Neural video add-on this calendar month: what was used, what the plan includes and the cap.
+     *
+     * @generated from field: tank.files.v1.NeuralVideoUsage neural_video = 7;
+     */
+    neuralVideo?: NeuralVideoUsage;
 };
 /**
  * Describes the message tank.files.v1.GetStorageUsageResponse.
  * Use `create(GetStorageUsageResponseSchema)` to create a new message.
  */
 export declare const GetStorageUsageResponseSchema: GenMessage<GetStorageUsageResponse>;
+/**
+ * Neural video use this calendar month; cents are past the allowance, at the add-on's prices.
+ *
+ * @generated from message tank.files.v1.NeuralVideoUsage
+ */
+export type NeuralVideoUsage = Message<"tank.files.v1.NeuralVideoUsage"> & {
+    /**
+     * @generated from field: int64 footage_ms = 1;
+     */
+    footageMs: bigint;
+    /**
+     * @generated from field: int64 included_footage_ms = 2;
+     */
+    includedFootageMs: bigint;
+    /**
+     * @generated from field: int64 render_ms = 3;
+     */
+    renderMs: bigint;
+    /**
+     * @generated from field: int64 included_render_ms = 4;
+     */
+    includedRenderMs: bigint;
+    /**
+     * @generated from field: int64 ordered_cuts = 5;
+     */
+    orderedCuts: bigint;
+    /**
+     * @generated from field: int64 included_ordered_cuts = 6;
+     */
+    includedOrderedCuts: bigint;
+    /**
+     * @generated from field: int64 charged_cents = 7;
+     */
+    chargedCents: bigint;
+    /**
+     * The monthly spend cap; Neural video stops once charged_cents reaches it. 0 stops it past the allowance.
+     *
+     * @generated from field: int64 cap_cents = 8;
+     */
+    capCents: bigint;
+    /**
+     * Whether the caller may change the cap (owners and admins).
+     *
+     * @generated from field: bool can_set_cap = 9;
+     */
+    canSetCap: boolean;
+};
+/**
+ * Describes the message tank.files.v1.NeuralVideoUsage.
+ * Use `create(NeuralVideoUsageSchema)` to create a new message.
+ */
+export declare const NeuralVideoUsageSchema: GenMessage<NeuralVideoUsage>;
+/**
+ * Sets the workspace's monthly cap on Neural video spend; owners and admins only.
+ *
+ * @generated from message tank.files.v1.SetNeuralVideoCapRequest
+ */
+export type SetNeuralVideoCapRequest = Message<"tank.files.v1.SetNeuralVideoCapRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: int64 cap_cents = 2;
+     */
+    capCents: bigint;
+};
+/**
+ * Describes the message tank.files.v1.SetNeuralVideoCapRequest.
+ * Use `create(SetNeuralVideoCapRequestSchema)` to create a new message.
+ */
+export declare const SetNeuralVideoCapRequestSchema: GenMessage<SetNeuralVideoCapRequest>;
+/**
+ * @generated from message tank.files.v1.SetNeuralVideoCapResponse
+ */
+export type SetNeuralVideoCapResponse = Message<"tank.files.v1.SetNeuralVideoCapResponse"> & {
+    /**
+     * @generated from field: tank.files.v1.NeuralVideoUsage neural_video = 1;
+     */
+    neuralVideo?: NeuralVideoUsage;
+};
+/**
+ * Describes the message tank.files.v1.SetNeuralVideoCapResponse.
+ * Use `create(SetNeuralVideoCapResponseSchema)` to create a new message.
+ */
+export declare const SetNeuralVideoCapResponseSchema: GenMessage<SetNeuralVideoCapResponse>;
 /**
  * Playback of a video's HLS proxy through the signed CDN, for someone who may read the file.
  *
@@ -626,6 +718,14 @@ export declare const MediaService: GenService<{
         methodKind: "unary";
         input: typeof GetStorageUsageRequestSchema;
         output: typeof GetStorageUsageResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.files.v1.MediaService.SetNeuralVideoCap
+     */
+    setNeuralVideoCap: {
+        methodKind: "unary";
+        input: typeof SetNeuralVideoCapRequestSchema;
+        output: typeof SetNeuralVideoCapResponseSchema;
     };
     /**
      * @generated from rpc tank.files.v1.MediaService.GetPlayback

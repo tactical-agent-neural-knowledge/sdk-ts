@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/files/v1/media.proto.
  */
 export const file_tank_files_v1_media: GenFile = /*@__PURE__*/
-  fileDesc("Chl0YW5rL2ZpbGVzL3YxL21lZGlhLnByb3RvEg10YW5rLmZpbGVzLnYxIqQBChhDcmVhdGVNZWRpYVVwbG9hZFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDAoEbmFtZRgDIAEoCRIMCgRtaW1lGAQgASgJEgwKBHNpemUYBSABKAMSFQoNcmVsYXRpdmVfcGF0aBgGIAEoCRIdChVsaXZlX3Bob3RvX29mX2ZpbGVfaWQYByABKAkieAoZQ3JlYXRlTWVkaWFVcGxvYWRSZXNwb25zZRIhCgRmaWxlGAEgASgLMhMudGFuay5maWxlcy52MS5GaWxlEhEKCXVwbG9hZF9pZBgCIAEoCRIRCglwYXJ0X3NpemUYAyABKAMSEgoKcGFydF9jb3VudBgEIAEoBSJRChVTaWduTWVkaWFQYXJ0c1JlcXVlc3QSDwoHZmlsZV9pZBgBIAEoCRIRCgl1cGxvYWRfaWQYAiABKAkSFAoMcGFydF9udW1iZXJzGAMgAygFIsEBChZTaWduTWVkaWFQYXJ0c1Jlc3BvbnNlEkYKCXBhcnRfdXJscxgBIAMoCzIzLnRhbmsuZmlsZXMudjEuU2lnbk1lZGlhUGFydHNSZXNwb25zZS5QYXJ0VXJsc0VudHJ5Ei4KCmV4cGlyZXNfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wGi8KDVBhcnRVcmxzRW50cnkSCwoDa2V5GAEgASgFEg0KBXZhbHVlGAIgASgJOgI4ASI/CgxVcGxvYWRlZFBhcnQSEwoLcGFydF9udW1iZXIYASABKAUSDAoEZXRhZxgCIAEoCRIMCgRzaXplGAMgASgDImcKFlJlY29yZE1lZGlhUGFydFJlcXVlc3QSDwoHZmlsZV9pZBgBIAEoCRIRCgl1cGxvYWRfaWQYAiABKAkSKQoEcGFydBgDIAEoCzIbLnRhbmsuZmlsZXMudjEuVXBsb2FkZWRQYXJ0IjEKF1JlY29yZE1lZGlhUGFydFJlc3BvbnNlEhYKDmJ5dGVzX3JlY2VpdmVkGAEgASgDIigKFUdldE1lZGlhVXBsb2FkUmVxdWVzdBIPCgdmaWxlX2lkGAEgASgJIrkBChZHZXRNZWRpYVVwbG9hZFJlc3BvbnNlEiEKBGZpbGUYASABKAsyEy50YW5rLmZpbGVzLnYxLkZpbGUSEQoJdXBsb2FkX2lkGAIgASgJEhEKCXBhcnRfc2l6ZRgDIAEoAxISCgpwYXJ0X2NvdW50GAQgASgFEioKBXBhcnRzGAUgAygLMhsudGFuay5maWxlcy52MS5VcGxvYWRlZFBhcnQSFgoOYnl0ZXNfcmVjZWl2ZWQYBiABKAMiLwoXTGlzdE1lZGlhVXBsb2Fkc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIlIKGExpc3RNZWRpYVVwbG9hZHNSZXNwb25zZRI2Cgd1cGxvYWRzGAEgAygLMiUudGFuay5maWxlcy52MS5HZXRNZWRpYVVwbG9hZFJlc3BvbnNlIkAKGkNvbXBsZXRlTWVkaWFVcGxvYWRSZXF1ZXN0Eg8KB2ZpbGVfaWQYASABKAkSEQoJdXBsb2FkX2lkGAIgASgJIkAKG0NvbXBsZXRlTWVkaWFVcGxvYWRSZXNwb25zZRIhCgRmaWxlGAEgASgLMhMudGFuay5maWxlcy52MS5GaWxlIj0KF0Fib3J0TWVkaWFVcGxvYWRSZXF1ZXN0Eg8KB2ZpbGVfaWQYASABKAkSEQoJdXBsb2FkX2lkGAIgASgJIhoKGEFib3J0TWVkaWFVcGxvYWRSZXNwb25zZSI0ChNSZXN0b3JlTWVkaWFSZXF1ZXN0Eg8KB2ZpbGVfaWQYASABKAkSDAoEZGF5cxgCIAEoBSJEChRSZXN0b3JlTWVkaWFSZXNwb25zZRIsCghyZWFkeV9hdBgBIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiJgoTQXJjaGl2ZU1lZGlhUmVxdWVzdBIPCgdmaWxlX2lkGAEgASgJIhYKFEFyY2hpdmVNZWRpYVJlc3BvbnNlIksKEFN0b3JhZ2VUaWVyVXNhZ2USKAoEdGllchgBIAEoDjIaLnRhbmsuZmlsZXMudjEuU3RvcmFnZVRpZXISDQoFYnl0ZXMYAiABKAMiLgoWR2V0U3RvcmFnZVVzYWdlUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAki0QEKF0dldFN0b3JhZ2VVc2FnZVJlc3BvbnNlEi4KBXRpZXJzGAEgAygLMh8udGFuay5maWxlcy52MS5TdG9yYWdlVGllclVzYWdlEhMKC2J5dGVzX3RvdGFsGAIgASgDEhMKC3F1b3RhX2J5dGVzGAMgASgDEhoKEmVncmVzc19ieXRlc19tb250aBgEIAEoAxIpCgVhc19vZhgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFQoNb3ZlcmFnZV9ieXRlcxgGIAEoAyI4ChJHZXRQbGF5YmFja1JlcXVlc3QSDwoHZmlsZV9pZBgBIAEoCRIRCglyZW5kaXRpb24YAiABKAkiwwEKE0dldFBsYXliYWNrUmVzcG9uc2USCwoDdXJsGAEgASgJEhIKCnBvc3Rlcl91cmwYAiABKAkSGwoTdGh1bWJuYWlsX3N0cmlwX3VybBgDIAEoCRIUCgxzdHJpcF9mcmFtZXMYBCABKAUSGQoRc3RyaXBfaW50ZXJ2YWxfbXMYBSABKAMSLgoKZXhwaXJlc19hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDQoFc3RhdGUYByABKAkqeAoLU3RvcmFnZVRpZXISHAoYU1RPUkFHRV9USUVSX1VOU1BFQ0lGSUVEEAASGQoVU1RPUkFHRV9USUVSX1NUQU5EQVJEEAESGAoUU1RPUkFHRV9USUVSX0FSQ0hJVkUQAhIWChJTVE9SQUdFX1RJRVJfUFJPWFkQAzK4CAoMTWVkaWFTZXJ2aWNlEmYKEUNyZWF0ZU1lZGlhVXBsb2FkEicudGFuay5maWxlcy52MS5DcmVhdGVNZWRpYVVwbG9hZFJlcXVlc3QaKC50YW5rLmZpbGVzLnYxLkNyZWF0ZU1lZGlhVXBsb2FkUmVzcG9uc2USXQoOU2lnbk1lZGlhUGFydHMSJC50YW5rLmZpbGVzLnYxLlNpZ25NZWRpYVBhcnRzUmVxdWVzdBolLnRhbmsuZmlsZXMudjEuU2lnbk1lZGlhUGFydHNSZXNwb25zZRJgCg9SZWNvcmRNZWRpYVBhcnQSJS50YW5rLmZpbGVzLnYxLlJlY29yZE1lZGlhUGFydFJlcXVlc3QaJi50YW5rLmZpbGVzLnYxLlJlY29yZE1lZGlhUGFydFJlc3BvbnNlEl0KDkdldE1lZGlhVXBsb2FkEiQudGFuay5maWxlcy52MS5HZXRNZWRpYVVwbG9hZFJlcXVlc3QaJS50YW5rLmZpbGVzLnYxLkdldE1lZGlhVXBsb2FkUmVzcG9uc2USYwoQTGlzdE1lZGlhVXBsb2FkcxImLnRhbmsuZmlsZXMudjEuTGlzdE1lZGlhVXBsb2Fkc1JlcXVlc3QaJy50YW5rLmZpbGVzLnYxLkxpc3RNZWRpYVVwbG9hZHNSZXNwb25zZRJsChNDb21wbGV0ZU1lZGlhVXBsb2FkEikudGFuay5maWxlcy52MS5Db21wbGV0ZU1lZGlhVXBsb2FkUmVxdWVzdBoqLnRhbmsuZmlsZXMudjEuQ29tcGxldGVNZWRpYVVwbG9hZFJlc3BvbnNlEmMKEEFib3J0TWVkaWFVcGxvYWQSJi50YW5rLmZpbGVzLnYxLkFib3J0TWVkaWFVcGxvYWRSZXF1ZXN0GicudGFuay5maWxlcy52MS5BYm9ydE1lZGlhVXBsb2FkUmVzcG9uc2USVwoMQXJjaGl2ZU1lZGlhEiIudGFuay5maWxlcy52MS5BcmNoaXZlTWVkaWFSZXF1ZXN0GiMudGFuay5maWxlcy52MS5BcmNoaXZlTWVkaWFSZXNwb25zZRJXCgxSZXN0b3JlTWVkaWESIi50YW5rLmZpbGVzLnYxLlJlc3RvcmVNZWRpYVJlcXVlc3QaIy50YW5rLmZpbGVzLnYxLlJlc3RvcmVNZWRpYVJlc3BvbnNlEmAKD0dldFN0b3JhZ2VVc2FnZRIlLnRhbmsuZmlsZXMudjEuR2V0U3RvcmFnZVVzYWdlUmVxdWVzdBomLnRhbmsuZmlsZXMudjEuR2V0U3RvcmFnZVVzYWdlUmVzcG9uc2USVAoLR2V0UGxheWJhY2sSIS50YW5rLmZpbGVzLnYxLkdldFBsYXliYWNrUmVxdWVzdBoiLnRhbmsuZmlsZXMudjEuR2V0UGxheWJhY2tSZXNwb25zZULIAQoRY29tLnRhbmsuZmlsZXMudjFCCk1lZGlhUHJvdG9QAVpRZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay9maWxlcy92MTtmaWxlc3YxogIDVEZYqgINVGFuay5GaWxlcy5WMcoCDVRhbmtcRmlsZXNcVjHiAhlUYW5rXEZpbGVzXFYxXEdQQk1ldGFkYXRh6gIPVGFuazo6RmlsZXM6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp, file_tank_files_v1_files]);
+  fileDesc("Chl0YW5rL2ZpbGVzL3YxL21lZGlhLnByb3RvEg10YW5rLmZpbGVzLnYxIqQBChhDcmVhdGVNZWRpYVVwbG9hZFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDAoEbmFtZRgDIAEoCRIMCgRtaW1lGAQgASgJEgwKBHNpemUYBSABKAMSFQoNcmVsYXRpdmVfcGF0aBgGIAEoCRIdChVsaXZlX3Bob3RvX29mX2ZpbGVfaWQYByABKAkieAoZQ3JlYXRlTWVkaWFVcGxvYWRSZXNwb25zZRIhCgRmaWxlGAEgASgLMhMudGFuay5maWxlcy52MS5GaWxlEhEKCXVwbG9hZF9pZBgCIAEoCRIRCglwYXJ0X3NpemUYAyABKAMSEgoKcGFydF9jb3VudBgEIAEoBSJRChVTaWduTWVkaWFQYXJ0c1JlcXVlc3QSDwoHZmlsZV9pZBgBIAEoCRIRCgl1cGxvYWRfaWQYAiABKAkSFAoMcGFydF9udW1iZXJzGAMgAygFIsEBChZTaWduTWVkaWFQYXJ0c1Jlc3BvbnNlEkYKCXBhcnRfdXJscxgBIAMoCzIzLnRhbmsuZmlsZXMudjEuU2lnbk1lZGlhUGFydHNSZXNwb25zZS5QYXJ0VXJsc0VudHJ5Ei4KCmV4cGlyZXNfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wGi8KDVBhcnRVcmxzRW50cnkSCwoDa2V5GAEgASgFEg0KBXZhbHVlGAIgASgJOgI4ASI/CgxVcGxvYWRlZFBhcnQSEwoLcGFydF9udW1iZXIYASABKAUSDAoEZXRhZxgCIAEoCRIMCgRzaXplGAMgASgDImcKFlJlY29yZE1lZGlhUGFydFJlcXVlc3QSDwoHZmlsZV9pZBgBIAEoCRIRCgl1cGxvYWRfaWQYAiABKAkSKQoEcGFydBgDIAEoCzIbLnRhbmsuZmlsZXMudjEuVXBsb2FkZWRQYXJ0IjEKF1JlY29yZE1lZGlhUGFydFJlc3BvbnNlEhYKDmJ5dGVzX3JlY2VpdmVkGAEgASgDIigKFUdldE1lZGlhVXBsb2FkUmVxdWVzdBIPCgdmaWxlX2lkGAEgASgJIrkBChZHZXRNZWRpYVVwbG9hZFJlc3BvbnNlEiEKBGZpbGUYASABKAsyEy50YW5rLmZpbGVzLnYxLkZpbGUSEQoJdXBsb2FkX2lkGAIgASgJEhEKCXBhcnRfc2l6ZRgDIAEoAxISCgpwYXJ0X2NvdW50GAQgASgFEioKBXBhcnRzGAUgAygLMhsudGFuay5maWxlcy52MS5VcGxvYWRlZFBhcnQSFgoOYnl0ZXNfcmVjZWl2ZWQYBiABKAMiLwoXTGlzdE1lZGlhVXBsb2Fkc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIlIKGExpc3RNZWRpYVVwbG9hZHNSZXNwb25zZRI2Cgd1cGxvYWRzGAEgAygLMiUudGFuay5maWxlcy52MS5HZXRNZWRpYVVwbG9hZFJlc3BvbnNlIkAKGkNvbXBsZXRlTWVkaWFVcGxvYWRSZXF1ZXN0Eg8KB2ZpbGVfaWQYASABKAkSEQoJdXBsb2FkX2lkGAIgASgJIkAKG0NvbXBsZXRlTWVkaWFVcGxvYWRSZXNwb25zZRIhCgRmaWxlGAEgASgLMhMudGFuay5maWxlcy52MS5GaWxlIj0KF0Fib3J0TWVkaWFVcGxvYWRSZXF1ZXN0Eg8KB2ZpbGVfaWQYASABKAkSEQoJdXBsb2FkX2lkGAIgASgJIhoKGEFib3J0TWVkaWFVcGxvYWRSZXNwb25zZSI0ChNSZXN0b3JlTWVkaWFSZXF1ZXN0Eg8KB2ZpbGVfaWQYASABKAkSDAoEZGF5cxgCIAEoBSJEChRSZXN0b3JlTWVkaWFSZXNwb25zZRIsCghyZWFkeV9hdBgBIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiJgoTQXJjaGl2ZU1lZGlhUmVxdWVzdBIPCgdmaWxlX2lkGAEgASgJIhYKFEFyY2hpdmVNZWRpYVJlc3BvbnNlIksKEFN0b3JhZ2VUaWVyVXNhZ2USKAoEdGllchgBIAEoDjIaLnRhbmsuZmlsZXMudjEuU3RvcmFnZVRpZXISDQoFYnl0ZXMYAiABKAMiLgoWR2V0U3RvcmFnZVVzYWdlUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkiiAIKF0dldFN0b3JhZ2VVc2FnZVJlc3BvbnNlEi4KBXRpZXJzGAEgAygLMh8udGFuay5maWxlcy52MS5TdG9yYWdlVGllclVzYWdlEhMKC2J5dGVzX3RvdGFsGAIgASgDEhMKC3F1b3RhX2J5dGVzGAMgASgDEhoKEmVncmVzc19ieXRlc19tb250aBgEIAEoAxIpCgVhc19vZhgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFQoNb3ZlcmFnZV9ieXRlcxgGIAEoAxI1CgxuZXVyYWxfdmlkZW8YByABKAsyHy50YW5rLmZpbGVzLnYxLk5ldXJhbFZpZGVvVXNhZ2Ui5gEKEE5ldXJhbFZpZGVvVXNhZ2USEgoKZm9vdGFnZV9tcxgBIAEoAxIbChNpbmNsdWRlZF9mb290YWdlX21zGAIgASgDEhEKCXJlbmRlcl9tcxgDIAEoAxIaChJpbmNsdWRlZF9yZW5kZXJfbXMYBCABKAMSFAoMb3JkZXJlZF9jdXRzGAUgASgDEh0KFWluY2x1ZGVkX29yZGVyZWRfY3V0cxgGIAEoAxIVCg1jaGFyZ2VkX2NlbnRzGAcgASgDEhEKCWNhcF9jZW50cxgIIAEoAxITCgtjYW5fc2V0X2NhcBgJIAEoCCJDChhTZXROZXVyYWxWaWRlb0NhcFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhEKCWNhcF9jZW50cxgCIAEoAyJSChlTZXROZXVyYWxWaWRlb0NhcFJlc3BvbnNlEjUKDG5ldXJhbF92aWRlbxgBIAEoCzIfLnRhbmsuZmlsZXMudjEuTmV1cmFsVmlkZW9Vc2FnZSI4ChJHZXRQbGF5YmFja1JlcXVlc3QSDwoHZmlsZV9pZBgBIAEoCRIRCglyZW5kaXRpb24YAiABKAkiwwEKE0dldFBsYXliYWNrUmVzcG9uc2USCwoDdXJsGAEgASgJEhIKCnBvc3Rlcl91cmwYAiABKAkSGwoTdGh1bWJuYWlsX3N0cmlwX3VybBgDIAEoCRIUCgxzdHJpcF9mcmFtZXMYBCABKAUSGQoRc3RyaXBfaW50ZXJ2YWxfbXMYBSABKAMSLgoKZXhwaXJlc19hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDQoFc3RhdGUYByABKAkqeAoLU3RvcmFnZVRpZXISHAoYU1RPUkFHRV9USUVSX1VOU1BFQ0lGSUVEEAASGQoVU1RPUkFHRV9USUVSX1NUQU5EQVJEEAESGAoUU1RPUkFHRV9USUVSX0FSQ0hJVkUQAhIWChJTVE9SQUdFX1RJRVJfUFJPWFkQAzKgCQoMTWVkaWFTZXJ2aWNlEmYKEUNyZWF0ZU1lZGlhVXBsb2FkEicudGFuay5maWxlcy52MS5DcmVhdGVNZWRpYVVwbG9hZFJlcXVlc3QaKC50YW5rLmZpbGVzLnYxLkNyZWF0ZU1lZGlhVXBsb2FkUmVzcG9uc2USXQoOU2lnbk1lZGlhUGFydHMSJC50YW5rLmZpbGVzLnYxLlNpZ25NZWRpYVBhcnRzUmVxdWVzdBolLnRhbmsuZmlsZXMudjEuU2lnbk1lZGlhUGFydHNSZXNwb25zZRJgCg9SZWNvcmRNZWRpYVBhcnQSJS50YW5rLmZpbGVzLnYxLlJlY29yZE1lZGlhUGFydFJlcXVlc3QaJi50YW5rLmZpbGVzLnYxLlJlY29yZE1lZGlhUGFydFJlc3BvbnNlEl0KDkdldE1lZGlhVXBsb2FkEiQudGFuay5maWxlcy52MS5HZXRNZWRpYVVwbG9hZFJlcXVlc3QaJS50YW5rLmZpbGVzLnYxLkdldE1lZGlhVXBsb2FkUmVzcG9uc2USYwoQTGlzdE1lZGlhVXBsb2FkcxImLnRhbmsuZmlsZXMudjEuTGlzdE1lZGlhVXBsb2Fkc1JlcXVlc3QaJy50YW5rLmZpbGVzLnYxLkxpc3RNZWRpYVVwbG9hZHNSZXNwb25zZRJsChNDb21wbGV0ZU1lZGlhVXBsb2FkEikudGFuay5maWxlcy52MS5Db21wbGV0ZU1lZGlhVXBsb2FkUmVxdWVzdBoqLnRhbmsuZmlsZXMudjEuQ29tcGxldGVNZWRpYVVwbG9hZFJlc3BvbnNlEmMKEEFib3J0TWVkaWFVcGxvYWQSJi50YW5rLmZpbGVzLnYxLkFib3J0TWVkaWFVcGxvYWRSZXF1ZXN0GicudGFuay5maWxlcy52MS5BYm9ydE1lZGlhVXBsb2FkUmVzcG9uc2USVwoMQXJjaGl2ZU1lZGlhEiIudGFuay5maWxlcy52MS5BcmNoaXZlTWVkaWFSZXF1ZXN0GiMudGFuay5maWxlcy52MS5BcmNoaXZlTWVkaWFSZXNwb25zZRJXCgxSZXN0b3JlTWVkaWESIi50YW5rLmZpbGVzLnYxLlJlc3RvcmVNZWRpYVJlcXVlc3QaIy50YW5rLmZpbGVzLnYxLlJlc3RvcmVNZWRpYVJlc3BvbnNlEmAKD0dldFN0b3JhZ2VVc2FnZRIlLnRhbmsuZmlsZXMudjEuR2V0U3RvcmFnZVVzYWdlUmVxdWVzdBomLnRhbmsuZmlsZXMudjEuR2V0U3RvcmFnZVVzYWdlUmVzcG9uc2USZgoRU2V0TmV1cmFsVmlkZW9DYXASJy50YW5rLmZpbGVzLnYxLlNldE5ldXJhbFZpZGVvQ2FwUmVxdWVzdBooLnRhbmsuZmlsZXMudjEuU2V0TmV1cmFsVmlkZW9DYXBSZXNwb25zZRJUCgtHZXRQbGF5YmFjaxIhLnRhbmsuZmlsZXMudjEuR2V0UGxheWJhY2tSZXF1ZXN0GiIudGFuay5maWxlcy52MS5HZXRQbGF5YmFja1Jlc3BvbnNlQsgBChFjb20udGFuay5maWxlcy52MUIKTWVkaWFQcm90b1ABWlFnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL2ZpbGVzL3YxO2ZpbGVzdjGiAgNURliqAg1UYW5rLkZpbGVzLlYxygINVGFua1xGaWxlc1xWMeICGVRhbmtcRmlsZXNcVjFcR1BCTWV0YWRhdGHqAg9UYW5rOjpGaWxlczo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp, file_tank_files_v1_files]);
 
 /**
  * @generated from message tank.files.v1.CreateMediaUploadRequest
@@ -545,6 +545,13 @@ export type GetStorageUsageResponse = Message<"tank.files.v1.GetStorageUsageResp
    * @generated from field: int64 overage_bytes = 6;
    */
   overageBytes: bigint;
+
+  /**
+   * The Neural video add-on this calendar month: what was used, what the plan includes and the cap.
+   *
+   * @generated from field: tank.files.v1.NeuralVideoUsage neural_video = 7;
+   */
+  neuralVideo?: NeuralVideoUsage;
 };
 
 /**
@@ -553,6 +560,110 @@ export type GetStorageUsageResponse = Message<"tank.files.v1.GetStorageUsageResp
  */
 export const GetStorageUsageResponseSchema: GenMessage<GetStorageUsageResponse> = /*@__PURE__*/
   messageDesc(file_tank_files_v1_media, 21);
+
+/**
+ * Neural video use this calendar month; cents are past the allowance, at the add-on's prices.
+ *
+ * @generated from message tank.files.v1.NeuralVideoUsage
+ */
+export type NeuralVideoUsage = Message<"tank.files.v1.NeuralVideoUsage"> & {
+  /**
+   * @generated from field: int64 footage_ms = 1;
+   */
+  footageMs: bigint;
+
+  /**
+   * @generated from field: int64 included_footage_ms = 2;
+   */
+  includedFootageMs: bigint;
+
+  /**
+   * @generated from field: int64 render_ms = 3;
+   */
+  renderMs: bigint;
+
+  /**
+   * @generated from field: int64 included_render_ms = 4;
+   */
+  includedRenderMs: bigint;
+
+  /**
+   * @generated from field: int64 ordered_cuts = 5;
+   */
+  orderedCuts: bigint;
+
+  /**
+   * @generated from field: int64 included_ordered_cuts = 6;
+   */
+  includedOrderedCuts: bigint;
+
+  /**
+   * @generated from field: int64 charged_cents = 7;
+   */
+  chargedCents: bigint;
+
+  /**
+   * The monthly spend cap; Neural video stops once charged_cents reaches it. 0 stops it past the allowance.
+   *
+   * @generated from field: int64 cap_cents = 8;
+   */
+  capCents: bigint;
+
+  /**
+   * Whether the caller may change the cap (owners and admins).
+   *
+   * @generated from field: bool can_set_cap = 9;
+   */
+  canSetCap: boolean;
+};
+
+/**
+ * Describes the message tank.files.v1.NeuralVideoUsage.
+ * Use `create(NeuralVideoUsageSchema)` to create a new message.
+ */
+export const NeuralVideoUsageSchema: GenMessage<NeuralVideoUsage> = /*@__PURE__*/
+  messageDesc(file_tank_files_v1_media, 22);
+
+/**
+ * Sets the workspace's monthly cap on Neural video spend; owners and admins only.
+ *
+ * @generated from message tank.files.v1.SetNeuralVideoCapRequest
+ */
+export type SetNeuralVideoCapRequest = Message<"tank.files.v1.SetNeuralVideoCapRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: int64 cap_cents = 2;
+   */
+  capCents: bigint;
+};
+
+/**
+ * Describes the message tank.files.v1.SetNeuralVideoCapRequest.
+ * Use `create(SetNeuralVideoCapRequestSchema)` to create a new message.
+ */
+export const SetNeuralVideoCapRequestSchema: GenMessage<SetNeuralVideoCapRequest> = /*@__PURE__*/
+  messageDesc(file_tank_files_v1_media, 23);
+
+/**
+ * @generated from message tank.files.v1.SetNeuralVideoCapResponse
+ */
+export type SetNeuralVideoCapResponse = Message<"tank.files.v1.SetNeuralVideoCapResponse"> & {
+  /**
+   * @generated from field: tank.files.v1.NeuralVideoUsage neural_video = 1;
+   */
+  neuralVideo?: NeuralVideoUsage;
+};
+
+/**
+ * Describes the message tank.files.v1.SetNeuralVideoCapResponse.
+ * Use `create(SetNeuralVideoCapResponseSchema)` to create a new message.
+ */
+export const SetNeuralVideoCapResponseSchema: GenMessage<SetNeuralVideoCapResponse> = /*@__PURE__*/
+  messageDesc(file_tank_files_v1_media, 24);
 
 /**
  * Playback of a video's HLS proxy through the signed CDN, for someone who may read the file.
@@ -578,7 +689,7 @@ export type GetPlaybackRequest = Message<"tank.files.v1.GetPlaybackRequest"> & {
  * Use `create(GetPlaybackRequestSchema)` to create a new message.
  */
 export const GetPlaybackRequestSchema: GenMessage<GetPlaybackRequest> = /*@__PURE__*/
-  messageDesc(file_tank_files_v1_media, 22);
+  messageDesc(file_tank_files_v1_media, 25);
 
 /**
  * @generated from message tank.files.v1.GetPlaybackResponse
@@ -629,7 +740,7 @@ export type GetPlaybackResponse = Message<"tank.files.v1.GetPlaybackResponse"> &
  * Use `create(GetPlaybackResponseSchema)` to create a new message.
  */
 export const GetPlaybackResponseSchema: GenMessage<GetPlaybackResponse> = /*@__PURE__*/
-  messageDesc(file_tank_files_v1_media, 23);
+  messageDesc(file_tank_files_v1_media, 26);
 
 /**
  * @generated from enum tank.files.v1.StorageTier
@@ -751,6 +862,14 @@ export const MediaService: GenService<{
     methodKind: "unary";
     input: typeof GetStorageUsageRequestSchema;
     output: typeof GetStorageUsageResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.files.v1.MediaService.SetNeuralVideoCap
+   */
+  setNeuralVideoCap: {
+    methodKind: "unary";
+    input: typeof SetNeuralVideoCapRequestSchema;
+    output: typeof SetNeuralVideoCapResponseSchema;
   },
   /**
    * @generated from rpc tank.files.v1.MediaService.GetPlayback
