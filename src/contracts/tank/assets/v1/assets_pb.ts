@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/assets/v1/assets.proto.
  */
 export const file_tank_assets_v1_assets: GenFile = /*@__PURE__*/
-  fileDesc("Cht0YW5rL2Fzc2V0cy92MS9hc3NldHMucHJvdG8SDnRhbmsuYXNzZXRzLnYxIigKCkZpZWxkVmFsdWUSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJIv8ECgVBc3NldBIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSEgoKY2hhbm5lbF9pZBgDIAEoCRIPCgdmaWxlX2lkGAQgASgJEgwKBGtpbmQYBSABKAkSDQoFdGl0bGUYBiABKAkSDAoEdGFncxgHIAMoCRIqCgZmaWVsZHMYCCADKAsyGi50YW5rLmFzc2V0cy52MS5GaWVsZFZhbHVlEhYKDmNvbGxlY3Rpb25faWRzGAkgAygJEhIKCmNyZWF0ZWRfYnkYCiABKAkSLgoKY3JlYXRlZF9hdBgLIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDAoEc2l6ZRgNIAEoAxITCgtkdXJhdGlvbl9tcxgOIAEoAxINCgV3aWR0aBgPIAEoBRIOCgZoZWlnaHQYECABKAUSDAoEbWltZRgRIAEoCRIVCg10aHVtYm5haWxfdXJsGBIgASgJEhMKC3Byb3h5X3N0YXRlGBMgASgJEhYKDnN1Z2dlc3RlZF90YWdzGBQgAygJEhcKD3NvdXJjZV9hc3NldF9pZBgVIAEoCRIVCg1tYXRjaF9zbmlwcGV0GBYgASgJEhcKD2FwcHJvdmFsX3N0YXR1cxgXIAEoCRIVCg1jb21tZW50X2NvdW50GBggASgFEhgKEHZlcnNpb25fc3RhY2tfaWQYGSABKAkSDwoHdmVyc2lvbhgaIAEoBRIVCg12ZXJzaW9uX2NvdW50GBsgASgFEhYKDmxpdmVfdmlkZW9fdXJsGBwgASgJIkUKCEZpZWxkRGVmEgsKA2tleRgBIAEoCRINCgVsYWJlbBgCIAEoCRIMCgR0eXBlGAMgASgJEg8KB2Nob2ljZXMYBCADKAkilQEKCkNvbGxlY3Rpb24SCgoCaWQYASABKAkSFAoMd29ya3NwYWNlX2lkGAIgASgJEhIKCmNoYW5uZWxfaWQYAyABKAkSDAoEbmFtZRgEIAEoCRITCgthc3NldF9jb3VudBgFIAEoBRIuCgpjcmVhdGVkX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKPAQoLQXNzZXRGaWx0ZXISDQoFcXVlcnkYASABKAkSDAoEdGFncxgCIAMoCRIMCgRraW5kGAMgASgJEhIKCmNoYW5uZWxfaWQYBCABKAkSFQoNY29sbGVjdGlvbl9pZBgFIAEoCRIqCgZmaWVsZHMYBiADKAsyGi50YW5rLmFzc2V0cy52MS5GaWVsZFZhbHVlInwKCVNhdmVkVmlldxIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSDAoEbmFtZRgDIAEoCRIrCgZmaWx0ZXIYBCABKAsyGy50YW5rLmFzc2V0cy52MS5Bc3NldEZpbHRlchISCgpjcmVhdGVkX2J5GAUgASgJIpkBChJDcmVhdGVBc3NldFJlcXVlc3QSDwoHZmlsZV9pZBgBIAEoCRISCgpjaGFubmVsX2lkGAIgASgJEg0KBXRpdGxlGAMgASgJEgwKBHRhZ3MYBCADKAkSKgoGZmllbGRzGAUgAygLMhoudGFuay5hc3NldHMudjEuRmllbGRWYWx1ZRIVCg1jb2xsZWN0aW9uX2lkGAYgASgJIjsKE0NyZWF0ZUFzc2V0UmVzcG9uc2USJAoFYXNzZXQYASABKAsyFS50YW5rLmFzc2V0cy52MS5Bc3NldCIjCg9HZXRBc3NldFJlcXVlc3QSEAoIYXNzZXRfaWQYASABKAkiOAoQR2V0QXNzZXRSZXNwb25zZRIkCgVhc3NldBgBIAEoCzIVLnRhbmsuYXNzZXRzLnYxLkFzc2V0IncKE1NlYXJjaEFzc2V0c1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEisKBmZpbHRlchgCIAEoCzIbLnRhbmsuYXNzZXRzLnYxLkFzc2V0RmlsdGVyEg4KBmN1cnNvchgDIAEoCRINCgVsaW1pdBgEIAEoBSLcAQoUU2VhcmNoQXNzZXRzUmVzcG9uc2USJQoGYXNzZXRzGAEgAygLMhUudGFuay5hc3NldHMudjEuQXNzZXQSEwoLbmV4dF9jdXJzb3IYAiABKAkSRwoKdGFnX2NvdW50cxgDIAMoCzIzLnRhbmsuYXNzZXRzLnYxLlNlYXJjaEFzc2V0c1Jlc3BvbnNlLlRhZ0NvdW50c0VudHJ5Eg0KBXRvdGFsGAQgASgFGjAKDlRhZ0NvdW50c0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoBToCOAEicQoSVXBkYXRlQXNzZXRSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEioKBmZpZWxkcxgDIAMoCzIaLnRhbmsuYXNzZXRzLnYxLkZpZWxkVmFsdWUSDgoGdXBkYXRlGAQgAygJIjsKE1VwZGF0ZUFzc2V0UmVzcG9uc2USJAoFYXNzZXQYASABKAsyFS50YW5rLmFzc2V0cy52MS5Bc3NldCJdChBUYWdBc3NldHNSZXF1ZXN0EhEKCWFzc2V0X2lkcxgBIAMoCRILCgNhZGQYAiADKAkSDgoGcmVtb3ZlGAMgAygJEhkKEWRpc21pc3Nfc3VnZ2VzdGVkGAQgAygJIjoKEVRhZ0Fzc2V0c1Jlc3BvbnNlEiUKBmFzc2V0cxgBIAMoCzIVLnRhbmsuYXNzZXRzLnYxLkFzc2V0IiYKEkRlbGV0ZUFzc2V0UmVxdWVzdBIQCghhc3NldF9pZBgBIAEoCSIVChNEZWxldGVBc3NldFJlc3BvbnNlIiwKFExpc3RGaWVsZERlZnNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCSJBChVMaXN0RmllbGREZWZzUmVzcG9uc2USKAoGZmllbGRzGAEgAygLMhgudGFuay5hc3NldHMudjEuRmllbGREZWYiVQoTU2V0RmllbGREZWZzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSKAoGZmllbGRzGAIgAygLMhgudGFuay5hc3NldHMudjEuRmllbGREZWYiQAoUU2V0RmllbGREZWZzUmVzcG9uc2USKAoGZmllbGRzGAEgAygLMhgudGFuay5hc3NldHMudjEuRmllbGREZWYiUQoXQ3JlYXRlQ29sbGVjdGlvblJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDAoEbmFtZRgDIAEoCSJKChhDcmVhdGVDb2xsZWN0aW9uUmVzcG9uc2USLgoKY29sbGVjdGlvbhgBIAEoCzIaLnRhbmsuYXNzZXRzLnYxLkNvbGxlY3Rpb24iQgoWTGlzdENvbGxlY3Rpb25zUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEgoKY2hhbm5lbF9pZBgCIAEoCSJKChdMaXN0Q29sbGVjdGlvbnNSZXNwb25zZRIvCgtjb2xsZWN0aW9ucxgBIAMoCzIaLnRhbmsuYXNzZXRzLnYxLkNvbGxlY3Rpb24iUAoaU2V0Q29sbGVjdGlvbkFzc2V0c1JlcXVlc3QSFQoNY29sbGVjdGlvbl9pZBgBIAEoCRILCgNhZGQYAiADKAkSDgoGcmVtb3ZlGAMgAygJIk0KG1NldENvbGxlY3Rpb25Bc3NldHNSZXNwb25zZRIuCgpjb2xsZWN0aW9uGAEgASgLMhoudGFuay5hc3NldHMudjEuQ29sbGVjdGlvbiIwChdEZWxldGVDb2xsZWN0aW9uUmVxdWVzdBIVCg1jb2xsZWN0aW9uX2lkGAEgASgJIhoKGERlbGV0ZUNvbGxlY3Rpb25SZXNwb25zZSJiCg9TYXZlVmlld1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEgwKBG5hbWUYAiABKAkSKwoGZmlsdGVyGAMgASgLMhsudGFuay5hc3NldHMudjEuQXNzZXRGaWx0ZXIiOwoQU2F2ZVZpZXdSZXNwb25zZRInCgR2aWV3GAEgASgLMhkudGFuay5hc3NldHMudjEuU2F2ZWRWaWV3IigKEExpc3RWaWV3c1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIj0KEUxpc3RWaWV3c1Jlc3BvbnNlEigKBXZpZXdzGAEgAygLMhkudGFuay5hc3NldHMudjEuU2F2ZWRWaWV3IiQKEURlbGV0ZVZpZXdSZXF1ZXN0Eg8KB3ZpZXdfaWQYASABKAkiFAoSRGVsZXRlVmlld1Jlc3BvbnNlIjoKB0N1dENsaXASEAoIYXNzZXRfaWQYASABKAkSDQoFaW5fbXMYAiABKAMSDgoGb3V0X21zGAMgASgDIrUBChBSZW5kZXJDdXRSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRISCgpjaGFubmVsX2lkGAIgASgJEg0KBXRpdGxlGAMgASgJEiYKBWNsaXBzGAQgAygLMhcudGFuay5hc3NldHMudjEuQ3V0Q2xpcBIQCghib2FyZF9pZBgFIAEoCRIRCglvYmplY3RfaWQYBiABKAkSGwoTdmVyc2lvbl9vZl9hc3NldF9pZBgHIAEoCSI7ChFSZW5kZXJDdXRSZXNwb25zZRImCgNqb2IYASABKAsyGS50YW5rLmFzc2V0cy52MS5SZW5kZXJKb2IiiAEKCVJlbmRlckpvYhIKCgJpZBgBIAEoCRINCgVzdGF0ZRgCIAEoCRIPCgdwZXJjZW50GAMgASgFEhAKCGFzc2V0X2lkGAQgASgJEg0KBWVycm9yGAUgASgJEi4KCmNyZWF0ZWRfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIiUKE0dldFJlbmRlckpvYlJlcXVlc3QSDgoGam9iX2lkGAEgASgJIj4KFEdldFJlbmRlckpvYlJlc3BvbnNlEiYKA2pvYhgBIAEoCzIZLnRhbmsuYXNzZXRzLnYxLlJlbmRlckpvYjKRDAoNQXNzZXRzU2VydmljZRJWCgtDcmVhdGVBc3NldBIiLnRhbmsuYXNzZXRzLnYxLkNyZWF0ZUFzc2V0UmVxdWVzdBojLnRhbmsuYXNzZXRzLnYxLkNyZWF0ZUFzc2V0UmVzcG9uc2USTQoIR2V0QXNzZXQSHy50YW5rLmFzc2V0cy52MS5HZXRBc3NldFJlcXVlc3QaIC50YW5rLmFzc2V0cy52MS5HZXRBc3NldFJlc3BvbnNlElkKDFNlYXJjaEFzc2V0cxIjLnRhbmsuYXNzZXRzLnYxLlNlYXJjaEFzc2V0c1JlcXVlc3QaJC50YW5rLmFzc2V0cy52MS5TZWFyY2hBc3NldHNSZXNwb25zZRJWCgtVcGRhdGVBc3NldBIiLnRhbmsuYXNzZXRzLnYxLlVwZGF0ZUFzc2V0UmVxdWVzdBojLnRhbmsuYXNzZXRzLnYxLlVwZGF0ZUFzc2V0UmVzcG9uc2USUAoJVGFnQXNzZXRzEiAudGFuay5hc3NldHMudjEuVGFnQXNzZXRzUmVxdWVzdBohLnRhbmsuYXNzZXRzLnYxLlRhZ0Fzc2V0c1Jlc3BvbnNlElYKC0RlbGV0ZUFzc2V0EiIudGFuay5hc3NldHMudjEuRGVsZXRlQXNzZXRSZXF1ZXN0GiMudGFuay5hc3NldHMudjEuRGVsZXRlQXNzZXRSZXNwb25zZRJcCg1MaXN0RmllbGREZWZzEiQudGFuay5hc3NldHMudjEuTGlzdEZpZWxkRGVmc1JlcXVlc3QaJS50YW5rLmFzc2V0cy52MS5MaXN0RmllbGREZWZzUmVzcG9uc2USWQoMU2V0RmllbGREZWZzEiMudGFuay5hc3NldHMudjEuU2V0RmllbGREZWZzUmVxdWVzdBokLnRhbmsuYXNzZXRzLnYxLlNldEZpZWxkRGVmc1Jlc3BvbnNlEmUKEENyZWF0ZUNvbGxlY3Rpb24SJy50YW5rLmFzc2V0cy52MS5DcmVhdGVDb2xsZWN0aW9uUmVxdWVzdBooLnRhbmsuYXNzZXRzLnYxLkNyZWF0ZUNvbGxlY3Rpb25SZXNwb25zZRJiCg9MaXN0Q29sbGVjdGlvbnMSJi50YW5rLmFzc2V0cy52MS5MaXN0Q29sbGVjdGlvbnNSZXF1ZXN0GicudGFuay5hc3NldHMudjEuTGlzdENvbGxlY3Rpb25zUmVzcG9uc2USbgoTU2V0Q29sbGVjdGlvbkFzc2V0cxIqLnRhbmsuYXNzZXRzLnYxLlNldENvbGxlY3Rpb25Bc3NldHNSZXF1ZXN0GisudGFuay5hc3NldHMudjEuU2V0Q29sbGVjdGlvbkFzc2V0c1Jlc3BvbnNlEmUKEERlbGV0ZUNvbGxlY3Rpb24SJy50YW5rLmFzc2V0cy52MS5EZWxldGVDb2xsZWN0aW9uUmVxdWVzdBooLnRhbmsuYXNzZXRzLnYxLkRlbGV0ZUNvbGxlY3Rpb25SZXNwb25zZRJNCghTYXZlVmlldxIfLnRhbmsuYXNzZXRzLnYxLlNhdmVWaWV3UmVxdWVzdBogLnRhbmsuYXNzZXRzLnYxLlNhdmVWaWV3UmVzcG9uc2USUAoJTGlzdFZpZXdzEiAudGFuay5hc3NldHMudjEuTGlzdFZpZXdzUmVxdWVzdBohLnRhbmsuYXNzZXRzLnYxLkxpc3RWaWV3c1Jlc3BvbnNlElMKCkRlbGV0ZVZpZXcSIS50YW5rLmFzc2V0cy52MS5EZWxldGVWaWV3UmVxdWVzdBoiLnRhbmsuYXNzZXRzLnYxLkRlbGV0ZVZpZXdSZXNwb25zZRJQCglSZW5kZXJDdXQSIC50YW5rLmFzc2V0cy52MS5SZW5kZXJDdXRSZXF1ZXN0GiEudGFuay5hc3NldHMudjEuUmVuZGVyQ3V0UmVzcG9uc2USWQoMR2V0UmVuZGVySm9iEiMudGFuay5hc3NldHMudjEuR2V0UmVuZGVySm9iUmVxdWVzdBokLnRhbmsuYXNzZXRzLnYxLkdldFJlbmRlckpvYlJlc3BvbnNlQtABChJjb20udGFuay5hc3NldHMudjFCC0Fzc2V0c1Byb3RvUAFaU2dpdGh1Yi5jb20vdGFjdGljYWwtYWdlbnQtbmV1cmFsLWtub3dsZWRnZS9jb250cmFjdHMvZ2VuL2dvL3RhbmsvYXNzZXRzL3YxO2Fzc2V0c3YxogIDVEFYqgIOVGFuay5Bc3NldHMuVjHKAg5UYW5rXEFzc2V0c1xWMeICGlRhbmtcQXNzZXRzXFYxXEdQQk1ldGFkYXRh6gIQVGFuazo6QXNzZXRzOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+  fileDesc("Cht0YW5rL2Fzc2V0cy92MS9hc3NldHMucHJvdG8SDnRhbmsuYXNzZXRzLnYxIigKCkZpZWxkVmFsdWUSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJIrsGCgVBc3NldBIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSEgoKY2hhbm5lbF9pZBgDIAEoCRIPCgdmaWxlX2lkGAQgASgJEgwKBGtpbmQYBSABKAkSDQoFdGl0bGUYBiABKAkSDAoEdGFncxgHIAMoCRIqCgZmaWVsZHMYCCADKAsyGi50YW5rLmFzc2V0cy52MS5GaWVsZFZhbHVlEhYKDmNvbGxlY3Rpb25faWRzGAkgAygJEhIKCmNyZWF0ZWRfYnkYCiABKAkSLgoKY3JlYXRlZF9hdBgLIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDAoEc2l6ZRgNIAEoAxITCgtkdXJhdGlvbl9tcxgOIAEoAxINCgV3aWR0aBgPIAEoBRIOCgZoZWlnaHQYECABKAUSDAoEbWltZRgRIAEoCRIVCg10aHVtYm5haWxfdXJsGBIgASgJEhMKC3Byb3h5X3N0YXRlGBMgASgJEhYKDnN1Z2dlc3RlZF90YWdzGBQgAygJEhcKD3NvdXJjZV9hc3NldF9pZBgVIAEoCRIVCg1tYXRjaF9zbmlwcGV0GBYgASgJEhcKD2FwcHJvdmFsX3N0YXR1cxgXIAEoCRIVCg1jb21tZW50X2NvdW50GBggASgFEhgKEHZlcnNpb25fc3RhY2tfaWQYGSABKAkSDwoHdmVyc2lvbhgaIAEoBRIVCg12ZXJzaW9uX2NvdW50GBsgASgFEhYKDmxpdmVfdmlkZW9fdXJsGBwgASgJEhMKC2Rlc2NyaXB0aW9uGB4gASgJEhgKEGRlc2NyaXB0aW9uX2xvbmcYHyABKAkSLgoIc2hvdF9sb2cYICADKAsyHC50YW5rLmFzc2V0cy52MS5TaG90TG9nRW50cnkSFAoMbmV1cmFsX3N0YXRlGCEgASgJEhYKDm1hdGNoX3N0YXJ0X21zGCIgASgDEhIKCm1hdGNoX2tpbmQYIyABKAkSGQoRc2ltaWxhcl9hc3NldF9pZHMYJCADKAkiLgoMU2hvdExvZ0VudHJ5EhAKCHN0YXJ0X21zGAEgASgDEgwKBHRleHQYAiABKAkiRQoIRmllbGREZWYSCwoDa2V5GAEgASgJEg0KBWxhYmVsGAIgASgJEgwKBHR5cGUYAyABKAkSDwoHY2hvaWNlcxgEIAMoCSKVAQoKQ29sbGVjdGlvbhIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSEgoKY2hhbm5lbF9pZBgDIAEoCRIMCgRuYW1lGAQgASgJEhMKC2Fzc2V0X2NvdW50GAUgASgFEi4KCmNyZWF0ZWRfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIo8BCgtBc3NldEZpbHRlchINCgVxdWVyeRgBIAEoCRIMCgR0YWdzGAIgAygJEgwKBGtpbmQYAyABKAkSEgoKY2hhbm5lbF9pZBgEIAEoCRIVCg1jb2xsZWN0aW9uX2lkGAUgASgJEioKBmZpZWxkcxgGIAMoCzIaLnRhbmsuYXNzZXRzLnYxLkZpZWxkVmFsdWUifAoJU2F2ZWRWaWV3EgoKAmlkGAEgASgJEhQKDHdvcmtzcGFjZV9pZBgCIAEoCRIMCgRuYW1lGAMgASgJEisKBmZpbHRlchgEIAEoCzIbLnRhbmsuYXNzZXRzLnYxLkFzc2V0RmlsdGVyEhIKCmNyZWF0ZWRfYnkYBSABKAkimQEKEkNyZWF0ZUFzc2V0UmVxdWVzdBIPCgdmaWxlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSDAoEdGFncxgEIAMoCRIqCgZmaWVsZHMYBSADKAsyGi50YW5rLmFzc2V0cy52MS5GaWVsZFZhbHVlEhUKDWNvbGxlY3Rpb25faWQYBiABKAkiOwoTQ3JlYXRlQXNzZXRSZXNwb25zZRIkCgVhc3NldBgBIAEoCzIVLnRhbmsuYXNzZXRzLnYxLkFzc2V0IiMKD0dldEFzc2V0UmVxdWVzdBIQCghhc3NldF9pZBgBIAEoCSI4ChBHZXRBc3NldFJlc3BvbnNlEiQKBWFzc2V0GAEgASgLMhUudGFuay5hc3NldHMudjEuQXNzZXQidwoTU2VhcmNoQXNzZXRzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSKwoGZmlsdGVyGAIgASgLMhsudGFuay5hc3NldHMudjEuQXNzZXRGaWx0ZXISDgoGY3Vyc29yGAMgASgJEg0KBWxpbWl0GAQgASgFItwBChRTZWFyY2hBc3NldHNSZXNwb25zZRIlCgZhc3NldHMYASADKAsyFS50YW5rLmFzc2V0cy52MS5Bc3NldBITCgtuZXh0X2N1cnNvchgCIAEoCRJHCgp0YWdfY291bnRzGAMgAygLMjMudGFuay5hc3NldHMudjEuU2VhcmNoQXNzZXRzUmVzcG9uc2UuVGFnQ291bnRzRW50cnkSDQoFdG90YWwYBCABKAUaMAoOVGFnQ291bnRzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgFOgI4ASKgAQoSVXBkYXRlQXNzZXRSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEioKBmZpZWxkcxgDIAMoCzIaLnRhbmsuYXNzZXRzLnYxLkZpZWxkVmFsdWUSDgoGdXBkYXRlGAQgAygJEhMKC2Rlc2NyaXB0aW9uGAUgASgJEhgKEGRlc2NyaXB0aW9uX2xvbmcYBiABKAkiOwoTVXBkYXRlQXNzZXRSZXNwb25zZRIkCgVhc3NldBgBIAEoCzIVLnRhbmsuYXNzZXRzLnYxLkFzc2V0Il0KEFRhZ0Fzc2V0c1JlcXVlc3QSEQoJYXNzZXRfaWRzGAEgAygJEgsKA2FkZBgCIAMoCRIOCgZyZW1vdmUYAyADKAkSGQoRZGlzbWlzc19zdWdnZXN0ZWQYBCADKAkiOgoRVGFnQXNzZXRzUmVzcG9uc2USJQoGYXNzZXRzGAEgAygLMhUudGFuay5hc3NldHMudjEuQXNzZXQiJgoSRGVsZXRlQXNzZXRSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJIhUKE0RlbGV0ZUFzc2V0UmVzcG9uc2UiLAoUTGlzdEZpZWxkRGVmc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIkEKFUxpc3RGaWVsZERlZnNSZXNwb25zZRIoCgZmaWVsZHMYASADKAsyGC50YW5rLmFzc2V0cy52MS5GaWVsZERlZiJVChNTZXRGaWVsZERlZnNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIoCgZmaWVsZHMYAiADKAsyGC50YW5rLmFzc2V0cy52MS5GaWVsZERlZiJAChRTZXRGaWVsZERlZnNSZXNwb25zZRIoCgZmaWVsZHMYASADKAsyGC50YW5rLmFzc2V0cy52MS5GaWVsZERlZiJRChdDcmVhdGVDb2xsZWN0aW9uUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEgoKY2hhbm5lbF9pZBgCIAEoCRIMCgRuYW1lGAMgASgJIkoKGENyZWF0ZUNvbGxlY3Rpb25SZXNwb25zZRIuCgpjb2xsZWN0aW9uGAEgASgLMhoudGFuay5hc3NldHMudjEuQ29sbGVjdGlvbiJCChZMaXN0Q29sbGVjdGlvbnNSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRISCgpjaGFubmVsX2lkGAIgASgJIkoKF0xpc3RDb2xsZWN0aW9uc1Jlc3BvbnNlEi8KC2NvbGxlY3Rpb25zGAEgAygLMhoudGFuay5hc3NldHMudjEuQ29sbGVjdGlvbiJQChpTZXRDb2xsZWN0aW9uQXNzZXRzUmVxdWVzdBIVCg1jb2xsZWN0aW9uX2lkGAEgASgJEgsKA2FkZBgCIAMoCRIOCgZyZW1vdmUYAyADKAkiTQobU2V0Q29sbGVjdGlvbkFzc2V0c1Jlc3BvbnNlEi4KCmNvbGxlY3Rpb24YASABKAsyGi50YW5rLmFzc2V0cy52MS5Db2xsZWN0aW9uIjAKF0RlbGV0ZUNvbGxlY3Rpb25SZXF1ZXN0EhUKDWNvbGxlY3Rpb25faWQYASABKAkiGgoYRGVsZXRlQ29sbGVjdGlvblJlc3BvbnNlImIKD1NhdmVWaWV3UmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSDAoEbmFtZRgCIAEoCRIrCgZmaWx0ZXIYAyABKAsyGy50YW5rLmFzc2V0cy52MS5Bc3NldEZpbHRlciI7ChBTYXZlVmlld1Jlc3BvbnNlEicKBHZpZXcYASABKAsyGS50YW5rLmFzc2V0cy52MS5TYXZlZFZpZXciKAoQTGlzdFZpZXdzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkiPQoRTGlzdFZpZXdzUmVzcG9uc2USKAoFdmlld3MYASADKAsyGS50YW5rLmFzc2V0cy52MS5TYXZlZFZpZXciJAoRRGVsZXRlVmlld1JlcXVlc3QSDwoHdmlld19pZBgBIAEoCSIUChJEZWxldGVWaWV3UmVzcG9uc2UiOgoHQ3V0Q2xpcBIQCghhc3NldF9pZBgBIAEoCRINCgVpbl9tcxgCIAEoAxIOCgZvdXRfbXMYAyABKAMitQEKEFJlbmRlckN1dFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSJgoFY2xpcHMYBCADKAsyFy50YW5rLmFzc2V0cy52MS5DdXRDbGlwEhAKCGJvYXJkX2lkGAUgASgJEhEKCW9iamVjdF9pZBgGIAEoCRIbChN2ZXJzaW9uX29mX2Fzc2V0X2lkGAcgASgJIjsKEVJlbmRlckN1dFJlc3BvbnNlEiYKA2pvYhgBIAEoCzIZLnRhbmsuYXNzZXRzLnYxLlJlbmRlckpvYiKIAQoJUmVuZGVySm9iEgoKAmlkGAEgASgJEg0KBXN0YXRlGAIgASgJEg8KB3BlcmNlbnQYAyABKAUSEAoIYXNzZXRfaWQYBCABKAkSDQoFZXJyb3IYBSABKAkSLgoKY3JlYXRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiJQoTR2V0UmVuZGVySm9iUmVxdWVzdBIOCgZqb2JfaWQYASABKAkiPgoUR2V0UmVuZGVySm9iUmVzcG9uc2USJgoDam9iGAEgASgLMhkudGFuay5hc3NldHMudjEuUmVuZGVySm9iIjwKDlZvY2FidWxhcnlUZXJtEgwKBHRlcm0YASABKAkSDgoGc291cmNlGAIgASgJEgwKBHVzZXMYAyABKAUiLAoUR2V0Vm9jYWJ1bGFyeVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIkYKFUdldFZvY2FidWxhcnlSZXNwb25zZRItCgV0ZXJtcxgBIAMoCzIeLnRhbmsuYXNzZXRzLnYxLlZvY2FidWxhcnlUZXJtIjsKFFNldFZvY2FidWxhcnlSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRINCgV0ZXJtcxgCIAMoCSJGChVTZXRWb2NhYnVsYXJ5UmVzcG9uc2USLQoFdGVybXMYASADKAsyHi50YW5rLmFzc2V0cy52MS5Wb2NhYnVsYXJ5VGVybSInChNBbmFseXplQXNzZXRSZXF1ZXN0EhAKCGFzc2V0X2lkGAEgASgJIjwKFEFuYWx5emVBc3NldFJlc3BvbnNlEiQKBWFzc2V0GAEgASgLMhUudGFuay5hc3NldHMudjEuQXNzZXQyqA4KDUFzc2V0c1NlcnZpY2USVgoLQ3JlYXRlQXNzZXQSIi50YW5rLmFzc2V0cy52MS5DcmVhdGVBc3NldFJlcXVlc3QaIy50YW5rLmFzc2V0cy52MS5DcmVhdGVBc3NldFJlc3BvbnNlEk0KCEdldEFzc2V0Eh8udGFuay5hc3NldHMudjEuR2V0QXNzZXRSZXF1ZXN0GiAudGFuay5hc3NldHMudjEuR2V0QXNzZXRSZXNwb25zZRJZCgxTZWFyY2hBc3NldHMSIy50YW5rLmFzc2V0cy52MS5TZWFyY2hBc3NldHNSZXF1ZXN0GiQudGFuay5hc3NldHMudjEuU2VhcmNoQXNzZXRzUmVzcG9uc2USVgoLVXBkYXRlQXNzZXQSIi50YW5rLmFzc2V0cy52MS5VcGRhdGVBc3NldFJlcXVlc3QaIy50YW5rLmFzc2V0cy52MS5VcGRhdGVBc3NldFJlc3BvbnNlElAKCVRhZ0Fzc2V0cxIgLnRhbmsuYXNzZXRzLnYxLlRhZ0Fzc2V0c1JlcXVlc3QaIS50YW5rLmFzc2V0cy52MS5UYWdBc3NldHNSZXNwb25zZRJWCgtEZWxldGVBc3NldBIiLnRhbmsuYXNzZXRzLnYxLkRlbGV0ZUFzc2V0UmVxdWVzdBojLnRhbmsuYXNzZXRzLnYxLkRlbGV0ZUFzc2V0UmVzcG9uc2USXAoNTGlzdEZpZWxkRGVmcxIkLnRhbmsuYXNzZXRzLnYxLkxpc3RGaWVsZERlZnNSZXF1ZXN0GiUudGFuay5hc3NldHMudjEuTGlzdEZpZWxkRGVmc1Jlc3BvbnNlElkKDFNldEZpZWxkRGVmcxIjLnRhbmsuYXNzZXRzLnYxLlNldEZpZWxkRGVmc1JlcXVlc3QaJC50YW5rLmFzc2V0cy52MS5TZXRGaWVsZERlZnNSZXNwb25zZRJlChBDcmVhdGVDb2xsZWN0aW9uEicudGFuay5hc3NldHMudjEuQ3JlYXRlQ29sbGVjdGlvblJlcXVlc3QaKC50YW5rLmFzc2V0cy52MS5DcmVhdGVDb2xsZWN0aW9uUmVzcG9uc2USYgoPTGlzdENvbGxlY3Rpb25zEiYudGFuay5hc3NldHMudjEuTGlzdENvbGxlY3Rpb25zUmVxdWVzdBonLnRhbmsuYXNzZXRzLnYxLkxpc3RDb2xsZWN0aW9uc1Jlc3BvbnNlEm4KE1NldENvbGxlY3Rpb25Bc3NldHMSKi50YW5rLmFzc2V0cy52MS5TZXRDb2xsZWN0aW9uQXNzZXRzUmVxdWVzdBorLnRhbmsuYXNzZXRzLnYxLlNldENvbGxlY3Rpb25Bc3NldHNSZXNwb25zZRJlChBEZWxldGVDb2xsZWN0aW9uEicudGFuay5hc3NldHMudjEuRGVsZXRlQ29sbGVjdGlvblJlcXVlc3QaKC50YW5rLmFzc2V0cy52MS5EZWxldGVDb2xsZWN0aW9uUmVzcG9uc2USTQoIU2F2ZVZpZXcSHy50YW5rLmFzc2V0cy52MS5TYXZlVmlld1JlcXVlc3QaIC50YW5rLmFzc2V0cy52MS5TYXZlVmlld1Jlc3BvbnNlElAKCUxpc3RWaWV3cxIgLnRhbmsuYXNzZXRzLnYxLkxpc3RWaWV3c1JlcXVlc3QaIS50YW5rLmFzc2V0cy52MS5MaXN0Vmlld3NSZXNwb25zZRJTCgpEZWxldGVWaWV3EiEudGFuay5hc3NldHMudjEuRGVsZXRlVmlld1JlcXVlc3QaIi50YW5rLmFzc2V0cy52MS5EZWxldGVWaWV3UmVzcG9uc2USUAoJUmVuZGVyQ3V0EiAudGFuay5hc3NldHMudjEuUmVuZGVyQ3V0UmVxdWVzdBohLnRhbmsuYXNzZXRzLnYxLlJlbmRlckN1dFJlc3BvbnNlElkKDEdldFJlbmRlckpvYhIjLnRhbmsuYXNzZXRzLnYxLkdldFJlbmRlckpvYlJlcXVlc3QaJC50YW5rLmFzc2V0cy52MS5HZXRSZW5kZXJKb2JSZXNwb25zZRJcCg1HZXRWb2NhYnVsYXJ5EiQudGFuay5hc3NldHMudjEuR2V0Vm9jYWJ1bGFyeVJlcXVlc3QaJS50YW5rLmFzc2V0cy52MS5HZXRWb2NhYnVsYXJ5UmVzcG9uc2USXAoNU2V0Vm9jYWJ1bGFyeRIkLnRhbmsuYXNzZXRzLnYxLlNldFZvY2FidWxhcnlSZXF1ZXN0GiUudGFuay5hc3NldHMudjEuU2V0Vm9jYWJ1bGFyeVJlc3BvbnNlElkKDEFuYWx5emVBc3NldBIjLnRhbmsuYXNzZXRzLnYxLkFuYWx5emVBc3NldFJlcXVlc3QaJC50YW5rLmFzc2V0cy52MS5BbmFseXplQXNzZXRSZXNwb25zZULQAQoSY29tLnRhbmsuYXNzZXRzLnYxQgtBc3NldHNQcm90b1ABWlNnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL2Fzc2V0cy92MTthc3NldHN2MaICA1RBWKoCDlRhbmsuQXNzZXRzLlYxygIOVGFua1xBc3NldHNcVjHiAhpUYW5rXEFzc2V0c1xWMVxHUEJNZXRhZGF0YeoCEFRhbms6OkFzc2V0czo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message tank.assets.v1.FieldValue
@@ -197,6 +197,54 @@ export type Asset = Message<"tank.assets.v1.Asset"> & {
    * @generated from field: string live_video_url = 28;
    */
   liveVideoUrl: string;
+
+  /**
+   * Neural (2026-12-18): what Neural wrote about the asset from its transcript and frames.
+   * A one-line caption, a paragraph for the catalogue and a shot-by-shot log. People may edit
+   * the first two through UpdateAsset; Neural does not write over an edited one.
+   *
+   * @generated from field: string description = 30;
+   */
+  description: string;
+
+  /**
+   * @generated from field: string description_long = 31;
+   */
+  descriptionLong: string;
+
+  /**
+   * @generated from field: repeated tank.assets.v1.ShotLogEntry shot_log = 32;
+   */
+  shotLog: ShotLogEntry[];
+
+  /**
+   * none | pending | ready | failed: whether Neural has read the asset yet.
+   *
+   * @generated from field: string neural_state = 33;
+   */
+  neuralState: string;
+
+  /**
+   * Where in the asset a search matched by meaning, so the player opens at that second.
+   * Zero with match_kind "words" or "".
+   *
+   * @generated from field: int64 match_start_ms = 34;
+   */
+  matchStartMs: bigint;
+
+  /**
+   * "words" when the search words are in the asset, "meaning" when it matched by meaning.
+   *
+   * @generated from field: string match_kind = 35;
+   */
+  matchKind: string;
+
+  /**
+   * Assets in the library that look and sound nearly the same ("you already shot this").
+   *
+   * @generated from field: repeated string similar_asset_ids = 36;
+   */
+  similarAssetIds: string[];
 };
 
 /**
@@ -205,6 +253,30 @@ export type Asset = Message<"tank.assets.v1.Asset"> & {
  */
 export const AssetSchema: GenMessage<Asset> = /*@__PURE__*/
   messageDesc(file_tank_assets_v1_assets, 1);
+
+/**
+ * One line of an asset's shot log: what is seen or said from start_ms.
+ *
+ * @generated from message tank.assets.v1.ShotLogEntry
+ */
+export type ShotLogEntry = Message<"tank.assets.v1.ShotLogEntry"> & {
+  /**
+   * @generated from field: int64 start_ms = 1;
+   */
+  startMs: bigint;
+
+  /**
+   * @generated from field: string text = 2;
+   */
+  text: string;
+};
+
+/**
+ * Describes the message tank.assets.v1.ShotLogEntry.
+ * Use `create(ShotLogEntrySchema)` to create a new message.
+ */
+export const ShotLogEntrySchema: GenMessage<ShotLogEntry> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_assets, 2);
 
 /**
  * A custom field the workspace defines for its assets: client, shoot date, location, rights expiry.
@@ -240,7 +312,7 @@ export type FieldDef = Message<"tank.assets.v1.FieldDef"> & {
  * Use `create(FieldDefSchema)` to create a new message.
  */
 export const FieldDefSchema: GenMessage<FieldDef> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 2);
+  messageDesc(file_tank_assets_v1_assets, 3);
 
 /**
  * @generated from message tank.assets.v1.Collection
@@ -282,7 +354,7 @@ export type Collection = Message<"tank.assets.v1.Collection"> & {
  * Use `create(CollectionSchema)` to create a new message.
  */
 export const CollectionSchema: GenMessage<Collection> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 3);
+  messageDesc(file_tank_assets_v1_assets, 4);
 
 /**
  * @generated from message tank.assets.v1.AssetFilter
@@ -328,7 +400,7 @@ export type AssetFilter = Message<"tank.assets.v1.AssetFilter"> & {
  * Use `create(AssetFilterSchema)` to create a new message.
  */
 export const AssetFilterSchema: GenMessage<AssetFilter> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 4);
+  messageDesc(file_tank_assets_v1_assets, 5);
 
 /**
  * @generated from message tank.assets.v1.SavedView
@@ -365,7 +437,7 @@ export type SavedView = Message<"tank.assets.v1.SavedView"> & {
  * Use `create(SavedViewSchema)` to create a new message.
  */
 export const SavedViewSchema: GenMessage<SavedView> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 5);
+  messageDesc(file_tank_assets_v1_assets, 6);
 
 /**
  * @generated from message tank.assets.v1.CreateAssetRequest
@@ -407,7 +479,7 @@ export type CreateAssetRequest = Message<"tank.assets.v1.CreateAssetRequest"> & 
  * Use `create(CreateAssetRequestSchema)` to create a new message.
  */
 export const CreateAssetRequestSchema: GenMessage<CreateAssetRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 6);
+  messageDesc(file_tank_assets_v1_assets, 7);
 
 /**
  * @generated from message tank.assets.v1.CreateAssetResponse
@@ -424,7 +496,7 @@ export type CreateAssetResponse = Message<"tank.assets.v1.CreateAssetResponse"> 
  * Use `create(CreateAssetResponseSchema)` to create a new message.
  */
 export const CreateAssetResponseSchema: GenMessage<CreateAssetResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 7);
+  messageDesc(file_tank_assets_v1_assets, 8);
 
 /**
  * @generated from message tank.assets.v1.GetAssetRequest
@@ -441,7 +513,7 @@ export type GetAssetRequest = Message<"tank.assets.v1.GetAssetRequest"> & {
  * Use `create(GetAssetRequestSchema)` to create a new message.
  */
 export const GetAssetRequestSchema: GenMessage<GetAssetRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 8);
+  messageDesc(file_tank_assets_v1_assets, 9);
 
 /**
  * @generated from message tank.assets.v1.GetAssetResponse
@@ -458,7 +530,7 @@ export type GetAssetResponse = Message<"tank.assets.v1.GetAssetResponse"> & {
  * Use `create(GetAssetResponseSchema)` to create a new message.
  */
 export const GetAssetResponseSchema: GenMessage<GetAssetResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 9);
+  messageDesc(file_tank_assets_v1_assets, 10);
 
 /**
  * @generated from message tank.assets.v1.SearchAssetsRequest
@@ -492,7 +564,7 @@ export type SearchAssetsRequest = Message<"tank.assets.v1.SearchAssetsRequest"> 
  * Use `create(SearchAssetsRequestSchema)` to create a new message.
  */
 export const SearchAssetsRequestSchema: GenMessage<SearchAssetsRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 10);
+  messageDesc(file_tank_assets_v1_assets, 11);
 
 /**
  * @generated from message tank.assets.v1.SearchAssetsResponse
@@ -526,7 +598,7 @@ export type SearchAssetsResponse = Message<"tank.assets.v1.SearchAssetsResponse"
  * Use `create(SearchAssetsResponseSchema)` to create a new message.
  */
 export const SearchAssetsResponseSchema: GenMessage<SearchAssetsResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 11);
+  messageDesc(file_tank_assets_v1_assets, 12);
 
 /**
  * @generated from message tank.assets.v1.UpdateAssetRequest
@@ -548,11 +620,21 @@ export type UpdateAssetRequest = Message<"tank.assets.v1.UpdateAssetRequest"> & 
   fields: FieldValue[];
 
   /**
-   * Which of the fields above to apply: "title", "fields".
+   * Which of the fields above to apply: "title", "fields", "description", "description_long".
    *
    * @generated from field: repeated string update = 4;
    */
   update: string[];
+
+  /**
+   * @generated from field: string description = 5;
+   */
+  description: string;
+
+  /**
+   * @generated from field: string description_long = 6;
+   */
+  descriptionLong: string;
 };
 
 /**
@@ -560,7 +642,7 @@ export type UpdateAssetRequest = Message<"tank.assets.v1.UpdateAssetRequest"> & 
  * Use `create(UpdateAssetRequestSchema)` to create a new message.
  */
 export const UpdateAssetRequestSchema: GenMessage<UpdateAssetRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 12);
+  messageDesc(file_tank_assets_v1_assets, 13);
 
 /**
  * @generated from message tank.assets.v1.UpdateAssetResponse
@@ -577,7 +659,7 @@ export type UpdateAssetResponse = Message<"tank.assets.v1.UpdateAssetResponse"> 
  * Use `create(UpdateAssetResponseSchema)` to create a new message.
  */
 export const UpdateAssetResponseSchema: GenMessage<UpdateAssetResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 13);
+  messageDesc(file_tank_assets_v1_assets, 14);
 
 /**
  * Add and remove tags on many assets at once. Accepting a suggestion is adding it.
@@ -613,7 +695,7 @@ export type TagAssetsRequest = Message<"tank.assets.v1.TagAssetsRequest"> & {
  * Use `create(TagAssetsRequestSchema)` to create a new message.
  */
 export const TagAssetsRequestSchema: GenMessage<TagAssetsRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 14);
+  messageDesc(file_tank_assets_v1_assets, 15);
 
 /**
  * @generated from message tank.assets.v1.TagAssetsResponse
@@ -630,7 +712,7 @@ export type TagAssetsResponse = Message<"tank.assets.v1.TagAssetsResponse"> & {
  * Use `create(TagAssetsResponseSchema)` to create a new message.
  */
 export const TagAssetsResponseSchema: GenMessage<TagAssetsResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 15);
+  messageDesc(file_tank_assets_v1_assets, 16);
 
 /**
  * @generated from message tank.assets.v1.DeleteAssetRequest
@@ -647,7 +729,7 @@ export type DeleteAssetRequest = Message<"tank.assets.v1.DeleteAssetRequest"> & 
  * Use `create(DeleteAssetRequestSchema)` to create a new message.
  */
 export const DeleteAssetRequestSchema: GenMessage<DeleteAssetRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 16);
+  messageDesc(file_tank_assets_v1_assets, 17);
 
 /**
  * @generated from message tank.assets.v1.DeleteAssetResponse
@@ -660,7 +742,7 @@ export type DeleteAssetResponse = Message<"tank.assets.v1.DeleteAssetResponse"> 
  * Use `create(DeleteAssetResponseSchema)` to create a new message.
  */
 export const DeleteAssetResponseSchema: GenMessage<DeleteAssetResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 17);
+  messageDesc(file_tank_assets_v1_assets, 18);
 
 /**
  * @generated from message tank.assets.v1.ListFieldDefsRequest
@@ -677,7 +759,7 @@ export type ListFieldDefsRequest = Message<"tank.assets.v1.ListFieldDefsRequest"
  * Use `create(ListFieldDefsRequestSchema)` to create a new message.
  */
 export const ListFieldDefsRequestSchema: GenMessage<ListFieldDefsRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 18);
+  messageDesc(file_tank_assets_v1_assets, 19);
 
 /**
  * @generated from message tank.assets.v1.ListFieldDefsResponse
@@ -694,7 +776,7 @@ export type ListFieldDefsResponse = Message<"tank.assets.v1.ListFieldDefsRespons
  * Use `create(ListFieldDefsResponseSchema)` to create a new message.
  */
 export const ListFieldDefsResponseSchema: GenMessage<ListFieldDefsResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 19);
+  messageDesc(file_tank_assets_v1_assets, 20);
 
 /**
  * @generated from message tank.assets.v1.SetFieldDefsRequest
@@ -716,7 +798,7 @@ export type SetFieldDefsRequest = Message<"tank.assets.v1.SetFieldDefsRequest"> 
  * Use `create(SetFieldDefsRequestSchema)` to create a new message.
  */
 export const SetFieldDefsRequestSchema: GenMessage<SetFieldDefsRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 20);
+  messageDesc(file_tank_assets_v1_assets, 21);
 
 /**
  * @generated from message tank.assets.v1.SetFieldDefsResponse
@@ -733,7 +815,7 @@ export type SetFieldDefsResponse = Message<"tank.assets.v1.SetFieldDefsResponse"
  * Use `create(SetFieldDefsResponseSchema)` to create a new message.
  */
 export const SetFieldDefsResponseSchema: GenMessage<SetFieldDefsResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 21);
+  messageDesc(file_tank_assets_v1_assets, 22);
 
 /**
  * @generated from message tank.assets.v1.CreateCollectionRequest
@@ -760,7 +842,7 @@ export type CreateCollectionRequest = Message<"tank.assets.v1.CreateCollectionRe
  * Use `create(CreateCollectionRequestSchema)` to create a new message.
  */
 export const CreateCollectionRequestSchema: GenMessage<CreateCollectionRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 22);
+  messageDesc(file_tank_assets_v1_assets, 23);
 
 /**
  * @generated from message tank.assets.v1.CreateCollectionResponse
@@ -777,7 +859,7 @@ export type CreateCollectionResponse = Message<"tank.assets.v1.CreateCollectionR
  * Use `create(CreateCollectionResponseSchema)` to create a new message.
  */
 export const CreateCollectionResponseSchema: GenMessage<CreateCollectionResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 23);
+  messageDesc(file_tank_assets_v1_assets, 24);
 
 /**
  * @generated from message tank.assets.v1.ListCollectionsRequest
@@ -799,7 +881,7 @@ export type ListCollectionsRequest = Message<"tank.assets.v1.ListCollectionsRequ
  * Use `create(ListCollectionsRequestSchema)` to create a new message.
  */
 export const ListCollectionsRequestSchema: GenMessage<ListCollectionsRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 24);
+  messageDesc(file_tank_assets_v1_assets, 25);
 
 /**
  * @generated from message tank.assets.v1.ListCollectionsResponse
@@ -816,7 +898,7 @@ export type ListCollectionsResponse = Message<"tank.assets.v1.ListCollectionsRes
  * Use `create(ListCollectionsResponseSchema)` to create a new message.
  */
 export const ListCollectionsResponseSchema: GenMessage<ListCollectionsResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 25);
+  messageDesc(file_tank_assets_v1_assets, 26);
 
 /**
  * @generated from message tank.assets.v1.SetCollectionAssetsRequest
@@ -843,7 +925,7 @@ export type SetCollectionAssetsRequest = Message<"tank.assets.v1.SetCollectionAs
  * Use `create(SetCollectionAssetsRequestSchema)` to create a new message.
  */
 export const SetCollectionAssetsRequestSchema: GenMessage<SetCollectionAssetsRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 26);
+  messageDesc(file_tank_assets_v1_assets, 27);
 
 /**
  * @generated from message tank.assets.v1.SetCollectionAssetsResponse
@@ -860,7 +942,7 @@ export type SetCollectionAssetsResponse = Message<"tank.assets.v1.SetCollectionA
  * Use `create(SetCollectionAssetsResponseSchema)` to create a new message.
  */
 export const SetCollectionAssetsResponseSchema: GenMessage<SetCollectionAssetsResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 27);
+  messageDesc(file_tank_assets_v1_assets, 28);
 
 /**
  * @generated from message tank.assets.v1.DeleteCollectionRequest
@@ -877,7 +959,7 @@ export type DeleteCollectionRequest = Message<"tank.assets.v1.DeleteCollectionRe
  * Use `create(DeleteCollectionRequestSchema)` to create a new message.
  */
 export const DeleteCollectionRequestSchema: GenMessage<DeleteCollectionRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 28);
+  messageDesc(file_tank_assets_v1_assets, 29);
 
 /**
  * @generated from message tank.assets.v1.DeleteCollectionResponse
@@ -890,7 +972,7 @@ export type DeleteCollectionResponse = Message<"tank.assets.v1.DeleteCollectionR
  * Use `create(DeleteCollectionResponseSchema)` to create a new message.
  */
 export const DeleteCollectionResponseSchema: GenMessage<DeleteCollectionResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 29);
+  messageDesc(file_tank_assets_v1_assets, 30);
 
 /**
  * @generated from message tank.assets.v1.SaveViewRequest
@@ -917,7 +999,7 @@ export type SaveViewRequest = Message<"tank.assets.v1.SaveViewRequest"> & {
  * Use `create(SaveViewRequestSchema)` to create a new message.
  */
 export const SaveViewRequestSchema: GenMessage<SaveViewRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 30);
+  messageDesc(file_tank_assets_v1_assets, 31);
 
 /**
  * @generated from message tank.assets.v1.SaveViewResponse
@@ -934,7 +1016,7 @@ export type SaveViewResponse = Message<"tank.assets.v1.SaveViewResponse"> & {
  * Use `create(SaveViewResponseSchema)` to create a new message.
  */
 export const SaveViewResponseSchema: GenMessage<SaveViewResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 31);
+  messageDesc(file_tank_assets_v1_assets, 32);
 
 /**
  * @generated from message tank.assets.v1.ListViewsRequest
@@ -951,7 +1033,7 @@ export type ListViewsRequest = Message<"tank.assets.v1.ListViewsRequest"> & {
  * Use `create(ListViewsRequestSchema)` to create a new message.
  */
 export const ListViewsRequestSchema: GenMessage<ListViewsRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 32);
+  messageDesc(file_tank_assets_v1_assets, 33);
 
 /**
  * @generated from message tank.assets.v1.ListViewsResponse
@@ -968,7 +1050,7 @@ export type ListViewsResponse = Message<"tank.assets.v1.ListViewsResponse"> & {
  * Use `create(ListViewsResponseSchema)` to create a new message.
  */
 export const ListViewsResponseSchema: GenMessage<ListViewsResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 33);
+  messageDesc(file_tank_assets_v1_assets, 34);
 
 /**
  * @generated from message tank.assets.v1.DeleteViewRequest
@@ -985,7 +1067,7 @@ export type DeleteViewRequest = Message<"tank.assets.v1.DeleteViewRequest"> & {
  * Use `create(DeleteViewRequestSchema)` to create a new message.
  */
 export const DeleteViewRequestSchema: GenMessage<DeleteViewRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 34);
+  messageDesc(file_tank_assets_v1_assets, 35);
 
 /**
  * @generated from message tank.assets.v1.DeleteViewResponse
@@ -998,7 +1080,7 @@ export type DeleteViewResponse = Message<"tank.assets.v1.DeleteViewResponse"> & 
  * Use `create(DeleteViewResponseSchema)` to create a new message.
  */
 export const DeleteViewResponseSchema: GenMessage<DeleteViewResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 35);
+  messageDesc(file_tank_assets_v1_assets, 36);
 
 /**
  * One clip of a cut: a span of a source asset, in its own time.
@@ -1027,7 +1109,7 @@ export type CutClip = Message<"tank.assets.v1.CutClip"> & {
  * Use `create(CutClipSchema)` to create a new message.
  */
 export const CutClipSchema: GenMessage<CutClip> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 36);
+  messageDesc(file_tank_assets_v1_assets, 37);
 
 /**
  * Render a cut list made on editing proxies from the masters, server-side, into a new asset.
@@ -1080,7 +1162,7 @@ export type RenderCutRequest = Message<"tank.assets.v1.RenderCutRequest"> & {
  * Use `create(RenderCutRequestSchema)` to create a new message.
  */
 export const RenderCutRequestSchema: GenMessage<RenderCutRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 37);
+  messageDesc(file_tank_assets_v1_assets, 38);
 
 /**
  * @generated from message tank.assets.v1.RenderCutResponse
@@ -1097,7 +1179,7 @@ export type RenderCutResponse = Message<"tank.assets.v1.RenderCutResponse"> & {
  * Use `create(RenderCutResponseSchema)` to create a new message.
  */
 export const RenderCutResponseSchema: GenMessage<RenderCutResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 38);
+  messageDesc(file_tank_assets_v1_assets, 39);
 
 /**
  * @generated from message tank.assets.v1.RenderJob
@@ -1143,7 +1225,7 @@ export type RenderJob = Message<"tank.assets.v1.RenderJob"> & {
  * Use `create(RenderJobSchema)` to create a new message.
  */
 export const RenderJobSchema: GenMessage<RenderJob> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 39);
+  messageDesc(file_tank_assets_v1_assets, 40);
 
 /**
  * @generated from message tank.assets.v1.GetRenderJobRequest
@@ -1160,7 +1242,7 @@ export type GetRenderJobRequest = Message<"tank.assets.v1.GetRenderJobRequest"> 
  * Use `create(GetRenderJobRequestSchema)` to create a new message.
  */
 export const GetRenderJobRequestSchema: GenMessage<GetRenderJobRequest> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 40);
+  messageDesc(file_tank_assets_v1_assets, 41);
 
 /**
  * @generated from message tank.assets.v1.GetRenderJobResponse
@@ -1177,7 +1259,145 @@ export type GetRenderJobResponse = Message<"tank.assets.v1.GetRenderJobResponse"
  * Use `create(GetRenderJobResponseSchema)` to create a new message.
  */
 export const GetRenderJobResponseSchema: GenMessage<GetRenderJobResponse> = /*@__PURE__*/
-  messageDesc(file_tank_assets_v1_assets, 41);
+  messageDesc(file_tank_assets_v1_assets, 42);
+
+/**
+ * @generated from message tank.assets.v1.VocabularyTerm
+ */
+export type VocabularyTerm = Message<"tank.assets.v1.VocabularyTerm"> & {
+  /**
+   * @generated from field: string term = 1;
+   */
+  term: string;
+
+  /**
+   * "added" by a person, or "learned" from tags and fields.
+   *
+   * @generated from field: string source = 2;
+   */
+  source: string;
+
+  /**
+   * @generated from field: int32 uses = 3;
+   */
+  uses: number;
+};
+
+/**
+ * Describes the message tank.assets.v1.VocabularyTerm.
+ * Use `create(VocabularyTermSchema)` to create a new message.
+ */
+export const VocabularyTermSchema: GenMessage<VocabularyTerm> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_assets, 43);
+
+/**
+ * @generated from message tank.assets.v1.GetVocabularyRequest
+ */
+export type GetVocabularyRequest = Message<"tank.assets.v1.GetVocabularyRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+};
+
+/**
+ * Describes the message tank.assets.v1.GetVocabularyRequest.
+ * Use `create(GetVocabularyRequestSchema)` to create a new message.
+ */
+export const GetVocabularyRequestSchema: GenMessage<GetVocabularyRequest> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_assets, 44);
+
+/**
+ * @generated from message tank.assets.v1.GetVocabularyResponse
+ */
+export type GetVocabularyResponse = Message<"tank.assets.v1.GetVocabularyResponse"> & {
+  /**
+   * @generated from field: repeated tank.assets.v1.VocabularyTerm terms = 1;
+   */
+  terms: VocabularyTerm[];
+};
+
+/**
+ * Describes the message tank.assets.v1.GetVocabularyResponse.
+ * Use `create(GetVocabularyResponseSchema)` to create a new message.
+ */
+export const GetVocabularyResponseSchema: GenMessage<GetVocabularyResponse> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_assets, 45);
+
+/**
+ * Replaces the terms people added; learned terms are kept.
+ *
+ * @generated from message tank.assets.v1.SetVocabularyRequest
+ */
+export type SetVocabularyRequest = Message<"tank.assets.v1.SetVocabularyRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: repeated string terms = 2;
+   */
+  terms: string[];
+};
+
+/**
+ * Describes the message tank.assets.v1.SetVocabularyRequest.
+ * Use `create(SetVocabularyRequestSchema)` to create a new message.
+ */
+export const SetVocabularyRequestSchema: GenMessage<SetVocabularyRequest> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_assets, 46);
+
+/**
+ * @generated from message tank.assets.v1.SetVocabularyResponse
+ */
+export type SetVocabularyResponse = Message<"tank.assets.v1.SetVocabularyResponse"> & {
+  /**
+   * @generated from field: repeated tank.assets.v1.VocabularyTerm terms = 1;
+   */
+  terms: VocabularyTerm[];
+};
+
+/**
+ * Describes the message tank.assets.v1.SetVocabularyResponse.
+ * Use `create(SetVocabularyResponseSchema)` to create a new message.
+ */
+export const SetVocabularyResponseSchema: GenMessage<SetVocabularyResponse> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_assets, 47);
+
+/**
+ * @generated from message tank.assets.v1.AnalyzeAssetRequest
+ */
+export type AnalyzeAssetRequest = Message<"tank.assets.v1.AnalyzeAssetRequest"> & {
+  /**
+   * @generated from field: string asset_id = 1;
+   */
+  assetId: string;
+};
+
+/**
+ * Describes the message tank.assets.v1.AnalyzeAssetRequest.
+ * Use `create(AnalyzeAssetRequestSchema)` to create a new message.
+ */
+export const AnalyzeAssetRequestSchema: GenMessage<AnalyzeAssetRequest> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_assets, 48);
+
+/**
+ * @generated from message tank.assets.v1.AnalyzeAssetResponse
+ */
+export type AnalyzeAssetResponse = Message<"tank.assets.v1.AnalyzeAssetResponse"> & {
+  /**
+   * @generated from field: tank.assets.v1.Asset asset = 1;
+   */
+  asset?: Asset;
+};
+
+/**
+ * Describes the message tank.assets.v1.AnalyzeAssetResponse.
+ * Use `create(AnalyzeAssetResponseSchema)` to create a new message.
+ */
+export const AnalyzeAssetResponseSchema: GenMessage<AnalyzeAssetResponse> = /*@__PURE__*/
+  messageDesc(file_tank_assets_v1_assets, 49);
 
 /**
  * @generated from service tank.assets.v1.AssetsService
@@ -1318,6 +1538,35 @@ export const AssetsService: GenService<{
     methodKind: "unary";
     input: typeof GetRenderJobRequestSchema;
     output: typeof GetRenderJobResponseSchema;
+  },
+  /**
+   * The workspace's own words that Neural uses when it tags, describes and transcribes: its
+   * names, products and places, learned from accepted tags and field values, plus terms people add.
+   *
+   * @generated from rpc tank.assets.v1.AssetsService.GetVocabulary
+   */
+  getVocabulary: {
+    methodKind: "unary";
+    input: typeof GetVocabularyRequestSchema;
+    output: typeof GetVocabularyResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.assets.v1.AssetsService.SetVocabulary
+   */
+  setVocabulary: {
+    methodKind: "unary";
+    input: typeof SetVocabularyRequestSchema;
+    output: typeof SetVocabularyResponseSchema;
+  },
+  /**
+   * Read the asset again with Neural: description, tags, transcript and search by meaning.
+   *
+   * @generated from rpc tank.assets.v1.AssetsService.AnalyzeAsset
+   */
+  analyzeAsset: {
+    methodKind: "unary";
+    input: typeof AnalyzeAssetRequestSchema;
+    output: typeof AnalyzeAssetResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_tank_assets_v1_assets, 0);
