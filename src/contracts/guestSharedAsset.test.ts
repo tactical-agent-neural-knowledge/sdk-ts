@@ -11,11 +11,20 @@ describe("guest shared clip contracts", () => {
 
   it("carries the clip, its playhead and its playback across the wire", () => {
     const res = create(GetGuestSharedAssetResponseSchema, {
-      sharedAsset: { assetId: "a1", title: "Harbour week", positionMs: 42000n, playing: true, durationMs: 90000n },
+      sharedAsset: {
+        assetId: "a1",
+        title: "Harbour week",
+        positionMs: 42000n,
+        playing: true,
+        durationMs: 90000n,
+      },
       playbackUrl: "https://cdn.test/a1/index.m3u8",
       thumbnailUrl: "https://cdn.test/a1/poster.jpg",
     });
-    const back = fromBinary(GetGuestSharedAssetResponseSchema, toBinary(GetGuestSharedAssetResponseSchema, res));
+    const back = fromBinary(
+      GetGuestSharedAssetResponseSchema,
+      toBinary(GetGuestSharedAssetResponseSchema, res),
+    );
     expect(back.sharedAsset?.positionMs).toBe(42000n);
     expect(back.sharedAsset?.playing).toBe(true);
     expect(back.playbackUrl).toBe("https://cdn.test/a1/index.m3u8");
