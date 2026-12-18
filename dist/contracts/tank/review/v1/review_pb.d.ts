@@ -1,4 +1,4 @@
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv1";
+import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv1";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 /**
@@ -994,6 +994,114 @@ export type GetTranscriptResponse = Message<"tank.review.v1.GetTranscriptRespons
  */
 export declare const GetTranscriptResponseSchema: GenMessage<GetTranscriptResponse>;
 /**
+ * @generated from message tank.review.v1.ExportMarkersRequest
+ */
+export type ExportMarkersRequest = Message<"tank.review.v1.ExportMarkersRequest"> & {
+    /**
+     * @generated from field: string asset_id = 1;
+     */
+    assetId: string;
+    /**
+     * @generated from field: tank.review.v1.MarkerFormat format = 2;
+     */
+    format: MarkerFormat;
+    /**
+     * @generated from field: bool include_resolved = 3;
+     */
+    includeResolved: boolean;
+    /**
+     * The timeline's rate and start, when it differs from the asset's; 0 and "" take the asset's.
+     *
+     * @generated from field: int32 fps_num = 4;
+     */
+    fpsNum: number;
+    /**
+     * @generated from field: int32 fps_den = 5;
+     */
+    fpsDen: number;
+    /**
+     * @generated from field: string start_timecode = 6;
+     */
+    startTimecode: string;
+};
+/**
+ * Describes the message tank.review.v1.ExportMarkersRequest.
+ * Use `create(ExportMarkersRequestSchema)` to create a new message.
+ */
+export declare const ExportMarkersRequestSchema: GenMessage<ExportMarkersRequest>;
+/**
+ * @generated from message tank.review.v1.ExportMarkersResponse
+ */
+export type ExportMarkersResponse = Message<"tank.review.v1.ExportMarkersResponse"> & {
+    /**
+     * @generated from field: string filename = 1;
+     */
+    filename: string;
+    /**
+     * @generated from field: string mime = 2;
+     */
+    mime: string;
+    /**
+     * @generated from field: bytes content = 3;
+     */
+    content: Uint8Array;
+    /**
+     * @generated from field: int32 marker_count = 4;
+     */
+    markerCount: number;
+};
+/**
+ * Describes the message tank.review.v1.ExportMarkersResponse.
+ * Use `create(ExportMarkersResponseSchema)` to create a new message.
+ */
+export declare const ExportMarkersResponseSchema: GenMessage<ExportMarkersResponse>;
+/**
+ * @generated from message tank.review.v1.ImportMarkersRequest
+ */
+export type ImportMarkersRequest = Message<"tank.review.v1.ImportMarkersRequest"> & {
+    /**
+     * @generated from field: string asset_id = 1;
+     */
+    assetId: string;
+    /**
+     * @generated from field: tank.review.v1.MarkerFormat format = 2;
+     */
+    format: MarkerFormat;
+    /**
+     * @generated from field: bytes content = 3;
+     */
+    content: Uint8Array;
+    /**
+     * Markers whose time and text match a comment already there are skipped.
+     *
+     * @generated from field: bool skip_duplicates = 4;
+     */
+    skipDuplicates: boolean;
+};
+/**
+ * Describes the message tank.review.v1.ImportMarkersRequest.
+ * Use `create(ImportMarkersRequestSchema)` to create a new message.
+ */
+export declare const ImportMarkersRequestSchema: GenMessage<ImportMarkersRequest>;
+/**
+ * @generated from message tank.review.v1.ImportMarkersResponse
+ */
+export type ImportMarkersResponse = Message<"tank.review.v1.ImportMarkersResponse"> & {
+    /**
+     * @generated from field: repeated tank.review.v1.Comment comments = 1;
+     */
+    comments: Comment[];
+    /**
+     * @generated from field: int32 skipped = 2;
+     */
+    skipped: number;
+};
+/**
+ * Describes the message tank.review.v1.ImportMarkersResponse.
+ * Use `create(ImportMarkersResponseSchema)` to create a new message.
+ */
+export declare const ImportMarkersResponseSchema: GenMessage<ImportMarkersResponse>;
+/**
  * @generated from message tank.review.v1.ReviewAsset
  */
 export type ReviewAsset = Message<"tank.review.v1.ReviewAsset"> & {
@@ -1304,6 +1412,39 @@ export type GetReviewTranscriptResponse = Message<"tank.review.v1.GetReviewTrans
  */
 export declare const GetReviewTranscriptResponseSchema: GenMessage<GetReviewTranscriptResponse>;
 /**
+ * Comments as markers an editing application reads (2026-12-17): Final Cut Pro (FCPXML),
+ * Premiere Pro (its XML), DaVinci Resolve (an EDL of markers) or a CSV. Import is the way
+ * back: markers an editor left in Final Cut or Resolve become comments on the asset.
+ *
+ * @generated from enum tank.review.v1.MarkerFormat
+ */
+export declare enum MarkerFormat {
+    /**
+     * @generated from enum value: MARKER_FORMAT_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: MARKER_FORMAT_FCPXML = 1;
+     */
+    FCPXML = 1,
+    /**
+     * @generated from enum value: MARKER_FORMAT_PREMIERE_XML = 2;
+     */
+    PREMIERE_XML = 2,
+    /**
+     * @generated from enum value: MARKER_FORMAT_RESOLVE_EDL = 3;
+     */
+    RESOLVE_EDL = 3,
+    /**
+     * @generated from enum value: MARKER_FORMAT_CSV = 4;
+     */
+    CSV = 4
+}
+/**
+ * Describes the enum tank.review.v1.MarkerFormat.
+ */
+export declare const MarkerFormatSchema: GenEnum<MarkerFormat>;
+/**
  * For people in the workspace (and channels connected into it).
  *
  * @generated from service tank.review.v1.ReviewService
@@ -1436,6 +1577,22 @@ export declare const ReviewService: GenService<{
         methodKind: "unary";
         input: typeof GetTranscriptRequestSchema;
         output: typeof GetTranscriptResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.review.v1.ReviewService.ExportMarkers
+     */
+    exportMarkers: {
+        methodKind: "unary";
+        input: typeof ExportMarkersRequestSchema;
+        output: typeof ExportMarkersResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.review.v1.ReviewService.ImportMarkers
+     */
+    importMarkers: {
+        methodKind: "unary";
+        input: typeof ImportMarkersRequestSchema;
+        output: typeof ImportMarkersResponseSchema;
     };
 }>;
 /**
