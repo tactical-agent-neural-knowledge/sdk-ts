@@ -4,6 +4,7 @@ import { AiService } from "../contracts/tank/ai/v1/ai_pb.js";
 import { AssetsService } from "../contracts/tank/assets/v1/assets_pb.js";
 import { NeuralCameraService } from "../contracts/tank/assets/v1/neural_camera_pb.js";
 import { NeuralEditService } from "../contracts/tank/assets/v1/neural_edit_pb.js";
+import { NeuralLibraryService, NeuralStudioService } from "../contracts/tank/assets/v1/neural_studio_pb.js";
 import { AuthService } from "../contracts/tank/auth/v1/auth_pb.js";
 import { BillingService } from "../contracts/tank/billing/v1/billing_pb.js";
 import type { BlockAction } from "../contracts/tank/blocks/v1/blocks_pb.js";
@@ -216,6 +217,9 @@ export declare class TankClient {
     readonly neuralEdit: Client<typeof NeuralEditService>;
     /** The Neural camera: live notes, commands, shot list, coach and take scores while recording. */
     readonly neuralCamera: Client<typeof NeuralCameraService>;
+    readonly neuralStudio: Client<typeof NeuralStudioService>;
+    /** Neural looking after the library: risk flags, duplicate takes, questions and where a clip fits. */
+    readonly neuralLibrary: Client<typeof NeuralLibraryService>;
     /** Cameras, recorders and editor plugins paired to the workspace by a short code (camera to cloud). */
     readonly capture: Client<typeof CaptureService>;
     /** What a paired device itself calls: pairing, status and clip uploads, with its own token. */

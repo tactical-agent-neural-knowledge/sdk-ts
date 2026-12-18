@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { NeuralCameraService, NeuralEditService, RoughCutRequestSchema } from "../contracts/assets.js";
+import {
+  NeuralCameraService,
+  NeuralEditService,
+  NeuralLibraryService,
+  NeuralStudioService,
+  RoughCutRequestSchema,
+} from "../contracts/assets.js";
 import { NeuralReviewService, PublicNeuralReviewService } from "../contracts/review.js";
 import { createPublicNeuralReviewClient, createTankClient } from "./index.js";
 
@@ -13,6 +19,10 @@ describe("Neural video services", () => {
     expect(typeof c.neuralReview.firstReview).toBe("function");
     expect(typeof c.neuralEdit.roughCut).toBe("function");
     expect(typeof c.neuralCamera.takeTick).toBe("function");
+    expect(typeof c.neuralStudio.morningReport).toBe("function");
+    expect(typeof c.neuralLibrary.askLibrary).toBe("function");
+    expect(NeuralLibraryService.typeName).toBe("tank.assets.v1.NeuralLibraryService");
+    expect(NeuralStudioService.typeName).toBe("tank.assets.v1.NeuralStudioService");
     expect(NeuralReviewService.typeName).toBe("tank.review.v1.NeuralReviewService");
     expect(NeuralEditService.typeName).toBe("tank.assets.v1.NeuralEditService");
     expect(NeuralCameraService.typeName).toBe("tank.assets.v1.NeuralCameraService");

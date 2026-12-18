@@ -131,12 +131,20 @@ export type StartTakeRequest = Message<"tank.assets.v1.StartTakeRequest"> & {
      */
     previousAssetId: string;
     /**
-     * notes | interview | presenter; turns on the interview copilot (idea 6) or the earpiece
-     * coach (idea 53) beside the notes every take gets.
+     * notes | interview | presenter | scout; turns on the interview copilot (idea 6), the earpiece
+     * coach (idea 53) or scouting a venue (idea 52) beside the notes every take gets.
      *
      * @generated from field: string mode = 6;
      */
     mode: string;
+    /**
+     * Idea 37: takes that share a shoot id are one shoot seen from several phones. Neural compares
+     * their frames and tells each phone which angle is still missing. Empty starts a new shoot;
+     * StartTakeResponse.shoot_id is the id to pass to the other phones.
+     *
+     * @generated from field: string shoot_id = 7;
+     */
+    shootId: string;
 };
 /**
  * Describes the message tank.assets.v1.StartTakeRequest.
@@ -161,6 +169,10 @@ export type StartTakeResponse = Message<"tank.assets.v1.StartTakeResponse"> & {
      * @generated from field: string ghost_url = 3;
      */
     ghostUrl: string;
+    /**
+     * @generated from field: string shoot_id = 4;
+     */
+    shootId: string;
 };
 /**
  * Describes the message tank.assets.v1.StartTakeResponse.
@@ -229,12 +241,94 @@ export type TakeTickResponse = Message<"tank.assets.v1.TakeTickResponse"> & {
      * @generated from field: string whisper = 6;
      */
     whisper: string;
+    /**
+     * Idea 37: what this phone should get that no other phone in the shoot has ("get the hands").
+     *
+     * @generated from field: string missing_angle = 7;
+     */
+    missingAngle: string;
+    /**
+     * Idea 37: the other phones recording in the same shoot now.
+     *
+     * @generated from field: int32 other_cameras = 8;
+     */
+    otherCameras: number;
 };
 /**
  * Describes the message tank.assets.v1.TakeTickResponse.
  * Use `create(TakeTickResponseSchema)` to create a new message.
  */
 export declare const TakeTickResponseSchema: GenMessage<TakeTickResponse>;
+/**
+ * Idea 52: one spot of a venue walked in scout mode.
+ *
+ * @generated from message tank.assets.v1.ScoutSpot
+ */
+export type ScoutSpot = Message<"tank.assets.v1.ScoutSpot"> & {
+    /**
+     * @generated from field: int64 at_ms = 1;
+     */
+    atMs: bigint;
+    /**
+     * where in the venue, from the frame ("by the east window")
+     *
+     * @generated from field: string place = 2;
+     */
+    place: string;
+    /**
+     * the light now and through the day, from window direction
+     *
+     * @generated from field: string light = 3;
+     */
+    light: string;
+    /**
+     * quiet | some | loud, with what makes it
+     *
+     * @generated from field: string noise = 4;
+     */
+    noise: string;
+    /**
+     * outlets and sockets seen
+     *
+     * @generated from field: repeated string power = 5;
+     */
+    power: string[];
+    /**
+     * @generated from field: string best_angle = 6;
+     */
+    bestAngle: string;
+};
+/**
+ * Describes the message tank.assets.v1.ScoutSpot.
+ * Use `create(ScoutSpotSchema)` to create a new message.
+ */
+export declare const ScoutSpotSchema: GenMessage<ScoutSpot>;
+/**
+ * Idea 52: the shot plan written from a scouting walk.
+ *
+ * @generated from message tank.assets.v1.ScoutPlan
+ */
+export type ScoutPlan = Message<"tank.assets.v1.ScoutPlan"> & {
+    /**
+     * @generated from field: repeated tank.assets.v1.ScoutSpot spots = 1;
+     */
+    spots: ScoutSpot[];
+    /**
+     * A shot list for the room, ready to pass as StartTakeRequest.shot_list.
+     *
+     * @generated from field: repeated string shot_list = 2;
+     */
+    shotList: string[];
+    /**
+     * @generated from field: string summary = 3;
+     */
+    summary: string;
+};
+/**
+ * Describes the message tank.assets.v1.ScoutPlan.
+ * Use `create(ScoutPlanSchema)` to create a new message.
+ */
+export declare const ScoutPlanSchema: GenMessage<ScoutPlan>;
 /**
  * Idea 54: how the take went, scored from its speech and frames.
  *
@@ -313,6 +407,12 @@ export type FinishTakeResponse = Message<"tank.assets.v1.FinishTakeResponse"> & 
      * @generated from field: bool best_take = 3;
      */
     bestTake: boolean;
+    /**
+     * Set for a take recorded in scout mode (idea 52).
+     *
+     * @generated from field: tank.assets.v1.ScoutPlan scout = 4;
+     */
+    scout?: ScoutPlan;
 };
 /**
  * Describes the message tank.assets.v1.FinishTakeResponse.

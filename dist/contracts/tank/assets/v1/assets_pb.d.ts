@@ -282,6 +282,13 @@ export type Collection = Message<"tank.assets.v1.Collection"> & {
      * @generated from field: google.protobuf.Timestamp created_at = 6;
      */
     createdAt?: Timestamp;
+    /**
+     * A smart collection (idea 14): a search by meaning that fills the collection, re-run as new
+     * assets are read by Neural. Empty for a collection people fill by hand.
+     *
+     * @generated from field: string smart_query = 7;
+     */
+    smartQuery: string;
 };
 /**
  * Describes the message tank.assets.v1.Collection.
@@ -683,6 +690,12 @@ export type CreateCollectionRequest = Message<"tank.assets.v1.CreateCollectionRe
      * @generated from field: string name = 3;
      */
     name: string;
+    /**
+     * Makes it a smart collection (idea 14).
+     *
+     * @generated from field: string smart_query = 4;
+     */
+    smartQuery: string;
 };
 /**
  * Describes the message tank.assets.v1.CreateCollectionRequest.
