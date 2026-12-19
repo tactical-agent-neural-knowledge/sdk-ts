@@ -70,6 +70,7 @@ import {
   type TaskSurface,
 } from "../contracts/tank/task/v1/task_pb.js";
 import { type Mark, type MarkType, TopoService } from "../contracts/tank/topo/v1/topo_pb.js";
+import { ReconstructService } from "../contracts/tank/vision/v1/vision_pb.js";
 import {
   type ChannelGroup,
   type Draft,
@@ -372,6 +373,8 @@ export class TankClient {
   /** The Neural camera: live notes, commands, shot list, coach and take scores while recording. */
   readonly neuralCamera: Client<typeof NeuralCameraService>;
   readonly neuralStudio: Client<typeof NeuralStudioService>;
+  /** Camera to 3D: Neural reads a frame, neural-shape rebuilds the subject, Blueprint holds the model. */
+  readonly reconstruct: Client<typeof ReconstructService>;
   readonly screenStudio: Client<typeof ScreenStudioService>;
   /** Neural looking after the library: risk flags, duplicate takes, questions and where a clip fits. */
   readonly neuralLibrary: Client<typeof NeuralLibraryService>;
@@ -473,6 +476,7 @@ export class TankClient {
     this.neuralEdit = createClient(NeuralEditService, this.transport);
     this.neuralCamera = createClient(NeuralCameraService, this.transport);
     this.neuralStudio = createClient(NeuralStudioService, this.transport);
+    this.reconstruct = createClient(ReconstructService, this.transport);
     this.screenStudio = createClient(ScreenStudioService, this.transport);
     this.neuralLibrary = createClient(NeuralLibraryService, this.transport);
     this.capture = createClient(CaptureService, this.transport);

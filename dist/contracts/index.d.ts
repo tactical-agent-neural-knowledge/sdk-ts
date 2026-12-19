@@ -23,4 +23,5 @@ export * as richtext from "./tank/richtext/v1/richtext_pb.js";
 export * as search from "./tank/search/v1/search_pb.js";
 export * as task from "./tank/task/v1/task_pb.js";
 export * as thinktank from "./tank/thinktank/v1/thinktank_pb.js";
+export * as vision from "./tank/vision/v1/vision_pb.js";
 export * as workspace from "./tank/workspace/v1/workspace_pb.js";
