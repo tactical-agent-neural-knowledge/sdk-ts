@@ -31,6 +31,7 @@ import { NeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { ReviewService } from "../contracts/tank/review/v1/review_pb.js";
 import { TaskSort as TaskListSort, TaskNotifySchema, TaskService, } from "../contracts/tank/task/v1/task_pb.js";
 import { TopoService } from "../contracts/tank/topo/v1/topo_pb.js";
+import { ReconstructService } from "../contracts/tank/vision/v1/vision_pb.js";
 import { GetBootstrapResponseSchema, Role, SidebarLayoutSchema, WorkspaceService, } from "../contracts/tank/workspace/v1/workspace_pb.js";
 import { Backoff } from "./backoff.js";
 import { Emitter } from "./emitter.js";
@@ -110,6 +111,8 @@ export class TankClient {
     /** The Neural camera: live notes, commands, shot list, coach and take scores while recording. */
     neuralCamera;
     neuralStudio;
+    /** Camera to 3D: Neural reads a frame, neural-shape rebuilds the subject, Blueprint holds the model. */
+    reconstruct;
     screenStudio;
     /** Neural looking after the library: risk flags, duplicate takes, questions and where a clip fits. */
     neuralLibrary;
@@ -209,6 +212,7 @@ export class TankClient {
         this.neuralEdit = createClient(NeuralEditService, this.transport);
         this.neuralCamera = createClient(NeuralCameraService, this.transport);
         this.neuralStudio = createClient(NeuralStudioService, this.transport);
+        this.reconstruct = createClient(ReconstructService, this.transport);
         this.screenStudio = createClient(ScreenStudioService, this.transport);
         this.neuralLibrary = createClient(NeuralLibraryService, this.transport);
         this.capture = createClient(CaptureService, this.transport);

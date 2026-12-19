@@ -29,6 +29,7 @@ import { NeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { ReviewService } from "../contracts/tank/review/v1/review_pb.js";
 import { type CheckReason, type ListTasksResponse, type Task, TaskSort as TaskListSort, TaskService, type TaskStage, type TaskSurface } from "../contracts/tank/task/v1/task_pb.js";
 import { type Mark, type MarkType, TopoService } from "../contracts/tank/topo/v1/topo_pb.js";
+import { ReconstructService } from "../contracts/tank/vision/v1/vision_pb.js";
 import { type Draft, type GetBootstrapResponse, type Invite, type Member, type PendingInvite, type ProductTrial, Role, type Workspace, WorkspaceService } from "../contracts/tank/workspace/v1/workspace_pb.js";
 import { Emitter } from "./emitter.js";
 import { RealtimeClient, type RealtimeOptions, type WebSocketCtor } from "./realtime.js";
@@ -222,6 +223,8 @@ export declare class TankClient {
     /** The Neural camera: live notes, commands, shot list, coach and take scores while recording. */
     readonly neuralCamera: Client<typeof NeuralCameraService>;
     readonly neuralStudio: Client<typeof NeuralStudioService>;
+    /** Camera to 3D: Neural reads a frame, neural-shape rebuilds the subject, Blueprint holds the model. */
+    readonly reconstruct: Client<typeof ReconstructService>;
     readonly screenStudio: Client<typeof ScreenStudioService>;
     /** Neural looking after the library: risk flags, duplicate takes, questions and where a clip fits. */
     readonly neuralLibrary: Client<typeof NeuralLibraryService>;
