@@ -12,6 +12,7 @@ import type { Guardrail, GuardrailKind, GuardrailScope, Rating, Verdict } from "
 import type { CreateConnectionRequest, CreateConnectionResponse, CreateRelayRequest, CreateRelayResponse, DeleteConnectionRequest, DeleteConnectionResponse, DeleteReleaseSecretRequest, DeleteReleaseSecretResponse, DeleteRunbookRequest, DeleteRunbookResponse, GetConnectionRequest, GetConnectionResponse, GetSetupGuideRequest, GetSetupGuideResponse, ListConnectionsRequest, ListConnectionsResponse, ListRelaysRequest, ListRelaysResponse, ListReleaseSecretsRequest, ListReleaseSecretsResponse, ListRunbooksRequest as ListRunbooksRequest$1, ListRunbooksResponse as ListRunbooksResponse$1, ListUsesRequest, ListUsesResponse, ListWorkflowCandidatesRequest, ListWorkflowCandidatesResponse, Provider, PutReleaseSecretRequest, PutReleaseSecretResponse, PutRunbookRequest, PutRunbookResponse, RevokeRelayRequest, RevokeRelayResponse, Runbook, SignInTestLoginRequest, TestConnectionRequest, TestConnectionResponse, UpdateConnectionRequest, UpdateConnectionResponse } from "../../infra/v1/infra_pb.js";
 import type { ApiKey, GetApiUsageResponse } from "../../neural/v1/neural_pb.js";
 import type { Account, Platform, Post } from "../../social/v1/social_pb.js";
+import type { Reconstruction, ReconstructMode } from "../../vision/v1/vision_pb.js";
 import type { PreparationState } from "../../workspace/v1/workspace_pb.js";
 import type { JsonObject, Message } from "@bufbuild/protobuf";
 /**
@@ -4655,6 +4656,114 @@ export type TagLibraryAssetsResponse = Message<"tank.agentctl.v1.TagLibraryAsset
  * Use `create(TagLibraryAssetsResponseSchema)` to create a new message.
  */
 export declare const TagLibraryAssetsResponseSchema: GenMessage<TagLibraryAssetsResponse>;
+/**
+ * Camera to 3D for an agent (the reconstruct_3d tool): the run's own pictures or clip
+ * (upload_board_file ids) go to the api's ReconstructService in the run's workspace, with
+ * the run's own token; the sandbox never holds an api credential.
+ *
+ * @generated from message tank.agentctl.v1.RunReconstruct3DRequest
+ */
+export type RunReconstruct3DRequest = Message<"tank.agentctl.v1.RunReconstruct3DRequest"> & {
+    /**
+     * One of this run's own files per picture, or one clip.
+     *
+     * @generated from field: repeated string file_ids = 1;
+     */
+    fileIds: string[];
+    /**
+     * @generated from field: tank.vision.v1.ReconstructMode mode = 2;
+     */
+    mode: ReconstructMode;
+    /**
+     * What to keep ("just the bike").
+     *
+     * @generated from field: string hint = 3;
+     */
+    hint: string;
+    /**
+     * A workspace the run made (create_workspace); empty is the run's own.
+     *
+     * @generated from field: string workspace_id = 4;
+     */
+    workspaceId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.RunReconstruct3DRequest.
+ * Use `create(RunReconstruct3DRequestSchema)` to create a new message.
+ */
+export declare const RunReconstruct3DRequestSchema: GenMessage<RunReconstruct3DRequest>;
+/**
+ * @generated from message tank.agentctl.v1.RunReconstruct3DResponse
+ */
+export type RunReconstruct3DResponse = Message<"tank.agentctl.v1.RunReconstruct3DResponse"> & {
+    /**
+     * @generated from field: tank.vision.v1.Reconstruction reconstruction = 1;
+     */
+    reconstruction?: Reconstruction;
+};
+/**
+ * Describes the message tank.agentctl.v1.RunReconstruct3DResponse.
+ * Use `create(RunReconstruct3DResponseSchema)` to create a new message.
+ */
+export declare const RunReconstruct3DResponseSchema: GenMessage<RunReconstruct3DResponse>;
+/**
+ * Where a build stands. With board_id and the build done, it is placed on that board
+ * (a frame holding the model, its turntable and Neural's label) once; asking again
+ * answers where it went.
+ *
+ * @generated from message tank.agentctl.v1.RunGetReconstructionRequest
+ */
+export type RunGetReconstructionRequest = Message<"tank.agentctl.v1.RunGetReconstructionRequest"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string board_id = 2;
+     */
+    boardId: string;
+    /**
+     * @generated from field: double x = 3;
+     */
+    x: number;
+    /**
+     * @generated from field: double y = 4;
+     */
+    y: number;
+    /**
+     * @generated from field: string workspace_id = 5;
+     */
+    workspaceId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.RunGetReconstructionRequest.
+ * Use `create(RunGetReconstructionRequestSchema)` to create a new message.
+ */
+export declare const RunGetReconstructionRequestSchema: GenMessage<RunGetReconstructionRequest>;
+/**
+ * @generated from message tank.agentctl.v1.RunGetReconstructionResponse
+ */
+export type RunGetReconstructionResponse = Message<"tank.agentctl.v1.RunGetReconstructionResponse"> & {
+    /**
+     * @generated from field: tank.vision.v1.Reconstruction reconstruction = 1;
+     */
+    reconstruction?: Reconstruction;
+    /**
+     * Set once it is on the board.
+     *
+     * @generated from field: string frame_id = 2;
+     */
+    frameId: string;
+    /**
+     * @generated from field: string object_id = 3;
+     */
+    objectId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.RunGetReconstructionResponse.
+ * Use `create(RunGetReconstructionResponseSchema)` to create a new message.
+ */
+export declare const RunGetReconstructionResponseSchema: GenMessage<RunGetReconstructionResponse>;
 /**
  * The asset browser: everything on the workspace's boards worth reusing.
  *
@@ -12396,6 +12505,25 @@ export declare const RunnerService: GenService<{
         methodKind: "unary";
         input: typeof PlaceMediaRequestSchema;
         output: typeof PlaceMediaResponseSchema;
+    };
+    /**
+     * Camera to 3D (2026-12-19): start a reconstruction from the run's files, then watch it
+     * and place the result on a board.
+     *
+     * @generated from rpc tank.agentctl.v1.RunnerService.RunReconstruct3D
+     */
+    runReconstruct3D: {
+        methodKind: "unary";
+        input: typeof RunReconstruct3DRequestSchema;
+        output: typeof RunReconstruct3DResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.RunnerService.RunGetReconstruction
+     */
+    runGetReconstruction: {
+        methodKind: "unary";
+        input: typeof RunGetReconstructionRequestSchema;
+        output: typeof RunGetReconstructionResponseSchema;
     };
     /**
      * @generated from rpc tank.agentctl.v1.RunnerService.ExportFrameWeb

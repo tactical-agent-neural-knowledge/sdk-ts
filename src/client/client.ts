@@ -1177,7 +1177,9 @@ export class TankClient {
   /**
    * Starts a week's free trial of an add-on Guide offered (`blueprint`, `atlas`, `keyframe`):
    * the server grants it for seven days and it lapses by itself. The trial lands in the stored
-   * setup at once; `workspace_setup.updated` brings the server's whole setup right after.
+   * setup at once, which counts it among the entitlements' add-ons so the product opens now;
+   * `workspace_setup.updated` brings the server's whole setup right after, and a bootstrap in the
+   * background brings the server's own entitlements.
    */
   async startProductTrial(workspaceId: string, addon: string): Promise<ProductTrial | undefined> {
     const res = await this.workspaces.startProductTrial({ workspaceId, addon });
@@ -1186,6 +1188,7 @@ export class TankClient {
       const trials = [...setup.trials.filter((t) => t.addon !== res.trial?.addon), res.trial];
       this.store.dispatch({ type: "setup/set", workspaceId, setup: { ...setup, trials } });
     }
+    if (res.trial) void this.bootstrap(workspaceId).catch(() => undefined);
     return res.trial;
   }
 

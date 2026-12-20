@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { AuthService } from "../contracts/tank/auth/v1/auth_pb.js";
 import { EnvelopeSchema, WorkspaceSetupUpdatedSchema } from "../contracts/tank/events/v1/events_pb.js";
 import {
+  EntitlementsSchema,
   ProductTrialSchema,
   SetupPieceSchema,
   type StartProductTrialRequest,
@@ -126,5 +127,58 @@ describe("startProductTrial", () => {
     const setup = client.store.getState().setup.ws1;
     expect(setup?.trials.map((t) => t.addon)).toEqual(["blueprint"]);
     expect(setup?.pieces).toEqual(asking.pieces);
+  });
+});
+
+// Robby, 2026-12-19: "atlas wasn't enabled for a week". Guide's "Try Atlas" started the trial,
+// but the entitlements bootstrap had read stayed as they were, so Atlas stayed locked.
+describe("a free week opens the product at once", () => {
+  const week = (addon: string, endsInMs: number) =>
+    create(ProductTrialSchema, { addon, endsAt: timestampFromMs(Date.now() + endsInMs) });
+  const free = create(EntitlementsSchema, { plan: "free", addons: [] });
+
+  it("startProductTrial counts the trial among the entitlements' add-ons", async () => {
+    const transport = createRouterTransport(({ service }) => {
+      service(AuthService, {});
+      service(WorkspaceService, {
+        getBootstrap: () => ({
+          workspace: create(WorkspaceSchema, { id: "ws1" }),
+          setup: asking,
+          entitlements: free,
+        }),
+        startProductTrial: (req) => ({ trial: week(req.addon, 7 * 86_400_000) }),
+      });
+    });
+    const client = createTankClient({
+      baseUrl: "http://unused",
+      wsUrl: "ws://unused",
+      auth: "cookie",
+      transport,
+    });
+    await client.bootstrap("ws1");
+    expect(client.store.getState().entitlements.ws1?.addons).toEqual([]);
+
+    await client.startProductTrial("ws1", "atlas");
+
+    expect(client.store.getState().entitlements.ws1?.addons).toEqual(["atlas"]);
+  });
+
+  it("workspace_setup.updated with a running trial turns the add-on on; a lapsed one does not", () => {
+    const before = reduce(initialState(), {
+      type: "bootstrap",
+      workspace: create(WorkspaceSchema, { id: "ws1" }),
+      me: undefined,
+      channels: [],
+      readStates: [],
+      members: [],
+      entitlements: free,
+      setup: asking,
+    });
+    const next = create(WorkspaceSetupSchema, {
+      ...asking,
+      trials: [week("atlas", 86_400_000), week("books", -86_400_000)],
+    });
+    const s = applyAll(before, setupEvent("ws1", "ws1", next));
+    expect(s.entitlements.ws1?.addons).toEqual(["atlas"]);
   });
 });

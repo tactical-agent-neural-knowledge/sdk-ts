@@ -444,7 +444,9 @@ export declare class TankClient {
     /**
      * Starts a week's free trial of an add-on Guide offered (`blueprint`, `atlas`, `keyframe`):
      * the server grants it for seven days and it lapses by itself. The trial lands in the stored
-     * setup at once; `workspace_setup.updated` brings the server's whole setup right after.
+     * setup at once, which counts it among the entitlements' add-ons so the product opens now;
+     * `workspace_setup.updated` brings the server's whole setup right after, and a bootstrap in the
+     * background brings the server's own entitlements.
      */
     startProductTrial(workspaceId: string, addon: string): Promise<ProductTrial | undefined>;
     /** Joins a workspace already expecting you. Matched on your own address, so it needs no token. */
