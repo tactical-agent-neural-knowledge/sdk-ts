@@ -230,6 +230,13 @@ export type CreateWorkspaceResponse = Message<"tank.workspace.v1.CreateWorkspace
      * @generated from field: tank.workspace.v1.Workspace workspace = 1;
      */
     workspace?: Workspace;
+    /**
+     * Where the client opens a new workspace: the Guide screen while its setup is asking (Robby,
+     * 2026-12-19: "Just directly into the guide interaction"), so it never shows Home first.
+     *
+     * @generated from field: tank.workspace.v1.WorkspaceSetup setup = 2;
+     */
+    setup?: WorkspaceSetup;
 };
 /**
  * Describes the message tank.workspace.v1.CreateWorkspaceResponse.
@@ -470,6 +477,20 @@ export type WorkspaceSetup = Message<"tank.workspace.v1.WorkspaceSetup"> & {
      * @generated from field: repeated tank.workspace.v1.ProductTrial trials = 5;
      */
     trials: ProductTrial[];
+    /**
+     * True while the client shows the setup as the Guide screen: a blank, full-screen conversation
+     * with Guide and nothing else (no Home, sidebar or channel), until the setup closes.
+     *
+     * @generated from field: bool guide_screen = 6;
+     */
+    guideScreen: boolean;
+    /**
+     * The channel the conversation runs in, hidden behind the Guide screen: its messages are Guide's
+     * questions and the person's answers.
+     *
+     * @generated from field: string channel_id = 7;
+     */
+    channelId: string;
 };
 /**
  * Describes the message tank.workspace.v1.WorkspaceSetup.

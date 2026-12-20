@@ -1,5 +1,5 @@
 import { create, createRegistry } from "@bufbuild/protobuf";
-import { anyUnpack, timestampFromMs } from "@bufbuild/protobuf/wkt";
+import { anyUnpack, timestampFromMs, timestampMs } from "@bufbuild/protobuf/wkt";
 import { ChannelReadStateSchema } from "../contracts/tank/channel/v1/channel_pb.js";
 import { AgentStreamDelta_Kind, file_tank_events_v1_events, } from "../contracts/tank/events/v1/events_pb.js";
 import { NotificationSchema } from "../contracts/tank/notification/v1/notification_pb.js";
@@ -165,6 +165,25 @@ function threadSeq(m) {
     return m.threadSeq;
 }
 const TYPE_RANK = { 1: 0, 2: 0, 3: 1, 4: 1, 0: 2 };
+/**
+ * Entitlements with every running setup trial counted as an add-on the workspace has. Bootstrap's
+ * entitlements were read before Guide's "Try Atlas" started the week, so without this the trial
+ * sat in the setup while Atlas stayed locked until the next full reload (Robby, 2026-12-19:
+ * "atlas wasn't enabled for a week"). A lapsed trial adds nothing; the server stays the judge.
+ */
+function withTrials(all, workspaceId, setup) {
+    const ent = all[workspaceId];
+    if (!ent)
+        return all;
+    const now = Date.now();
+    const running = setup.trials
+        .filter((t) => !t.endsAt || timestampMs(t.endsAt) > now)
+        .map((t) => t.addon)
+        .filter((a) => a && !ent.addons.includes(a));
+    if (running.length === 0)
+        return all;
+    return { ...all, [workspaceId]: { ...ent, addons: [...ent.addons, ...running] } };
+}
 function orderChannels(channels) {
     return channels
         .filter((c) => !c.archivedAt)
@@ -417,9 +436,10 @@ export function reduce(state, action) {
                     ...state.unreadNotificationCount,
                     [action.workspace.id]: Math.max(0, action.unreadNotificationCount),
                 };
-            const entitlements = action.entitlements
+            const fetched = action.entitlements
                 ? { ...state.entitlements, [action.workspace.id]: action.entitlements }
                 : state.entitlements;
+            const entitlements = action.setup ? withTrials(fetched, action.workspace.id, action.setup) : fetched;
             const setup = action.setup ? { ...state.setup, [action.workspace.id]: action.setup } : state.setup;
             const threadLiveStreams = action.threadLiveStreams === undefined
                 ? state.threadLiveStreams
@@ -441,7 +461,11 @@ export function reduce(state, action) {
             };
         }
         case "setup/set":
-            return { ...state, setup: { ...state.setup, [action.workspaceId]: action.setup } };
+            return {
+                ...state,
+                setup: { ...state.setup, [action.workspaceId]: action.setup },
+                entitlements: withTrials(state.entitlements, action.workspaceId, action.setup),
+            };
         case "entitlements/set":
             return {
                 ...state,
