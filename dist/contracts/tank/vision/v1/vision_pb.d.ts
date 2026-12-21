@@ -299,6 +299,35 @@ export type Reconstruction = Message<"tank.vision.v1.Reconstruction"> & {
      * @generated from field: string object_id = 16;
      */
     objectId: string;
+    /**
+     * How size_m was set: "estimated" (Neural's guess from the picture) or "calibrated" (a person
+     * gave one real dimension and the model was rescaled to it).
+     *
+     * @generated from field: string scale_source = 17;
+     */
+    scaleSource: string;
+    /**
+     * The model's Keyframe item; every finished reconstruction is filed in Keyframe.
+     *
+     * @generated from field: string asset_id = 18;
+     */
+    assetId: string;
+    /**
+     * Measured on the mesh at its current scale, in SI units. Zero when not measured yet.
+     *
+     * @generated from field: double surface_m2 = 19;
+     */
+    surfaceM2: number;
+    /**
+     * The enclosed volume; zero when the mesh is not closed (watertight false).
+     *
+     * @generated from field: double volume_m3 = 20;
+     */
+    volumeM3: number;
+    /**
+     * @generated from field: bool watertight = 21;
+     */
+    watertight: boolean;
 };
 /**
  * Describes the message tank.vision.v1.Reconstruction.
@@ -450,6 +479,235 @@ export type PlaceOnBoardResponse = Message<"tank.vision.v1.PlaceOnBoardResponse"
  */
 export declare const PlaceOnBoardResponseSchema: GenMessage<PlaceOnBoardResponse>;
 /**
+ * Rescales the model so one of its dimensions is a real length a person knows. The model file,
+ * size_m, surface and volume change; every later export uses the new scale.
+ *
+ * @generated from message tank.vision.v1.SetModelScaleRequest
+ */
+export type SetModelScaleRequest = Message<"tank.vision.v1.SetModelScaleRequest"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * "width" (x), "height" (y) or "depth" (z).
+     *
+     * @generated from field: string axis = 2;
+     */
+    axis: string;
+    /**
+     * @generated from field: double meters = 3;
+     */
+    meters: number;
+};
+/**
+ * Describes the message tank.vision.v1.SetModelScaleRequest.
+ * Use `create(SetModelScaleRequestSchema)` to create a new message.
+ */
+export declare const SetModelScaleRequestSchema: GenMessage<SetModelScaleRequest>;
+/**
+ * @generated from message tank.vision.v1.SetModelScaleResponse
+ */
+export type SetModelScaleResponse = Message<"tank.vision.v1.SetModelScaleResponse"> & {
+    /**
+     * @generated from field: tank.vision.v1.Reconstruction reconstruction = 1;
+     */
+    reconstruction?: Reconstruction;
+};
+/**
+ * Describes the message tank.vision.v1.SetModelScaleResponse.
+ * Use `create(SetModelScaleResponseSchema)` to create a new message.
+ */
+export declare const SetModelScaleResponseSchema: GenMessage<SetModelScaleResponse>;
+/**
+ * One format the server can write, with the words both apps show for it.
+ *
+ * @generated from message tank.vision.v1.ModelFormatInfo
+ */
+export type ModelFormatInfo = Message<"tank.vision.v1.ModelFormatInfo"> & {
+    /**
+     * @generated from field: tank.vision.v1.ModelFormat format = 1;
+     */
+    format: ModelFormat;
+    /**
+     * "STEP", "Watertight STL" …
+     *
+     * @generated from field: string label = 2;
+     */
+    label: string;
+    /**
+     * ".step", ".zip" …
+     *
+     * @generated from field: string extension = 3;
+     */
+    extension: string;
+    /**
+     * "CAD", "CFD and simulation", "3D and AR".
+     *
+     * @generated from field: string group = 4;
+     */
+    group: string;
+    /**
+     * One sentence: what opens it and what to know, under 140 characters.
+     *
+     * @generated from field: string note = 5;
+     */
+    note: string;
+    /**
+     * @generated from field: tank.vision.v1.LengthUnit default_unit = 6;
+     */
+    defaultUnit: LengthUnit;
+};
+/**
+ * Describes the message tank.vision.v1.ModelFormatInfo.
+ * Use `create(ModelFormatInfoSchema)` to create a new message.
+ */
+export declare const ModelFormatInfoSchema: GenMessage<ModelFormatInfo>;
+/**
+ * @generated from message tank.vision.v1.ListModelFormatsRequest
+ */
+export type ListModelFormatsRequest = Message<"tank.vision.v1.ListModelFormatsRequest"> & {};
+/**
+ * Describes the message tank.vision.v1.ListModelFormatsRequest.
+ * Use `create(ListModelFormatsRequestSchema)` to create a new message.
+ */
+export declare const ListModelFormatsRequestSchema: GenMessage<ListModelFormatsRequest>;
+/**
+ * @generated from message tank.vision.v1.ListModelFormatsResponse
+ */
+export type ListModelFormatsResponse = Message<"tank.vision.v1.ListModelFormatsResponse"> & {
+    /**
+     * @generated from field: repeated tank.vision.v1.ModelFormatInfo formats = 1;
+     */
+    formats: ModelFormatInfo[];
+};
+/**
+ * Describes the message tank.vision.v1.ListModelFormatsResponse.
+ * Use `create(ListModelFormatsResponseSchema)` to create a new message.
+ */
+export declare const ListModelFormatsResponseSchema: GenMessage<ListModelFormatsResponse>;
+/**
+ * @generated from message tank.vision.v1.ModelExport
+ */
+export type ModelExport = Message<"tank.vision.v1.ModelExport"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string reconstruction_id = 2;
+     */
+    reconstructionId: string;
+    /**
+     * @generated from field: tank.vision.v1.ModelFormat format = 3;
+     */
+    format: ModelFormat;
+    /**
+     * @generated from field: tank.vision.v1.LengthUnit unit = 4;
+     */
+    unit: LengthUnit;
+    /**
+     * @generated from field: tank.vision.v1.ModelExportState state = 5;
+     */
+    state: ModelExportState;
+    /**
+     * The written file in FilesService, once ready; download it with GetDownloadUrl.
+     *
+     * @generated from field: string file_id = 6;
+     */
+    fileId: string;
+    /**
+     * @generated from field: string file_name = 7;
+     */
+    fileName: string;
+    /**
+     * @generated from field: int64 bytes = 8;
+     */
+    bytes: bigint;
+    /**
+     * What changed on the way, in plain words ("Holes closed: 14", "Simplified to 40,000 triangles
+     * for STEP"), for the person to read.
+     *
+     * @generated from field: repeated string notes = 9;
+     */
+    notes: string[];
+    /**
+     * Copy for the person when it failed, under 140 characters.
+     *
+     * @generated from field: string error = 10;
+     */
+    error: string;
+};
+/**
+ * Describes the message tank.vision.v1.ModelExport.
+ * Use `create(ModelExportSchema)` to create a new message.
+ */
+export declare const ModelExportSchema: GenMessage<ModelExport>;
+/**
+ * @generated from message tank.vision.v1.ExportModelRequest
+ */
+export type ExportModelRequest = Message<"tank.vision.v1.ExportModelRequest"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: tank.vision.v1.ModelFormat format = 2;
+     */
+    format: ModelFormat;
+    /**
+     * @generated from field: tank.vision.v1.LengthUnit unit = 3;
+     */
+    unit: LengthUnit;
+};
+/**
+ * Describes the message tank.vision.v1.ExportModelRequest.
+ * Use `create(ExportModelRequestSchema)` to create a new message.
+ */
+export declare const ExportModelRequestSchema: GenMessage<ExportModelRequest>;
+/**
+ * @generated from message tank.vision.v1.ExportModelResponse
+ */
+export type ExportModelResponse = Message<"tank.vision.v1.ExportModelResponse"> & {
+    /**
+     * @generated from field: tank.vision.v1.ModelExport export = 1;
+     */
+    export?: ModelExport;
+};
+/**
+ * Describes the message tank.vision.v1.ExportModelResponse.
+ * Use `create(ExportModelResponseSchema)` to create a new message.
+ */
+export declare const ExportModelResponseSchema: GenMessage<ExportModelResponse>;
+/**
+ * @generated from message tank.vision.v1.GetModelExportRequest
+ */
+export type GetModelExportRequest = Message<"tank.vision.v1.GetModelExportRequest"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+};
+/**
+ * Describes the message tank.vision.v1.GetModelExportRequest.
+ * Use `create(GetModelExportRequestSchema)` to create a new message.
+ */
+export declare const GetModelExportRequestSchema: GenMessage<GetModelExportRequest>;
+/**
+ * @generated from message tank.vision.v1.GetModelExportResponse
+ */
+export type GetModelExportResponse = Message<"tank.vision.v1.GetModelExportResponse"> & {
+    /**
+     * @generated from field: tank.vision.v1.ModelExport export = 1;
+     */
+    export?: ModelExport;
+};
+/**
+ * Describes the message tank.vision.v1.GetModelExportResponse.
+ * Use `create(GetModelExportResponseSchema)` to create a new message.
+ */
+export declare const GetModelExportResponseSchema: GenMessage<GetModelExportResponse>;
+/**
  * @generated from enum tank.vision.v1.ReconstructMode
  */
 export declare enum ReconstructMode {
@@ -536,6 +794,161 @@ export declare enum ReconstructState {
  */
 export declare const ReconstructStateSchema: GenEnum<ReconstructState>;
 /**
+ * @generated from enum tank.vision.v1.ModelFormat
+ */
+export declare enum ModelFormat {
+    /**
+     * @generated from enum value: MODEL_FORMAT_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * binary STL
+     *
+     * @generated from enum value: MODEL_FORMAT_STL = 1;
+     */
+    STL = 1,
+    /**
+     * @generated from enum value: MODEL_FORMAT_STL_ASCII = 2;
+     */
+    STL_ASCII = 2,
+    /**
+     * repaired, closed, outward normals: for CFD meshers
+     *
+     * @generated from enum value: MODEL_FORMAT_STL_WATERTIGHT = 3;
+     */
+    STL_WATERTIGHT = 3,
+    /**
+     * with its MTL and texture, zipped
+     *
+     * @generated from enum value: MODEL_FORMAT_OBJ = 4;
+     */
+    OBJ = 4,
+    /**
+     * @generated from enum value: MODEL_FORMAT_PLY = 5;
+     */
+    PLY = 5,
+    /**
+     * @generated from enum value: MODEL_FORMAT_GLB = 6;
+     */
+    GLB = 6,
+    /**
+     * .gltf with its buffers and textures, zipped
+     *
+     * @generated from enum value: MODEL_FORMAT_GLTF = 7;
+     */
+    GLTF = 7,
+    /**
+     * @generated from enum value: MODEL_FORMAT_FBX = 8;
+     */
+    FBX = 8,
+    /**
+     * @generated from enum value: MODEL_FORMAT_THREE_MF = 9;
+     */
+    THREE_MF = 9,
+    /**
+     * 3D faces
+     *
+     * @generated from enum value: MODEL_FORMAT_DXF = 10;
+     */
+    DXF = 10,
+    /**
+     * @generated from enum value: MODEL_FORMAT_USDZ = 11;
+     */
+    USDZ = 11,
+    /**
+     * legacy VTK polydata
+     *
+     * @generated from enum value: MODEL_FORMAT_VTK = 12;
+     */
+    VTK = 12,
+    /**
+     * faceted solid, not parametric
+     *
+     * @generated from enum value: MODEL_FORMAT_STEP = 13;
+     */
+    STEP = 13,
+    /**
+     * faceted surfaces, not parametric
+     *
+     * @generated from enum value: MODEL_FORMAT_IGES = 14;
+     */
+    IGES = 14,
+    /**
+     * @generated from enum value: MODEL_FORMAT_OFF = 15;
+     */
+    OFF = 15,
+    /**
+     * COLLADA
+     *
+     * @generated from enum value: MODEL_FORMAT_DAE = 16;
+     */
+    DAE = 16
+}
+/**
+ * Describes the enum tank.vision.v1.ModelFormat.
+ */
+export declare const ModelFormatSchema: GenEnum<ModelFormat>;
+/**
+ * @generated from enum tank.vision.v1.LengthUnit
+ */
+export declare enum LengthUnit {
+    /**
+     * the format's convention: millimetres for CAD, metres otherwise
+     *
+     * @generated from enum value: LENGTH_UNIT_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: LENGTH_UNIT_M = 1;
+     */
+    M = 1,
+    /**
+     * @generated from enum value: LENGTH_UNIT_CM = 2;
+     */
+    CM = 2,
+    /**
+     * @generated from enum value: LENGTH_UNIT_MM = 3;
+     */
+    MM = 3,
+    /**
+     * @generated from enum value: LENGTH_UNIT_IN = 4;
+     */
+    IN = 4,
+    /**
+     * @generated from enum value: LENGTH_UNIT_FT = 5;
+     */
+    FT = 5
+}
+/**
+ * Describes the enum tank.vision.v1.LengthUnit.
+ */
+export declare const LengthUnitSchema: GenEnum<LengthUnit>;
+/**
+ * @generated from enum tank.vision.v1.ModelExportState
+ */
+export declare enum ModelExportState {
+    /**
+     * @generated from enum value: MODEL_EXPORT_STATE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: MODEL_EXPORT_STATE_WORKING = 1;
+     */
+    WORKING = 1,
+    /**
+     * @generated from enum value: MODEL_EXPORT_STATE_READY = 2;
+     */
+    READY = 2,
+    /**
+     * @generated from enum value: MODEL_EXPORT_STATE_FAILED = 3;
+     */
+    FAILED = 3
+}
+/**
+ * Describes the enum tank.vision.v1.ModelExportState.
+ */
+export declare const ModelExportStateSchema: GenEnum<ModelExportState>;
+/**
  * @generated from service tank.vision.v1.ReconstructService
  */
 export declare const ReconstructService: GenService<{
@@ -590,5 +1003,39 @@ export declare const ReconstructService: GenService<{
         methodKind: "unary";
         input: typeof PlaceOnBoardRequestSchema;
         output: typeof PlaceOnBoardResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.vision.v1.ReconstructService.SetModelScale
+     */
+    setModelScale: {
+        methodKind: "unary";
+        input: typeof SetModelScaleRequestSchema;
+        output: typeof SetModelScaleResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.vision.v1.ReconstructService.ListModelFormats
+     */
+    listModelFormats: {
+        methodKind: "unary";
+        input: typeof ListModelFormatsRequestSchema;
+        output: typeof ListModelFormatsResponseSchema;
+    };
+    /**
+     * Starts writing the model in one format; poll GetModelExport until ready or failed.
+     *
+     * @generated from rpc tank.vision.v1.ReconstructService.ExportModel
+     */
+    exportModel: {
+        methodKind: "unary";
+        input: typeof ExportModelRequestSchema;
+        output: typeof ExportModelResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.vision.v1.ReconstructService.GetModelExport
+     */
+    getModelExport: {
+        methodKind: "unary";
+        input: typeof GetModelExportRequestSchema;
+        output: typeof GetModelExportResponseSchema;
     };
 }>;
