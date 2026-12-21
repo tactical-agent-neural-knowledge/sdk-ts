@@ -18,6 +18,7 @@ import { EnvironmentService } from "../contracts/tank/environment/v1/environment
 import { EnvVarService } from "../contracts/tank/envvars/v1/envvars_pb.js";
 import { type File, FilesService } from "../contracts/tank/files/v1/files_pb.js";
 import { MediaService } from "../contracts/tank/files/v1/media_pb.js";
+import { FlowService } from "../contracts/tank/flow/v1/flow_pb.js";
 import { GuideService } from "../contracts/tank/guide/v1/guide_pb.js";
 import { HostingService } from "../contracts/tank/hosting/v1/hosting_pb.js";
 import { ChatService, type Message, MessageKind, type PostMessageRequest } from "../contracts/tank/message/v1/message_pb.js";
@@ -225,6 +226,8 @@ export declare class TankClient {
     readonly neuralStudio: Client<typeof NeuralStudioService>;
     /** Camera to 3D: Neural reads a frame, neural-shape rebuilds the subject, Blueprint holds the model. */
     readonly reconstruct: Client<typeof ReconstructService>;
+    /** Flow: what the air does around any shape. Quotes, solved and estimated runs, forces and fields. */
+    readonly flow: Client<typeof FlowService>;
     readonly screenStudio: Client<typeof ScreenStudioService>;
     /** Neural looking after the library: risk flags, duplicate takes, questions and where a clip fits. */
     readonly neuralLibrary: Client<typeof NeuralLibraryService>;
