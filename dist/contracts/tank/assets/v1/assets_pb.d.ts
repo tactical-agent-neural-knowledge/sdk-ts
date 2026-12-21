@@ -46,7 +46,7 @@ export type Asset = Message<"tank.assets.v1.Asset"> & {
      */
     fileId: string;
     /**
-     * video | image | audio | document | other
+     * video | image | audio | document | model | other
      *
      * @generated from field: string kind = 5;
      */
@@ -198,6 +198,13 @@ export type Asset = Message<"tank.assets.v1.Asset"> & {
      * @generated from field: repeated string similar_asset_ids = 36;
      */
     similarAssetIds: string[];
+    /**
+     * For a model (kind "model"): the reconstruction it came from, for measurements, rescaling and
+     * export through ReconstructService.
+     *
+     * @generated from field: string reconstruction_id = 37;
+     */
+    reconstructionId: string;
 };
 /**
  * Describes the message tank.assets.v1.Asset.

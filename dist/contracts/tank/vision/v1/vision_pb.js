@@ -5,7 +5,7 @@ import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf
 /**
  * Describes the file tank/vision/v1/vision.proto.
  */
-export const file_tank_vision_v1_vision = /*@__PURE__*/ fileDesc("Cht0YW5rL3Zpc2lvbi92MS92aXNpb24ucHJvdG8SDnRhbmsudmlzaW9uLnYxIigKC1N1YmplY3RQYXJ0EgwKBG5hbWUYASABKAkSCwoDYm94GAIgAygCIpgCChFSZWNvbnN0cnVjdFBhcmFtcxIPCgdzdWJqZWN0GAEgASgJEhAKCGNhdGVnb3J5GAIgASgJEioKBXBhcnRzGAMgAygLMhsudGFuay52aXNpb24udjEuU3ViamVjdFBhcnQSCwoDYm94GAQgAygCEhQKDHZpc2libGVfc2lkZRgFIAEoCRISCgpzaXplX21pbl9tGAYgASgCEhIKCnNpemVfbWF4X20YByABKAISEQoJc2l6ZV9heGlzGAggASgJEg8KB2NvbG91cnMYCSADKAkSEQoJbWF0ZXJpYWxzGAogAygJEhIKCmNvbmZpZGVuY2UYCyABKAISDwoHZ3Vlc3NlZBgMIAEoCRINCgVjb2FjaBgNIAEoCSJKChBSZWFkRnJhbWVSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRISCgpmcmFtZV9qcGVnGAIgASgMEgwKBGhpbnQYAyABKAkiXQoRUmVhZEZyYW1lUmVzcG9uc2USMQoGcGFyYW1zGAEgASgLMiEudGFuay52aXNpb24udjEuUmVjb25zdHJ1Y3RQYXJhbXMSFQoNbm90aGluZ19mb3VuZBgCIAEoCCLdAQoaU3RhcnRSZWNvbnN0cnVjdGlvblJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSLQoEbW9kZRgDIAEoDjIfLnRhbmsudmlzaW9uLnYxLlJlY29uc3RydWN0TW9kZRIQCghmaWxlX2lkcxgEIAMoCRITCgtmcmFtZXNfanBlZxgFIAMoDBIMCgRoaW50GAYgASgJEjEKBnBhcmFtcxgHIAEoCzIhLnRhbmsudmlzaW9uLnYxLlJlY29uc3RydWN0UGFyYW1zIlUKG1N0YXJ0UmVjb25zdHJ1Y3Rpb25SZXNwb25zZRI2Cg5yZWNvbnN0cnVjdGlvbhgBIAEoCzIeLnRhbmsudmlzaW9uLnYxLlJlY29uc3RydWN0aW9uIp4DCg5SZWNvbnN0cnVjdGlvbhIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSLQoEbW9kZRgDIAEoDjIfLnRhbmsudmlzaW9uLnYxLlJlY29uc3RydWN0TW9kZRIvCgVzdGF0ZRgEIAEoDjIgLnRhbmsudmlzaW9uLnYxLlJlY29uc3RydWN0U3RhdGUSEAoIcHJvZ3Jlc3MYBSABKAISMQoGcGFyYW1zGAYgASgLMiEudGFuay52aXNpb24udjEuUmVjb25zdHJ1Y3RQYXJhbXMSFQoNbW9kZWxfZmlsZV9pZBgHIAEoCRIVCg1zcGxhdF9maWxlX2lkGAggASgJEhcKD3ByZXZpZXdfZmlsZV9pZBgJIAEoCRIOCgZzaXplX20YCiADKAISEQoJdHJpYW5nbGVzGAsgASgFEg0KBWVycm9yGAwgASgJEhIKCmNyZWF0ZWRfYXQYDSABKAkSEwoLZmluaXNoZWRfYXQYDiABKAkSEAoIYm9hcmRfaWQYDyABKAkSEQoJb2JqZWN0X2lkGBAgASgJIiYKGEdldFJlY29uc3RydWN0aW9uUmVxdWVzdBIKCgJpZBgBIAEoCSJTChlHZXRSZWNvbnN0cnVjdGlvblJlc3BvbnNlEjYKDnJlY29uc3RydWN0aW9uGAEgASgLMh4udGFuay52aXNpb24udjEuUmVjb25zdHJ1Y3Rpb24iKAoaV2F0Y2hSZWNvbnN0cnVjdGlvblJlcXVlc3QSCgoCaWQYASABKAkiVQobV2F0Y2hSZWNvbnN0cnVjdGlvblJlc3BvbnNlEjYKDnJlY29uc3RydWN0aW9uGAEgASgLMh4udGFuay52aXNpb24udjEuUmVjb25zdHJ1Y3Rpb24iQQoaTGlzdFJlY29uc3RydWN0aW9uc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg0KBWxpbWl0GAIgASgFIlYKG0xpc3RSZWNvbnN0cnVjdGlvbnNSZXNwb25zZRI3Cg9yZWNvbnN0cnVjdGlvbnMYASADKAsyHi50YW5rLnZpc2lvbi52MS5SZWNvbnN0cnVjdGlvbiJJChNQbGFjZU9uQm9hcmRSZXF1ZXN0EgoKAmlkGAEgASgJEhAKCGJvYXJkX2lkGAIgASgJEgkKAXgYAyABKAESCQoBeRgEIAEoASJNChRQbGFjZU9uQm9hcmRSZXNwb25zZRIQCghib2FyZF9pZBgBIAEoCRIQCghmcmFtZV9pZBgCIAEoCRIRCglvYmplY3RfaWQYAyABKAkqiAEKD1JlY29uc3RydWN0TW9kZRIgChxSRUNPTlNUUlVDVF9NT0RFX1VOU1BFQ0lGSUVEEAASGwoXUkVDT05TVFJVQ1RfTU9ERV9TSU5HTEUQARIaChZSRUNPTlNUUlVDVF9NT0RFX01VTFRJEAISGgoWUkVDT05TVFJVQ1RfTU9ERV9WSURFTxADKq0CChBSZWNvbnN0cnVjdFN0YXRlEiEKHVJFQ09OU1RSVUNUX1NUQVRFX1VOU1BFQ0lGSUVEEAASHAoYUkVDT05TVFJVQ1RfU1RBVEVfUVVFVUVEEAESHQoZUkVDT05TVFJVQ1RfU1RBVEVfUkVBRElORxACEhwKGFJFQ09OU1RSVUNUX1NUQVRFX1dBS0lORxADEiAKHFJFQ09OU1RSVUNUX1NUQVRFX1NFR01FTlRJTkcQBBIeChpSRUNPTlNUUlVDVF9TVEFURV9CVUlMRElORxAFEh8KG1JFQ09OU1RSVUNUX1NUQVRFX0ZJTklTSElORxAGEhoKFlJFQ09OU1RSVUNUX1NUQVRFX0RPTkUQBxIcChhSRUNPTlNUUlVDVF9TVEFURV9GQUlMRUQQCDL9BAoSUmVjb25zdHJ1Y3RTZXJ2aWNlElAKCVJlYWRGcmFtZRIgLnRhbmsudmlzaW9uLnYxLlJlYWRGcmFtZVJlcXVlc3QaIS50YW5rLnZpc2lvbi52MS5SZWFkRnJhbWVSZXNwb25zZRJuChNTdGFydFJlY29uc3RydWN0aW9uEioudGFuay52aXNpb24udjEuU3RhcnRSZWNvbnN0cnVjdGlvblJlcXVlc3QaKy50YW5rLnZpc2lvbi52MS5TdGFydFJlY29uc3RydWN0aW9uUmVzcG9uc2USaAoRR2V0UmVjb25zdHJ1Y3Rpb24SKC50YW5rLnZpc2lvbi52MS5HZXRSZWNvbnN0cnVjdGlvblJlcXVlc3QaKS50YW5rLnZpc2lvbi52MS5HZXRSZWNvbnN0cnVjdGlvblJlc3BvbnNlEnAKE1dhdGNoUmVjb25zdHJ1Y3Rpb24SKi50YW5rLnZpc2lvbi52MS5XYXRjaFJlY29uc3RydWN0aW9uUmVxdWVzdBorLnRhbmsudmlzaW9uLnYxLldhdGNoUmVjb25zdHJ1Y3Rpb25SZXNwb25zZTABEm4KE0xpc3RSZWNvbnN0cnVjdGlvbnMSKi50YW5rLnZpc2lvbi52MS5MaXN0UmVjb25zdHJ1Y3Rpb25zUmVxdWVzdBorLnRhbmsudmlzaW9uLnYxLkxpc3RSZWNvbnN0cnVjdGlvbnNSZXNwb25zZRJZCgxQbGFjZU9uQm9hcmQSIy50YW5rLnZpc2lvbi52MS5QbGFjZU9uQm9hcmRSZXF1ZXN0GiQudGFuay52aXNpb24udjEuUGxhY2VPbkJvYXJkUmVzcG9uc2VC0AEKEmNvbS50YW5rLnZpc2lvbi52MUILVmlzaW9uUHJvdG9QAVpTZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay92aXNpb24vdjE7dmlzaW9udjGiAgNUVliqAg5UYW5rLlZpc2lvbi5WMcoCDlRhbmtcVmlzaW9uXFYx4gIaVGFua1xWaXNpb25cVjFcR1BCTWV0YWRhdGHqAhBUYW5rOjpWaXNpb246OlYxYgZwcm90bzM");
+export const file_tank_vision_v1_vision = /*@__PURE__*/ fileDesc("Cht0YW5rL3Zpc2lvbi92MS92aXNpb24ucHJvdG8SDnRhbmsudmlzaW9uLnYxIigKC1N1YmplY3RQYXJ0EgwKBG5hbWUYASABKAkSCwoDYm94GAIgAygCIpgCChFSZWNvbnN0cnVjdFBhcmFtcxIPCgdzdWJqZWN0GAEgASgJEhAKCGNhdGVnb3J5GAIgASgJEioKBXBhcnRzGAMgAygLMhsudGFuay52aXNpb24udjEuU3ViamVjdFBhcnQSCwoDYm94GAQgAygCEhQKDHZpc2libGVfc2lkZRgFIAEoCRISCgpzaXplX21pbl9tGAYgASgCEhIKCnNpemVfbWF4X20YByABKAISEQoJc2l6ZV9heGlzGAggASgJEg8KB2NvbG91cnMYCSADKAkSEQoJbWF0ZXJpYWxzGAogAygJEhIKCmNvbmZpZGVuY2UYCyABKAISDwoHZ3Vlc3NlZBgMIAEoCRINCgVjb2FjaBgNIAEoCSJKChBSZWFkRnJhbWVSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRISCgpmcmFtZV9qcGVnGAIgASgMEgwKBGhpbnQYAyABKAkiXQoRUmVhZEZyYW1lUmVzcG9uc2USMQoGcGFyYW1zGAEgASgLMiEudGFuay52aXNpb24udjEuUmVjb25zdHJ1Y3RQYXJhbXMSFQoNbm90aGluZ19mb3VuZBgCIAEoCCLdAQoaU3RhcnRSZWNvbnN0cnVjdGlvblJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEhIKCmNoYW5uZWxfaWQYAiABKAkSLQoEbW9kZRgDIAEoDjIfLnRhbmsudmlzaW9uLnYxLlJlY29uc3RydWN0TW9kZRIQCghmaWxlX2lkcxgEIAMoCRITCgtmcmFtZXNfanBlZxgFIAMoDBIMCgRoaW50GAYgASgJEjEKBnBhcmFtcxgHIAEoCzIhLnRhbmsudmlzaW9uLnYxLlJlY29uc3RydWN0UGFyYW1zIlUKG1N0YXJ0UmVjb25zdHJ1Y3Rpb25SZXNwb25zZRI2Cg5yZWNvbnN0cnVjdGlvbhgBIAEoCzIeLnRhbmsudmlzaW9uLnYxLlJlY29uc3RydWN0aW9uIoEECg5SZWNvbnN0cnVjdGlvbhIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSLQoEbW9kZRgDIAEoDjIfLnRhbmsudmlzaW9uLnYxLlJlY29uc3RydWN0TW9kZRIvCgVzdGF0ZRgEIAEoDjIgLnRhbmsudmlzaW9uLnYxLlJlY29uc3RydWN0U3RhdGUSEAoIcHJvZ3Jlc3MYBSABKAISMQoGcGFyYW1zGAYgASgLMiEudGFuay52aXNpb24udjEuUmVjb25zdHJ1Y3RQYXJhbXMSFQoNbW9kZWxfZmlsZV9pZBgHIAEoCRIVCg1zcGxhdF9maWxlX2lkGAggASgJEhcKD3ByZXZpZXdfZmlsZV9pZBgJIAEoCRIOCgZzaXplX20YCiADKAISEQoJdHJpYW5nbGVzGAsgASgFEg0KBWVycm9yGAwgASgJEhIKCmNyZWF0ZWRfYXQYDSABKAkSEwoLZmluaXNoZWRfYXQYDiABKAkSEAoIYm9hcmRfaWQYDyABKAkSEQoJb2JqZWN0X2lkGBAgASgJEhQKDHNjYWxlX3NvdXJjZRgRIAEoCRIQCghhc3NldF9pZBgSIAEoCRISCgpzdXJmYWNlX20yGBMgASgBEhEKCXZvbHVtZV9tMxgUIAEoARISCgp3YXRlcnRpZ2h0GBUgASgIIiYKGEdldFJlY29uc3RydWN0aW9uUmVxdWVzdBIKCgJpZBgBIAEoCSJTChlHZXRSZWNvbnN0cnVjdGlvblJlc3BvbnNlEjYKDnJlY29uc3RydWN0aW9uGAEgASgLMh4udGFuay52aXNpb24udjEuUmVjb25zdHJ1Y3Rpb24iKAoaV2F0Y2hSZWNvbnN0cnVjdGlvblJlcXVlc3QSCgoCaWQYASABKAkiVQobV2F0Y2hSZWNvbnN0cnVjdGlvblJlc3BvbnNlEjYKDnJlY29uc3RydWN0aW9uGAEgASgLMh4udGFuay52aXNpb24udjEuUmVjb25zdHJ1Y3Rpb24iQQoaTGlzdFJlY29uc3RydWN0aW9uc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg0KBWxpbWl0GAIgASgFIlYKG0xpc3RSZWNvbnN0cnVjdGlvbnNSZXNwb25zZRI3Cg9yZWNvbnN0cnVjdGlvbnMYASADKAsyHi50YW5rLnZpc2lvbi52MS5SZWNvbnN0cnVjdGlvbiJJChNQbGFjZU9uQm9hcmRSZXF1ZXN0EgoKAmlkGAEgASgJEhAKCGJvYXJkX2lkGAIgASgJEgkKAXgYAyABKAESCQoBeRgEIAEoASJNChRQbGFjZU9uQm9hcmRSZXNwb25zZRIQCghib2FyZF9pZBgBIAEoCRIQCghmcmFtZV9pZBgCIAEoCRIRCglvYmplY3RfaWQYAyABKAkiQAoUU2V0TW9kZWxTY2FsZVJlcXVlc3QSCgoCaWQYASABKAkSDAoEYXhpcxgCIAEoCRIOCgZtZXRlcnMYAyABKAEiTwoVU2V0TW9kZWxTY2FsZVJlc3BvbnNlEjYKDnJlY29uc3RydWN0aW9uGAEgASgLMh4udGFuay52aXNpb24udjEuUmVjb25zdHJ1Y3Rpb24irwEKD01vZGVsRm9ybWF0SW5mbxIrCgZmb3JtYXQYASABKA4yGy50YW5rLnZpc2lvbi52MS5Nb2RlbEZvcm1hdBINCgVsYWJlbBgCIAEoCRIRCglleHRlbnNpb24YAyABKAkSDQoFZ3JvdXAYBCABKAkSDAoEbm90ZRgFIAEoCRIwCgxkZWZhdWx0X3VuaXQYBiABKA4yGi50YW5rLnZpc2lvbi52MS5MZW5ndGhVbml0IhkKF0xpc3RNb2RlbEZvcm1hdHNSZXF1ZXN0IkwKGExpc3RNb2RlbEZvcm1hdHNSZXNwb25zZRIwCgdmb3JtYXRzGAEgAygLMh8udGFuay52aXNpb24udjEuTW9kZWxGb3JtYXRJbmZvIo0CCgtNb2RlbEV4cG9ydBIKCgJpZBgBIAEoCRIZChFyZWNvbnN0cnVjdGlvbl9pZBgCIAEoCRIrCgZmb3JtYXQYAyABKA4yGy50YW5rLnZpc2lvbi52MS5Nb2RlbEZvcm1hdBIoCgR1bml0GAQgASgOMhoudGFuay52aXNpb24udjEuTGVuZ3RoVW5pdBIvCgVzdGF0ZRgFIAEoDjIgLnRhbmsudmlzaW9uLnYxLk1vZGVsRXhwb3J0U3RhdGUSDwoHZmlsZV9pZBgGIAEoCRIRCglmaWxlX25hbWUYByABKAkSDQoFYnl0ZXMYCCABKAMSDQoFbm90ZXMYCSADKAkSDQoFZXJyb3IYCiABKAkidwoSRXhwb3J0TW9kZWxSZXF1ZXN0EgoKAmlkGAEgASgJEisKBmZvcm1hdBgCIAEoDjIbLnRhbmsudmlzaW9uLnYxLk1vZGVsRm9ybWF0EigKBHVuaXQYAyABKA4yGi50YW5rLnZpc2lvbi52MS5MZW5ndGhVbml0IkIKE0V4cG9ydE1vZGVsUmVzcG9uc2USKwoGZXhwb3J0GAEgASgLMhsudGFuay52aXNpb24udjEuTW9kZWxFeHBvcnQiIwoVR2V0TW9kZWxFeHBvcnRSZXF1ZXN0EgoKAmlkGAEgASgJIkUKFkdldE1vZGVsRXhwb3J0UmVzcG9uc2USKwoGZXhwb3J0GAEgASgLMhsudGFuay52aXNpb24udjEuTW9kZWxFeHBvcnQqiAEKD1JlY29uc3RydWN0TW9kZRIgChxSRUNPTlNUUlVDVF9NT0RFX1VOU1BFQ0lGSUVEEAASGwoXUkVDT05TVFJVQ1RfTU9ERV9TSU5HTEUQARIaChZSRUNPTlNUUlVDVF9NT0RFX01VTFRJEAISGgoWUkVDT05TVFJVQ1RfTU9ERV9WSURFTxADKq0CChBSZWNvbnN0cnVjdFN0YXRlEiEKHVJFQ09OU1RSVUNUX1NUQVRFX1VOU1BFQ0lGSUVEEAASHAoYUkVDT05TVFJVQ1RfU1RBVEVfUVVFVUVEEAESHQoZUkVDT05TVFJVQ1RfU1RBVEVfUkVBRElORxACEhwKGFJFQ09OU1RSVUNUX1NUQVRFX1dBS0lORxADEiAKHFJFQ09OU1RSVUNUX1NUQVRFX1NFR01FTlRJTkcQBBIeChpSRUNPTlNUUlVDVF9TVEFURV9CVUlMRElORxAFEh8KG1JFQ09OU1RSVUNUX1NUQVRFX0ZJTklTSElORxAGEhoKFlJFQ09OU1RSVUNUX1NUQVRFX0RPTkUQBxIcChhSRUNPTlNUUlVDVF9TVEFURV9GQUlMRUQQCCqlAwoLTW9kZWxGb3JtYXQSHAoYTU9ERUxfRk9STUFUX1VOU1BFQ0lGSUVEEAASFAoQTU9ERUxfRk9STUFUX1NUTBABEhoKFk1PREVMX0ZPUk1BVF9TVExfQVNDSUkQAhIfChtNT0RFTF9GT1JNQVRfU1RMX1dBVEVSVElHSFQQAxIUChBNT0RFTF9GT1JNQVRfT0JKEAQSFAoQTU9ERUxfRk9STUFUX1BMWRAFEhQKEE1PREVMX0ZPUk1BVF9HTEIQBhIVChFNT0RFTF9GT1JNQVRfR0xURhAHEhQKEE1PREVMX0ZPUk1BVF9GQlgQCBIZChVNT0RFTF9GT1JNQVRfVEhSRUVfTUYQCRIUChBNT0RFTF9GT1JNQVRfRFhGEAoSFQoRTU9ERUxfRk9STUFUX1VTRFoQCxIUChBNT0RFTF9GT1JNQVRfVlRLEAwSFQoRTU9ERUxfRk9STUFUX1NURVAQDRIVChFNT0RFTF9GT1JNQVRfSUdFUxAOEhQKEE1PREVMX0ZPUk1BVF9PRkYQDxIUChBNT0RFTF9GT1JNQVRfREFFEBAqjAEKCkxlbmd0aFVuaXQSGwoXTEVOR1RIX1VOSVRfVU5TUEVDSUZJRUQQABIRCg1MRU5HVEhfVU5JVF9NEAESEgoOTEVOR1RIX1VOSVRfQ00QAhISCg5MRU5HVEhfVU5JVF9NTRADEhIKDkxFTkdUSF9VTklUX0lOEAQSEgoOTEVOR1RIX1VOSVRfRlQQBSqTAQoQTW9kZWxFeHBvcnRTdGF0ZRIiCh5NT0RFTF9FWFBPUlRfU1RBVEVfVU5TUEVDSUZJRUQQABIeChpNT0RFTF9FWFBPUlRfU1RBVEVfV09SS0lORxABEhwKGE1PREVMX0VYUE9SVF9TVEFURV9SRUFEWRACEh0KGU1PREVMX0VYUE9SVF9TVEFURV9GQUlMRUQQAzL7BwoSUmVjb25zdHJ1Y3RTZXJ2aWNlElAKCVJlYWRGcmFtZRIgLnRhbmsudmlzaW9uLnYxLlJlYWRGcmFtZVJlcXVlc3QaIS50YW5rLnZpc2lvbi52MS5SZWFkRnJhbWVSZXNwb25zZRJuChNTdGFydFJlY29uc3RydWN0aW9uEioudGFuay52aXNpb24udjEuU3RhcnRSZWNvbnN0cnVjdGlvblJlcXVlc3QaKy50YW5rLnZpc2lvbi52MS5TdGFydFJlY29uc3RydWN0aW9uUmVzcG9uc2USaAoRR2V0UmVjb25zdHJ1Y3Rpb24SKC50YW5rLnZpc2lvbi52MS5HZXRSZWNvbnN0cnVjdGlvblJlcXVlc3QaKS50YW5rLnZpc2lvbi52MS5HZXRSZWNvbnN0cnVjdGlvblJlc3BvbnNlEnAKE1dhdGNoUmVjb25zdHJ1Y3Rpb24SKi50YW5rLnZpc2lvbi52MS5XYXRjaFJlY29uc3RydWN0aW9uUmVxdWVzdBorLnRhbmsudmlzaW9uLnYxLldhdGNoUmVjb25zdHJ1Y3Rpb25SZXNwb25zZTABEm4KE0xpc3RSZWNvbnN0cnVjdGlvbnMSKi50YW5rLnZpc2lvbi52MS5MaXN0UmVjb25zdHJ1Y3Rpb25zUmVxdWVzdBorLnRhbmsudmlzaW9uLnYxLkxpc3RSZWNvbnN0cnVjdGlvbnNSZXNwb25zZRJZCgxQbGFjZU9uQm9hcmQSIy50YW5rLnZpc2lvbi52MS5QbGFjZU9uQm9hcmRSZXF1ZXN0GiQudGFuay52aXNpb24udjEuUGxhY2VPbkJvYXJkUmVzcG9uc2USXAoNU2V0TW9kZWxTY2FsZRIkLnRhbmsudmlzaW9uLnYxLlNldE1vZGVsU2NhbGVSZXF1ZXN0GiUudGFuay52aXNpb24udjEuU2V0TW9kZWxTY2FsZVJlc3BvbnNlEmUKEExpc3RNb2RlbEZvcm1hdHMSJy50YW5rLnZpc2lvbi52MS5MaXN0TW9kZWxGb3JtYXRzUmVxdWVzdBooLnRhbmsudmlzaW9uLnYxLkxpc3RNb2RlbEZvcm1hdHNSZXNwb25zZRJWCgtFeHBvcnRNb2RlbBIiLnRhbmsudmlzaW9uLnYxLkV4cG9ydE1vZGVsUmVxdWVzdBojLnRhbmsudmlzaW9uLnYxLkV4cG9ydE1vZGVsUmVzcG9uc2USXwoOR2V0TW9kZWxFeHBvcnQSJS50YW5rLnZpc2lvbi52MS5HZXRNb2RlbEV4cG9ydFJlcXVlc3QaJi50YW5rLnZpc2lvbi52MS5HZXRNb2RlbEV4cG9ydFJlc3BvbnNlQtABChJjb20udGFuay52aXNpb24udjFCC1Zpc2lvblByb3RvUAFaU2dpdGh1Yi5jb20vdGFjdGljYWwtYWdlbnQtbmV1cmFsLWtub3dsZWRnZS9jb250cmFjdHMvZ2VuL2dvL3RhbmsvdmlzaW9uL3YxO3Zpc2lvbnYxogIDVFZYqgIOVGFuay5WaXNpb24uVjHKAg5UYW5rXFZpc2lvblxWMeICGlRhbmtcVmlzaW9uXFYxXEdQQk1ldGFkYXRh6gIQVGFuazo6VmlzaW9uOjpWMWIGcHJvdG8z");
 /**
  * Describes the message tank.vision.v1.SubjectPart.
  * Use `create(SubjectPartSchema)` to create a new message.
@@ -81,6 +81,56 @@ export const PlaceOnBoardRequestSchema = /*@__PURE__*/ messageDesc(file_tank_vis
  * Use `create(PlaceOnBoardResponseSchema)` to create a new message.
  */
 export const PlaceOnBoardResponseSchema = /*@__PURE__*/ messageDesc(file_tank_vision_v1_vision, 14);
+/**
+ * Describes the message tank.vision.v1.SetModelScaleRequest.
+ * Use `create(SetModelScaleRequestSchema)` to create a new message.
+ */
+export const SetModelScaleRequestSchema = /*@__PURE__*/ messageDesc(file_tank_vision_v1_vision, 15);
+/**
+ * Describes the message tank.vision.v1.SetModelScaleResponse.
+ * Use `create(SetModelScaleResponseSchema)` to create a new message.
+ */
+export const SetModelScaleResponseSchema = /*@__PURE__*/ messageDesc(file_tank_vision_v1_vision, 16);
+/**
+ * Describes the message tank.vision.v1.ModelFormatInfo.
+ * Use `create(ModelFormatInfoSchema)` to create a new message.
+ */
+export const ModelFormatInfoSchema = /*@__PURE__*/ messageDesc(file_tank_vision_v1_vision, 17);
+/**
+ * Describes the message tank.vision.v1.ListModelFormatsRequest.
+ * Use `create(ListModelFormatsRequestSchema)` to create a new message.
+ */
+export const ListModelFormatsRequestSchema = /*@__PURE__*/ messageDesc(file_tank_vision_v1_vision, 18);
+/**
+ * Describes the message tank.vision.v1.ListModelFormatsResponse.
+ * Use `create(ListModelFormatsResponseSchema)` to create a new message.
+ */
+export const ListModelFormatsResponseSchema = /*@__PURE__*/ messageDesc(file_tank_vision_v1_vision, 19);
+/**
+ * Describes the message tank.vision.v1.ModelExport.
+ * Use `create(ModelExportSchema)` to create a new message.
+ */
+export const ModelExportSchema = /*@__PURE__*/ messageDesc(file_tank_vision_v1_vision, 20);
+/**
+ * Describes the message tank.vision.v1.ExportModelRequest.
+ * Use `create(ExportModelRequestSchema)` to create a new message.
+ */
+export const ExportModelRequestSchema = /*@__PURE__*/ messageDesc(file_tank_vision_v1_vision, 21);
+/**
+ * Describes the message tank.vision.v1.ExportModelResponse.
+ * Use `create(ExportModelResponseSchema)` to create a new message.
+ */
+export const ExportModelResponseSchema = /*@__PURE__*/ messageDesc(file_tank_vision_v1_vision, 22);
+/**
+ * Describes the message tank.vision.v1.GetModelExportRequest.
+ * Use `create(GetModelExportRequestSchema)` to create a new message.
+ */
+export const GetModelExportRequestSchema = /*@__PURE__*/ messageDesc(file_tank_vision_v1_vision, 23);
+/**
+ * Describes the message tank.vision.v1.GetModelExportResponse.
+ * Use `create(GetModelExportResponseSchema)` to create a new message.
+ */
+export const GetModelExportResponseSchema = /*@__PURE__*/ messageDesc(file_tank_vision_v1_vision, 24);
 /**
  * @generated from enum tank.vision.v1.ReconstructMode
  */
@@ -169,6 +219,164 @@ export var ReconstructState;
  * Describes the enum tank.vision.v1.ReconstructState.
  */
 export const ReconstructStateSchema = /*@__PURE__*/ enumDesc(file_tank_vision_v1_vision, 1);
+/**
+ * @generated from enum tank.vision.v1.ModelFormat
+ */
+export var ModelFormat;
+(function (ModelFormat) {
+    /**
+     * @generated from enum value: MODEL_FORMAT_UNSPECIFIED = 0;
+     */
+    ModelFormat[ModelFormat["UNSPECIFIED"] = 0] = "UNSPECIFIED";
+    /**
+     * binary STL
+     *
+     * @generated from enum value: MODEL_FORMAT_STL = 1;
+     */
+    ModelFormat[ModelFormat["STL"] = 1] = "STL";
+    /**
+     * @generated from enum value: MODEL_FORMAT_STL_ASCII = 2;
+     */
+    ModelFormat[ModelFormat["STL_ASCII"] = 2] = "STL_ASCII";
+    /**
+     * repaired, closed, outward normals: for CFD meshers
+     *
+     * @generated from enum value: MODEL_FORMAT_STL_WATERTIGHT = 3;
+     */
+    ModelFormat[ModelFormat["STL_WATERTIGHT"] = 3] = "STL_WATERTIGHT";
+    /**
+     * with its MTL and texture, zipped
+     *
+     * @generated from enum value: MODEL_FORMAT_OBJ = 4;
+     */
+    ModelFormat[ModelFormat["OBJ"] = 4] = "OBJ";
+    /**
+     * @generated from enum value: MODEL_FORMAT_PLY = 5;
+     */
+    ModelFormat[ModelFormat["PLY"] = 5] = "PLY";
+    /**
+     * @generated from enum value: MODEL_FORMAT_GLB = 6;
+     */
+    ModelFormat[ModelFormat["GLB"] = 6] = "GLB";
+    /**
+     * .gltf with its buffers and textures, zipped
+     *
+     * @generated from enum value: MODEL_FORMAT_GLTF = 7;
+     */
+    ModelFormat[ModelFormat["GLTF"] = 7] = "GLTF";
+    /**
+     * @generated from enum value: MODEL_FORMAT_FBX = 8;
+     */
+    ModelFormat[ModelFormat["FBX"] = 8] = "FBX";
+    /**
+     * @generated from enum value: MODEL_FORMAT_THREE_MF = 9;
+     */
+    ModelFormat[ModelFormat["THREE_MF"] = 9] = "THREE_MF";
+    /**
+     * 3D faces
+     *
+     * @generated from enum value: MODEL_FORMAT_DXF = 10;
+     */
+    ModelFormat[ModelFormat["DXF"] = 10] = "DXF";
+    /**
+     * @generated from enum value: MODEL_FORMAT_USDZ = 11;
+     */
+    ModelFormat[ModelFormat["USDZ"] = 11] = "USDZ";
+    /**
+     * legacy VTK polydata
+     *
+     * @generated from enum value: MODEL_FORMAT_VTK = 12;
+     */
+    ModelFormat[ModelFormat["VTK"] = 12] = "VTK";
+    /**
+     * faceted solid, not parametric
+     *
+     * @generated from enum value: MODEL_FORMAT_STEP = 13;
+     */
+    ModelFormat[ModelFormat["STEP"] = 13] = "STEP";
+    /**
+     * faceted surfaces, not parametric
+     *
+     * @generated from enum value: MODEL_FORMAT_IGES = 14;
+     */
+    ModelFormat[ModelFormat["IGES"] = 14] = "IGES";
+    /**
+     * @generated from enum value: MODEL_FORMAT_OFF = 15;
+     */
+    ModelFormat[ModelFormat["OFF"] = 15] = "OFF";
+    /**
+     * COLLADA
+     *
+     * @generated from enum value: MODEL_FORMAT_DAE = 16;
+     */
+    ModelFormat[ModelFormat["DAE"] = 16] = "DAE";
+})(ModelFormat || (ModelFormat = {}));
+/**
+ * Describes the enum tank.vision.v1.ModelFormat.
+ */
+export const ModelFormatSchema = /*@__PURE__*/ enumDesc(file_tank_vision_v1_vision, 2);
+/**
+ * @generated from enum tank.vision.v1.LengthUnit
+ */
+export var LengthUnit;
+(function (LengthUnit) {
+    /**
+     * the format's convention: millimetres for CAD, metres otherwise
+     *
+     * @generated from enum value: LENGTH_UNIT_UNSPECIFIED = 0;
+     */
+    LengthUnit[LengthUnit["UNSPECIFIED"] = 0] = "UNSPECIFIED";
+    /**
+     * @generated from enum value: LENGTH_UNIT_M = 1;
+     */
+    LengthUnit[LengthUnit["M"] = 1] = "M";
+    /**
+     * @generated from enum value: LENGTH_UNIT_CM = 2;
+     */
+    LengthUnit[LengthUnit["CM"] = 2] = "CM";
+    /**
+     * @generated from enum value: LENGTH_UNIT_MM = 3;
+     */
+    LengthUnit[LengthUnit["MM"] = 3] = "MM";
+    /**
+     * @generated from enum value: LENGTH_UNIT_IN = 4;
+     */
+    LengthUnit[LengthUnit["IN"] = 4] = "IN";
+    /**
+     * @generated from enum value: LENGTH_UNIT_FT = 5;
+     */
+    LengthUnit[LengthUnit["FT"] = 5] = "FT";
+})(LengthUnit || (LengthUnit = {}));
+/**
+ * Describes the enum tank.vision.v1.LengthUnit.
+ */
+export const LengthUnitSchema = /*@__PURE__*/ enumDesc(file_tank_vision_v1_vision, 3);
+/**
+ * @generated from enum tank.vision.v1.ModelExportState
+ */
+export var ModelExportState;
+(function (ModelExportState) {
+    /**
+     * @generated from enum value: MODEL_EXPORT_STATE_UNSPECIFIED = 0;
+     */
+    ModelExportState[ModelExportState["UNSPECIFIED"] = 0] = "UNSPECIFIED";
+    /**
+     * @generated from enum value: MODEL_EXPORT_STATE_WORKING = 1;
+     */
+    ModelExportState[ModelExportState["WORKING"] = 1] = "WORKING";
+    /**
+     * @generated from enum value: MODEL_EXPORT_STATE_READY = 2;
+     */
+    ModelExportState[ModelExportState["READY"] = 2] = "READY";
+    /**
+     * @generated from enum value: MODEL_EXPORT_STATE_FAILED = 3;
+     */
+    ModelExportState[ModelExportState["FAILED"] = 3] = "FAILED";
+})(ModelExportState || (ModelExportState = {}));
+/**
+ * Describes the enum tank.vision.v1.ModelExportState.
+ */
+export const ModelExportStateSchema = /*@__PURE__*/ enumDesc(file_tank_vision_v1_vision, 4);
 /**
  * @generated from service tank.vision.v1.ReconstructService
  */
