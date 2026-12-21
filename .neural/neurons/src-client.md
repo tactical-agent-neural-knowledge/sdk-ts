@@ -1,22 +1,17 @@
 # Neurons · src/client
 
-refreshed 2026-12-14 · 4336aa3b3e61
+refreshed 2026-12-21 · 1b0e147b766f
 
-- `createTankClient(opts)` (`client.ts` line 2105) is the entry point; every method lives on the `TankClient` class (line 334), and `index.ts` is the barrel for the `.` subpath.
-- Apps never dispatch raw store actions: `sendMessage`, `updateMessage`, `deleteMessage`, `joinChannel`, `leaveChannel`, `createChannel`, `setGoal`, `invite` and `markThreadRead` update the store optimistically and roll back on error.
-- `sendMessage` (line 809) mints the UUIDv7 `clientMsgId` at line 810 with `uuidv7(this.now(), this.randomBytes)`; `randomBytes` is injectable.
-- Send retries are capped by `MAX_SEND_ATTEMPTS` (6, `client.ts` line 295) with `SEND_TIMEOUT_MS` (15 s, line 297).
-- Trap: a persisted store is a first paint, not a sync point; the first open of a channel goes through `loadChannelTail` (line 724) so it takes the newest page instead of whatever was persisted.
-- `store.ts` holds all state: `TankState` (line 186) is the shape, `reduce(state, action)` (line 765) is the one transition function, and `unpackEnvelope()` (line 1521) turns a gateway envelope into an event payload.
-- `EventPayload` (`store.ts` line 1518) is a closed union; an unrecognised event arrives as `{ $typeName: "unknown", typeUrl, value }`, so `switch` narrowing keeps working.
-- `setSidebarLayout()` (`client.ts` line 1239) saves only the sidebar field, so a stale preferences save cannot reset it; the header of `sidebarLayout.ts` records that the layout rolls back when the server refuses.
-- `src/client/sidebarLayout.ts` is pure functions over `SidebarLayoutData` (`createGroup`, `renameGroup`, `deleteGroup`, `mergeGroups`, `moveChannel`, `toggleCollapsed`, `pruneLayout`); `MAX_CHANNEL_GROUPS` (30, line 21) and `MAX_GROUP_NAME` (40, line 22) are the limits, and `SIDEBAR_SECTIONS` (line 7) is the fixed section list.
-- `src/client/guest.ts` is the client for a guest from outside the workspace: `createGuestClient()` sends no cookie and no Authorization header, since every call carries the token from the guest's emailed link (`guestTokenFromPath()`).
-- `guest.ts` also parses and shapes guest invites: `parseGuestEmails()`, `guestInvites()`, `guestStateText()`; `GUEST_ADMISSION_POLL_MS` (2000) is the admission poll interval.
-- `src/client/guide.ts` holds every Guide sentence in `GUIDE_WORDS` (line 29); the server decides the steps, and copy is changed only in that file (its header).
-- `src/client/guide.ts` also does the placement arithmetic: `guideBox()` (line 242) and `guideRing()` (line 262) put a step's ring on the page; `getGuideSettings` (line 145) and `setGuideSettings` (line 150) persist guide preferences.
-- `src/client/deploy.ts` holds `DEPLOY_COPY` (line 15), `RELEASE_SECRETS_COPY` (line 47), `releaseSecretNameOk()` (line 74) and the `ReleaseState` type (line 79).
-- `src/client/uuidv7.ts` is `uuidv7(now, randomBytes)` (line 40) and `uuidv7Time()` (line 78); `cryptoRandomBytes` is the default source.
+- `src/client/client.ts` `TankClient` (class at line 353) is the one entry point apps use; `createTankClient` at line 2263 builds it from `TankClientOptions`.
+- Apps never dispatch raw store actions: `sendMessage`, `updateMessage`, `deleteMessage`, `joinChannel`, `leaveChannel`, `createChannel`, `setGoal`, `invite`, `markThreadRead` and `startProductTrial` update the store optimistically and roll back on error.
+- `src/client/store.ts` owns the state: `TankState` (line 189), `initialState` (275) and the `Action` union (315); `AGENT_STATUS_TTL_MS` is 30 s (line 273) and `TYPING_TTL_MS` is 5 s (line 271).
+- Notifications, agent runs (`runsById`, `runsByThread`), files (`filesById`) and thread read state (`threadReadStates`) live in the store, so web and mobile keep no side stores.
+- `src/client/realtime.ts` `RealtimeClient` (line 145) owns the websocket session; its "back online" signal is injected through `OnlineSignal` (line 103), defaulting to `browserOnlineSignal` (line 106).
+- `src/client/upload.ts` `putUpload` (line 85) does the PUT with XHR progress and a fetch fallback; `UploadError` (line 43) is the error class it defines.
+- `src/client/storage.ts` defines `TankStorage` as a string key/value store; `MemoryStorage` is for tests, `storage-idb.ts` `IndexedDbStorage` is for web.
+- `src/client/guide.ts` holds the Guide words (`GUIDE_WORDS`, line 29) and `TANK_APP_ID` (`"tank"`, line 85); `src/client/models.ts` holds the Neural model choices.
+- Tests sit beside the code (about 42 `*.test.ts` files); the store and client tests live in `store.test.ts` and `client.test.ts`.
 
 ## Verified
-- At 4336aa3b3e61 on node v22.23.5: `pnpm lint` exit 0; `pnpm typecheck` exit 0; `pnpm vitest run src/client/guest.test.ts src/client/guide.test.ts` passed.
+- `pnpm exec vitest run src/client/guide.test.ts src/react/hooks.test.tsx src/topo`: 41 passed.
+- `pnpm exec vitest run src/client/guide.test.ts` (with `src/exports.test.ts`, `src/react/history.test.ts`, `src/blocks/runTone.test.ts`): part of the 33 passed.
