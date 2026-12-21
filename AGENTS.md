@@ -1,4 +1,4 @@
-# Neural Knowledge by TANK · refreshed 2026-12-14 · 4336aa3b3e61
+# Neural Knowledge by TANK · refreshed 2026-12-21 · 1b0e147b766f
 
 This repository is the npm package `@tactical-agent-neural-knowledge/sdk`, the shared TypeScript client, React hooks, design tokens and block renderers for TANK's apps.
 It talks to TANK's gateway over Connect, keeps the state in one store with an optimistic outbox, and renders agent output as blocks for web (MUI) and mobile (react-native-paper).
@@ -7,45 +7,47 @@ Consumers (`web`, `mobile`, `agent-runner`) install it as a git dependency pinne
 ## Commands
 - `pnpm install --frozen-lockfile` installs dependencies (pnpm 11, Node 24).
 - `pnpm check` runs the whole local gate: lint, typecheck, test, build and the `dist/` diff.
-- `pnpm lint` runs `biome check .`; `pnpm format` runs it with `--write`.
+- `pnpm lint` runs `biome check .`; `pnpm format` runs it with `--write`. Verified: exit 0, 4 warnings.
 - `pnpm typecheck` runs `tsc -p tsconfig.json --noEmit`.
 - `pnpm test` runs `vitest run`; `pnpm test:watch` runs Vitest in watch mode.
-- `pnpm vitest run <file>` runs one test file while developing.
+- `pnpm exec vitest run <file>` runs one test file while developing (verified for `src/exports.test.ts`, `src/client/guide.test.ts`, `src/react/hooks.test.tsx`).
 - `pnpm build` runs `rm -rf dist && tsc -p tsconfig.build.json`; commit the rebuilt `dist/`.
 - `pnpm sync-contracts <contracts-sha>` re-vendors `src/contracts/tank` and updates `src/contracts/VERSION`.
-- `pnpm vitest run -u src/blocks-web` (or `src/blocks-native`) updates renderer snapshots, only for a deliberate visual change.
+- `pnpm exec vitest run -u src/blocks-web` (or `src/blocks-native`) updates renderer snapshots, only for a deliberate visual change.
+- `node --test integrations/fcp/fcpxml.test.js` and `cd integrations/resolve/scripts && python3 -m unittest` run the editor integrations' tests (verified: 4 pass; 8 OK).
 
 ## Areas
-- `.` (root): package manifest, configs and CI gate; read `.neural/neurons/root.md`.
+- `.` (root): package manifest, configs and the CI gate; read `.neural/neurons/root.md`.
+- `integrations`: TANK Review panels for Premiere Pro, DaVinci Resolve and Final Cut Pro, not part of `dist/`; read `.neural/neurons/integrations.md`.
 - `scripts`: `scripts/sync-contracts.sh`, the contracts re-vendor; read `.neural/neurons/scripts.md`.
 - `src`: subpath folders and the export guard `src/exports.test.ts`; read `.neural/neurons/src.md`.
-- `src/blocks`: block types, builders, normalizer, `runTone`, approval gate rules; read `.neural/neurons/src-blocks.md`.
+- `src/blocks`: block types, builders, normalizer and `runTone`; read `.neural/neurons/src-blocks.md`.
 - `src/blocks-web`: MUI block renderers; read `.neural/neurons/src-blocks-web.md`.
 - `src/blocks-native`: react-native-paper renderers, the only place `react-native` may be imported; read `.neural/neurons/src-blocks-native.md`.
-- `src/client`: `TankClient`, the store, guest client, guide, deploy and sidebar layout; read `.neural/neurons/src-client.md`.
-- `src/contracts`: vendored generated contracts and namespaced barrel; read `.neural/neurons/src-contracts.md`.
+- `src/client`: `TankClient`, the store, realtime, outbox, upload and storage adapters; read `.neural/neurons/src-client.md`.
+- `src/contracts`: vendored generated protobuf types and the namespaced barrel; read `.neural/neurons/src-contracts.md`.
 - `src/design`: tokens, fonts, MUI options, Paper theme and contrast; read `.neural/neurons/src-design.md`.
 - `src/react`: provider and hooks over the store; read `.neural/neurons/src-react.md`.
 - `src/test`: fake gateway, fixture definitions and the react-native stand-ins (never built); read `.neural/neurons/src-test.md`.
 - `src/topo`: topo visibility and search marks; read `.neural/neurons/src-topo.md`.
 
 ## Rules
-- `CLAUDE.md`: "Editing `dist/` by hand (run `pnpm build`)" is prohibited.
-- `CLAUDE.md`: "editing `src/contracts/tank/` by hand (run the sync script)" is prohibited.
-- `CLAUDE.md`: "importing `react-native` / `react-native-paper` outside `src/blocks-native`" is prohibited (`src/exports.test.ts` scans `src/` and `dist/`).
-- `CLAUDE.md`: "`link:`/`file:` deps in a PR" is prohibited.
-- `CLAUDE.md`: "pushing without committing the rebuilt `dist/`" is prohibited.
-- `CLAUDE.md`: "adding a non-optional peer that the client subpath would drag into node/mobile" is prohibited.
-- `CLAUDE.md`: "message bodies anywhere but the store (no logging of `text`)" is prohibited.
-- `CLAUDE.md`: "Biome not ESLint+Prettier; Vitest not Jest."
-- `tsconfig.json` is strict with `noUncheckedIndexedAccess` and `noUnusedLocals`; narrow every array index.
+- From `CLAUDE.md`: "Editing `dist/` by hand (run `pnpm build`)" is prohibited.
+- From `CLAUDE.md`: "editing `src/contracts/tank/` by hand (run the sync script)" is prohibited.
+- From `CLAUDE.md`: "importing `react-native` / `react-native-paper` outside `src/blocks-native`" is prohibited; `src/exports.test.ts` scans `src/` and `dist/`.
+- From `CLAUDE.md`: "`link:`/`file:` deps in a PR" are prohibited, and so is "pushing without committing the rebuilt `dist/`".
+- From `CLAUDE.md`: "adding a non-optional peer that the client subpath would drag into node/mobile" is prohibited.
+- From `CLAUDE.md`: "message bodies anywhere but the store (no logging of `text`)" is prohibited.
+- From `CLAUDE.md`: "Biome not ESLint+Prettier; Vitest not Jest" are decided; do not reintroduce them.
+- From `tsconfig.json`: strict with `noUncheckedIndexedAccess`, `noUnusedLocals` and `verbatimModuleSyntax`.
 
 ## Before changing anything
-- Run `pnpm check` before opening a pull request; it is the same gate TANK runs.
-- If the change touches a renderer, run its snapshot tests and say whether the snapshot changed on purpose.
-- If the change touches `dist/`-visible code, run `pnpm build` and commit the rebuilt `dist/` in the same commit.
-- The "TANK checks" run on the pull request is the verification; a red check is read with TANK's check tools, not by re-pushing.
-- Pull requests merge after a person approves them in TANK; consumers bump their pinned sha after that.
+- Run `pnpm check` before a pull request; it is the same gate TANK runs (`.tank/checks.yaml`, job `check`).
+- Changing any `src/` behaviour means `pnpm build` and committing the rebuilt `dist/` in the same change.
+- Change the contracts only with `pnpm sync-contracts <sha>`; `src/contracts/VERSION` is the pin.
+- Renderer snapshots change only for a deliberate visual change, with `pnpm exec vitest run -u` on that folder.
+- TANK's checks run on every push and pull request; a green "TANK checks" run is the artifact, and there is no deploy step.
+- Consumers bump the commit sha in their own `package.json`; this repo does not publish to a registry.
 
 ## Neural Knowledge
-The Neural Knowledge layer in `.neural/` is generated by TANK and refreshed on every default-branch push; `AGENTS.md` and the neuron files under `.neural/neurons/` are rewritten by that refresh. Edits made by hand are overwritten, so change the code or its docs instead.
+The Neural Knowledge layer is generated by TANK, lives in `.neural/` (`map.yaml`, `index.json`, `neurons/`) and this file, and is refreshed on every default-branch push. Edits made by hand are overwritten on the next refresh, so change the code and let the layer follow.
