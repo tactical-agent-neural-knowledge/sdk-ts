@@ -25,6 +25,7 @@ import { ChatService, type Message, MessageKind, type PostMessageRequest } from 
 import { MonitorService, type Widget } from "../contracts/tank/monitor/v1/monitor_pb.js";
 import { type Notification, NotificationService } from "../contracts/tank/notification/v1/notification_pb.js";
 import { type DescribeStatusResponse, type Presence, PresenceService, type PresenceStatus } from "../contracts/tank/presence/v1/presence_pb.js";
+import { PublicResultCatalogService, ResultCatalogService } from "../contracts/tank/results/v1/results_pb.js";
 import { CollabService } from "../contracts/tank/review/v1/collab_pb.js";
 import { NeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { ReviewService } from "../contracts/tank/review/v1/review_pb.js";
@@ -228,6 +229,10 @@ export declare class TankClient {
     readonly reconstruct: Client<typeof ReconstructService>;
     /** Flow: what the air does around any shape. Quotes, solved and estimated runs, forces and fields. */
     readonly flow: Client<typeof FlowService>;
+    /** The results catalog: 3D Maker builds and their Flow numbers by vertical (cyclist first), scored and published. */
+    readonly results: Client<typeof ResultCatalogService>;
+    /** Published catalog entries, read with no sign-in. */
+    readonly publicResults: Client<typeof PublicResultCatalogService>;
     readonly screenStudio: Client<typeof ScreenStudioService>;
     /** Neural looking after the library: risk flags, duplicate takes, questions and where a clip fits. */
     readonly neuralLibrary: Client<typeof NeuralLibraryService>;
