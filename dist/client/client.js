@@ -21,6 +21,7 @@ import { EnvVarService } from "../contracts/tank/envvars/v1/envvars_pb.js";
 import { FilesService } from "../contracts/tank/files/v1/files_pb.js";
 import { MediaService } from "../contracts/tank/files/v1/media_pb.js";
 import { FlowService } from "../contracts/tank/flow/v1/flow_pb.js";
+import { PublicResultCatalogService, ResultCatalogService, } from "../contracts/tank/results/v1/results_pb.js";
 import { GuideService } from "../contracts/tank/guide/v1/guide_pb.js";
 import { HostingService } from "../contracts/tank/hosting/v1/hosting_pb.js";
 import { ChatService, MessageKind, MessageSchema, PostMessageRequestSchema, } from "../contracts/tank/message/v1/message_pb.js";
@@ -116,6 +117,10 @@ export class TankClient {
     reconstruct;
     /** Flow: what the air does around any shape. Quotes, solved and estimated runs, forces and fields. */
     flow;
+    /** The results catalog: 3D Maker builds and their Flow numbers by vertical (cyclist first), scored and published. */
+    results;
+    /** Published catalog entries, read with no sign-in. */
+    publicResults;
     screenStudio;
     /** Neural looking after the library: risk flags, duplicate takes, questions and where a clip fits. */
     neuralLibrary;
@@ -217,6 +222,8 @@ export class TankClient {
         this.neuralStudio = createClient(NeuralStudioService, this.transport);
         this.reconstruct = createClient(ReconstructService, this.transport);
         this.flow = createClient(FlowService, this.transport);
+        this.results = createClient(ResultCatalogService, this.transport);
+        this.publicResults = createClient(PublicResultCatalogService, this.transport);
         this.screenStudio = createClient(ScreenStudioService, this.transport);
         this.neuralLibrary = createClient(NeuralLibraryService, this.transport);
         this.capture = createClient(CaptureService, this.transport);

@@ -20,6 +20,13 @@ export type SubjectPart = Message<"tank.vision.v1.SubjectPart"> & {
      * @generated from field: repeated float box = 2;
      */
     box: number[];
+    /**
+     * Build the part closed: fill what shows through it in the cut-out (a disc wheel, a spoked
+     * wheel, a mesh chair back), because a model built from one view cannot keep thin gaps.
+     *
+     * @generated from field: bool solid = 3;
+     */
+    solid: boolean;
 };
 /**
  * Describes the message tank.vision.v1.SubjectPart.

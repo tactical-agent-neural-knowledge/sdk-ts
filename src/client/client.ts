@@ -56,6 +56,7 @@ import {
   PresenceService,
   type PresenceStatus,
 } from "../contracts/tank/presence/v1/presence_pb.js";
+import { PublicResultCatalogService, ResultCatalogService } from "../contracts/tank/results/v1/results_pb.js";
 import { CollabService } from "../contracts/tank/review/v1/collab_pb.js";
 import { NeuralReviewService } from "../contracts/tank/review/v1/neural_pb.js";
 import { ReviewService } from "../contracts/tank/review/v1/review_pb.js";
@@ -378,6 +379,10 @@ export class TankClient {
   readonly reconstruct: Client<typeof ReconstructService>;
   /** Flow: what the air does around any shape. Quotes, solved and estimated runs, forces and fields. */
   readonly flow: Client<typeof FlowService>;
+  /** The results catalog: 3D Maker builds and their Flow numbers by vertical (cyclist first), scored and published. */
+  readonly results: Client<typeof ResultCatalogService>;
+  /** Published catalog entries, read with no sign-in. */
+  readonly publicResults: Client<typeof PublicResultCatalogService>;
   readonly screenStudio: Client<typeof ScreenStudioService>;
   /** Neural looking after the library: risk flags, duplicate takes, questions and where a clip fits. */
   readonly neuralLibrary: Client<typeof NeuralLibraryService>;
@@ -481,6 +486,8 @@ export class TankClient {
     this.neuralStudio = createClient(NeuralStudioService, this.transport);
     this.reconstruct = createClient(ReconstructService, this.transport);
     this.flow = createClient(FlowService, this.transport);
+    this.results = createClient(ResultCatalogService, this.transport);
+    this.publicResults = createClient(PublicResultCatalogService, this.transport);
     this.screenStudio = createClient(ScreenStudioService, this.transport);
     this.neuralLibrary = createClient(NeuralLibraryService, this.transport);
     this.capture = createClient(CaptureService, this.transport);
