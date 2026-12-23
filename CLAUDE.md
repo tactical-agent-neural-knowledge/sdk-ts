@@ -7,8 +7,8 @@ No cloud identity: this repo touches no AWS account, cluster or store. CI only (
 
 ## Purpose + stack
 One npm package, `@tactical-agent-neural-knowledge/sdk`, repo root is the package. TypeScript 5.9 strict, ESM only,
-built with `tsc` to `dist/` — **`dist/` is committed** because consumers (`web`, `mobile`, `agent-runner`) install it as
-a git dependency `github:tactical-agent-neural-knowledge/sdk-ts#<sha>` with no registry or token. pnpm 11, Node 24,
+built with `tsc` to `dist/` — **`dist/` is committed** because consumers (`web`, `mobile`) pack it at a sha
+with no build: the repo is private (2026-12-23), so each commits `vendor/sdk-<sha12>.tgz` (its `scripts/sync-sdk.sh <sha>`). pnpm 11, Node 24,
 Biome 2, Vitest. Runtime deps: `@bufbuild/protobuf`, `@connectrpc/connect(-web)`, `idb`. Peers (optional): React 19,
 MUI 7 + Emotion (`blocks-web` only), `react-native` + `react-native-paper` 5 (`blocks-native` only).
 

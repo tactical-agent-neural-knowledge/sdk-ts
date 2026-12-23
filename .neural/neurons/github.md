@@ -11,7 +11,7 @@ refreshed 2026-10-08 · 83a77f18cf88
 - `deps` job: installs trivy 0.75.0, `trivy fs . --scanners vuln --ignore-unfixed`, blocks on `CRITICAL`/`HIGH` with a fix available (SLA documented in the step: CRITICAL 7 days, HIGH 30, MEDIUM 90, LOW next routine bump). Two vulnerability-DB mirrors are configured because the anonymous pull is rate-limited.
 - Both jobs treat "no report file" as a hard failure (`::error::... produced no report`), not a pass — an unknown scan result must never read as clean.
 - `--frozen-lockfile` means `pnpm-lock.yaml` must be committed alongside any `package.json` dependency change or install fails before a single check runs.
-- There is no deploy workflow and no publish step: the artifact is a green `main` sha, and consumers (`web`, `mobile`, `agent-runner`) bump `github:tactical-agent-neural-knowledge/sdk-ts#<sha>` in their own `package.json`. Neither workflow holds a deploy credential.
+- There is no deploy workflow and no publish step: the artifact is a green `main` sha, and consumers (`web`, `mobile`) repack it at a sha into their committed `vendor/sdk-<sha12>.tgz` with their own `scripts/sync-sdk.sh <sha>` (the repo is private since 2026-12-23). Neither workflow holds a deploy credential.
 - `../bin/ci-wait sdk-ts [sha]` is the sanctioned way to wait on a run (`CLAUDE.md` command vocabulary); `gh` is scoped with `--repo` because this repo has no cloud identity.
 - Node and pnpm versions in `ci.yml` must track `engines.node` (`>=24`) and `packageManager` (`pnpm@11.9.0`) in `package.json`; the React/jsdom suites are the part that actually breaks on an older Node.
 

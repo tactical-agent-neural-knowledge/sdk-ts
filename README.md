@@ -4,14 +4,16 @@ The TANK TypeScript SDK: typed Connect clients for every API service, the realti
 message store with an optimistic outbox, React hooks, the brand design tokens (MUI + Paper themes), and the
 `blocks` card model with its MUI renderer.
 
-One package, ESM only, TypeScript 5.9 strict. `dist/` is committed so it installs straight from git.
+One package, ESM only, TypeScript 5.9 strict. `dist/` is committed so it packs without a build.
 
 ## Install
 
-No registry, no token. Pin a commit:
+This repository is private (2026-12-23), so no consumer's build fetches it. Each consumer (web, mobile) commits
+the package packed at a commit as `vendor/sdk-<sha12>.tgz` and installs it with `file:`; its
+`scripts/sync-sdk.sh <sha>` fetches this repository with git access, runs `npm pack` and updates the lockfile:
 
 ```sh
-pnpm add "github:tactical-agent-neural-knowledge/sdk-ts#<sha>"
+scripts/sync-sdk.sh <sha>
 ```
 
 Peer dependencies (only for the subpaths that need them): `react` ^19, `react-dom` ^19 (`./react`, `./blocks-web`),
