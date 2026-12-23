@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # sync-contracts.sh <sha>
-# Vendors the generated TypeScript from the public contracts repo at <sha> into
+# Vendors the generated TypeScript from the contracts repo (private; needs git access) at <sha> into
 # src/contracts/tank and records the sha in src/contracts/VERSION. Never edit
 # src/contracts/tank by hand: rerun this script with a newer sha instead.
 set -euo pipefail
