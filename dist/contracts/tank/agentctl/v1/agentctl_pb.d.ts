@@ -9848,6 +9848,489 @@ export type BlameRepoFileResponse = Message<"tank.agentctl.v1.BlameRepoFileRespo
  */
 export declare const BlameRepoFileResponseSchema: GenMessage<BlameRepoFileResponse>;
 /**
+ * @generated from message tank.agentctl.v1.EditorSandbox
+ */
+export type EditorSandbox = Message<"tank.agentctl.v1.EditorSandbox"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string workspace_id = 2;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string channel_id = 3;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string thread_root_id = 4;
+     */
+    threadRootId: string;
+    /**
+     * @generated from field: string person_id = 5;
+     */
+    personId: string;
+    /**
+     * @generated from field: string repo = 6;
+     */
+    repo: string;
+    /**
+     * @generated from field: string branch = 7;
+     */
+    branch: string;
+    /**
+     * "starting" | "installing" | "ready" | "stopped" | "failed"
+     *
+     * @generated from field: string state = 8;
+     */
+    state: string;
+    /**
+     * @generated from field: string reason = 9;
+     */
+    reason: string;
+    /**
+     * @generated from field: string preview_url = 10;
+     */
+    previewUrl: string;
+    /**
+     * @generated from field: string setup = 11;
+     */
+    setup: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp started_at = 12;
+     */
+    startedAt?: Timestamp;
+    /**
+     * @generated from field: google.protobuf.Timestamp last_used_at = 13;
+     */
+    lastUsedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.agentctl.v1.EditorSandbox.
+ * Use `create(EditorSandboxSchema)` to create a new message.
+ */
+export declare const EditorSandboxSchema: GenMessage<EditorSandbox>;
+/**
+ * @generated from message tank.agentctl.v1.StartEditorSandboxRequest
+ */
+export type StartEditorSandboxRequest = Message<"tank.agentctl.v1.StartEditorSandboxRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string channel_id = 2;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string thread_root_id = 3;
+     */
+    threadRootId: string;
+    /**
+     * @generated from field: string person_id = 4;
+     */
+    personId: string;
+    /**
+     * @generated from field: string repo = 5;
+     */
+    repo: string;
+    /**
+     * empty = the default branch
+     *
+     * @generated from field: string branch = 6;
+     */
+    branch: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.StartEditorSandboxRequest.
+ * Use `create(StartEditorSandboxRequestSchema)` to create a new message.
+ */
+export declare const StartEditorSandboxRequestSchema: GenMessage<StartEditorSandboxRequest>;
+/**
+ * @generated from message tank.agentctl.v1.StartEditorSandboxResponse
+ */
+export type StartEditorSandboxResponse = Message<"tank.agentctl.v1.StartEditorSandboxResponse"> & {
+    /**
+     * @generated from field: tank.agentctl.v1.EditorSandbox sandbox = 1;
+     */
+    sandbox?: EditorSandbox;
+    /**
+     * "ok" | "denied" | "busy"
+     *
+     * @generated from field: string status = 2;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 3;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.StartEditorSandboxResponse.
+ * Use `create(StartEditorSandboxResponseSchema)` to create a new message.
+ */
+export declare const StartEditorSandboxResponseSchema: GenMessage<StartEditorSandboxResponse>;
+/**
+ * @generated from message tank.agentctl.v1.GetEditorSandboxRequest
+ */
+export type GetEditorSandboxRequest = Message<"tank.agentctl.v1.GetEditorSandboxRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * a sandbox answers only the person it was started for
+     *
+     * @generated from field: string person_id = 3;
+     */
+    personId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.GetEditorSandboxRequest.
+ * Use `create(GetEditorSandboxRequestSchema)` to create a new message.
+ */
+export declare const GetEditorSandboxRequestSchema: GenMessage<GetEditorSandboxRequest>;
+/**
+ * @generated from message tank.agentctl.v1.GetEditorSandboxResponse
+ */
+export type GetEditorSandboxResponse = Message<"tank.agentctl.v1.GetEditorSandboxResponse"> & {
+    /**
+     * @generated from field: tank.agentctl.v1.EditorSandbox sandbox = 1;
+     */
+    sandbox?: EditorSandbox;
+    /**
+     * "ok" | "missing"
+     *
+     * @generated from field: string status = 2;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 3;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.GetEditorSandboxResponse.
+ * Use `create(GetEditorSandboxResponseSchema)` to create a new message.
+ */
+export declare const GetEditorSandboxResponseSchema: GenMessage<GetEditorSandboxResponse>;
+/**
+ * @generated from message tank.agentctl.v1.StopEditorSandboxRequest
+ */
+export type StopEditorSandboxRequest = Message<"tank.agentctl.v1.StopEditorSandboxRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: string person_id = 3;
+     */
+    personId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.StopEditorSandboxRequest.
+ * Use `create(StopEditorSandboxRequestSchema)` to create a new message.
+ */
+export declare const StopEditorSandboxRequestSchema: GenMessage<StopEditorSandboxRequest>;
+/**
+ * @generated from message tank.agentctl.v1.StopEditorSandboxResponse
+ */
+export type StopEditorSandboxResponse = Message<"tank.agentctl.v1.StopEditorSandboxResponse"> & {};
+/**
+ * Describes the message tank.agentctl.v1.StopEditorSandboxResponse.
+ * Use `create(StopEditorSandboxResponseSchema)` to create a new message.
+ */
+export declare const StopEditorSandboxResponseSchema: GenMessage<StopEditorSandboxResponse>;
+/**
+ * @generated from message tank.agentctl.v1.OpenEditorTerminalRequest
+ */
+export type OpenEditorTerminalRequest = Message<"tank.agentctl.v1.OpenEditorTerminalRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: string person_id = 3;
+     */
+    personId: string;
+    /**
+     * @generated from field: uint32 cols = 4;
+     */
+    cols: number;
+    /**
+     * @generated from field: uint32 rows = 5;
+     */
+    rows: number;
+    /**
+     * @generated from field: string terminal_id = 6;
+     */
+    terminalId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.OpenEditorTerminalRequest.
+ * Use `create(OpenEditorTerminalRequestSchema)` to create a new message.
+ */
+export declare const OpenEditorTerminalRequestSchema: GenMessage<OpenEditorTerminalRequest>;
+/**
+ * @generated from message tank.agentctl.v1.OpenEditorTerminalResponse
+ */
+export type OpenEditorTerminalResponse = Message<"tank.agentctl.v1.OpenEditorTerminalResponse"> & {
+    /**
+     * @generated from field: string terminal_id = 1;
+     */
+    terminalId: string;
+    /**
+     * @generated from field: bytes data = 2;
+     */
+    data: Uint8Array;
+    /**
+     * @generated from field: bool exited = 3;
+     */
+    exited: boolean;
+    /**
+     * @generated from field: int32 exit_code = 4;
+     */
+    exitCode: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.OpenEditorTerminalResponse.
+ * Use `create(OpenEditorTerminalResponseSchema)` to create a new message.
+ */
+export declare const OpenEditorTerminalResponseSchema: GenMessage<OpenEditorTerminalResponse>;
+/**
+ * @generated from message tank.agentctl.v1.WriteEditorTerminalRequest
+ */
+export type WriteEditorTerminalRequest = Message<"tank.agentctl.v1.WriteEditorTerminalRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: string person_id = 3;
+     */
+    personId: string;
+    /**
+     * @generated from field: string terminal_id = 4;
+     */
+    terminalId: string;
+    /**
+     * @generated from field: bytes data = 5;
+     */
+    data: Uint8Array;
+    /**
+     * @generated from field: uint32 cols = 6;
+     */
+    cols: number;
+    /**
+     * @generated from field: uint32 rows = 7;
+     */
+    rows: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.WriteEditorTerminalRequest.
+ * Use `create(WriteEditorTerminalRequestSchema)` to create a new message.
+ */
+export declare const WriteEditorTerminalRequestSchema: GenMessage<WriteEditorTerminalRequest>;
+/**
+ * @generated from message tank.agentctl.v1.WriteEditorTerminalResponse
+ */
+export type WriteEditorTerminalResponse = Message<"tank.agentctl.v1.WriteEditorTerminalResponse"> & {};
+/**
+ * Describes the message tank.agentctl.v1.WriteEditorTerminalResponse.
+ * Use `create(WriteEditorTerminalResponseSchema)` to create a new message.
+ */
+export declare const WriteEditorTerminalResponseSchema: GenMessage<WriteEditorTerminalResponse>;
+/**
+ * @generated from message tank.agentctl.v1.EditorSandboxTool
+ */
+export type EditorSandboxTool = Message<"tank.agentctl.v1.EditorSandboxTool"> & {
+    /**
+     * "lsp" | "dap"
+     *
+     * @generated from field: string protocol = 1;
+     */
+    protocol: string;
+    /**
+     * @generated from field: string language = 2;
+     */
+    language: string;
+    /**
+     * @generated from field: string command = 3;
+     */
+    command: string;
+    /**
+     * @generated from field: repeated string languages = 4;
+     */
+    languages: string[];
+};
+/**
+ * Describes the message tank.agentctl.v1.EditorSandboxTool.
+ * Use `create(EditorSandboxToolSchema)` to create a new message.
+ */
+export declare const EditorSandboxToolSchema: GenMessage<EditorSandboxTool>;
+/**
+ * @generated from message tank.agentctl.v1.ListEditorSandboxToolsRequest
+ */
+export type ListEditorSandboxToolsRequest = Message<"tank.agentctl.v1.ListEditorSandboxToolsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: string person_id = 3;
+     */
+    personId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ListEditorSandboxToolsRequest.
+ * Use `create(ListEditorSandboxToolsRequestSchema)` to create a new message.
+ */
+export declare const ListEditorSandboxToolsRequestSchema: GenMessage<ListEditorSandboxToolsRequest>;
+/**
+ * @generated from message tank.agentctl.v1.ListEditorSandboxToolsResponse
+ */
+export type ListEditorSandboxToolsResponse = Message<"tank.agentctl.v1.ListEditorSandboxToolsResponse"> & {
+    /**
+     * @generated from field: repeated tank.agentctl.v1.EditorSandboxTool tools = 1;
+     */
+    tools: EditorSandboxTool[];
+    /**
+     * @generated from field: string root_uri = 2;
+     */
+    rootUri: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ListEditorSandboxToolsResponse.
+ * Use `create(ListEditorSandboxToolsResponseSchema)` to create a new message.
+ */
+export declare const ListEditorSandboxToolsResponseSchema: GenMessage<ListEditorSandboxToolsResponse>;
+/**
+ * @generated from message tank.agentctl.v1.OpenEditorToolSessionRequest
+ */
+export type OpenEditorToolSessionRequest = Message<"tank.agentctl.v1.OpenEditorToolSessionRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: string person_id = 3;
+     */
+    personId: string;
+    /**
+     * @generated from field: string protocol = 4;
+     */
+    protocol: string;
+    /**
+     * @generated from field: string language = 5;
+     */
+    language: string;
+    /**
+     * @generated from field: string session_id = 6;
+     */
+    sessionId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.OpenEditorToolSessionRequest.
+ * Use `create(OpenEditorToolSessionRequestSchema)` to create a new message.
+ */
+export declare const OpenEditorToolSessionRequestSchema: GenMessage<OpenEditorToolSessionRequest>;
+/**
+ * @generated from message tank.agentctl.v1.OpenEditorToolSessionResponse
+ */
+export type OpenEditorToolSessionResponse = Message<"tank.agentctl.v1.OpenEditorToolSessionResponse"> & {
+    /**
+     * @generated from field: string session_id = 1;
+     */
+    sessionId: string;
+    /**
+     * @generated from field: string message = 2;
+     */
+    message: string;
+    /**
+     * "ok" | "unavailable" | "exited"
+     *
+     * @generated from field: string status = 3;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 4;
+     */
+    reason: string;
+    /**
+     * @generated from field: string root_uri = 5;
+     */
+    rootUri: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.OpenEditorToolSessionResponse.
+ * Use `create(OpenEditorToolSessionResponseSchema)` to create a new message.
+ */
+export declare const OpenEditorToolSessionResponseSchema: GenMessage<OpenEditorToolSessionResponse>;
+/**
+ * @generated from message tank.agentctl.v1.SendEditorToolMessageRequest
+ */
+export type SendEditorToolMessageRequest = Message<"tank.agentctl.v1.SendEditorToolMessageRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: string person_id = 3;
+     */
+    personId: string;
+    /**
+     * @generated from field: string session_id = 4;
+     */
+    sessionId: string;
+    /**
+     * @generated from field: string message = 5;
+     */
+    message: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.SendEditorToolMessageRequest.
+ * Use `create(SendEditorToolMessageRequestSchema)` to create a new message.
+ */
+export declare const SendEditorToolMessageRequestSchema: GenMessage<SendEditorToolMessageRequest>;
+/**
+ * @generated from message tank.agentctl.v1.SendEditorToolMessageResponse
+ */
+export type SendEditorToolMessageResponse = Message<"tank.agentctl.v1.SendEditorToolMessageResponse"> & {};
+/**
+ * Describes the message tank.agentctl.v1.SendEditorToolMessageResponse.
+ * Use `create(SendEditorToolMessageResponseSchema)` to create a new message.
+ */
+export declare const SendEditorToolMessageResponseSchema: GenMessage<SendEditorToolMessageResponse>;
+/**
  * @generated from message tank.agentctl.v1.OpenRepoPullRequestRequest
  */
 export type OpenRepoPullRequestRequest = Message<"tank.agentctl.v1.OpenRepoPullRequestRequest"> & {
@@ -9909,6 +10392,174 @@ export type OpenRepoPullRequestResponse = Message<"tank.agentctl.v1.OpenRepoPull
  * Use `create(OpenRepoPullRequestResponseSchema)` to create a new message.
  */
 export declare const OpenRepoPullRequestResponseSchema: GenMessage<OpenRepoPullRequestResponse>;
+/**
+ * @generated from message tank.agentctl.v1.GetRepoPullRequestRequest
+ */
+export type GetRepoPullRequestRequest = Message<"tank.agentctl.v1.GetRepoPullRequestRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * owner/name
+     *
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * @generated from field: int32 number = 3;
+     */
+    number: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.GetRepoPullRequestRequest.
+ * Use `create(GetRepoPullRequestRequestSchema)` to create a new message.
+ */
+export declare const GetRepoPullRequestRequestSchema: GenMessage<GetRepoPullRequestRequest>;
+/**
+ * @generated from message tank.agentctl.v1.GetRepoPullRequestResponse
+ */
+export type GetRepoPullRequestResponse = Message<"tank.agentctl.v1.GetRepoPullRequestResponse"> & {
+    /**
+     * @generated from field: string title = 1;
+     */
+    title: string;
+    /**
+     * base branch
+     *
+     * @generated from field: string base = 2;
+     */
+    base: string;
+    /**
+     * head branch
+     *
+     * @generated from field: string head = 3;
+     */
+    head: string;
+    /**
+     * @generated from field: string head_sha = 4;
+     */
+    headSha: string;
+    /**
+     * "open" | "closed" | "merged"
+     *
+     * @generated from field: string state = 5;
+     */
+    state: string;
+    /**
+     * @generated from field: string url = 6;
+     */
+    url: string;
+    /**
+     * "ok" | "denied" | "not_found"
+     *
+     * @generated from field: string status = 7;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 8;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.GetRepoPullRequestResponse.
+ * Use `create(GetRepoPullRequestResponseSchema)` to create a new message.
+ */
+export declare const GetRepoPullRequestResponseSchema: GenMessage<GetRepoPullRequestResponse>;
+/**
+ * @generated from message tank.agentctl.v1.RepoReviewLine
+ */
+export type RepoReviewLine = Message<"tank.agentctl.v1.RepoReviewLine"> & {
+    /**
+     * @generated from field: string path = 1;
+     */
+    path: string;
+    /**
+     * @generated from field: int32 line = 2;
+     */
+    line: number;
+    /**
+     * the line is on the base side of the diff
+     *
+     * @generated from field: bool old = 3;
+     */
+    old: boolean;
+    /**
+     * @generated from field: string body = 4;
+     */
+    body: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.RepoReviewLine.
+ * Use `create(RepoReviewLineSchema)` to create a new message.
+ */
+export declare const RepoReviewLineSchema: GenMessage<RepoReviewLine>;
+/**
+ * @generated from message tank.agentctl.v1.SubmitRepoPullRequestReviewRequest
+ */
+export type SubmitRepoPullRequestReviewRequest = Message<"tank.agentctl.v1.SubmitRepoPullRequestReviewRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * @generated from field: int32 number = 3;
+     */
+    number: number;
+    /**
+     * "COMMENT" | "APPROVE" | "REQUEST_CHANGES"
+     *
+     * @generated from field: string event = 4;
+     */
+    event: string;
+    /**
+     * @generated from field: string body = 5;
+     */
+    body: string;
+    /**
+     * @generated from field: repeated tank.agentctl.v1.RepoReviewLine comments = 6;
+     */
+    comments: RepoReviewLine[];
+    /**
+     * the head the person reviewed; refused when it moved
+     *
+     * @generated from field: string commit_sha = 7;
+     */
+    commitSha: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.SubmitRepoPullRequestReviewRequest.
+ * Use `create(SubmitRepoPullRequestReviewRequestSchema)` to create a new message.
+ */
+export declare const SubmitRepoPullRequestReviewRequestSchema: GenMessage<SubmitRepoPullRequestReviewRequest>;
+/**
+ * @generated from message tank.agentctl.v1.SubmitRepoPullRequestReviewResponse
+ */
+export type SubmitRepoPullRequestReviewResponse = Message<"tank.agentctl.v1.SubmitRepoPullRequestReviewResponse"> & {
+    /**
+     * @generated from field: string url = 1;
+     */
+    url: string;
+    /**
+     * "ok" | "denied" | "stale"
+     *
+     * @generated from field: string status = 2;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 3;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.SubmitRepoPullRequestReviewResponse.
+ * Use `create(SubmitRepoPullRequestReviewResponseSchema)` to create a new message.
+ */
+export declare const SubmitRepoPullRequestReviewResponseSchema: GenMessage<SubmitRepoPullRequestReviewResponse>;
 /**
  * @generated from message tank.agentctl.v1.BuildPreviewRequest
  */
@@ -14015,6 +14666,25 @@ export declare const ControlService: GenService<{
         output: typeof OpenRepoPullRequestResponseSchema;
     };
     /**
+     * A pull request's title, branches and head, and a review posted on it with line comments,
+     * for the Code tab's review mode, through the workspace's own installation.
+     *
+     * @generated from rpc tank.agentctl.v1.ControlService.GetRepoPullRequest
+     */
+    getRepoPullRequest: {
+        methodKind: "unary";
+        input: typeof GetRepoPullRequestRequestSchema;
+        output: typeof GetRepoPullRequestResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.SubmitRepoPullRequestReview
+     */
+    submitRepoPullRequestReview: {
+        methodKind: "unary";
+        input: typeof SubmitRepoPullRequestReviewRequestSchema;
+        output: typeof SubmitRepoPullRequestReviewResponseSchema;
+    };
+    /**
      * Who last changed each line of one file at a ref: ranges of lines with their commit.
      *
      * @generated from rpc tank.agentctl.v1.ControlService.BlameRepoFile
@@ -14023,6 +14693,77 @@ export declare const ControlService: GenService<{
         methodKind: "unary";
         input: typeof BlameRepoFileRequestSchema;
         output: typeof BlameRepoFileResponseSchema;
+    };
+    /**
+     * The code editor's sandbox for a thread: a pod holding the repository at a branch, its
+     * dependencies installed, a shell and the branch's dev server. Started for a person after
+     * api's grant check, one per thread and person, stopped when idle. It reads through the
+     * read-only git proxy and holds no credential that writes.
+     *
+     * @generated from rpc tank.agentctl.v1.ControlService.StartEditorSandbox
+     */
+    startEditorSandbox: {
+        methodKind: "unary";
+        input: typeof StartEditorSandboxRequestSchema;
+        output: typeof StartEditorSandboxResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.GetEditorSandbox
+     */
+    getEditorSandbox: {
+        methodKind: "unary";
+        input: typeof GetEditorSandboxRequestSchema;
+        output: typeof GetEditorSandboxResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.StopEditorSandbox
+     */
+    stopEditorSandbox: {
+        methodKind: "unary";
+        input: typeof StopEditorSandboxRequestSchema;
+        output: typeof StopEditorSandboxResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.OpenEditorTerminal
+     */
+    openEditorTerminal: {
+        methodKind: "server_streaming";
+        input: typeof OpenEditorTerminalRequestSchema;
+        output: typeof OpenEditorTerminalResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.WriteEditorTerminal
+     */
+    writeEditorTerminal: {
+        methodKind: "unary";
+        input: typeof WriteEditorTerminalRequestSchema;
+        output: typeof WriteEditorTerminalResponseSchema;
+    };
+    /**
+     * The sandbox's language servers and debug adapters, and JSON-RPC sessions with them.
+     *
+     * @generated from rpc tank.agentctl.v1.ControlService.ListEditorSandboxTools
+     */
+    listEditorSandboxTools: {
+        methodKind: "unary";
+        input: typeof ListEditorSandboxToolsRequestSchema;
+        output: typeof ListEditorSandboxToolsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.OpenEditorToolSession
+     */
+    openEditorToolSession: {
+        methodKind: "server_streaming";
+        input: typeof OpenEditorToolSessionRequestSchema;
+        output: typeof OpenEditorToolSessionResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.SendEditorToolMessage
+     */
+    sendEditorToolMessage: {
+        methodKind: "unary";
+        input: typeof SendEditorToolMessageRequestSchema;
+        output: typeof SendEditorToolMessageResponseSchema;
     };
     /**
      * Builds a branch of a repository the workspace's own installation reaches into a

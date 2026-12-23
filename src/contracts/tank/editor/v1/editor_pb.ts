@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/editor/v1/editor.proto.
  */
 export const file_tank_editor_v1_editor: GenFile = /*@__PURE__*/
-  fileDesc("Cht0YW5rL2VkaXRvci92MS9lZGl0b3IucHJvdG8SDnRhbmsuZWRpdG9yLnYxIjsKBFJlcG8SDAoEbmFtZRgBIAEoCRIWCg5kZWZhdWx0X2JyYW5jaBgCIAEoCRINCgVib3VuZBgDIAEoCCImChBMaXN0UmVwb3NSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkiSwoRTGlzdFJlcG9zUmVzcG9uc2USIwoFcmVwb3MYASADKAsyFC50YW5rLmVkaXRvci52MS5SZXBvEhEKCWNvbm5lY3RlZBgCIAEoCCI3CgZCcmFuY2gSDAoEbmFtZRgBIAEoCRILCgNzaGEYAiABKAkSEgoKaXNfZGVmYXVsdBgDIAEoCCI3ChNMaXN0QnJhbmNoZXNSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSDAoEcmVwbxgCIAEoCSJgChRMaXN0QnJhbmNoZXNSZXNwb25zZRIoCghicmFuY2hlcxgBIAMoCzIWLnRhbmsuZWRpdG9yLnYxLkJyYW5jaBIOCgZzdGF0dXMYAiABKAkSDgoGcmVhc29uGAMgASgJIkEKEExpc3RGaWxlc1JlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRIMCgRyZXBvGAIgASgJEgsKA3JlZhgDIAEoCSJiChFMaXN0RmlsZXNSZXNwb25zZRILCgNzaGEYASABKAkSDQoFcGF0aHMYAiADKAkSEQoJdHJ1bmNhdGVkGAMgASgIEg4KBnN0YXR1cxgEIAEoCRIOCgZyZWFzb24YBSABKAkiTgoPUmVhZEZpbGVSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSDAoEcmVwbxgCIAEoCRILCgNyZWYYAyABKAkSDAoEcGF0aBgEIAEoCSJjChBSZWFkRmlsZVJlc3BvbnNlEgsKA3NoYRgBIAEoCRIPCgdjb250ZW50GAIgASgMEhEKCXRydW5jYXRlZBgDIAEoCBIOCgZzdGF0dXMYBCABKAkSDgoGcmVhc29uGAUgASgJIkQKEVNlYXJjaENvZGVSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSDAoEcmVwbxgCIAEoCRINCgVxdWVyeRgDIAEoCSIsCglTZWFyY2hIaXQSDAoEcGF0aBgBIAEoCRIRCglmcmFnbWVudHMYAiADKAkibAoSU2VhcmNoQ29kZVJlc3BvbnNlEicKBGhpdHMYASADKAsyGS50YW5rLmVkaXRvci52MS5TZWFyY2hIaXQSDQoFdG90YWwYAiABKAUSDgoGc3RhdHVzGAMgASgJEg4KBnJlYXNvbhgEIAEoCSI7CgpGaWxlQ2hhbmdlEgwKBHBhdGgYASABKAkSDwoHY29udGVudBgCIAEoDBIOCgZkZWxldGUYAyABKAgilgEKEFNhdmVGaWxlc1JlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRIMCgRyZXBvGAIgASgJEg4KBmJyYW5jaBgDIAEoCRIPCgdtZXNzYWdlGAQgASgJEikKBWZpbGVzGAUgAygLMhoudGFuay5lZGl0b3IudjEuRmlsZUNoYW5nZRIUCgxleHBlY3RlZF9zaGEYBiABKAkiRQoRU2F2ZUZpbGVzUmVzcG9uc2USCwoDc2hhGAEgASgJEg4KBmJyYW5jaBgCIAEoCRITCgtiYXNlX2JyYW5jaBgDIAEoCSJ3CgtDaGFuZ2VkRmlsZRIMCgRwYXRoGAEgASgJEg4KBnN0YXR1cxgCIAEoCRIRCglhZGRpdGlvbnMYAyABKAUSEQoJZGVsZXRpb25zGAQgASgFEg0KBXBhdGNoGAUgASgJEhUKDXByZXZpb3VzX3BhdGgYBiABKAkiTgoOQ29tcGFyZVJlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRIMCgRyZXBvGAIgASgJEgwKBGhlYWQYAyABKAkSDAoEYmFzZRgEIAEoCSKCAQoPQ29tcGFyZVJlc3BvbnNlEioKBWZpbGVzGAEgAygLMhsudGFuay5lZGl0b3IudjEuQ2hhbmdlZEZpbGUSEAoIYWhlYWRfYnkYAiABKAUSEQoJYmVoaW5kX2J5GAMgASgFEg4KBnN0YXR1cxgEIAEoCRIOCgZyZWFzb24YBSABKAkiXgoGQ29tbWl0EgsKA3NoYRgBIAEoCRIPCgdtZXNzYWdlGAIgASgJEg4KBmF1dGhvchgDIAEoCRImCgJhdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiYAoSTGlzdENvbW1pdHNSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSDAoEcmVwbxgCIAEoCRILCgNyZWYYAyABKAkSDAoEcGF0aBgEIAEoCRINCgVsaW1pdBgFIAEoBSJeChNMaXN0Q29tbWl0c1Jlc3BvbnNlEicKB2NvbW1pdHMYASADKAsyFi50YW5rLmVkaXRvci52MS5Db21taXQSDgoGc3RhdHVzGAIgASgJEg4KBnJlYXNvbhgDIAEoCSJLCgxCbGFtZVJlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRIMCgRyZXBvGAIgASgJEgsKA3JlZhgDIAEoCRIMCgRwYXRoGAQgASgJImcKCkJsYW1lUmFuZ2USEgoKc3RhcnRfbGluZRgBIAEoBRIQCghlbmRfbGluZRgCIAEoBRImCgZjb21taXQYAyABKAsyFi50YW5rLmVkaXRvci52MS5Db21taXQSCwoDYWdlGAQgASgFIlsKDUJsYW1lUmVzcG9uc2USKgoGcmFuZ2VzGAEgAygLMhoudGFuay5lZGl0b3IudjEuQmxhbWVSYW5nZRIOCgZzdGF0dXMYAiABKAkSDgoGcmVhc29uGAMgASgJImcKFk9wZW5QdWxsUmVxdWVzdFJlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRIMCgRyZXBvGAIgASgJEg4KBmJyYW5jaBgDIAEoCRINCgV0aXRsZRgEIAEoCRIMCgRib2R5GAUgASgJIkcKF09wZW5QdWxsUmVxdWVzdFJlc3BvbnNlEg4KBm51bWJlchgBIAEoBRILCgN1cmwYAiABKAkSDwoHZXhpc3RlZBgDIAEoCDLSBgoNRWRpdG9yU2VydmljZRJQCglMaXN0UmVwb3MSIC50YW5rLmVkaXRvci52MS5MaXN0UmVwb3NSZXF1ZXN0GiEudGFuay5lZGl0b3IudjEuTGlzdFJlcG9zUmVzcG9uc2USWQoMTGlzdEJyYW5jaGVzEiMudGFuay5lZGl0b3IudjEuTGlzdEJyYW5jaGVzUmVxdWVzdBokLnRhbmsuZWRpdG9yLnYxLkxpc3RCcmFuY2hlc1Jlc3BvbnNlElAKCUxpc3RGaWxlcxIgLnRhbmsuZWRpdG9yLnYxLkxpc3RGaWxlc1JlcXVlc3QaIS50YW5rLmVkaXRvci52MS5MaXN0RmlsZXNSZXNwb25zZRJNCghSZWFkRmlsZRIfLnRhbmsuZWRpdG9yLnYxLlJlYWRGaWxlUmVxdWVzdBogLnRhbmsuZWRpdG9yLnYxLlJlYWRGaWxlUmVzcG9uc2USUwoKU2VhcmNoQ29kZRIhLnRhbmsuZWRpdG9yLnYxLlNlYXJjaENvZGVSZXF1ZXN0GiIudGFuay5lZGl0b3IudjEuU2VhcmNoQ29kZVJlc3BvbnNlElAKCVNhdmVGaWxlcxIgLnRhbmsuZWRpdG9yLnYxLlNhdmVGaWxlc1JlcXVlc3QaIS50YW5rLmVkaXRvci52MS5TYXZlRmlsZXNSZXNwb25zZRJKCgdDb21wYXJlEh4udGFuay5lZGl0b3IudjEuQ29tcGFyZVJlcXVlc3QaHy50YW5rLmVkaXRvci52MS5Db21wYXJlUmVzcG9uc2USVgoLTGlzdENvbW1pdHMSIi50YW5rLmVkaXRvci52MS5MaXN0Q29tbWl0c1JlcXVlc3QaIy50YW5rLmVkaXRvci52MS5MaXN0Q29tbWl0c1Jlc3BvbnNlEkQKBUJsYW1lEhwudGFuay5lZGl0b3IudjEuQmxhbWVSZXF1ZXN0Gh0udGFuay5lZGl0b3IudjEuQmxhbWVSZXNwb25zZRJiCg9PcGVuUHVsbFJlcXVlc3QSJi50YW5rLmVkaXRvci52MS5PcGVuUHVsbFJlcXVlc3RSZXF1ZXN0GicudGFuay5lZGl0b3IudjEuT3BlblB1bGxSZXF1ZXN0UmVzcG9uc2VC0AEKEmNvbS50YW5rLmVkaXRvci52MUILRWRpdG9yUHJvdG9QAVpTZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay9lZGl0b3IvdjE7ZWRpdG9ydjGiAgNURViqAg5UYW5rLkVkaXRvci5WMcoCDlRhbmtcRWRpdG9yXFYx4gIaVGFua1xFZGl0b3JcVjFcR1BCTWV0YWRhdGHqAhBUYW5rOjpFZGl0b3I6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
+  fileDesc("Cht0YW5rL2VkaXRvci92MS9lZGl0b3IucHJvdG8SDnRhbmsuZWRpdG9yLnYxIjsKBFJlcG8SDAoEbmFtZRgBIAEoCRIWCg5kZWZhdWx0X2JyYW5jaBgCIAEoCRINCgVib3VuZBgDIAEoCCImChBMaXN0UmVwb3NSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkiSwoRTGlzdFJlcG9zUmVzcG9uc2USIwoFcmVwb3MYASADKAsyFC50YW5rLmVkaXRvci52MS5SZXBvEhEKCWNvbm5lY3RlZBgCIAEoCCI3CgZCcmFuY2gSDAoEbmFtZRgBIAEoCRILCgNzaGEYAiABKAkSEgoKaXNfZGVmYXVsdBgDIAEoCCI3ChNMaXN0QnJhbmNoZXNSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSDAoEcmVwbxgCIAEoCSJgChRMaXN0QnJhbmNoZXNSZXNwb25zZRIoCghicmFuY2hlcxgBIAMoCzIWLnRhbmsuZWRpdG9yLnYxLkJyYW5jaBIOCgZzdGF0dXMYAiABKAkSDgoGcmVhc29uGAMgASgJIkEKEExpc3RGaWxlc1JlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRIMCgRyZXBvGAIgASgJEgsKA3JlZhgDIAEoCSJiChFMaXN0RmlsZXNSZXNwb25zZRILCgNzaGEYASABKAkSDQoFcGF0aHMYAiADKAkSEQoJdHJ1bmNhdGVkGAMgASgIEg4KBnN0YXR1cxgEIAEoCRIOCgZyZWFzb24YBSABKAkiTgoPUmVhZEZpbGVSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSDAoEcmVwbxgCIAEoCRILCgNyZWYYAyABKAkSDAoEcGF0aBgEIAEoCSJjChBSZWFkRmlsZVJlc3BvbnNlEgsKA3NoYRgBIAEoCRIPCgdjb250ZW50GAIgASgMEhEKCXRydW5jYXRlZBgDIAEoCBIOCgZzdGF0dXMYBCABKAkSDgoGcmVhc29uGAUgASgJIkQKEVNlYXJjaENvZGVSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSDAoEcmVwbxgCIAEoCRINCgVxdWVyeRgDIAEoCSIsCglTZWFyY2hIaXQSDAoEcGF0aBgBIAEoCRIRCglmcmFnbWVudHMYAiADKAkibAoSU2VhcmNoQ29kZVJlc3BvbnNlEicKBGhpdHMYASADKAsyGS50YW5rLmVkaXRvci52MS5TZWFyY2hIaXQSDQoFdG90YWwYAiABKAUSDgoGc3RhdHVzGAMgASgJEg4KBnJlYXNvbhgEIAEoCSI7CgpGaWxlQ2hhbmdlEgwKBHBhdGgYASABKAkSDwoHY29udGVudBgCIAEoDBIOCgZkZWxldGUYAyABKAgilgEKEFNhdmVGaWxlc1JlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRIMCgRyZXBvGAIgASgJEg4KBmJyYW5jaBgDIAEoCRIPCgdtZXNzYWdlGAQgASgJEikKBWZpbGVzGAUgAygLMhoudGFuay5lZGl0b3IudjEuRmlsZUNoYW5nZRIUCgxleHBlY3RlZF9zaGEYBiABKAkiRQoRU2F2ZUZpbGVzUmVzcG9uc2USCwoDc2hhGAEgASgJEg4KBmJyYW5jaBgCIAEoCRITCgtiYXNlX2JyYW5jaBgDIAEoCSJ3CgtDaGFuZ2VkRmlsZRIMCgRwYXRoGAEgASgJEg4KBnN0YXR1cxgCIAEoCRIRCglhZGRpdGlvbnMYAyABKAUSEQoJZGVsZXRpb25zGAQgASgFEg0KBXBhdGNoGAUgASgJEhUKDXByZXZpb3VzX3BhdGgYBiABKAkiTgoOQ29tcGFyZVJlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRIMCgRyZXBvGAIgASgJEgwKBGhlYWQYAyABKAkSDAoEYmFzZRgEIAEoCSKCAQoPQ29tcGFyZVJlc3BvbnNlEioKBWZpbGVzGAEgAygLMhsudGFuay5lZGl0b3IudjEuQ2hhbmdlZEZpbGUSEAoIYWhlYWRfYnkYAiABKAUSEQoJYmVoaW5kX2J5GAMgASgFEg4KBnN0YXR1cxgEIAEoCRIOCgZyZWFzb24YBSABKAkiXgoGQ29tbWl0EgsKA3NoYRgBIAEoCRIPCgdtZXNzYWdlGAIgASgJEg4KBmF1dGhvchgDIAEoCRImCgJhdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiYAoSTGlzdENvbW1pdHNSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSDAoEcmVwbxgCIAEoCRILCgNyZWYYAyABKAkSDAoEcGF0aBgEIAEoCRINCgVsaW1pdBgFIAEoBSJeChNMaXN0Q29tbWl0c1Jlc3BvbnNlEicKB2NvbW1pdHMYASADKAsyFi50YW5rLmVkaXRvci52MS5Db21taXQSDgoGc3RhdHVzGAIgASgJEg4KBnJlYXNvbhgDIAEoCSJLCgxCbGFtZVJlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRIMCgRyZXBvGAIgASgJEgsKA3JlZhgDIAEoCRIMCgRwYXRoGAQgASgJImcKCkJsYW1lUmFuZ2USEgoKc3RhcnRfbGluZRgBIAEoBRIQCghlbmRfbGluZRgCIAEoBRImCgZjb21taXQYAyABKAsyFi50YW5rLmVkaXRvci52MS5Db21taXQSCwoDYWdlGAQgASgFIlsKDUJsYW1lUmVzcG9uc2USKgoGcmFuZ2VzGAEgAygLMhoudGFuay5lZGl0b3IudjEuQmxhbWVSYW5nZRIOCgZzdGF0dXMYAiABKAkSDgoGcmVhc29uGAMgASgJImcKFk9wZW5QdWxsUmVxdWVzdFJlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRIMCgRyZXBvGAIgASgJEg4KBmJyYW5jaBgDIAEoCRINCgV0aXRsZRgEIAEoCRIMCgRib2R5GAUgASgJIkcKF09wZW5QdWxsUmVxdWVzdFJlc3BvbnNlEg4KBm51bWJlchgBIAEoBRILCgN1cmwYAiABKAkSDwoHZXhpc3RlZBgDIAEoCCKmAQoHU2FuZGJveBIKCgJpZBgBIAEoCRIMCgRyZXBvGAIgASgJEg4KBmJyYW5jaBgDIAEoCRINCgVzdGF0ZRgEIAEoCRIOCgZyZWFzb24YBSABKAkSEwoLcHJldmlld191cmwYBiABKAkSDQoFc2V0dXAYByABKAkSLgoKc3RhcnRlZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiXgoST3BlblNhbmRib3hSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSFgoOdGhyZWFkX3Jvb3RfaWQYAiABKAkSDAoEcmVwbxgDIAEoCRIOCgZicmFuY2gYBCABKAkiXwoTT3BlblNhbmRib3hSZXNwb25zZRIoCgdzYW5kYm94GAEgASgLMhcudGFuay5lZGl0b3IudjEuU2FuZGJveBIOCgZzdGF0dXMYAiABKAkSDgoGcmVhc29uGAMgASgJIjsKEUdldFNhbmRib3hSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSEgoKc2FuZGJveF9pZBgCIAEoCSI+ChJHZXRTYW5kYm94UmVzcG9uc2USKAoHc2FuZGJveBgBIAEoCzIXLnRhbmsuZWRpdG9yLnYxLlNhbmRib3giPAoSU3RvcFNhbmRib3hSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSEgoKc2FuZGJveF9pZBgCIAEoCSIVChNTdG9wU2FuZGJveFJlc3BvbnNlIm4KE09wZW5UZXJtaW5hbFJlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRISCgpzYW5kYm94X2lkGAIgASgJEgwKBGNvbHMYAyABKA0SDAoEcm93cxgEIAEoDRITCgt0ZXJtaW5hbF9pZBgFIAEoCSJcChRPcGVuVGVybWluYWxSZXNwb25zZRITCgt0ZXJtaW5hbF9pZBgBIAEoCRIMCgRkYXRhGAIgASgMEg4KBmV4aXRlZBgDIAEoCBIRCglleGl0X2NvZGUYBCABKAUifQoUV3JpdGVUZXJtaW5hbFJlcXVlc3QSEgoKY2hhbm5lbF9pZBgBIAEoCRISCgpzYW5kYm94X2lkGAIgASgJEhMKC3Rlcm1pbmFsX2lkGAMgASgJEgwKBGRhdGEYBCABKAwSDAoEY29scxgFIAEoDRIMCgRyb3dzGAYgASgNIhcKFVdyaXRlVGVybWluYWxSZXNwb25zZSJVCgtTYW5kYm94VG9vbBIQCghwcm90b2NvbBgBIAEoCRIQCghsYW5ndWFnZRgCIAEoCRIPCgdjb21tYW5kGAMgASgJEhEKCWxhbmd1YWdlcxgEIAMoCSJBChdMaXN0U2FuZGJveFRvb2xzUmVxdWVzdBISCgpjaGFubmVsX2lkGAEgASgJEhIKCnNhbmRib3hfaWQYAiABKAkiWAoYTGlzdFNhbmRib3hUb29sc1Jlc3BvbnNlEioKBXRvb2xzGAEgAygLMhsudGFuay5lZGl0b3IudjEuU2FuZGJveFRvb2wSEAoIcm9vdF91cmkYAiABKAkieAoWT3BlblRvb2xTZXNzaW9uUmVxdWVzdBISCgpjaGFubmVsX2lkGAEgASgJEhIKCnNhbmRib3hfaWQYAiABKAkSEAoIcHJvdG9jb2wYAyABKAkSEAoIbGFuZ3VhZ2UYBCABKAkSEgoKc2Vzc2lvbl9pZBgFIAEoCSJwChdPcGVuVG9vbFNlc3Npb25SZXNwb25zZRISCgpzZXNzaW9uX2lkGAEgASgJEg8KB21lc3NhZ2UYAiABKAkSDgoGc3RhdHVzGAMgASgJEg4KBnJlYXNvbhgEIAEoCRIQCghyb290X3VyaRgFIAEoCSJlChZTZW5kVG9vbE1lc3NhZ2VSZXF1ZXN0EhIKCmNoYW5uZWxfaWQYASABKAkSEgoKc2FuZGJveF9pZBgCIAEoCRISCgpzZXNzaW9uX2lkGAMgASgJEg8KB21lc3NhZ2UYBCABKAkiGQoXU2VuZFRvb2xNZXNzYWdlUmVzcG9uc2UywwwKDUVkaXRvclNlcnZpY2USUAoJTGlzdFJlcG9zEiAudGFuay5lZGl0b3IudjEuTGlzdFJlcG9zUmVxdWVzdBohLnRhbmsuZWRpdG9yLnYxLkxpc3RSZXBvc1Jlc3BvbnNlElkKDExpc3RCcmFuY2hlcxIjLnRhbmsuZWRpdG9yLnYxLkxpc3RCcmFuY2hlc1JlcXVlc3QaJC50YW5rLmVkaXRvci52MS5MaXN0QnJhbmNoZXNSZXNwb25zZRJQCglMaXN0RmlsZXMSIC50YW5rLmVkaXRvci52MS5MaXN0RmlsZXNSZXF1ZXN0GiEudGFuay5lZGl0b3IudjEuTGlzdEZpbGVzUmVzcG9uc2USTQoIUmVhZEZpbGUSHy50YW5rLmVkaXRvci52MS5SZWFkRmlsZVJlcXVlc3QaIC50YW5rLmVkaXRvci52MS5SZWFkRmlsZVJlc3BvbnNlElMKClNlYXJjaENvZGUSIS50YW5rLmVkaXRvci52MS5TZWFyY2hDb2RlUmVxdWVzdBoiLnRhbmsuZWRpdG9yLnYxLlNlYXJjaENvZGVSZXNwb25zZRJQCglTYXZlRmlsZXMSIC50YW5rLmVkaXRvci52MS5TYXZlRmlsZXNSZXF1ZXN0GiEudGFuay5lZGl0b3IudjEuU2F2ZUZpbGVzUmVzcG9uc2USSgoHQ29tcGFyZRIeLnRhbmsuZWRpdG9yLnYxLkNvbXBhcmVSZXF1ZXN0Gh8udGFuay5lZGl0b3IudjEuQ29tcGFyZVJlc3BvbnNlElYKC0xpc3RDb21taXRzEiIudGFuay5lZGl0b3IudjEuTGlzdENvbW1pdHNSZXF1ZXN0GiMudGFuay5lZGl0b3IudjEuTGlzdENvbW1pdHNSZXNwb25zZRJECgVCbGFtZRIcLnRhbmsuZWRpdG9yLnYxLkJsYW1lUmVxdWVzdBodLnRhbmsuZWRpdG9yLnYxLkJsYW1lUmVzcG9uc2USYgoPT3BlblB1bGxSZXF1ZXN0EiYudGFuay5lZGl0b3IudjEuT3BlblB1bGxSZXF1ZXN0UmVxdWVzdBonLnRhbmsuZWRpdG9yLnYxLk9wZW5QdWxsUmVxdWVzdFJlc3BvbnNlElYKC09wZW5TYW5kYm94EiIudGFuay5lZGl0b3IudjEuT3BlblNhbmRib3hSZXF1ZXN0GiMudGFuay5lZGl0b3IudjEuT3BlblNhbmRib3hSZXNwb25zZRJTCgpHZXRTYW5kYm94EiEudGFuay5lZGl0b3IudjEuR2V0U2FuZGJveFJlcXVlc3QaIi50YW5rLmVkaXRvci52MS5HZXRTYW5kYm94UmVzcG9uc2USVgoLU3RvcFNhbmRib3gSIi50YW5rLmVkaXRvci52MS5TdG9wU2FuZGJveFJlcXVlc3QaIy50YW5rLmVkaXRvci52MS5TdG9wU2FuZGJveFJlc3BvbnNlElsKDE9wZW5UZXJtaW5hbBIjLnRhbmsuZWRpdG9yLnYxLk9wZW5UZXJtaW5hbFJlcXVlc3QaJC50YW5rLmVkaXRvci52MS5PcGVuVGVybWluYWxSZXNwb25zZTABElwKDVdyaXRlVGVybWluYWwSJC50YW5rLmVkaXRvci52MS5Xcml0ZVRlcm1pbmFsUmVxdWVzdBolLnRhbmsuZWRpdG9yLnYxLldyaXRlVGVybWluYWxSZXNwb25zZRJlChBMaXN0U2FuZGJveFRvb2xzEicudGFuay5lZGl0b3IudjEuTGlzdFNhbmRib3hUb29sc1JlcXVlc3QaKC50YW5rLmVkaXRvci52MS5MaXN0U2FuZGJveFRvb2xzUmVzcG9uc2USZAoPT3BlblRvb2xTZXNzaW9uEiYudGFuay5lZGl0b3IudjEuT3BlblRvb2xTZXNzaW9uUmVxdWVzdBonLnRhbmsuZWRpdG9yLnYxLk9wZW5Ub29sU2Vzc2lvblJlc3BvbnNlMAESYgoPU2VuZFRvb2xNZXNzYWdlEiYudGFuay5lZGl0b3IudjEuU2VuZFRvb2xNZXNzYWdlUmVxdWVzdBonLnRhbmsuZWRpdG9yLnYxLlNlbmRUb29sTWVzc2FnZVJlc3BvbnNlQtABChJjb20udGFuay5lZGl0b3IudjFCC0VkaXRvclByb3RvUAFaU2dpdGh1Yi5jb20vdGFjdGljYWwtYWdlbnQtbmV1cmFsLWtub3dsZWRnZS9jb250cmFjdHMvZ2VuL2dvL3RhbmsvZWRpdG9yL3YxO2VkaXRvcnYxogIDVEVYqgIOVGFuay5FZGl0b3IuVjHKAg5UYW5rXEVkaXRvclxWMeICGlRhbmtcRWRpdG9yXFYxXEdQQk1ldGFkYXRh6gIQVGFuazo6RWRpdG9yOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message tank.editor.v1.Repo
@@ -864,6 +864,542 @@ export const OpenPullRequestResponseSchema: GenMessage<OpenPullRequestResponse> 
   messageDesc(file_tank_editor_v1_editor, 26);
 
 /**
+ * @generated from message tank.editor.v1.Sandbox
+ */
+export type Sandbox = Message<"tank.editor.v1.Sandbox"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string repo = 2;
+   */
+  repo: string;
+
+  /**
+   * @generated from field: string branch = 3;
+   */
+  branch: string;
+
+  /**
+   * "starting" | "installing" | "ready" | "stopped" | "failed"
+   *
+   * @generated from field: string state = 4;
+   */
+  state: string;
+
+  /**
+   * @generated from field: string reason = 5;
+   */
+  reason: string;
+
+  /**
+   * The branch's dev server, once it answers; empty when the repository has none.
+   *
+   * @generated from field: string preview_url = 6;
+   */
+  previewUrl: string;
+
+  /**
+   * What the sandbox ran to get ready, for the status line: "pnpm install", "go mod download".
+   *
+   * @generated from field: string setup = 7;
+   */
+  setup: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp started_at = 8;
+   */
+  startedAt?: Timestamp;
+};
+
+/**
+ * Describes the message tank.editor.v1.Sandbox.
+ * Use `create(SandboxSchema)` to create a new message.
+ */
+export const SandboxSchema: GenMessage<Sandbox> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 27);
+
+/**
+ * @generated from message tank.editor.v1.OpenSandboxRequest
+ */
+export type OpenSandboxRequest = Message<"tank.editor.v1.OpenSandboxRequest"> & {
+  /**
+   * @generated from field: string channel_id = 1;
+   */
+  channelId: string;
+
+  /**
+   * @generated from field: string thread_root_id = 2;
+   */
+  threadRootId: string;
+
+  /**
+   * @generated from field: string repo = 3;
+   */
+  repo: string;
+
+  /**
+   * empty = the default branch
+   *
+   * @generated from field: string branch = 4;
+   */
+  branch: string;
+};
+
+/**
+ * Describes the message tank.editor.v1.OpenSandboxRequest.
+ * Use `create(OpenSandboxRequestSchema)` to create a new message.
+ */
+export const OpenSandboxRequestSchema: GenMessage<OpenSandboxRequest> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 28);
+
+/**
+ * @generated from message tank.editor.v1.OpenSandboxResponse
+ */
+export type OpenSandboxResponse = Message<"tank.editor.v1.OpenSandboxResponse"> & {
+  /**
+   * @generated from field: tank.editor.v1.Sandbox sandbox = 1;
+   */
+  sandbox?: Sandbox;
+
+  /**
+   * "ok" | "denied" | "busy" (the workspace's sandbox cap is reached)
+   *
+   * @generated from field: string status = 2;
+   */
+  status: string;
+
+  /**
+   * @generated from field: string reason = 3;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message tank.editor.v1.OpenSandboxResponse.
+ * Use `create(OpenSandboxResponseSchema)` to create a new message.
+ */
+export const OpenSandboxResponseSchema: GenMessage<OpenSandboxResponse> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 29);
+
+/**
+ * @generated from message tank.editor.v1.GetSandboxRequest
+ */
+export type GetSandboxRequest = Message<"tank.editor.v1.GetSandboxRequest"> & {
+  /**
+   * @generated from field: string channel_id = 1;
+   */
+  channelId: string;
+
+  /**
+   * @generated from field: string sandbox_id = 2;
+   */
+  sandboxId: string;
+};
+
+/**
+ * Describes the message tank.editor.v1.GetSandboxRequest.
+ * Use `create(GetSandboxRequestSchema)` to create a new message.
+ */
+export const GetSandboxRequestSchema: GenMessage<GetSandboxRequest> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 30);
+
+/**
+ * @generated from message tank.editor.v1.GetSandboxResponse
+ */
+export type GetSandboxResponse = Message<"tank.editor.v1.GetSandboxResponse"> & {
+  /**
+   * @generated from field: tank.editor.v1.Sandbox sandbox = 1;
+   */
+  sandbox?: Sandbox;
+};
+
+/**
+ * Describes the message tank.editor.v1.GetSandboxResponse.
+ * Use `create(GetSandboxResponseSchema)` to create a new message.
+ */
+export const GetSandboxResponseSchema: GenMessage<GetSandboxResponse> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 31);
+
+/**
+ * @generated from message tank.editor.v1.StopSandboxRequest
+ */
+export type StopSandboxRequest = Message<"tank.editor.v1.StopSandboxRequest"> & {
+  /**
+   * @generated from field: string channel_id = 1;
+   */
+  channelId: string;
+
+  /**
+   * @generated from field: string sandbox_id = 2;
+   */
+  sandboxId: string;
+};
+
+/**
+ * Describes the message tank.editor.v1.StopSandboxRequest.
+ * Use `create(StopSandboxRequestSchema)` to create a new message.
+ */
+export const StopSandboxRequestSchema: GenMessage<StopSandboxRequest> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 32);
+
+/**
+ * @generated from message tank.editor.v1.StopSandboxResponse
+ */
+export type StopSandboxResponse = Message<"tank.editor.v1.StopSandboxResponse"> & {
+};
+
+/**
+ * Describes the message tank.editor.v1.StopSandboxResponse.
+ * Use `create(StopSandboxResponseSchema)` to create a new message.
+ */
+export const StopSandboxResponseSchema: GenMessage<StopSandboxResponse> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 33);
+
+/**
+ * @generated from message tank.editor.v1.OpenTerminalRequest
+ */
+export type OpenTerminalRequest = Message<"tank.editor.v1.OpenTerminalRequest"> & {
+  /**
+   * @generated from field: string channel_id = 1;
+   */
+  channelId: string;
+
+  /**
+   * @generated from field: string sandbox_id = 2;
+   */
+  sandboxId: string;
+
+  /**
+   * @generated from field: uint32 cols = 3;
+   */
+  cols: number;
+
+  /**
+   * @generated from field: uint32 rows = 4;
+   */
+  rows: number;
+
+  /**
+   * set to re-attach to a terminal opened before
+   *
+   * @generated from field: string terminal_id = 5;
+   */
+  terminalId: string;
+};
+
+/**
+ * Describes the message tank.editor.v1.OpenTerminalRequest.
+ * Use `create(OpenTerminalRequestSchema)` to create a new message.
+ */
+export const OpenTerminalRequestSchema: GenMessage<OpenTerminalRequest> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 34);
+
+/**
+ * @generated from message tank.editor.v1.OpenTerminalResponse
+ */
+export type OpenTerminalResponse = Message<"tank.editor.v1.OpenTerminalResponse"> & {
+  /**
+   * @generated from field: string terminal_id = 1;
+   */
+  terminalId: string;
+
+  /**
+   * @generated from field: bytes data = 2;
+   */
+  data: Uint8Array;
+
+  /**
+   * @generated from field: bool exited = 3;
+   */
+  exited: boolean;
+
+  /**
+   * @generated from field: int32 exit_code = 4;
+   */
+  exitCode: number;
+};
+
+/**
+ * Describes the message tank.editor.v1.OpenTerminalResponse.
+ * Use `create(OpenTerminalResponseSchema)` to create a new message.
+ */
+export const OpenTerminalResponseSchema: GenMessage<OpenTerminalResponse> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 35);
+
+/**
+ * @generated from message tank.editor.v1.WriteTerminalRequest
+ */
+export type WriteTerminalRequest = Message<"tank.editor.v1.WriteTerminalRequest"> & {
+  /**
+   * @generated from field: string channel_id = 1;
+   */
+  channelId: string;
+
+  /**
+   * @generated from field: string sandbox_id = 2;
+   */
+  sandboxId: string;
+
+  /**
+   * @generated from field: string terminal_id = 3;
+   */
+  terminalId: string;
+
+  /**
+   * @generated from field: bytes data = 4;
+   */
+  data: Uint8Array;
+
+  /**
+   * Set together to resize; zero leaves the size alone.
+   *
+   * @generated from field: uint32 cols = 5;
+   */
+  cols: number;
+
+  /**
+   * @generated from field: uint32 rows = 6;
+   */
+  rows: number;
+};
+
+/**
+ * Describes the message tank.editor.v1.WriteTerminalRequest.
+ * Use `create(WriteTerminalRequestSchema)` to create a new message.
+ */
+export const WriteTerminalRequestSchema: GenMessage<WriteTerminalRequest> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 36);
+
+/**
+ * @generated from message tank.editor.v1.WriteTerminalResponse
+ */
+export type WriteTerminalResponse = Message<"tank.editor.v1.WriteTerminalResponse"> & {
+};
+
+/**
+ * Describes the message tank.editor.v1.WriteTerminalResponse.
+ * Use `create(WriteTerminalResponseSchema)` to create a new message.
+ */
+export const WriteTerminalResponseSchema: GenMessage<WriteTerminalResponse> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 37);
+
+/**
+ * @generated from message tank.editor.v1.SandboxTool
+ */
+export type SandboxTool = Message<"tank.editor.v1.SandboxTool"> & {
+  /**
+   * "lsp" | "dap"
+   *
+   * @generated from field: string protocol = 1;
+   */
+  protocol: string;
+
+  /**
+   * The editor's language id: "typescript", "go", "python".
+   *
+   * @generated from field: string language = 2;
+   */
+  language: string;
+
+  /**
+   * What runs, for the status line: "typescript-language-server", "gopls", "dlv dap".
+   *
+   * @generated from field: string command = 3;
+   */
+  command: string;
+
+  /**
+   * The editor languages one session serves: a TypeScript server answers JavaScript too.
+   *
+   * @generated from field: repeated string languages = 4;
+   */
+  languages: string[];
+};
+
+/**
+ * Describes the message tank.editor.v1.SandboxTool.
+ * Use `create(SandboxToolSchema)` to create a new message.
+ */
+export const SandboxToolSchema: GenMessage<SandboxTool> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 38);
+
+/**
+ * @generated from message tank.editor.v1.ListSandboxToolsRequest
+ */
+export type ListSandboxToolsRequest = Message<"tank.editor.v1.ListSandboxToolsRequest"> & {
+  /**
+   * @generated from field: string channel_id = 1;
+   */
+  channelId: string;
+
+  /**
+   * @generated from field: string sandbox_id = 2;
+   */
+  sandboxId: string;
+};
+
+/**
+ * Describes the message tank.editor.v1.ListSandboxToolsRequest.
+ * Use `create(ListSandboxToolsRequestSchema)` to create a new message.
+ */
+export const ListSandboxToolsRequestSchema: GenMessage<ListSandboxToolsRequest> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 39);
+
+/**
+ * @generated from message tank.editor.v1.ListSandboxToolsResponse
+ */
+export type ListSandboxToolsResponse = Message<"tank.editor.v1.ListSandboxToolsResponse"> & {
+  /**
+   * @generated from field: repeated tank.editor.v1.SandboxTool tools = 1;
+   */
+  tools: SandboxTool[];
+
+  /**
+   * Where the repository sits in the sandbox, as a file URI: the root of every document URI.
+   *
+   * @generated from field: string root_uri = 2;
+   */
+  rootUri: string;
+};
+
+/**
+ * Describes the message tank.editor.v1.ListSandboxToolsResponse.
+ * Use `create(ListSandboxToolsResponseSchema)` to create a new message.
+ */
+export const ListSandboxToolsResponseSchema: GenMessage<ListSandboxToolsResponse> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 40);
+
+/**
+ * @generated from message tank.editor.v1.OpenToolSessionRequest
+ */
+export type OpenToolSessionRequest = Message<"tank.editor.v1.OpenToolSessionRequest"> & {
+  /**
+   * @generated from field: string channel_id = 1;
+   */
+  channelId: string;
+
+  /**
+   * @generated from field: string sandbox_id = 2;
+   */
+  sandboxId: string;
+
+  /**
+   * "lsp" | "dap"
+   *
+   * @generated from field: string protocol = 3;
+   */
+  protocol: string;
+
+  /**
+   * @generated from field: string language = 4;
+   */
+  language: string;
+
+  /**
+   * set to re-attach to a session opened before
+   *
+   * @generated from field: string session_id = 5;
+   */
+  sessionId: string;
+};
+
+/**
+ * Describes the message tank.editor.v1.OpenToolSessionRequest.
+ * Use `create(OpenToolSessionRequestSchema)` to create a new message.
+ */
+export const OpenToolSessionRequestSchema: GenMessage<OpenToolSessionRequest> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 41);
+
+/**
+ * @generated from message tank.editor.v1.OpenToolSessionResponse
+ */
+export type OpenToolSessionResponse = Message<"tank.editor.v1.OpenToolSessionResponse"> & {
+  /**
+   * @generated from field: string session_id = 1;
+   */
+  sessionId: string;
+
+  /**
+   * One JSON-RPC message, without its Content-Length header.
+   *
+   * @generated from field: string message = 2;
+   */
+  message: string;
+
+  /**
+   * On the first response: "ok" | "unavailable" (no such tool here). Last: "exited".
+   *
+   * @generated from field: string status = 3;
+   */
+  status: string;
+
+  /**
+   * @generated from field: string reason = 4;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: string root_uri = 5;
+   */
+  rootUri: string;
+};
+
+/**
+ * Describes the message tank.editor.v1.OpenToolSessionResponse.
+ * Use `create(OpenToolSessionResponseSchema)` to create a new message.
+ */
+export const OpenToolSessionResponseSchema: GenMessage<OpenToolSessionResponse> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 42);
+
+/**
+ * @generated from message tank.editor.v1.SendToolMessageRequest
+ */
+export type SendToolMessageRequest = Message<"tank.editor.v1.SendToolMessageRequest"> & {
+  /**
+   * @generated from field: string channel_id = 1;
+   */
+  channelId: string;
+
+  /**
+   * @generated from field: string sandbox_id = 2;
+   */
+  sandboxId: string;
+
+  /**
+   * @generated from field: string session_id = 3;
+   */
+  sessionId: string;
+
+  /**
+   * @generated from field: string message = 4;
+   */
+  message: string;
+};
+
+/**
+ * Describes the message tank.editor.v1.SendToolMessageRequest.
+ * Use `create(SendToolMessageRequestSchema)` to create a new message.
+ */
+export const SendToolMessageRequestSchema: GenMessage<SendToolMessageRequest> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 43);
+
+/**
+ * @generated from message tank.editor.v1.SendToolMessageResponse
+ */
+export type SendToolMessageResponse = Message<"tank.editor.v1.SendToolMessageResponse"> & {
+};
+
+/**
+ * Describes the message tank.editor.v1.SendToolMessageResponse.
+ * Use `create(SendToolMessageResponseSchema)` to create a new message.
+ */
+export const SendToolMessageResponseSchema: GenMessage<SendToolMessageResponse> = /*@__PURE__*/
+  messageDesc(file_tank_editor_v1_editor, 44);
+
+/**
  * The code editor that sits beside a thread's Workbench. A person reads and writes the
  * repositories their Channel may reach, through TANK: no token of theirs is ever involved,
  * the default branch is never written, and every write names who made it.
@@ -968,6 +1504,87 @@ export const EditorService: GenService<{
     methodKind: "unary";
     input: typeof OpenPullRequestRequestSchema;
     output: typeof OpenPullRequestResponseSchema;
+  },
+  /**
+   * The thread's sandbox: the repository at a branch with its dependencies installed, a
+   * terminal into it and the branch's dev server as a live preview. One per thread and
+   * person; opening it again finds the one already running. It stops itself when idle.
+   *
+   * @generated from rpc tank.editor.v1.EditorService.OpenSandbox
+   */
+  openSandbox: {
+    methodKind: "unary";
+    input: typeof OpenSandboxRequestSchema;
+    output: typeof OpenSandboxResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.editor.v1.EditorService.GetSandbox
+   */
+  getSandbox: {
+    methodKind: "unary";
+    input: typeof GetSandboxRequestSchema;
+    output: typeof GetSandboxResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.editor.v1.EditorService.StopSandbox
+   */
+  stopSandbox: {
+    methodKind: "unary";
+    input: typeof StopSandboxRequestSchema;
+    output: typeof StopSandboxResponseSchema;
+  },
+  /**
+   * A shell in the sandbox, its output as it comes. The first message names the terminal;
+   * opening with that name again re-attaches and replays what it printed recently.
+   *
+   * @generated from rpc tank.editor.v1.EditorService.OpenTerminal
+   */
+  openTerminal: {
+    methodKind: "server_streaming";
+    input: typeof OpenTerminalRequestSchema;
+    output: typeof OpenTerminalResponseSchema;
+  },
+  /**
+   * Keys typed into a terminal, or its new size.
+   *
+   * @generated from rpc tank.editor.v1.EditorService.WriteTerminal
+   */
+  writeTerminal: {
+    methodKind: "unary";
+    input: typeof WriteTerminalRequestSchema;
+    output: typeof WriteTerminalResponseSchema;
+  },
+  /**
+   * The language servers and debug adapters the sandbox can run for its repository.
+   *
+   * @generated from rpc tank.editor.v1.EditorService.ListSandboxTools
+   */
+  listSandboxTools: {
+    methodKind: "unary";
+    input: typeof ListSandboxToolsRequestSchema;
+    output: typeof ListSandboxToolsResponseSchema;
+  },
+  /**
+   * A language server (LSP) or debug adapter (DAP) in the sandbox: its JSON-RPC messages as
+   * they come, one per response. The first names the session and says whether it started;
+   * opening with that name again re-attaches to it.
+   *
+   * @generated from rpc tank.editor.v1.EditorService.OpenToolSession
+   */
+  openToolSession: {
+    methodKind: "server_streaming";
+    input: typeof OpenToolSessionRequestSchema;
+    output: typeof OpenToolSessionResponseSchema;
+  },
+  /**
+   * One JSON-RPC message to a tool session.
+   *
+   * @generated from rpc tank.editor.v1.EditorService.SendToolMessage
+   */
+  sendToolMessage: {
+    methodKind: "unary";
+    input: typeof SendToolMessageRequestSchema;
+    output: typeof SendToolMessageResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_tank_editor_v1_editor, 0);

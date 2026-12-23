@@ -703,6 +703,443 @@ export type OpenPullRequestResponse = Message<"tank.editor.v1.OpenPullRequestRes
  */
 export declare const OpenPullRequestResponseSchema: GenMessage<OpenPullRequestResponse>;
 /**
+ * @generated from message tank.editor.v1.Sandbox
+ */
+export type Sandbox = Message<"tank.editor.v1.Sandbox"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * @generated from field: string branch = 3;
+     */
+    branch: string;
+    /**
+     * "starting" | "installing" | "ready" | "stopped" | "failed"
+     *
+     * @generated from field: string state = 4;
+     */
+    state: string;
+    /**
+     * @generated from field: string reason = 5;
+     */
+    reason: string;
+    /**
+     * The branch's dev server, once it answers; empty when the repository has none.
+     *
+     * @generated from field: string preview_url = 6;
+     */
+    previewUrl: string;
+    /**
+     * What the sandbox ran to get ready, for the status line: "pnpm install", "go mod download".
+     *
+     * @generated from field: string setup = 7;
+     */
+    setup: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp started_at = 8;
+     */
+    startedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.editor.v1.Sandbox.
+ * Use `create(SandboxSchema)` to create a new message.
+ */
+export declare const SandboxSchema: GenMessage<Sandbox>;
+/**
+ * @generated from message tank.editor.v1.OpenSandboxRequest
+ */
+export type OpenSandboxRequest = Message<"tank.editor.v1.OpenSandboxRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string thread_root_id = 2;
+     */
+    threadRootId: string;
+    /**
+     * @generated from field: string repo = 3;
+     */
+    repo: string;
+    /**
+     * empty = the default branch
+     *
+     * @generated from field: string branch = 4;
+     */
+    branch: string;
+};
+/**
+ * Describes the message tank.editor.v1.OpenSandboxRequest.
+ * Use `create(OpenSandboxRequestSchema)` to create a new message.
+ */
+export declare const OpenSandboxRequestSchema: GenMessage<OpenSandboxRequest>;
+/**
+ * @generated from message tank.editor.v1.OpenSandboxResponse
+ */
+export type OpenSandboxResponse = Message<"tank.editor.v1.OpenSandboxResponse"> & {
+    /**
+     * @generated from field: tank.editor.v1.Sandbox sandbox = 1;
+     */
+    sandbox?: Sandbox;
+    /**
+     * "ok" | "denied" | "busy" (the workspace's sandbox cap is reached)
+     *
+     * @generated from field: string status = 2;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 3;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.editor.v1.OpenSandboxResponse.
+ * Use `create(OpenSandboxResponseSchema)` to create a new message.
+ */
+export declare const OpenSandboxResponseSchema: GenMessage<OpenSandboxResponse>;
+/**
+ * @generated from message tank.editor.v1.GetSandboxRequest
+ */
+export type GetSandboxRequest = Message<"tank.editor.v1.GetSandboxRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+};
+/**
+ * Describes the message tank.editor.v1.GetSandboxRequest.
+ * Use `create(GetSandboxRequestSchema)` to create a new message.
+ */
+export declare const GetSandboxRequestSchema: GenMessage<GetSandboxRequest>;
+/**
+ * @generated from message tank.editor.v1.GetSandboxResponse
+ */
+export type GetSandboxResponse = Message<"tank.editor.v1.GetSandboxResponse"> & {
+    /**
+     * @generated from field: tank.editor.v1.Sandbox sandbox = 1;
+     */
+    sandbox?: Sandbox;
+};
+/**
+ * Describes the message tank.editor.v1.GetSandboxResponse.
+ * Use `create(GetSandboxResponseSchema)` to create a new message.
+ */
+export declare const GetSandboxResponseSchema: GenMessage<GetSandboxResponse>;
+/**
+ * @generated from message tank.editor.v1.StopSandboxRequest
+ */
+export type StopSandboxRequest = Message<"tank.editor.v1.StopSandboxRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+};
+/**
+ * Describes the message tank.editor.v1.StopSandboxRequest.
+ * Use `create(StopSandboxRequestSchema)` to create a new message.
+ */
+export declare const StopSandboxRequestSchema: GenMessage<StopSandboxRequest>;
+/**
+ * @generated from message tank.editor.v1.StopSandboxResponse
+ */
+export type StopSandboxResponse = Message<"tank.editor.v1.StopSandboxResponse"> & {};
+/**
+ * Describes the message tank.editor.v1.StopSandboxResponse.
+ * Use `create(StopSandboxResponseSchema)` to create a new message.
+ */
+export declare const StopSandboxResponseSchema: GenMessage<StopSandboxResponse>;
+/**
+ * @generated from message tank.editor.v1.OpenTerminalRequest
+ */
+export type OpenTerminalRequest = Message<"tank.editor.v1.OpenTerminalRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: uint32 cols = 3;
+     */
+    cols: number;
+    /**
+     * @generated from field: uint32 rows = 4;
+     */
+    rows: number;
+    /**
+     * set to re-attach to a terminal opened before
+     *
+     * @generated from field: string terminal_id = 5;
+     */
+    terminalId: string;
+};
+/**
+ * Describes the message tank.editor.v1.OpenTerminalRequest.
+ * Use `create(OpenTerminalRequestSchema)` to create a new message.
+ */
+export declare const OpenTerminalRequestSchema: GenMessage<OpenTerminalRequest>;
+/**
+ * @generated from message tank.editor.v1.OpenTerminalResponse
+ */
+export type OpenTerminalResponse = Message<"tank.editor.v1.OpenTerminalResponse"> & {
+    /**
+     * @generated from field: string terminal_id = 1;
+     */
+    terminalId: string;
+    /**
+     * @generated from field: bytes data = 2;
+     */
+    data: Uint8Array;
+    /**
+     * @generated from field: bool exited = 3;
+     */
+    exited: boolean;
+    /**
+     * @generated from field: int32 exit_code = 4;
+     */
+    exitCode: number;
+};
+/**
+ * Describes the message tank.editor.v1.OpenTerminalResponse.
+ * Use `create(OpenTerminalResponseSchema)` to create a new message.
+ */
+export declare const OpenTerminalResponseSchema: GenMessage<OpenTerminalResponse>;
+/**
+ * @generated from message tank.editor.v1.WriteTerminalRequest
+ */
+export type WriteTerminalRequest = Message<"tank.editor.v1.WriteTerminalRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: string terminal_id = 3;
+     */
+    terminalId: string;
+    /**
+     * @generated from field: bytes data = 4;
+     */
+    data: Uint8Array;
+    /**
+     * Set together to resize; zero leaves the size alone.
+     *
+     * @generated from field: uint32 cols = 5;
+     */
+    cols: number;
+    /**
+     * @generated from field: uint32 rows = 6;
+     */
+    rows: number;
+};
+/**
+ * Describes the message tank.editor.v1.WriteTerminalRequest.
+ * Use `create(WriteTerminalRequestSchema)` to create a new message.
+ */
+export declare const WriteTerminalRequestSchema: GenMessage<WriteTerminalRequest>;
+/**
+ * @generated from message tank.editor.v1.WriteTerminalResponse
+ */
+export type WriteTerminalResponse = Message<"tank.editor.v1.WriteTerminalResponse"> & {};
+/**
+ * Describes the message tank.editor.v1.WriteTerminalResponse.
+ * Use `create(WriteTerminalResponseSchema)` to create a new message.
+ */
+export declare const WriteTerminalResponseSchema: GenMessage<WriteTerminalResponse>;
+/**
+ * @generated from message tank.editor.v1.SandboxTool
+ */
+export type SandboxTool = Message<"tank.editor.v1.SandboxTool"> & {
+    /**
+     * "lsp" | "dap"
+     *
+     * @generated from field: string protocol = 1;
+     */
+    protocol: string;
+    /**
+     * The editor's language id: "typescript", "go", "python".
+     *
+     * @generated from field: string language = 2;
+     */
+    language: string;
+    /**
+     * What runs, for the status line: "typescript-language-server", "gopls", "dlv dap".
+     *
+     * @generated from field: string command = 3;
+     */
+    command: string;
+    /**
+     * The editor languages one session serves: a TypeScript server answers JavaScript too.
+     *
+     * @generated from field: repeated string languages = 4;
+     */
+    languages: string[];
+};
+/**
+ * Describes the message tank.editor.v1.SandboxTool.
+ * Use `create(SandboxToolSchema)` to create a new message.
+ */
+export declare const SandboxToolSchema: GenMessage<SandboxTool>;
+/**
+ * @generated from message tank.editor.v1.ListSandboxToolsRequest
+ */
+export type ListSandboxToolsRequest = Message<"tank.editor.v1.ListSandboxToolsRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+};
+/**
+ * Describes the message tank.editor.v1.ListSandboxToolsRequest.
+ * Use `create(ListSandboxToolsRequestSchema)` to create a new message.
+ */
+export declare const ListSandboxToolsRequestSchema: GenMessage<ListSandboxToolsRequest>;
+/**
+ * @generated from message tank.editor.v1.ListSandboxToolsResponse
+ */
+export type ListSandboxToolsResponse = Message<"tank.editor.v1.ListSandboxToolsResponse"> & {
+    /**
+     * @generated from field: repeated tank.editor.v1.SandboxTool tools = 1;
+     */
+    tools: SandboxTool[];
+    /**
+     * Where the repository sits in the sandbox, as a file URI: the root of every document URI.
+     *
+     * @generated from field: string root_uri = 2;
+     */
+    rootUri: string;
+};
+/**
+ * Describes the message tank.editor.v1.ListSandboxToolsResponse.
+ * Use `create(ListSandboxToolsResponseSchema)` to create a new message.
+ */
+export declare const ListSandboxToolsResponseSchema: GenMessage<ListSandboxToolsResponse>;
+/**
+ * @generated from message tank.editor.v1.OpenToolSessionRequest
+ */
+export type OpenToolSessionRequest = Message<"tank.editor.v1.OpenToolSessionRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * "lsp" | "dap"
+     *
+     * @generated from field: string protocol = 3;
+     */
+    protocol: string;
+    /**
+     * @generated from field: string language = 4;
+     */
+    language: string;
+    /**
+     * set to re-attach to a session opened before
+     *
+     * @generated from field: string session_id = 5;
+     */
+    sessionId: string;
+};
+/**
+ * Describes the message tank.editor.v1.OpenToolSessionRequest.
+ * Use `create(OpenToolSessionRequestSchema)` to create a new message.
+ */
+export declare const OpenToolSessionRequestSchema: GenMessage<OpenToolSessionRequest>;
+/**
+ * @generated from message tank.editor.v1.OpenToolSessionResponse
+ */
+export type OpenToolSessionResponse = Message<"tank.editor.v1.OpenToolSessionResponse"> & {
+    /**
+     * @generated from field: string session_id = 1;
+     */
+    sessionId: string;
+    /**
+     * One JSON-RPC message, without its Content-Length header.
+     *
+     * @generated from field: string message = 2;
+     */
+    message: string;
+    /**
+     * On the first response: "ok" | "unavailable" (no such tool here). Last: "exited".
+     *
+     * @generated from field: string status = 3;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 4;
+     */
+    reason: string;
+    /**
+     * @generated from field: string root_uri = 5;
+     */
+    rootUri: string;
+};
+/**
+ * Describes the message tank.editor.v1.OpenToolSessionResponse.
+ * Use `create(OpenToolSessionResponseSchema)` to create a new message.
+ */
+export declare const OpenToolSessionResponseSchema: GenMessage<OpenToolSessionResponse>;
+/**
+ * @generated from message tank.editor.v1.SendToolMessageRequest
+ */
+export type SendToolMessageRequest = Message<"tank.editor.v1.SendToolMessageRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: string session_id = 3;
+     */
+    sessionId: string;
+    /**
+     * @generated from field: string message = 4;
+     */
+    message: string;
+};
+/**
+ * Describes the message tank.editor.v1.SendToolMessageRequest.
+ * Use `create(SendToolMessageRequestSchema)` to create a new message.
+ */
+export declare const SendToolMessageRequestSchema: GenMessage<SendToolMessageRequest>;
+/**
+ * @generated from message tank.editor.v1.SendToolMessageResponse
+ */
+export type SendToolMessageResponse = Message<"tank.editor.v1.SendToolMessageResponse"> & {};
+/**
+ * Describes the message tank.editor.v1.SendToolMessageResponse.
+ * Use `create(SendToolMessageResponseSchema)` to create a new message.
+ */
+export declare const SendToolMessageResponseSchema: GenMessage<SendToolMessageResponse>;
+/**
  * The code editor that sits beside a thread's Workbench. A person reads and writes the
  * repositories their Channel may reach, through TANK: no token of theirs is ever involved,
  * the default branch is never written, and every write names who made it.
@@ -807,5 +1244,86 @@ export declare const EditorService: GenService<{
         methodKind: "unary";
         input: typeof OpenPullRequestRequestSchema;
         output: typeof OpenPullRequestResponseSchema;
+    };
+    /**
+     * The thread's sandbox: the repository at a branch with its dependencies installed, a
+     * terminal into it and the branch's dev server as a live preview. One per thread and
+     * person; opening it again finds the one already running. It stops itself when idle.
+     *
+     * @generated from rpc tank.editor.v1.EditorService.OpenSandbox
+     */
+    openSandbox: {
+        methodKind: "unary";
+        input: typeof OpenSandboxRequestSchema;
+        output: typeof OpenSandboxResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.editor.v1.EditorService.GetSandbox
+     */
+    getSandbox: {
+        methodKind: "unary";
+        input: typeof GetSandboxRequestSchema;
+        output: typeof GetSandboxResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.editor.v1.EditorService.StopSandbox
+     */
+    stopSandbox: {
+        methodKind: "unary";
+        input: typeof StopSandboxRequestSchema;
+        output: typeof StopSandboxResponseSchema;
+    };
+    /**
+     * A shell in the sandbox, its output as it comes. The first message names the terminal;
+     * opening with that name again re-attaches and replays what it printed recently.
+     *
+     * @generated from rpc tank.editor.v1.EditorService.OpenTerminal
+     */
+    openTerminal: {
+        methodKind: "server_streaming";
+        input: typeof OpenTerminalRequestSchema;
+        output: typeof OpenTerminalResponseSchema;
+    };
+    /**
+     * Keys typed into a terminal, or its new size.
+     *
+     * @generated from rpc tank.editor.v1.EditorService.WriteTerminal
+     */
+    writeTerminal: {
+        methodKind: "unary";
+        input: typeof WriteTerminalRequestSchema;
+        output: typeof WriteTerminalResponseSchema;
+    };
+    /**
+     * The language servers and debug adapters the sandbox can run for its repository.
+     *
+     * @generated from rpc tank.editor.v1.EditorService.ListSandboxTools
+     */
+    listSandboxTools: {
+        methodKind: "unary";
+        input: typeof ListSandboxToolsRequestSchema;
+        output: typeof ListSandboxToolsResponseSchema;
+    };
+    /**
+     * A language server (LSP) or debug adapter (DAP) in the sandbox: its JSON-RPC messages as
+     * they come, one per response. The first names the session and says whether it started;
+     * opening with that name again re-attaches to it.
+     *
+     * @generated from rpc tank.editor.v1.EditorService.OpenToolSession
+     */
+    openToolSession: {
+        methodKind: "server_streaming";
+        input: typeof OpenToolSessionRequestSchema;
+        output: typeof OpenToolSessionResponseSchema;
+    };
+    /**
+     * One JSON-RPC message to a tool session.
+     *
+     * @generated from rpc tank.editor.v1.EditorService.SendToolMessage
+     */
+    sendToolMessage: {
+        methodKind: "unary";
+        input: typeof SendToolMessageRequestSchema;
+        output: typeof SendToolMessageResponseSchema;
     };
 }>;
