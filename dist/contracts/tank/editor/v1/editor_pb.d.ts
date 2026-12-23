@@ -569,6 +569,86 @@ export type ListCommitsResponse = Message<"tank.editor.v1.ListCommitsResponse"> 
  */
 export declare const ListCommitsResponseSchema: GenMessage<ListCommitsResponse>;
 /**
+ * @generated from message tank.editor.v1.BlameRequest
+ */
+export type BlameRequest = Message<"tank.editor.v1.BlameRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * empty = the default branch
+     *
+     * @generated from field: string ref = 3;
+     */
+    ref: string;
+    /**
+     * @generated from field: string path = 4;
+     */
+    path: string;
+};
+/**
+ * Describes the message tank.editor.v1.BlameRequest.
+ * Use `create(BlameRequestSchema)` to create a new message.
+ */
+export declare const BlameRequestSchema: GenMessage<BlameRequest>;
+/**
+ * @generated from message tank.editor.v1.BlameRange
+ */
+export type BlameRange = Message<"tank.editor.v1.BlameRange"> & {
+    /**
+     * 1-based, inclusive
+     *
+     * @generated from field: int32 start_line = 1;
+     */
+    startLine: number;
+    /**
+     * @generated from field: int32 end_line = 2;
+     */
+    endLine: number;
+    /**
+     * @generated from field: tank.editor.v1.Commit commit = 3;
+     */
+    commit?: Commit;
+    /**
+     * 1 newest .. 10 oldest
+     *
+     * @generated from field: int32 age = 4;
+     */
+    age: number;
+};
+/**
+ * Describes the message tank.editor.v1.BlameRange.
+ * Use `create(BlameRangeSchema)` to create a new message.
+ */
+export declare const BlameRangeSchema: GenMessage<BlameRange>;
+/**
+ * @generated from message tank.editor.v1.BlameResponse
+ */
+export type BlameResponse = Message<"tank.editor.v1.BlameResponse"> & {
+    /**
+     * @generated from field: repeated tank.editor.v1.BlameRange ranges = 1;
+     */
+    ranges: BlameRange[];
+    /**
+     * @generated from field: string status = 2;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 3;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.editor.v1.BlameResponse.
+ * Use `create(BlameResponseSchema)` to create a new message.
+ */
+export declare const BlameResponseSchema: GenMessage<BlameResponse>;
+/**
  * @generated from message tank.editor.v1.OpenPullRequestRequest
  */
 export type OpenPullRequestRequest = Message<"tank.editor.v1.OpenPullRequestRequest"> & {
@@ -707,6 +787,16 @@ export declare const EditorService: GenService<{
         methodKind: "unary";
         input: typeof ListCommitsRequestSchema;
         output: typeof ListCommitsResponseSchema;
+    };
+    /**
+     * Who last changed each line of one file: the gutter's blame.
+     *
+     * @generated from rpc tank.editor.v1.EditorService.Blame
+     */
+    blame: {
+        methodKind: "unary";
+        input: typeof BlameRequestSchema;
+        output: typeof BlameResponseSchema;
     };
     /**
      * Opens (or finds the open) pull request from a branch into the default branch.

@@ -9766,6 +9766,88 @@ export type ListRepoCommitsResponse = Message<"tank.agentctl.v1.ListRepoCommitsR
  */
 export declare const ListRepoCommitsResponseSchema: GenMessage<ListRepoCommitsResponse>;
 /**
+ * @generated from message tank.agentctl.v1.BlameRepoFileRequest
+ */
+export type BlameRepoFileRequest = Message<"tank.agentctl.v1.BlameRepoFileRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * empty = the default branch
+     *
+     * @generated from field: string ref = 3;
+     */
+    ref: string;
+    /**
+     * @generated from field: string path = 4;
+     */
+    path: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.BlameRepoFileRequest.
+ * Use `create(BlameRepoFileRequestSchema)` to create a new message.
+ */
+export declare const BlameRepoFileRequestSchema: GenMessage<BlameRepoFileRequest>;
+/**
+ * @generated from message tank.agentctl.v1.RepoBlameRange
+ */
+export type RepoBlameRange = Message<"tank.agentctl.v1.RepoBlameRange"> & {
+    /**
+     * 1-based, inclusive
+     *
+     * @generated from field: int32 start_line = 1;
+     */
+    startLine: number;
+    /**
+     * @generated from field: int32 end_line = 2;
+     */
+    endLine: number;
+    /**
+     * @generated from field: tank.agentctl.v1.RepoCommit commit = 3;
+     */
+    commit?: RepoCommit;
+    /**
+     * 1 newest .. 10 oldest, as the host ranks it
+     *
+     * @generated from field: int32 age = 4;
+     */
+    age: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.RepoBlameRange.
+ * Use `create(RepoBlameRangeSchema)` to create a new message.
+ */
+export declare const RepoBlameRangeSchema: GenMessage<RepoBlameRange>;
+/**
+ * @generated from message tank.agentctl.v1.BlameRepoFileResponse
+ */
+export type BlameRepoFileResponse = Message<"tank.agentctl.v1.BlameRepoFileResponse"> & {
+    /**
+     * @generated from field: repeated tank.agentctl.v1.RepoBlameRange ranges = 1;
+     */
+    ranges: RepoBlameRange[];
+    /**
+     * "ok" | "missing" | "denied"
+     *
+     * @generated from field: string status = 2;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 3;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.BlameRepoFileResponse.
+ * Use `create(BlameRepoFileResponseSchema)` to create a new message.
+ */
+export declare const BlameRepoFileResponseSchema: GenMessage<BlameRepoFileResponse>;
+/**
  * @generated from message tank.agentctl.v1.OpenRepoPullRequestRequest
  */
 export type OpenRepoPullRequestRequest = Message<"tank.agentctl.v1.OpenRepoPullRequestRequest"> & {
@@ -13931,6 +14013,16 @@ export declare const ControlService: GenService<{
         methodKind: "unary";
         input: typeof OpenRepoPullRequestRequestSchema;
         output: typeof OpenRepoPullRequestResponseSchema;
+    };
+    /**
+     * Who last changed each line of one file at a ref: ranges of lines with their commit.
+     *
+     * @generated from rpc tank.agentctl.v1.ControlService.BlameRepoFile
+     */
+    blameRepoFile: {
+        methodKind: "unary";
+        input: typeof BlameRepoFileRequestSchema;
+        output: typeof BlameRepoFileResponseSchema;
     };
     /**
      * Builds a branch of a repository the workspace's own installation reaches into a
