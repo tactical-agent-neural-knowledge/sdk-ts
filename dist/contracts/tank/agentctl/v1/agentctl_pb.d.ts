@@ -9366,6 +9366,550 @@ export type ReadRepoResponse = Message<"tank.agentctl.v1.ReadRepoResponse"> & {
  */
 export declare const ReadRepoResponseSchema: GenMessage<ReadRepoResponse>;
 /**
+ * @generated from message tank.agentctl.v1.ListRepoBranchesRequest
+ */
+export type ListRepoBranchesRequest = Message<"tank.agentctl.v1.ListRepoBranchesRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ListRepoBranchesRequest.
+ * Use `create(ListRepoBranchesRequestSchema)` to create a new message.
+ */
+export declare const ListRepoBranchesRequestSchema: GenMessage<ListRepoBranchesRequest>;
+/**
+ * @generated from message tank.agentctl.v1.RepoBranch
+ */
+export type RepoBranch = Message<"tank.agentctl.v1.RepoBranch"> & {
+    /**
+     * @generated from field: string name = 1;
+     */
+    name: string;
+    /**
+     * @generated from field: string sha = 2;
+     */
+    sha: string;
+    /**
+     * @generated from field: bool is_default = 3;
+     */
+    isDefault: boolean;
+};
+/**
+ * Describes the message tank.agentctl.v1.RepoBranch.
+ * Use `create(RepoBranchSchema)` to create a new message.
+ */
+export declare const RepoBranchSchema: GenMessage<RepoBranch>;
+/**
+ * @generated from message tank.agentctl.v1.ListRepoBranchesResponse
+ */
+export type ListRepoBranchesResponse = Message<"tank.agentctl.v1.ListRepoBranchesResponse"> & {
+    /**
+     * @generated from field: repeated tank.agentctl.v1.RepoBranch branches = 1;
+     */
+    branches: RepoBranch[];
+    /**
+     * @generated from field: string default_branch = 2;
+     */
+    defaultBranch: string;
+    /**
+     * "ok" | "missing" | "denied"
+     *
+     * @generated from field: string status = 3;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 4;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ListRepoBranchesResponse.
+ * Use `create(ListRepoBranchesResponseSchema)` to create a new message.
+ */
+export declare const ListRepoBranchesResponseSchema: GenMessage<ListRepoBranchesResponse>;
+/**
+ * @generated from message tank.agentctl.v1.SearchRepoCodeRequest
+ */
+export type SearchRepoCodeRequest = Message<"tank.agentctl.v1.SearchRepoCodeRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * @generated from field: string query = 3;
+     */
+    query: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.SearchRepoCodeRequest.
+ * Use `create(SearchRepoCodeRequestSchema)` to create a new message.
+ */
+export declare const SearchRepoCodeRequestSchema: GenMessage<SearchRepoCodeRequest>;
+/**
+ * @generated from message tank.agentctl.v1.RepoSearchHit
+ */
+export type RepoSearchHit = Message<"tank.agentctl.v1.RepoSearchHit"> & {
+    /**
+     * @generated from field: string path = 1;
+     */
+    path: string;
+    /**
+     * @generated from field: repeated string fragments = 2;
+     */
+    fragments: string[];
+};
+/**
+ * Describes the message tank.agentctl.v1.RepoSearchHit.
+ * Use `create(RepoSearchHitSchema)` to create a new message.
+ */
+export declare const RepoSearchHitSchema: GenMessage<RepoSearchHit>;
+/**
+ * @generated from message tank.agentctl.v1.SearchRepoCodeResponse
+ */
+export type SearchRepoCodeResponse = Message<"tank.agentctl.v1.SearchRepoCodeResponse"> & {
+    /**
+     * @generated from field: repeated tank.agentctl.v1.RepoSearchHit hits = 1;
+     */
+    hits: RepoSearchHit[];
+    /**
+     * @generated from field: int32 total = 2;
+     */
+    total: number;
+    /**
+     * @generated from field: string status = 3;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 4;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.SearchRepoCodeResponse.
+ * Use `create(SearchRepoCodeResponseSchema)` to create a new message.
+ */
+export declare const SearchRepoCodeResponseSchema: GenMessage<SearchRepoCodeResponse>;
+/**
+ * @generated from message tank.agentctl.v1.RepoFileChange
+ */
+export type RepoFileChange = Message<"tank.agentctl.v1.RepoFileChange"> & {
+    /**
+     * @generated from field: string path = 1;
+     */
+    path: string;
+    /**
+     * @generated from field: bytes content = 2;
+     */
+    content: Uint8Array;
+    /**
+     * @generated from field: bool delete = 3;
+     */
+    delete: boolean;
+};
+/**
+ * Describes the message tank.agentctl.v1.RepoFileChange.
+ * Use `create(RepoFileChangeSchema)` to create a new message.
+ */
+export declare const RepoFileChangeSchema: GenMessage<RepoFileChange>;
+/**
+ * @generated from message tank.agentctl.v1.WriteRepoFilesRequest
+ */
+export type WriteRepoFilesRequest = Message<"tank.agentctl.v1.WriteRepoFilesRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * @generated from field: string branch = 3;
+     */
+    branch: string;
+    /**
+     * @generated from field: string message = 4;
+     */
+    message: string;
+    /**
+     * @generated from field: repeated tank.agentctl.v1.RepoFileChange files = 5;
+     */
+    files: RepoFileChange[];
+    /**
+     * refused when the branch head is not this; empty = no check
+     *
+     * @generated from field: string expected_sha = 6;
+     */
+    expectedSha: string;
+    /**
+     * the person who made the edit, recorded on the commit
+     *
+     * @generated from field: string author_name = 7;
+     */
+    authorName: string;
+    /**
+     * @generated from field: string author_id = 8;
+     */
+    authorId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.WriteRepoFilesRequest.
+ * Use `create(WriteRepoFilesRequestSchema)` to create a new message.
+ */
+export declare const WriteRepoFilesRequestSchema: GenMessage<WriteRepoFilesRequest>;
+/**
+ * @generated from message tank.agentctl.v1.WriteRepoFilesResponse
+ */
+export type WriteRepoFilesResponse = Message<"tank.agentctl.v1.WriteRepoFilesResponse"> & {
+    /**
+     * @generated from field: string sha = 1;
+     */
+    sha: string;
+    /**
+     * @generated from field: string base_branch = 2;
+     */
+    baseBranch: string;
+    /**
+     * "ok" | "denied" | "moved"
+     *
+     * @generated from field: string status = 3;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 4;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.WriteRepoFilesResponse.
+ * Use `create(WriteRepoFilesResponseSchema)` to create a new message.
+ */
+export declare const WriteRepoFilesResponseSchema: GenMessage<WriteRepoFilesResponse>;
+/**
+ * @generated from message tank.agentctl.v1.CompareRepoRequest
+ */
+export type CompareRepoRequest = Message<"tank.agentctl.v1.CompareRepoRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * empty = the default branch
+     *
+     * @generated from field: string base = 3;
+     */
+    base: string;
+    /**
+     * @generated from field: string head = 4;
+     */
+    head: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.CompareRepoRequest.
+ * Use `create(CompareRepoRequestSchema)` to create a new message.
+ */
+export declare const CompareRepoRequestSchema: GenMessage<CompareRepoRequest>;
+/**
+ * @generated from message tank.agentctl.v1.RepoChangedFile
+ */
+export type RepoChangedFile = Message<"tank.agentctl.v1.RepoChangedFile"> & {
+    /**
+     * @generated from field: string path = 1;
+     */
+    path: string;
+    /**
+     * @generated from field: string status = 2;
+     */
+    status: string;
+    /**
+     * @generated from field: int32 additions = 3;
+     */
+    additions: number;
+    /**
+     * @generated from field: int32 deletions = 4;
+     */
+    deletions: number;
+    /**
+     * @generated from field: string patch = 5;
+     */
+    patch: string;
+    /**
+     * @generated from field: string previous_path = 6;
+     */
+    previousPath: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.RepoChangedFile.
+ * Use `create(RepoChangedFileSchema)` to create a new message.
+ */
+export declare const RepoChangedFileSchema: GenMessage<RepoChangedFile>;
+/**
+ * @generated from message tank.agentctl.v1.CompareRepoResponse
+ */
+export type CompareRepoResponse = Message<"tank.agentctl.v1.CompareRepoResponse"> & {
+    /**
+     * @generated from field: repeated tank.agentctl.v1.RepoChangedFile files = 1;
+     */
+    files: RepoChangedFile[];
+    /**
+     * @generated from field: int32 ahead_by = 2;
+     */
+    aheadBy: number;
+    /**
+     * @generated from field: int32 behind_by = 3;
+     */
+    behindBy: number;
+    /**
+     * @generated from field: string status = 4;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 5;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.CompareRepoResponse.
+ * Use `create(CompareRepoResponseSchema)` to create a new message.
+ */
+export declare const CompareRepoResponseSchema: GenMessage<CompareRepoResponse>;
+/**
+ * @generated from message tank.agentctl.v1.ListRepoCommitsRequest
+ */
+export type ListRepoCommitsRequest = Message<"tank.agentctl.v1.ListRepoCommitsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * @generated from field: string ref = 3;
+     */
+    ref: string;
+    /**
+     * @generated from field: string path = 4;
+     */
+    path: string;
+    /**
+     * @generated from field: int32 limit = 5;
+     */
+    limit: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.ListRepoCommitsRequest.
+ * Use `create(ListRepoCommitsRequestSchema)` to create a new message.
+ */
+export declare const ListRepoCommitsRequestSchema: GenMessage<ListRepoCommitsRequest>;
+/**
+ * @generated from message tank.agentctl.v1.RepoCommit
+ */
+export type RepoCommit = Message<"tank.agentctl.v1.RepoCommit"> & {
+    /**
+     * @generated from field: string sha = 1;
+     */
+    sha: string;
+    /**
+     * @generated from field: string message = 2;
+     */
+    message: string;
+    /**
+     * @generated from field: string author = 3;
+     */
+    author: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp at = 4;
+     */
+    at?: Timestamp;
+};
+/**
+ * Describes the message tank.agentctl.v1.RepoCommit.
+ * Use `create(RepoCommitSchema)` to create a new message.
+ */
+export declare const RepoCommitSchema: GenMessage<RepoCommit>;
+/**
+ * @generated from message tank.agentctl.v1.ListRepoCommitsResponse
+ */
+export type ListRepoCommitsResponse = Message<"tank.agentctl.v1.ListRepoCommitsResponse"> & {
+    /**
+     * @generated from field: repeated tank.agentctl.v1.RepoCommit commits = 1;
+     */
+    commits: RepoCommit[];
+    /**
+     * @generated from field: string status = 2;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 3;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ListRepoCommitsResponse.
+ * Use `create(ListRepoCommitsResponseSchema)` to create a new message.
+ */
+export declare const ListRepoCommitsResponseSchema: GenMessage<ListRepoCommitsResponse>;
+/**
+ * @generated from message tank.agentctl.v1.BlameRepoFileRequest
+ */
+export type BlameRepoFileRequest = Message<"tank.agentctl.v1.BlameRepoFileRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * empty = the default branch
+     *
+     * @generated from field: string ref = 3;
+     */
+    ref: string;
+    /**
+     * @generated from field: string path = 4;
+     */
+    path: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.BlameRepoFileRequest.
+ * Use `create(BlameRepoFileRequestSchema)` to create a new message.
+ */
+export declare const BlameRepoFileRequestSchema: GenMessage<BlameRepoFileRequest>;
+/**
+ * @generated from message tank.agentctl.v1.RepoBlameRange
+ */
+export type RepoBlameRange = Message<"tank.agentctl.v1.RepoBlameRange"> & {
+    /**
+     * 1-based, inclusive
+     *
+     * @generated from field: int32 start_line = 1;
+     */
+    startLine: number;
+    /**
+     * @generated from field: int32 end_line = 2;
+     */
+    endLine: number;
+    /**
+     * @generated from field: tank.agentctl.v1.RepoCommit commit = 3;
+     */
+    commit?: RepoCommit;
+    /**
+     * 1 newest .. 10 oldest, as the host ranks it
+     *
+     * @generated from field: int32 age = 4;
+     */
+    age: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.RepoBlameRange.
+ * Use `create(RepoBlameRangeSchema)` to create a new message.
+ */
+export declare const RepoBlameRangeSchema: GenMessage<RepoBlameRange>;
+/**
+ * @generated from message tank.agentctl.v1.BlameRepoFileResponse
+ */
+export type BlameRepoFileResponse = Message<"tank.agentctl.v1.BlameRepoFileResponse"> & {
+    /**
+     * @generated from field: repeated tank.agentctl.v1.RepoBlameRange ranges = 1;
+     */
+    ranges: RepoBlameRange[];
+    /**
+     * "ok" | "missing" | "denied"
+     *
+     * @generated from field: string status = 2;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 3;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.BlameRepoFileResponse.
+ * Use `create(BlameRepoFileResponseSchema)` to create a new message.
+ */
+export declare const BlameRepoFileResponseSchema: GenMessage<BlameRepoFileResponse>;
+/**
+ * @generated from message tank.agentctl.v1.OpenRepoPullRequestRequest
+ */
+export type OpenRepoPullRequestRequest = Message<"tank.agentctl.v1.OpenRepoPullRequestRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * @generated from field: string branch = 3;
+     */
+    branch: string;
+    /**
+     * @generated from field: string title = 4;
+     */
+    title: string;
+    /**
+     * @generated from field: string body = 5;
+     */
+    body: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.OpenRepoPullRequestRequest.
+ * Use `create(OpenRepoPullRequestRequestSchema)` to create a new message.
+ */
+export declare const OpenRepoPullRequestRequestSchema: GenMessage<OpenRepoPullRequestRequest>;
+/**
+ * @generated from message tank.agentctl.v1.OpenRepoPullRequestResponse
+ */
+export type OpenRepoPullRequestResponse = Message<"tank.agentctl.v1.OpenRepoPullRequestResponse"> & {
+    /**
+     * @generated from field: int32 number = 1;
+     */
+    number: number;
+    /**
+     * @generated from field: string url = 2;
+     */
+    url: string;
+    /**
+     * @generated from field: bool existed = 3;
+     */
+    existed: boolean;
+    /**
+     * "ok" | "denied"
+     *
+     * @generated from field: string status = 4;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 5;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.OpenRepoPullRequestResponse.
+ * Use `create(OpenRepoPullRequestResponseSchema)` to create a new message.
+ */
+export declare const OpenRepoPullRequestResponseSchema: GenMessage<OpenRepoPullRequestResponse>;
+/**
  * @generated from message tank.agentctl.v1.BuildPreviewRequest
  */
 export type BuildPreviewRequest = Message<"tank.agentctl.v1.BuildPreviewRequest"> & {
@@ -13418,6 +13962,67 @@ export declare const ControlService: GenService<{
         methodKind: "unary";
         input: typeof ReadRepoRequestSchema;
         output: typeof ReadRepoResponseSchema;
+    };
+    /**
+     * The code editor's reads and writes, made for a person through the workspace's own
+     * installation after api's grant check. A write never lands on the default branch.
+     *
+     * @generated from rpc tank.agentctl.v1.ControlService.ListRepoBranches
+     */
+    listRepoBranches: {
+        methodKind: "unary";
+        input: typeof ListRepoBranchesRequestSchema;
+        output: typeof ListRepoBranchesResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.SearchRepoCode
+     */
+    searchRepoCode: {
+        methodKind: "unary";
+        input: typeof SearchRepoCodeRequestSchema;
+        output: typeof SearchRepoCodeResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.WriteRepoFiles
+     */
+    writeRepoFiles: {
+        methodKind: "unary";
+        input: typeof WriteRepoFilesRequestSchema;
+        output: typeof WriteRepoFilesResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.CompareRepo
+     */
+    compareRepo: {
+        methodKind: "unary";
+        input: typeof CompareRepoRequestSchema;
+        output: typeof CompareRepoResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.ListRepoCommits
+     */
+    listRepoCommits: {
+        methodKind: "unary";
+        input: typeof ListRepoCommitsRequestSchema;
+        output: typeof ListRepoCommitsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.OpenRepoPullRequest
+     */
+    openRepoPullRequest: {
+        methodKind: "unary";
+        input: typeof OpenRepoPullRequestRequestSchema;
+        output: typeof OpenRepoPullRequestResponseSchema;
+    };
+    /**
+     * Who last changed each line of one file at a ref: ranges of lines with their commit.
+     *
+     * @generated from rpc tank.agentctl.v1.ControlService.BlameRepoFile
+     */
+    blameRepoFile: {
+        methodKind: "unary";
+        input: typeof BlameRepoFileRequestSchema;
+        output: typeof BlameRepoFileResponseSchema;
     };
     /**
      * Builds a branch of a repository the workspace's own installation reaches into a
