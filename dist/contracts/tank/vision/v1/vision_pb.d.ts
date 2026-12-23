@@ -335,6 +335,14 @@ export type Reconstruction = Message<"tank.vision.v1.Reconstruction"> & {
      * @generated from field: bool watertight = 21;
      */
     watertight: boolean;
+    /**
+     * A quick model, the same shape with a lighter texture, ready seconds after the shape is
+     * made and shown while the full model is still baking. Empty before then, and once the job
+     * is done (model_file_id replaces it) or when the builder made none.
+     *
+     * @generated from field: string draft_model_file_id = 22;
+     */
+    draftModelFileId: string;
 };
 /**
  * Describes the message tank.vision.v1.Reconstruction.
@@ -776,7 +784,7 @@ export declare enum ReconstructState {
      */
     SEGMENTING = 4,
     /**
-     * the shape and its texture
+     * the shape and its texture (draft_model_file_id once the shape is made)
      *
      * @generated from enum value: RECONSTRUCT_STATE_BUILDING = 5;
      */

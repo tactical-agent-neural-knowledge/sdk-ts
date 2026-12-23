@@ -18,3 +18,18 @@ describe("Camera to 3D", () => {
     expect(ReconstructState.DONE).toBe(7);
   });
 });
+
+describe("Camera to 3D: the quick draft", () => {
+  it("carries the draft model while the full one bakes", async () => {
+    const { create, toBinary, fromBinary } = await import("@bufbuild/protobuf");
+    const { ReconstructionSchema } = await import("../contracts/vision.js");
+    const job = create(ReconstructionSchema, {
+      id: "r1",
+      state: ReconstructState.BUILDING,
+      draftModelFileId: "f-draft",
+    });
+    const back = fromBinary(ReconstructionSchema, toBinary(ReconstructionSchema, job));
+    expect(back.draftModelFileId).toBe("f-draft");
+    expect(back.modelFileId).toBe("");
+  });
+});
