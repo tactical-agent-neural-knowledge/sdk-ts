@@ -10393,6 +10393,174 @@ export type OpenRepoPullRequestResponse = Message<"tank.agentctl.v1.OpenRepoPull
  */
 export declare const OpenRepoPullRequestResponseSchema: GenMessage<OpenRepoPullRequestResponse>;
 /**
+ * @generated from message tank.agentctl.v1.GetRepoPullRequestRequest
+ */
+export type GetRepoPullRequestRequest = Message<"tank.agentctl.v1.GetRepoPullRequestRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * owner/name
+     *
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * @generated from field: int32 number = 3;
+     */
+    number: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.GetRepoPullRequestRequest.
+ * Use `create(GetRepoPullRequestRequestSchema)` to create a new message.
+ */
+export declare const GetRepoPullRequestRequestSchema: GenMessage<GetRepoPullRequestRequest>;
+/**
+ * @generated from message tank.agentctl.v1.GetRepoPullRequestResponse
+ */
+export type GetRepoPullRequestResponse = Message<"tank.agentctl.v1.GetRepoPullRequestResponse"> & {
+    /**
+     * @generated from field: string title = 1;
+     */
+    title: string;
+    /**
+     * base branch
+     *
+     * @generated from field: string base = 2;
+     */
+    base: string;
+    /**
+     * head branch
+     *
+     * @generated from field: string head = 3;
+     */
+    head: string;
+    /**
+     * @generated from field: string head_sha = 4;
+     */
+    headSha: string;
+    /**
+     * "open" | "closed" | "merged"
+     *
+     * @generated from field: string state = 5;
+     */
+    state: string;
+    /**
+     * @generated from field: string url = 6;
+     */
+    url: string;
+    /**
+     * "ok" | "denied" | "not_found"
+     *
+     * @generated from field: string status = 7;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 8;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.GetRepoPullRequestResponse.
+ * Use `create(GetRepoPullRequestResponseSchema)` to create a new message.
+ */
+export declare const GetRepoPullRequestResponseSchema: GenMessage<GetRepoPullRequestResponse>;
+/**
+ * @generated from message tank.agentctl.v1.RepoReviewLine
+ */
+export type RepoReviewLine = Message<"tank.agentctl.v1.RepoReviewLine"> & {
+    /**
+     * @generated from field: string path = 1;
+     */
+    path: string;
+    /**
+     * @generated from field: int32 line = 2;
+     */
+    line: number;
+    /**
+     * the line is on the base side of the diff
+     *
+     * @generated from field: bool old = 3;
+     */
+    old: boolean;
+    /**
+     * @generated from field: string body = 4;
+     */
+    body: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.RepoReviewLine.
+ * Use `create(RepoReviewLineSchema)` to create a new message.
+ */
+export declare const RepoReviewLineSchema: GenMessage<RepoReviewLine>;
+/**
+ * @generated from message tank.agentctl.v1.SubmitRepoPullRequestReviewRequest
+ */
+export type SubmitRepoPullRequestReviewRequest = Message<"tank.agentctl.v1.SubmitRepoPullRequestReviewRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * @generated from field: int32 number = 3;
+     */
+    number: number;
+    /**
+     * "COMMENT" | "APPROVE" | "REQUEST_CHANGES"
+     *
+     * @generated from field: string event = 4;
+     */
+    event: string;
+    /**
+     * @generated from field: string body = 5;
+     */
+    body: string;
+    /**
+     * @generated from field: repeated tank.agentctl.v1.RepoReviewLine comments = 6;
+     */
+    comments: RepoReviewLine[];
+    /**
+     * the head the person reviewed; refused when it moved
+     *
+     * @generated from field: string commit_sha = 7;
+     */
+    commitSha: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.SubmitRepoPullRequestReviewRequest.
+ * Use `create(SubmitRepoPullRequestReviewRequestSchema)` to create a new message.
+ */
+export declare const SubmitRepoPullRequestReviewRequestSchema: GenMessage<SubmitRepoPullRequestReviewRequest>;
+/**
+ * @generated from message tank.agentctl.v1.SubmitRepoPullRequestReviewResponse
+ */
+export type SubmitRepoPullRequestReviewResponse = Message<"tank.agentctl.v1.SubmitRepoPullRequestReviewResponse"> & {
+    /**
+     * @generated from field: string url = 1;
+     */
+    url: string;
+    /**
+     * "ok" | "denied" | "stale"
+     *
+     * @generated from field: string status = 2;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 3;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.SubmitRepoPullRequestReviewResponse.
+ * Use `create(SubmitRepoPullRequestReviewResponseSchema)` to create a new message.
+ */
+export declare const SubmitRepoPullRequestReviewResponseSchema: GenMessage<SubmitRepoPullRequestReviewResponse>;
+/**
  * @generated from message tank.agentctl.v1.BuildPreviewRequest
  */
 export type BuildPreviewRequest = Message<"tank.agentctl.v1.BuildPreviewRequest"> & {
@@ -14496,6 +14664,25 @@ export declare const ControlService: GenService<{
         methodKind: "unary";
         input: typeof OpenRepoPullRequestRequestSchema;
         output: typeof OpenRepoPullRequestResponseSchema;
+    };
+    /**
+     * A pull request's title, branches and head, and a review posted on it with line comments,
+     * for the Code tab's review mode, through the workspace's own installation.
+     *
+     * @generated from rpc tank.agentctl.v1.ControlService.GetRepoPullRequest
+     */
+    getRepoPullRequest: {
+        methodKind: "unary";
+        input: typeof GetRepoPullRequestRequestSchema;
+        output: typeof GetRepoPullRequestResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.SubmitRepoPullRequestReview
+     */
+    submitRepoPullRequestReview: {
+        methodKind: "unary";
+        input: typeof SubmitRepoPullRequestReviewRequestSchema;
+        output: typeof SubmitRepoPullRequestReviewResponseSchema;
     };
     /**
      * Who last changed each line of one file at a ref: ranges of lines with their commit.

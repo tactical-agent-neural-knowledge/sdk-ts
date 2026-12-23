@@ -684,6 +684,13 @@ export type SubmitReviewRequest = Message<"tank.editor.v1.SubmitReviewRequest"> 
      * @generated from field: string body = 5;
      */
     body: string;
+    /**
+     * The head the person reviewed, from ListReviewHunksResponse; the review is refused
+     * when the pull request has moved past it.
+     *
+     * @generated from field: string head_sha = 6;
+     */
+    headSha: string;
 };
 /**
  * Describes the message tank.editor.v1.SubmitReviewRequest.
