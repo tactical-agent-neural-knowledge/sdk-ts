@@ -965,6 +965,181 @@ export type WriteTerminalResponse = Message<"tank.editor.v1.WriteTerminalRespons
  */
 export declare const WriteTerminalResponseSchema: GenMessage<WriteTerminalResponse>;
 /**
+ * @generated from message tank.editor.v1.SandboxTool
+ */
+export type SandboxTool = Message<"tank.editor.v1.SandboxTool"> & {
+    /**
+     * "lsp" | "dap"
+     *
+     * @generated from field: string protocol = 1;
+     */
+    protocol: string;
+    /**
+     * The editor's language id: "typescript", "go", "python".
+     *
+     * @generated from field: string language = 2;
+     */
+    language: string;
+    /**
+     * What runs, for the status line: "typescript-language-server", "gopls", "dlv dap".
+     *
+     * @generated from field: string command = 3;
+     */
+    command: string;
+    /**
+     * The editor languages one session serves: a TypeScript server answers JavaScript too.
+     *
+     * @generated from field: repeated string languages = 4;
+     */
+    languages: string[];
+};
+/**
+ * Describes the message tank.editor.v1.SandboxTool.
+ * Use `create(SandboxToolSchema)` to create a new message.
+ */
+export declare const SandboxToolSchema: GenMessage<SandboxTool>;
+/**
+ * @generated from message tank.editor.v1.ListSandboxToolsRequest
+ */
+export type ListSandboxToolsRequest = Message<"tank.editor.v1.ListSandboxToolsRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+};
+/**
+ * Describes the message tank.editor.v1.ListSandboxToolsRequest.
+ * Use `create(ListSandboxToolsRequestSchema)` to create a new message.
+ */
+export declare const ListSandboxToolsRequestSchema: GenMessage<ListSandboxToolsRequest>;
+/**
+ * @generated from message tank.editor.v1.ListSandboxToolsResponse
+ */
+export type ListSandboxToolsResponse = Message<"tank.editor.v1.ListSandboxToolsResponse"> & {
+    /**
+     * @generated from field: repeated tank.editor.v1.SandboxTool tools = 1;
+     */
+    tools: SandboxTool[];
+    /**
+     * Where the repository sits in the sandbox, as a file URI: the root of every document URI.
+     *
+     * @generated from field: string root_uri = 2;
+     */
+    rootUri: string;
+};
+/**
+ * Describes the message tank.editor.v1.ListSandboxToolsResponse.
+ * Use `create(ListSandboxToolsResponseSchema)` to create a new message.
+ */
+export declare const ListSandboxToolsResponseSchema: GenMessage<ListSandboxToolsResponse>;
+/**
+ * @generated from message tank.editor.v1.OpenToolSessionRequest
+ */
+export type OpenToolSessionRequest = Message<"tank.editor.v1.OpenToolSessionRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * "lsp" | "dap"
+     *
+     * @generated from field: string protocol = 3;
+     */
+    protocol: string;
+    /**
+     * @generated from field: string language = 4;
+     */
+    language: string;
+    /**
+     * set to re-attach to a session opened before
+     *
+     * @generated from field: string session_id = 5;
+     */
+    sessionId: string;
+};
+/**
+ * Describes the message tank.editor.v1.OpenToolSessionRequest.
+ * Use `create(OpenToolSessionRequestSchema)` to create a new message.
+ */
+export declare const OpenToolSessionRequestSchema: GenMessage<OpenToolSessionRequest>;
+/**
+ * @generated from message tank.editor.v1.OpenToolSessionResponse
+ */
+export type OpenToolSessionResponse = Message<"tank.editor.v1.OpenToolSessionResponse"> & {
+    /**
+     * @generated from field: string session_id = 1;
+     */
+    sessionId: string;
+    /**
+     * One JSON-RPC message, without its Content-Length header.
+     *
+     * @generated from field: string message = 2;
+     */
+    message: string;
+    /**
+     * On the first response: "ok" | "unavailable" (no such tool here). Last: "exited".
+     *
+     * @generated from field: string status = 3;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 4;
+     */
+    reason: string;
+    /**
+     * @generated from field: string root_uri = 5;
+     */
+    rootUri: string;
+};
+/**
+ * Describes the message tank.editor.v1.OpenToolSessionResponse.
+ * Use `create(OpenToolSessionResponseSchema)` to create a new message.
+ */
+export declare const OpenToolSessionResponseSchema: GenMessage<OpenToolSessionResponse>;
+/**
+ * @generated from message tank.editor.v1.SendToolMessageRequest
+ */
+export type SendToolMessageRequest = Message<"tank.editor.v1.SendToolMessageRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: string session_id = 3;
+     */
+    sessionId: string;
+    /**
+     * @generated from field: string message = 4;
+     */
+    message: string;
+};
+/**
+ * Describes the message tank.editor.v1.SendToolMessageRequest.
+ * Use `create(SendToolMessageRequestSchema)` to create a new message.
+ */
+export declare const SendToolMessageRequestSchema: GenMessage<SendToolMessageRequest>;
+/**
+ * @generated from message tank.editor.v1.SendToolMessageResponse
+ */
+export type SendToolMessageResponse = Message<"tank.editor.v1.SendToolMessageResponse"> & {};
+/**
+ * Describes the message tank.editor.v1.SendToolMessageResponse.
+ * Use `create(SendToolMessageResponseSchema)` to create a new message.
+ */
+export declare const SendToolMessageResponseSchema: GenMessage<SendToolMessageResponse>;
+/**
  * The code editor that sits beside a thread's Workbench. A person reads and writes the
  * repositories their Channel may reach, through TANK: no token of theirs is ever involved,
  * the default branch is never written, and every write names who made it.
@@ -1118,5 +1293,37 @@ export declare const EditorService: GenService<{
         methodKind: "unary";
         input: typeof WriteTerminalRequestSchema;
         output: typeof WriteTerminalResponseSchema;
+    };
+    /**
+     * The language servers and debug adapters the sandbox can run for its repository.
+     *
+     * @generated from rpc tank.editor.v1.EditorService.ListSandboxTools
+     */
+    listSandboxTools: {
+        methodKind: "unary";
+        input: typeof ListSandboxToolsRequestSchema;
+        output: typeof ListSandboxToolsResponseSchema;
+    };
+    /**
+     * A language server (LSP) or debug adapter (DAP) in the sandbox: its JSON-RPC messages as
+     * they come, one per response. The first names the session and says whether it started;
+     * opening with that name again re-attaches to it.
+     *
+     * @generated from rpc tank.editor.v1.EditorService.OpenToolSession
+     */
+    openToolSession: {
+        methodKind: "server_streaming";
+        input: typeof OpenToolSessionRequestSchema;
+        output: typeof OpenToolSessionResponseSchema;
+    };
+    /**
+     * One JSON-RPC message to a tool session.
+     *
+     * @generated from rpc tank.editor.v1.EditorService.SendToolMessage
+     */
+    sendToolMessage: {
+        methodKind: "unary";
+        input: typeof SendToolMessageRequestSchema;
+        output: typeof SendToolMessageResponseSchema;
     };
 }>;

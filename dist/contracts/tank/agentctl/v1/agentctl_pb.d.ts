@@ -10158,6 +10158,179 @@ export type WriteEditorTerminalResponse = Message<"tank.agentctl.v1.WriteEditorT
  */
 export declare const WriteEditorTerminalResponseSchema: GenMessage<WriteEditorTerminalResponse>;
 /**
+ * @generated from message tank.agentctl.v1.EditorSandboxTool
+ */
+export type EditorSandboxTool = Message<"tank.agentctl.v1.EditorSandboxTool"> & {
+    /**
+     * "lsp" | "dap"
+     *
+     * @generated from field: string protocol = 1;
+     */
+    protocol: string;
+    /**
+     * @generated from field: string language = 2;
+     */
+    language: string;
+    /**
+     * @generated from field: string command = 3;
+     */
+    command: string;
+    /**
+     * @generated from field: repeated string languages = 4;
+     */
+    languages: string[];
+};
+/**
+ * Describes the message tank.agentctl.v1.EditorSandboxTool.
+ * Use `create(EditorSandboxToolSchema)` to create a new message.
+ */
+export declare const EditorSandboxToolSchema: GenMessage<EditorSandboxTool>;
+/**
+ * @generated from message tank.agentctl.v1.ListEditorSandboxToolsRequest
+ */
+export type ListEditorSandboxToolsRequest = Message<"tank.agentctl.v1.ListEditorSandboxToolsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: string person_id = 3;
+     */
+    personId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ListEditorSandboxToolsRequest.
+ * Use `create(ListEditorSandboxToolsRequestSchema)` to create a new message.
+ */
+export declare const ListEditorSandboxToolsRequestSchema: GenMessage<ListEditorSandboxToolsRequest>;
+/**
+ * @generated from message tank.agentctl.v1.ListEditorSandboxToolsResponse
+ */
+export type ListEditorSandboxToolsResponse = Message<"tank.agentctl.v1.ListEditorSandboxToolsResponse"> & {
+    /**
+     * @generated from field: repeated tank.agentctl.v1.EditorSandboxTool tools = 1;
+     */
+    tools: EditorSandboxTool[];
+    /**
+     * @generated from field: string root_uri = 2;
+     */
+    rootUri: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ListEditorSandboxToolsResponse.
+ * Use `create(ListEditorSandboxToolsResponseSchema)` to create a new message.
+ */
+export declare const ListEditorSandboxToolsResponseSchema: GenMessage<ListEditorSandboxToolsResponse>;
+/**
+ * @generated from message tank.agentctl.v1.OpenEditorToolSessionRequest
+ */
+export type OpenEditorToolSessionRequest = Message<"tank.agentctl.v1.OpenEditorToolSessionRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: string person_id = 3;
+     */
+    personId: string;
+    /**
+     * @generated from field: string protocol = 4;
+     */
+    protocol: string;
+    /**
+     * @generated from field: string language = 5;
+     */
+    language: string;
+    /**
+     * @generated from field: string session_id = 6;
+     */
+    sessionId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.OpenEditorToolSessionRequest.
+ * Use `create(OpenEditorToolSessionRequestSchema)` to create a new message.
+ */
+export declare const OpenEditorToolSessionRequestSchema: GenMessage<OpenEditorToolSessionRequest>;
+/**
+ * @generated from message tank.agentctl.v1.OpenEditorToolSessionResponse
+ */
+export type OpenEditorToolSessionResponse = Message<"tank.agentctl.v1.OpenEditorToolSessionResponse"> & {
+    /**
+     * @generated from field: string session_id = 1;
+     */
+    sessionId: string;
+    /**
+     * @generated from field: string message = 2;
+     */
+    message: string;
+    /**
+     * "ok" | "unavailable" | "exited"
+     *
+     * @generated from field: string status = 3;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 4;
+     */
+    reason: string;
+    /**
+     * @generated from field: string root_uri = 5;
+     */
+    rootUri: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.OpenEditorToolSessionResponse.
+ * Use `create(OpenEditorToolSessionResponseSchema)` to create a new message.
+ */
+export declare const OpenEditorToolSessionResponseSchema: GenMessage<OpenEditorToolSessionResponse>;
+/**
+ * @generated from message tank.agentctl.v1.SendEditorToolMessageRequest
+ */
+export type SendEditorToolMessageRequest = Message<"tank.agentctl.v1.SendEditorToolMessageRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: string person_id = 3;
+     */
+    personId: string;
+    /**
+     * @generated from field: string session_id = 4;
+     */
+    sessionId: string;
+    /**
+     * @generated from field: string message = 5;
+     */
+    message: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.SendEditorToolMessageRequest.
+ * Use `create(SendEditorToolMessageRequestSchema)` to create a new message.
+ */
+export declare const SendEditorToolMessageRequestSchema: GenMessage<SendEditorToolMessageRequest>;
+/**
+ * @generated from message tank.agentctl.v1.SendEditorToolMessageResponse
+ */
+export type SendEditorToolMessageResponse = Message<"tank.agentctl.v1.SendEditorToolMessageResponse"> & {};
+/**
+ * Describes the message tank.agentctl.v1.SendEditorToolMessageResponse.
+ * Use `create(SendEditorToolMessageResponseSchema)` to create a new message.
+ */
+export declare const SendEditorToolMessageResponseSchema: GenMessage<SendEditorToolMessageResponse>;
+/**
  * @generated from message tank.agentctl.v1.OpenRepoPullRequestRequest
  */
 export type OpenRepoPullRequestRequest = Message<"tank.agentctl.v1.OpenRepoPullRequestRequest"> & {
@@ -14378,6 +14551,32 @@ export declare const ControlService: GenService<{
         methodKind: "unary";
         input: typeof WriteEditorTerminalRequestSchema;
         output: typeof WriteEditorTerminalResponseSchema;
+    };
+    /**
+     * The sandbox's language servers and debug adapters, and JSON-RPC sessions with them.
+     *
+     * @generated from rpc tank.agentctl.v1.ControlService.ListEditorSandboxTools
+     */
+    listEditorSandboxTools: {
+        methodKind: "unary";
+        input: typeof ListEditorSandboxToolsRequestSchema;
+        output: typeof ListEditorSandboxToolsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.OpenEditorToolSession
+     */
+    openEditorToolSession: {
+        methodKind: "server_streaming";
+        input: typeof OpenEditorToolSessionRequestSchema;
+        output: typeof OpenEditorToolSessionResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.agentctl.v1.ControlService.SendEditorToolMessage
+     */
+    sendEditorToolMessage: {
+        methodKind: "unary";
+        input: typeof SendEditorToolMessageRequestSchema;
+        output: typeof SendEditorToolMessageResponseSchema;
     };
     /**
      * Builds a branch of a repository the workspace's own installation reaches into a
