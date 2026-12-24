@@ -10331,6 +10331,202 @@ export type SendEditorToolMessageResponse = Message<"tank.agentctl.v1.SendEditor
  */
 export declare const SendEditorToolMessageResponseSchema: GenMessage<SendEditorToolMessageResponse>;
 /**
+ * @generated from message tank.agentctl.v1.ListEditorExecutionsRequest
+ */
+export type ListEditorExecutionsRequest = Message<"tank.agentctl.v1.ListEditorExecutionsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string channel_id = 2;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string repo = 3;
+     */
+    repo: string;
+    /**
+     * repository-relative
+     *
+     * @generated from field: string path = 4;
+     */
+    path: string;
+    /**
+     * the frame's function name; empty = every stop in the file
+     *
+     * @generated from field: string symbol = 5;
+     */
+    symbol: string;
+    /**
+     * newest first; 0 = 50
+     *
+     * @generated from field: int32 limit = 6;
+     */
+    limit: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.ListEditorExecutionsRequest.
+ * Use `create(ListEditorExecutionsRequestSchema)` to create a new message.
+ */
+export declare const ListEditorExecutionsRequestSchema: GenMessage<ListEditorExecutionsRequest>;
+/**
+ * @generated from message tank.agentctl.v1.EditorExecution
+ */
+export type EditorExecution = Message<"tank.agentctl.v1.EditorExecution"> & {
+    /**
+     * the debug session the stop was seen in
+     *
+     * @generated from field: string session_id = 1;
+     */
+    sessionId: string;
+    /**
+     * @generated from field: string sandbox_id = 2;
+     */
+    sandboxId: string;
+    /**
+     * @generated from field: string person_id = 3;
+     */
+    personId: string;
+    /**
+     * @generated from field: string branch = 4;
+     */
+    branch: string;
+    /**
+     * @generated from field: string commit_sha = 5;
+     */
+    commitSha: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp at = 6;
+     */
+    at?: Timestamp;
+    /**
+     * @generated from field: string symbol = 7;
+     */
+    symbol: string;
+    /**
+     * @generated from field: int32 line = 8;
+     */
+    line: number;
+    /**
+     * The frame's arguments scope as a JSON object, when the adapter names one.
+     *
+     * @generated from field: string args_json = 9;
+     */
+    argsJson: string;
+    /**
+     * Values of locals at each line the session stopped on in this frame: line -> JSON object.
+     *
+     * @generated from field: map<int32, string> locals = 10;
+     */
+    locals: {
+        [key: number]: string;
+    };
+    /**
+     * the exception text when the stop was an exception
+     *
+     * @generated from field: string error = 11;
+     */
+    error: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.EditorExecution.
+ * Use `create(EditorExecutionSchema)` to create a new message.
+ */
+export declare const EditorExecutionSchema: GenMessage<EditorExecution>;
+/**
+ * @generated from message tank.agentctl.v1.ListEditorExecutionsResponse
+ */
+export type ListEditorExecutionsResponse = Message<"tank.agentctl.v1.ListEditorExecutionsResponse"> & {
+    /**
+     * @generated from field: repeated tank.agentctl.v1.EditorExecution executions = 1;
+     */
+    executions: EditorExecution[];
+    /**
+     * "ok" | "empty" | "denied"
+     *
+     * @generated from field: string status = 2;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 3;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ListEditorExecutionsResponse.
+ * Use `create(ListEditorExecutionsResponseSchema)` to create a new message.
+ */
+export declare const ListEditorExecutionsResponseSchema: GenMessage<ListEditorExecutionsResponse>;
+/**
+ * @generated from message tank.agentctl.v1.NotifyGitPushRequest
+ */
+export type NotifyGitPushRequest = Message<"tank.agentctl.v1.NotifyGitPushRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * owner/name, as the workspace names it
+     *
+     * @generated from field: string repository = 2;
+     */
+    repository: string;
+    /**
+     * refs/heads/...
+     *
+     * @generated from field: string ref = 3;
+     */
+    ref: string;
+    /**
+     * the branch's head before the push; all zeros for a new branch
+     *
+     * @generated from field: string before = 4;
+     */
+    before: string;
+    /**
+     * @generated from field: string after = 5;
+     */
+    after: string;
+    /**
+     * the person or agent the push is attributed to
+     *
+     * @generated from field: string pusher = 6;
+     */
+    pusher: string;
+    /**
+     * the agent run that pushed, when one did
+     *
+     * @generated from field: string run_id = 7;
+     */
+    runId: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.NotifyGitPushRequest.
+ * Use `create(NotifyGitPushRequestSchema)` to create a new message.
+ */
+export declare const NotifyGitPushRequestSchema: GenMessage<NotifyGitPushRequest>;
+/**
+ * @generated from message tank.agentctl.v1.NotifyGitPushResponse
+ */
+export type NotifyGitPushResponse = Message<"tank.agentctl.v1.NotifyGitPushResponse"> & {
+    /**
+     * @generated from field: bool queued = 1;
+     */
+    queued: boolean;
+    /**
+     * why nothing was queued
+     *
+     * @generated from field: string reason = 2;
+     */
+    reason: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.NotifyGitPushResponse.
+ * Use `create(NotifyGitPushResponseSchema)` to create a new message.
+ */
+export declare const NotifyGitPushResponseSchema: GenMessage<NotifyGitPushResponse>;
+/**
  * @generated from message tank.agentctl.v1.OpenRepoPullRequestRequest
  */
 export type OpenRepoPullRequestRequest = Message<"tank.agentctl.v1.OpenRepoPullRequestRequest"> & {
@@ -11695,6 +11891,199 @@ export type ListInfraConnectionsRequest = Message<"tank.agentctl.v1.ListInfraCon
  * Use `create(ListInfraConnectionsRequestSchema)` to create a new message.
  */
 export declare const ListInfraConnectionsRequestSchema: GenMessage<ListInfraConnectionsRequest>;
+/**
+ * @generated from message tank.agentctl.v1.ReadInfraSignalsRequest
+ */
+export type ReadInfraSignalsRequest = Message<"tank.agentctl.v1.ReadInfraSignalsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string channel_id = 2;
+     */
+    channelId: string;
+    /**
+     * its name (or id); one the Channel reads
+     *
+     * @generated from field: string connection = 3;
+     */
+    connection: string;
+    /**
+     * What the code maps to there: a log group, a route, a Kubernetes workload ("ns/deploy").
+     *
+     * @generated from field: string resource = 4;
+     */
+    resource: string;
+    /**
+     * 0 = 60, at most 1440
+     *
+     * @generated from field: int32 since_minutes = 5;
+     */
+    sinceMinutes: number;
+    /**
+     * 0 = 20, at most 50
+     *
+     * @generated from field: int32 log_lines = 6;
+     */
+    logLines: number;
+};
+/**
+ * Describes the message tank.agentctl.v1.ReadInfraSignalsRequest.
+ * Use `create(ReadInfraSignalsRequestSchema)` to create a new message.
+ */
+export declare const ReadInfraSignalsRequestSchema: GenMessage<ReadInfraSignalsRequest>;
+/**
+ * @generated from message tank.agentctl.v1.InfraSignalLog
+ */
+export type InfraSignalLog = Message<"tank.agentctl.v1.InfraSignalLog"> & {
+    /**
+     * RFC 3339
+     *
+     * @generated from field: string time = 1;
+     */
+    time: string;
+    /**
+     * @generated from field: string level = 2;
+     */
+    level: string;
+    /**
+     * @generated from field: string text = 3;
+     */
+    text: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.InfraSignalLog.
+ * Use `create(InfraSignalLogSchema)` to create a new message.
+ */
+export declare const InfraSignalLogSchema: GenMessage<InfraSignalLog>;
+/**
+ * @generated from message tank.agentctl.v1.ReadInfraSignalsResponse
+ */
+export type ReadInfraSignalsResponse = Message<"tank.agentctl.v1.ReadInfraSignalsResponse"> & {
+    /**
+     * @generated from field: string connection = 1;
+     */
+    connection: string;
+    /**
+     * @generated from field: string resource = 2;
+     */
+    resource: string;
+    /**
+     * @generated from field: double requests_per_minute = 3;
+     */
+    requestsPerMinute: number;
+    /**
+     * 0..1 over the window
+     *
+     * @generated from field: double error_rate = 4;
+     */
+    errorRate: number;
+    /**
+     * the resource's service, from the connection's billing
+     *
+     * @generated from field: double cost_usd_per_day = 5;
+     */
+    costUsdPerDay: number;
+    /**
+     * @generated from field: repeated tank.agentctl.v1.InfraSignalLog logs = 6;
+     */
+    logs: InfraSignalLog[];
+    /**
+     * "ok" | "partial" (some figures could not be read; reason says which) | "unmapped" |
+     * "refused" (not this Channel's connection, or not a read).
+     *
+     * @generated from field: string status = 7;
+     */
+    status: string;
+    /**
+     * @generated from field: string reason = 8;
+     */
+    reason: string;
+    /**
+     * Which figures were read; a figure not listed is unknown, never zero.
+     *
+     * @generated from field: bool has_requests = 9;
+     */
+    hasRequests: boolean;
+    /**
+     * @generated from field: bool has_errors = 10;
+     */
+    hasErrors: boolean;
+    /**
+     * @generated from field: bool has_cost = 11;
+     */
+    hasCost: boolean;
+};
+/**
+ * Describes the message tank.agentctl.v1.ReadInfraSignalsResponse.
+ * Use `create(ReadInfraSignalsResponseSchema)` to create a new message.
+ */
+export declare const ReadInfraSignalsResponseSchema: GenMessage<ReadInfraSignalsResponse>;
+/**
+ * @generated from message tank.agentctl.v1.ListRepoProductsRequest
+ */
+export type ListRepoProductsRequest = Message<"tank.agentctl.v1.ListRepoProductsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * owner/name
+     *
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.ListRepoProductsRequest.
+ * Use `create(ListRepoProductsRequestSchema)` to create a new message.
+ */
+export declare const ListRepoProductsRequestSchema: GenMessage<ListRepoProductsRequest>;
+/**
+ * @generated from message tank.agentctl.v1.RepoProduct
+ */
+export type RepoProduct = Message<"tank.agentctl.v1.RepoProduct"> & {
+    /**
+     * @generated from field: string slug = 1;
+     */
+    slug: string;
+    /**
+     * where it is served
+     *
+     * @generated from field: string url = 2;
+     */
+    url: string;
+    /**
+     * running | asleep | crashing | ""
+     *
+     * @generated from field: string state = 3;
+     */
+    state: string;
+    /**
+     * @generated from field: string deployed_sha = 4;
+     */
+    deployedSha: string;
+};
+/**
+ * Describes the message tank.agentctl.v1.RepoProduct.
+ * Use `create(RepoProductSchema)` to create a new message.
+ */
+export declare const RepoProductSchema: GenMessage<RepoProduct>;
+/**
+ * @generated from message tank.agentctl.v1.ListRepoProductsResponse
+ */
+export type ListRepoProductsResponse = Message<"tank.agentctl.v1.ListRepoProductsResponse"> & {
+    /**
+     * @generated from field: repeated tank.agentctl.v1.RepoProduct products = 1;
+     */
+    products: RepoProduct[];
+};
+/**
+ * Describes the message tank.agentctl.v1.ListRepoProductsResponse.
+ * Use `create(ListRepoProductsResponseSchema)` to create a new message.
+ */
+export declare const ListRepoProductsResponseSchema: GenMessage<ListRepoProductsResponse>;
 /**
  * @generated from message tank.agentctl.v1.ListInfraConnectionsResponse
  */
@@ -14141,6 +14530,28 @@ export declare const ControlService: GenService<{
         output: typeof ListInfraConnectionsResponseSchema;
     };
     /**
+     * The Code tab's infra lens and heat map: requests, error rate, cost and the newest log lines
+     * of one resource (a log group, a route, a service) on one of the Channel's connections, read
+     * with the control plane's own credentials. Read only; the api decides who may ask.
+     *
+     * @generated from rpc tank.agentctl.v1.ControlService.ReadInfraSignals
+     */
+    readInfraSignals: {
+        methodKind: "unary";
+        input: typeof ReadInfraSignalsRequestSchema;
+        output: typeof ReadInfraSignalsResponseSchema;
+    };
+    /**
+     * The products TANK hosts whose code is this repository, for a change's blast radius.
+     *
+     * @generated from rpc tank.agentctl.v1.ControlService.ListRepoProducts
+     */
+    listRepoProducts: {
+        methodKind: "unary";
+        input: typeof ListRepoProductsRequestSchema;
+        output: typeof ListRepoProductsResponseSchema;
+    };
+    /**
      * @generated from rpc tank.agentctl.v1.ControlService.GetInfraConnection
      */
     getInfraConnection: {
@@ -14764,6 +15175,32 @@ export declare const ControlService: GenService<{
         methodKind: "unary";
         input: typeof SendEditorToolMessageRequestSchema;
         output: typeof SendEditorToolMessageResponseSchema;
+    };
+    /**
+     * What the Code tab's debugger saw stop in one file: each stop's top frame with the values of
+     * its arguments and locals, recorded by the control plane as a debug session's messages pass
+     * through it (stopped, stackTrace, scopes, variables). Kept 30 days, across every session in
+     * the Channel, for the time-travel slider. Empty with a reason when nothing was recorded.
+     *
+     * @generated from rpc tank.agentctl.v1.ControlService.ListEditorExecutions
+     */
+    listEditorExecutions: {
+        methodKind: "unary";
+        input: typeof ListEditorExecutionsRequestSchema;
+        output: typeof ListEditorExecutionsResponseSchema;
+    };
+    /**
+     * TANK git tells the control plane a branch moved, once the push is accepted and the ref is
+     * updated, so the repository's checks start on TANK's runners straight away instead of waiting
+     * for the read-only mirror's webhook. Queued once per commit, so the mirror's later webhook for
+     * the same head is nothing. A tag, a deleted branch or a repository with no checks is not queued.
+     *
+     * @generated from rpc tank.agentctl.v1.ControlService.NotifyGitPush
+     */
+    notifyGitPush: {
+        methodKind: "unary";
+        input: typeof NotifyGitPushRequestSchema;
+        output: typeof NotifyGitPushResponseSchema;
     };
     /**
      * Builds a branch of a repository the workspace's own installation reaches into a

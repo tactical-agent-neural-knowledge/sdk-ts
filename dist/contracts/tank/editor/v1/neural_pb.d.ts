@@ -2616,6 +2616,230 @@ export type ApplyOrgUndoResponse = Message<"tank.editor.v1.ApplyOrgUndoResponse"
  */
 export declare const ApplyOrgUndoResponseSchema: GenMessage<ApplyOrgUndoResponse>;
 /**
+ * @generated from message tank.editor.v1.AcceptanceCheck
+ */
+export type AcceptanceCheck = Message<"tank.editor.v1.AcceptanceCheck"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * what it proves, in a few words
+     *
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * run from the repository's root; exit 0 is a pass
+     *
+     * @generated from field: string command = 3;
+     */
+    command: string;
+};
+/**
+ * Describes the message tank.editor.v1.AcceptanceCheck.
+ * Use `create(AcceptanceCheckSchema)` to create a new message.
+ */
+export declare const AcceptanceCheckSchema: GenMessage<AcceptanceCheck>;
+/**
+ * @generated from message tank.editor.v1.AcceptanceResult
+ */
+export type AcceptanceResult = Message<"tank.editor.v1.AcceptanceResult"> & {
+    /**
+     * @generated from field: string check_id = 1;
+     */
+    checkId: string;
+    /**
+     * @generated from field: tank.editor.v1.AcceptanceState state = 2;
+     */
+    state: AcceptanceState;
+    /**
+     * @generated from field: int32 exit_code = 3;
+     */
+    exitCode: number;
+    /**
+     * the last lines it printed
+     *
+     * @generated from field: string output_tail = 4;
+     */
+    outputTail: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp finished_at = 5;
+     */
+    finishedAt?: Timestamp;
+    /**
+     * @generated from field: int64 duration_ms = 6;
+     */
+    durationMs: bigint;
+    /**
+     * the commit it ran against
+     *
+     * @generated from field: string commit_sha = 7;
+     */
+    commitSha: string;
+};
+/**
+ * Describes the message tank.editor.v1.AcceptanceResult.
+ * Use `create(AcceptanceResultSchema)` to create a new message.
+ */
+export declare const AcceptanceResultSchema: GenMessage<AcceptanceResult>;
+/**
+ * @generated from message tank.editor.v1.Acceptance
+ */
+export type Acceptance = Message<"tank.editor.v1.Acceptance"> & {
+    /**
+     * @generated from field: repeated tank.editor.v1.AcceptanceCheck checks = 1;
+     */
+    checks: AcceptanceCheck[];
+    /**
+     * the last run's results, one per check
+     *
+     * @generated from field: repeated tank.editor.v1.AcceptanceResult last = 2;
+     */
+    last: AcceptanceResult[];
+    /**
+     * @generated from field: int32 passed = 3;
+     */
+    passed: number;
+    /**
+     * @generated from field: int32 total = 4;
+     */
+    total: number;
+    /**
+     * @generated from field: google.protobuf.Timestamp updated_at = 5;
+     */
+    updatedAt?: Timestamp;
+};
+/**
+ * Describes the message tank.editor.v1.Acceptance.
+ * Use `create(AcceptanceSchema)` to create a new message.
+ */
+export declare const AcceptanceSchema: GenMessage<Acceptance>;
+/**
+ * @generated from message tank.editor.v1.SetAcceptanceRequest
+ */
+export type SetAcceptanceRequest = Message<"tank.editor.v1.SetAcceptanceRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * @generated from field: string branch = 3;
+     */
+    branch: string;
+    /**
+     * @generated from field: repeated tank.editor.v1.AcceptanceCheck checks = 4;
+     */
+    checks: AcceptanceCheck[];
+};
+/**
+ * Describes the message tank.editor.v1.SetAcceptanceRequest.
+ * Use `create(SetAcceptanceRequestSchema)` to create a new message.
+ */
+export declare const SetAcceptanceRequestSchema: GenMessage<SetAcceptanceRequest>;
+/**
+ * @generated from message tank.editor.v1.SetAcceptanceResponse
+ */
+export type SetAcceptanceResponse = Message<"tank.editor.v1.SetAcceptanceResponse"> & {
+    /**
+     * @generated from field: tank.editor.v1.Acceptance acceptance = 1;
+     */
+    acceptance?: Acceptance;
+};
+/**
+ * Describes the message tank.editor.v1.SetAcceptanceResponse.
+ * Use `create(SetAcceptanceResponseSchema)` to create a new message.
+ */
+export declare const SetAcceptanceResponseSchema: GenMessage<SetAcceptanceResponse>;
+/**
+ * @generated from message tank.editor.v1.GetAcceptanceRequest
+ */
+export type GetAcceptanceRequest = Message<"tank.editor.v1.GetAcceptanceRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * @generated from field: string branch = 3;
+     */
+    branch: string;
+};
+/**
+ * Describes the message tank.editor.v1.GetAcceptanceRequest.
+ * Use `create(GetAcceptanceRequestSchema)` to create a new message.
+ */
+export declare const GetAcceptanceRequestSchema: GenMessage<GetAcceptanceRequest>;
+/**
+ * @generated from message tank.editor.v1.GetAcceptanceResponse
+ */
+export type GetAcceptanceResponse = Message<"tank.editor.v1.GetAcceptanceResponse"> & {
+    /**
+     * @generated from field: tank.editor.v1.Acceptance acceptance = 1;
+     */
+    acceptance?: Acceptance;
+};
+/**
+ * Describes the message tank.editor.v1.GetAcceptanceResponse.
+ * Use `create(GetAcceptanceResponseSchema)` to create a new message.
+ */
+export declare const GetAcceptanceResponseSchema: GenMessage<GetAcceptanceResponse>;
+/**
+ * @generated from message tank.editor.v1.RunAcceptanceRequest
+ */
+export type RunAcceptanceRequest = Message<"tank.editor.v1.RunAcceptanceRequest"> & {
+    /**
+     * @generated from field: string channel_id = 1;
+     */
+    channelId: string;
+    /**
+     * @generated from field: string repo = 2;
+     */
+    repo: string;
+    /**
+     * @generated from field: string branch = 3;
+     */
+    branch: string;
+    /**
+     * the save that triggered the run, if one
+     *
+     * @generated from field: string commit_sha = 4;
+     */
+    commitSha: string;
+};
+/**
+ * Describes the message tank.editor.v1.RunAcceptanceRequest.
+ * Use `create(RunAcceptanceRequestSchema)` to create a new message.
+ */
+export declare const RunAcceptanceRequestSchema: GenMessage<RunAcceptanceRequest>;
+/**
+ * @generated from message tank.editor.v1.RunAcceptanceResponse
+ */
+export type RunAcceptanceResponse = Message<"tank.editor.v1.RunAcceptanceResponse"> & {
+    /**
+     * @generated from field: tank.editor.v1.AcceptanceResult result = 1;
+     */
+    result?: AcceptanceResult;
+    /**
+     * Set on the last message: the scoreboard after the run.
+     *
+     * @generated from field: tank.editor.v1.Acceptance acceptance = 2;
+     */
+    acceptance?: Acceptance;
+};
+/**
+ * Describes the message tank.editor.v1.RunAcceptanceResponse.
+ * Use `create(RunAcceptanceResponseSchema)` to create a new message.
+ */
+export declare const RunAcceptanceResponseSchema: GenMessage<RunAcceptanceResponse>;
+/**
  * @generated from enum tank.editor.v1.InsightKind
  */
 export declare enum InsightKind {
@@ -2915,6 +3139,35 @@ export declare enum VariantKind {
  * Describes the enum tank.editor.v1.VariantKind.
  */
 export declare const VariantKindSchema: GenEnum<VariantKind>;
+/**
+ * @generated from enum tank.editor.v1.AcceptanceState
+ */
+export declare enum AcceptanceState {
+    /**
+     * @generated from enum value: ACCEPTANCE_STATE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: ACCEPTANCE_STATE_RUNNING = 1;
+     */
+    RUNNING = 1,
+    /**
+     * @generated from enum value: ACCEPTANCE_STATE_PASSED = 2;
+     */
+    PASSED = 2,
+    /**
+     * @generated from enum value: ACCEPTANCE_STATE_FAILED = 3;
+     */
+    FAILED = 3,
+    /**
+     * @generated from enum value: ACCEPTANCE_STATE_TIMED_OUT = 4;
+     */
+    TIMED_OUT = 4
+}
+/**
+ * Describes the enum tank.editor.v1.AcceptanceState.
+ */
+export declare const AcceptanceStateSchema: GenEnum<AcceptanceState>;
 /**
  * Neural in the Code tab: what TANK's own model adds to the editor beyond VS Code. Every call is
  * scoped like EditorService (channel_id, repo, ref, path) and reads only what the Channel may
@@ -3276,5 +3529,34 @@ export declare const EditorNeuralService: GenService<{
         methodKind: "unary";
         input: typeof ApplyOrgUndoRequestSchema;
         output: typeof ApplyOrgUndoResponseSchema;
+    };
+    /**
+     * What "done" means for a branch, written before the code: checks (a command each) the editor
+     * runs in the thread's sandbox on every save, kept as a running scoreboard.
+     *
+     * @generated from rpc tank.editor.v1.EditorNeuralService.SetAcceptance
+     */
+    setAcceptance: {
+        methodKind: "unary";
+        input: typeof SetAcceptanceRequestSchema;
+        output: typeof SetAcceptanceResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.editor.v1.EditorNeuralService.GetAcceptance
+     */
+    getAcceptance: {
+        methodKind: "unary";
+        input: typeof GetAcceptanceRequestSchema;
+        output: typeof GetAcceptanceResponseSchema;
+    };
+    /**
+     * Runs every check in the sandbox at the branch's working copy, one result as each finishes.
+     *
+     * @generated from rpc tank.editor.v1.EditorNeuralService.RunAcceptance
+     */
+    runAcceptance: {
+        methodKind: "server_streaming";
+        input: typeof RunAcceptanceRequestSchema;
+        output: typeof RunAcceptanceResponseSchema;
     };
 }>;
