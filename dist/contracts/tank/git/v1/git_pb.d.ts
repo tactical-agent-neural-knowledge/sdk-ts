@@ -1423,6 +1423,200 @@ export type EndMirrorResponse = Message<"tank.git.v1.EndMirrorResponse"> & {
  */
 export declare const EndMirrorResponseSchema: GenMessage<EndMirrorResponse>;
 /**
+ * @generated from message tank.git.v1.RunGetRepositoryRequest
+ */
+export type RunGetRepositoryRequest = Message<"tank.git.v1.RunGetRepositoryRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string name = 2;
+     */
+    name: string;
+};
+/**
+ * Describes the message tank.git.v1.RunGetRepositoryRequest.
+ * Use `create(RunGetRepositoryRequestSchema)` to create a new message.
+ */
+export declare const RunGetRepositoryRequestSchema: GenMessage<RunGetRepositoryRequest>;
+/**
+ * @generated from message tank.git.v1.RunGetRepositoryResponse
+ */
+export type RunGetRepositoryResponse = Message<"tank.git.v1.RunGetRepositoryResponse"> & {
+    /**
+     * @generated from field: tank.git.v1.Repository repository = 1;
+     */
+    repository?: Repository;
+};
+/**
+ * Describes the message tank.git.v1.RunGetRepositoryResponse.
+ * Use `create(RunGetRepositoryResponseSchema)` to create a new message.
+ */
+export declare const RunGetRepositoryResponseSchema: GenMessage<RunGetRepositoryResponse>;
+/**
+ * @generated from message tank.git.v1.RunCreatePullRequestRequest
+ */
+export type RunCreatePullRequestRequest = Message<"tank.git.v1.RunCreatePullRequestRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string repository = 2;
+     */
+    repository: string;
+    /**
+     * @generated from field: string head = 3;
+     */
+    head: string;
+    /**
+     * @generated from field: string base = 4;
+     */
+    base: string;
+    /**
+     * @generated from field: string title = 5;
+     */
+    title: string;
+    /**
+     * @generated from field: string body = 6;
+     */
+    body: string;
+    /**
+     * @generated from field: bool draft = 7;
+     */
+    draft: boolean;
+    /**
+     * @generated from field: string run_id = 8;
+     */
+    runId: string;
+    /**
+     * shown as the pull request's author, e.g. "tank"
+     *
+     * @generated from field: string author_name = 9;
+     */
+    authorName: string;
+};
+/**
+ * Describes the message tank.git.v1.RunCreatePullRequestRequest.
+ * Use `create(RunCreatePullRequestRequestSchema)` to create a new message.
+ */
+export declare const RunCreatePullRequestRequestSchema: GenMessage<RunCreatePullRequestRequest>;
+/**
+ * @generated from message tank.git.v1.RunCreatePullRequestResponse
+ */
+export type RunCreatePullRequestResponse = Message<"tank.git.v1.RunCreatePullRequestResponse"> & {
+    /**
+     * @generated from field: tank.git.v1.PullRequest pull_request = 1;
+     */
+    pullRequest?: PullRequest;
+};
+/**
+ * Describes the message tank.git.v1.RunCreatePullRequestResponse.
+ * Use `create(RunCreatePullRequestResponseSchema)` to create a new message.
+ */
+export declare const RunCreatePullRequestResponseSchema: GenMessage<RunCreatePullRequestResponse>;
+/**
+ * @generated from message tank.git.v1.RunMergePullRequestRequest
+ */
+export type RunMergePullRequestRequest = Message<"tank.git.v1.RunMergePullRequestRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string repository = 2;
+     */
+    repository: string;
+    /**
+     * @generated from field: int32 number = 3;
+     */
+    number: number;
+    /**
+     * refused when the head moved
+     *
+     * @generated from field: string expected_head_sha = 4;
+     */
+    expectedHeadSha: string;
+    /**
+     * "squash" (default) | "merge"
+     *
+     * @generated from field: string method = 5;
+     */
+    method: string;
+    /**
+     * @generated from field: string run_id = 6;
+     */
+    runId: string;
+    /**
+     * @generated from field: string merged_by_name = 7;
+     */
+    mergedByName: string;
+    /**
+     * @generated from field: string merged_by_email = 8;
+     */
+    mergedByEmail: string;
+};
+/**
+ * Describes the message tank.git.v1.RunMergePullRequestRequest.
+ * Use `create(RunMergePullRequestRequestSchema)` to create a new message.
+ */
+export declare const RunMergePullRequestRequestSchema: GenMessage<RunMergePullRequestRequest>;
+/**
+ * @generated from message tank.git.v1.RunMergePullRequestResponse
+ */
+export type RunMergePullRequestResponse = Message<"tank.git.v1.RunMergePullRequestResponse"> & {
+    /**
+     * @generated from field: tank.git.v1.PullRequest pull_request = 1;
+     */
+    pullRequest?: PullRequest;
+};
+/**
+ * Describes the message tank.git.v1.RunMergePullRequestResponse.
+ * Use `create(RunMergePullRequestResponseSchema)` to create a new message.
+ */
+export declare const RunMergePullRequestResponseSchema: GenMessage<RunMergePullRequestResponse>;
+/**
+ * @generated from message tank.git.v1.RunGetPullRequestRequest
+ */
+export type RunGetPullRequestRequest = Message<"tank.git.v1.RunGetPullRequestRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string repository = 2;
+     */
+    repository: string;
+    /**
+     * @generated from field: int32 number = 3;
+     */
+    number: number;
+    /**
+     * @generated from field: string run_id = 4;
+     */
+    runId: string;
+};
+/**
+ * Describes the message tank.git.v1.RunGetPullRequestRequest.
+ * Use `create(RunGetPullRequestRequestSchema)` to create a new message.
+ */
+export declare const RunGetPullRequestRequestSchema: GenMessage<RunGetPullRequestRequest>;
+/**
+ * @generated from message tank.git.v1.RunGetPullRequestResponse
+ */
+export type RunGetPullRequestResponse = Message<"tank.git.v1.RunGetPullRequestResponse"> & {
+    /**
+     * @generated from field: tank.git.v1.PullRequest pull_request = 1;
+     */
+    pullRequest?: PullRequest;
+};
+/**
+ * Describes the message tank.git.v1.RunGetPullRequestResponse.
+ * Use `create(RunGetPullRequestResponseSchema)` to create a new message.
+ */
+export declare const RunGetPullRequestResponseSchema: GenMessage<RunGetPullRequestResponse>;
+/**
  * @generated from message tank.git.v1.GrantSandboxCopyRequest
  */
 export type GrantSandboxCopyRequest = Message<"tank.git.v1.GrantSandboxCopyRequest"> & {
@@ -1964,5 +2158,44 @@ export declare const GitInternalService: GenService<{
         methodKind: "unary";
         input: typeof ReportCheckRunRequestSchema;
         output: typeof ReportCheckRunResponseSchema;
+    };
+    /**
+     * The control plane, for an agent run: read a repository to learn whether it lives on TANK
+     * git, open a run's pull request and merge it once its checks pass. The person behind the run
+     * is named for attribution; there is no signed-in member on these calls.
+     *
+     * @generated from rpc tank.git.v1.GitInternalService.RunGetRepository
+     */
+    runGetRepository: {
+        methodKind: "unary";
+        input: typeof RunGetRepositoryRequestSchema;
+        output: typeof RunGetRepositoryResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.git.v1.GitInternalService.RunCreatePullRequest
+     */
+    runCreatePullRequest: {
+        methodKind: "unary";
+        input: typeof RunCreatePullRequestRequestSchema;
+        output: typeof RunCreatePullRequestResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.git.v1.GitInternalService.RunMergePullRequest
+     */
+    runMergePullRequest: {
+        methodKind: "unary";
+        input: typeof RunMergePullRequestRequestSchema;
+        output: typeof RunMergePullRequestResponseSchema;
+    };
+    /**
+     * A run's pull request as TANK git holds it now (its head, state and whether it may merge),
+     * which the control plane reads where it would ask GitHub for a repository that has moved.
+     *
+     * @generated from rpc tank.git.v1.GitInternalService.RunGetPullRequest
+     */
+    runGetPullRequest: {
+        methodKind: "unary";
+        input: typeof RunGetPullRequestRequestSchema;
+        output: typeof RunGetPullRequestResponseSchema;
     };
 }>;
