@@ -343,6 +343,21 @@ export type Reconstruction = Message<"tank.vision.v1.Reconstruction"> & {
      * @generated from field: string draft_model_file_id = 22;
      */
     draftModelFileId: string;
+    /**
+     * Neural's grader looked at the finished model beside its photo and would not call it a good
+     * model of it: clients show it as a rough draft and offer a short video retry. False until it
+     * is graded, and when it passes.
+     *
+     * @generated from field: bool rough = 23;
+     */
+    rough: boolean;
+    /**
+     * What the grader saw wrong, one short line for the person ("the wheels are blurred"). Empty
+     * unless rough.
+     *
+     * @generated from field: string rough_note = 24;
+     */
+    roughNote: string;
 };
 /**
  * Describes the message tank.vision.v1.Reconstruction.
