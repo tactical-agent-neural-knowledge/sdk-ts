@@ -352,7 +352,12 @@ export declare enum Activity {
  */
 export declare const ActivitySchema: GenEnum<Activity>;
 /**
+ * Deprecated (2026-12-27): Crew is AgentOps' agents now (tank.agentops.v1 OpsService
+ * ListAgents and the rest). These still answer, over the same agents, until every
+ * client has moved.
+ *
  * @generated from service tank.crew.v1.CrewService
+ * @deprecated
  */
 export declare const CrewService: GenService<{
     /**
