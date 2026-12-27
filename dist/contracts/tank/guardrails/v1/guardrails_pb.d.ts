@@ -515,7 +515,19 @@ export declare enum GuardrailScope {
      *
      * @generated from enum value: GUARDRAIL_SCOPE_TREAD = 2;
      */
-    TREAD = 2
+    TREAD = 2,
+    /**
+     * one AgentOps agent, wherever it works (scope_id is its Agent.id)
+     *
+     * @generated from enum value: GUARDRAIL_SCOPE_AGENT = 3;
+     */
+    AGENT = 3,
+    /**
+     * one AgentOps team, in every channel it works in (scope_id is its team id)
+     *
+     * @generated from enum value: GUARDRAIL_SCOPE_TEAM = 4;
+     */
+    TEAM = 4
 }
 /**
  * Describes the enum tank.guardrails.v1.GuardrailScope.

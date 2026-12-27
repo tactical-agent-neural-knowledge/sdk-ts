@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file tank/agentops/v1/agentops.proto.
  */
 export const file_tank_agentops_v1_agentops: GenFile = /*@__PURE__*/
-  fileDesc("Ch90YW5rL2FnZW50b3BzL3YxL2FnZW50b3BzLnByb3RvEhB0YW5rLmFnZW50b3BzLnYxIikKClRvb2xQb2xpY3kSDQoFYWxsb3cYASADKAkSDAoEZGVueRgCIAMoCSI3CghFbnZlbG9wZRILCgN1c2QYASABKAESDQoFdHVybnMYAiABKAUSDwoHbWludXRlcxgDIAEoBSLiAwoGTWVtYmVyEgoKAmlkGAEgASgJEhAKCGFnZW50X2lkGAIgASgJEhQKDHByaW5jaXBhbF9pZBgDIAEoCRIkCgRzZWF0GAQgASgOMhYudGFuay5hZ2VudG9wcy52MS5TZWF0Eg0KBXRpdGxlGAUgASgJEg4KBmhhbmRsZRgGIAEoCRIOCgZwcm9tcHQYByABKAkSDgoGbW9kZWxzGAggAygJEisKBXRvb2xzGAkgASgLMhwudGFuay5hZ2VudG9wcy52MS5Ub29sUG9saWN5EhAKCGRlbGVnYXRlGAogASgIEhMKC2RlbGVnYXRlX3RvGAsgAygJEhAKCHRyaWdnZXJzGAwgAygJEiwKCGVudmVsb3BlGA0gASgLMhoudGFuay5hZ2VudG9wcy52MS5FbnZlbG9wZRIPCgdlbmFibGVkGA4gASgIEhcKD3NwZW5kX3RvZGF5X3VzZBgPIAEoARIXCg9zcGVuZF9tb250aF91c2QYECABKAESEgoKcnVuc190b2RheRgRIAEoBRITCgtydW5uaW5nX25vdxgSIAEoBRIPCgd1c2VyX2lkGBMgASgJEi4KBnJlY29yZBgUIAEoCzIeLnRhbmsuYWdlbnRvcHMudjEuTWVtYmVyUmVjb3JkIqwBCgxNZW1iZXJSZWNvcmQSEAoIZmluaXNoZWQYASABKAUSDgoGZmFpbGVkGAIgASgFEhAKCGFjY2VwdGVkGAMgASgFEhAKCHJlamVjdGVkGAQgASgFEhQKDGF2Z19jb3N0X3VzZBgFIAEoARITCgthdmdfbWludXRlcxgGIAEoARIrCgVraW5kcxgHIAMoCzIcLnRhbmsuYWdlbnRvcHMudjEuS2luZFJlY29yZCJgCgpLaW5kUmVjb3JkEgwKBGtpbmQYASABKAkSEAoIZmluaXNoZWQYAiABKAUSDgoGZmFpbGVkGAMgASgFEhAKCGFjY2VwdGVkGAQgASgFEhAKCHJlamVjdGVkGAUgASgFIu4ECgRUZWFtEgoKAmlkGAEgASgJEhQKDHdvcmtzcGFjZV9pZBgCIAEoCRIMCgRuYW1lGAMgASgJEg4KBmhhbmRsZRgEIAEoCRIPCgdwdXJwb3NlGAUgASgJEikKB21lbWJlcnMYBiADKAsyGC50YW5rLmFnZW50b3BzLnYxLk1lbWJlchITCgtjaGFubmVsX2lkcxgHIAMoCRIVCg1kYWlseV9jYXBfdXNkGAggASgBEhYKDmNvbmN1cnJlbnRfY2FwGAkgASgFEiwKCGVudmVsb3BlGAogASgLMhoudGFuay5hZ2VudG9wcy52MS5FbnZlbG9wZRIXCg9zcGVuZF90b2RheV91c2QYCyABKAESFwoPc3BlbmRfbW9udGhfdXNkGAwgASgBEhIKCnJ1bnNfdG9kYXkYDSABKAUSEwoLcnVubmluZ19ub3cYDiABKAUSLgoKY3JlYXRlZF9hdBgPIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgQIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEgoKY3JlYXRlZF9ieRgRIAEoCRIQCghib2FyZF9pZBgSIAEoCRIOCgZwYXVzZWQYEyABKAgSJwoGY2xhaW1zGBQgAygLMhcudGFuay5hZ2VudG9wcy52MS5DbGFpbRImCgNzbG8YFSABKAsyGS50YW5rLmFnZW50b3BzLnYxLlRlYW1TbG8SJgoFc2hpZnQYFiABKAsyFy50YW5rLmFnZW50b3BzLnYxLlNoaWZ0Eg4KBm1lbW9yeRgXIAMoCSLVAQoFU2hpZnQSDwoHZW5hYmxlZBgBIAEoCBIWCg5zdGFydF9ob3VyX3V0YxgCIAEoBRINCgVob3VycxgDIAEoBRILCgN1c2QYBCABKAESCwoDYXNrGAUgASgJEhIKCmNoYW5uZWxfaWQYBiABKAkSMwoPbGFzdF9zdGFydGVkX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIxCg1sYXN0X2JyaWVmX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJkChNTZXRUZWFtU2hpZnRSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIPCgd0ZWFtX2lkGAIgASgJEiYKBXNoaWZ0GAMgASgLMhcudGFuay5hZ2VudG9wcy52MS5TaGlmdCI8ChRTZXRUZWFtU2hpZnRSZXNwb25zZRIkCgR0ZWFtGAEgASgLMhYudGFuay5hZ2VudG9wcy52MS5UZWFtIokDCglSZXBsYXlSdW4SDgoGcnVuX2lkGAEgASgJEhUKDXBhcmVudF9ydW5faWQYAiABKAkSEQoJbWVtYmVyX2lkGAMgASgJEg0KBXRpdGxlGAQgASgJEg4KBmhhbmRsZRgFIAEoCRILCgNhc2sYBiABKAkSDQoFc3RhdGUYByABKAkSLgoKc3RhcnRlZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLAoIZW5kZWRfYXQYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhAKCGNvc3RfdXNkGAogASgBEhUKDXRyZWVfY29zdF91c2QYCyABKAESDwoHdmVyZGljdBgMIAEoCRISCgpjaGFubmVsX2lkGA0gASgJEhYKDnRocmVhZF9yb290X2lkGA4gASgJEg4KBnByX3VybBgPIAEoCRINCgVkZXB0aBgQIAEoBRIOCgZwZXJzb24YESABKAgSFAoMcmVxdWVzdGVkX2J5GBIgASgJIpMBChRHZXRUZWFtUmVwbGF5UmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSDwoHdGVhbV9pZBgCIAEoCRIpCgVzaW5jZRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKQoFdW50aWwYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIlUKFUdldFRlYW1SZXBsYXlSZXNwb25zZRIpCgRydW5zGAEgAygLMhsudGFuay5hZ2VudG9wcy52MS5SZXBsYXlSdW4SEQoJdG90YWxfdXNkGAIgASgBInAKFlB1Ymxpc2hUZW1wbGF0ZVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg8KB3RlYW1faWQYAiABKAkSDAoEbmFtZRgDIAEoCRIPCgdzdW1tYXJ5GAQgASgJEhAKCGV2ZXJ5b25lGAUgASgIIkcKF1B1Ymxpc2hUZW1wbGF0ZVJlc3BvbnNlEiwKCHRlbXBsYXRlGAEgASgLMhoudGFuay5hZ2VudG9wcy52MS5UZW1wbGF0ZSJ5CgVDbGFpbRIMCgRraW5kGAEgASgJEgsKA2tleRgCIAEoCRIOCgZydW5faWQYAyABKAkSDQoFdGl0bGUYBCABKAkSCwoDYXNrGAUgASgJEikKBXNpbmNlGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKwAQoHVGVhbVNsbxIgChhmaXJzdF9yZXN1bHRfbWludXRlc19wNTAYASABKAESFwoPcnVuX21pbnV0ZXNfcDk1GAIgASgBEhQKDGZpbmlzaGVkXzMwZBgDIAEoBRISCgpmYWlsZWRfMzBkGAQgASgFEhMKC3N0YWxsZWRfbm93GAUgASgFEhkKEWFjY2VwdGVkX3JhdGVfMzBkGAYgASgBEhAKCG5lYXJfY2FwGAcgASgIIkwKE1NldFRlYW1QYXVzZVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg8KB3RlYW1faWQYAiABKAkSDgoGcGF1c2VkGAMgASgIIjwKFFNldFRlYW1QYXVzZVJlc3BvbnNlEiQKBHRlYW0YASABKAsyFi50YW5rLmFnZW50b3BzLnYxLlRlYW0iSAoPU3RvcFRlYW1SZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIPCgd0ZWFtX2lkGAIgASgJEg4KBnJlYXNvbhgDIAEoCSJJChBTdG9wVGVhbVJlc3BvbnNlEiQKBHRlYW0YASABKAsyFi50YW5rLmFnZW50b3BzLnYxLlRlYW0SDwoHc3RvcHBlZBgCIAEoBSJ9CghUZW1wbGF0ZRILCgNrZXkYASABKAkSDAoEbmFtZRgCIAEoCRIPCgdzdW1tYXJ5GAMgASgJEiQKBHRlYW0YBCABKAsyFi50YW5rLmFnZW50b3BzLnYxLlRlYW0SEQoJc2hhcmVkX2J5GAUgASgJEgwKBG1pbmUYBiABKAgiPAoQTGlzdFRlYW1zUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEgoKY2hhbm5lbF9pZBgCIAEoCSJ9ChFMaXN0VGVhbXNSZXNwb25zZRIlCgV0ZWFtcxgBIAMoCzIWLnRhbmsuYWdlbnRvcHMudjEuVGVhbRItCgl0ZW1wbGF0ZXMYAiADKAsyGi50YW5rLmFnZW50b3BzLnYxLlRlbXBsYXRlEhIKCmNhbl9tYW5hZ2UYAyABKAgiNwoOR2V0VGVhbVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg8KB3RlYW1faWQYAiABKAkiNwoPR2V0VGVhbVJlc3BvbnNlEiQKBHRlYW0YASABKAsyFi50YW5rLmFnZW50b3BzLnYxLlRlYW0irQEKEUNyZWF0ZVRlYW1SZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIMCgRuYW1lGAIgASgJEg4KBmhhbmRsZRgDIAEoCRIPCgdwdXJwb3NlGAQgASgJEhQKDHRlbXBsYXRlX2tleRgFIAEoCRIpCgdtZW1iZXJzGAYgAygLMhgudGFuay5hZ2VudG9wcy52MS5NZW1iZXISEgoKY2hhbm5lbF9pZBgHIAEoCSI6ChJDcmVhdGVUZWFtUmVzcG9uc2USJAoEdGVhbRgBIAEoCzIWLnRhbmsuYWdlbnRvcHMudjEuVGVhbSJPChFVcGRhdGVUZWFtUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSJAoEdGVhbRgCIAEoCzIWLnRhbmsuYWdlbnRvcHMudjEuVGVhbSI6ChJVcGRhdGVUZWFtUmVzcG9uc2USJAoEdGVhbRgBIAEoCzIWLnRhbmsuYWdlbnRvcHMudjEuVGVhbSI6ChFEZWxldGVUZWFtUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSDwoHdGVhbV9pZBgCIAEoCSIUChJEZWxldGVUZWFtUmVzcG9uc2UiTgoRQXR0YWNoVGVhbVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg8KB3RlYW1faWQYAiABKAkSEgoKY2hhbm5lbF9pZBgDIAEoCSI6ChJBdHRhY2hUZWFtUmVzcG9uc2USJAoEdGVhbRgBIAEoCzIWLnRhbmsuYWdlbnRvcHMudjEuVGVhbSJOChFEZXRhY2hUZWFtUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSDwoHdGVhbV9pZBgCIAEoCRISCgpjaGFubmVsX2lkGAMgASgJIjoKEkRldGFjaFRlYW1SZXNwb25zZRIkCgR0ZWFtGAEgASgLMhYudGFuay5hZ2VudG9wcy52MS5UZWFtIjoKEUV4cG9ydFRlYW1SZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIPCgd0ZWFtX2lkGAIgASgJIiIKEkV4cG9ydFRlYW1SZXNwb25zZRIMCgR5YW1sGAEgASgJIksKEUltcG9ydFRlYW1SZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIMCgR5YW1sGAIgASgJEhIKCmNoYW5uZWxfaWQYAyABKAkiOgoSSW1wb3J0VGVhbVJlc3BvbnNlEiQKBHRlYW0YASABKAsyFi50YW5rLmFnZW50b3BzLnYxLlRlYW0qWAoEU2VhdBIUChBTRUFUX1VOU1BFQ0lGSUVEEAASFAoQU0VBVF9DT09SRElOQVRPUhABEhMKD1NFQVRfU1BFQ0lBTElTVBACEg8KC1NFQVRfUEVSU09OEAMy/AkKCk9wc1NlcnZpY2USVAoJTGlzdFRlYW1zEiIudGFuay5hZ2VudG9wcy52MS5MaXN0VGVhbXNSZXF1ZXN0GiMudGFuay5hZ2VudG9wcy52MS5MaXN0VGVhbXNSZXNwb25zZRJOCgdHZXRUZWFtEiAudGFuay5hZ2VudG9wcy52MS5HZXRUZWFtUmVxdWVzdBohLnRhbmsuYWdlbnRvcHMudjEuR2V0VGVhbVJlc3BvbnNlElcKCkNyZWF0ZVRlYW0SIy50YW5rLmFnZW50b3BzLnYxLkNyZWF0ZVRlYW1SZXF1ZXN0GiQudGFuay5hZ2VudG9wcy52MS5DcmVhdGVUZWFtUmVzcG9uc2USVwoKVXBkYXRlVGVhbRIjLnRhbmsuYWdlbnRvcHMudjEuVXBkYXRlVGVhbVJlcXVlc3QaJC50YW5rLmFnZW50b3BzLnYxLlVwZGF0ZVRlYW1SZXNwb25zZRJXCgpEZWxldGVUZWFtEiMudGFuay5hZ2VudG9wcy52MS5EZWxldGVUZWFtUmVxdWVzdBokLnRhbmsuYWdlbnRvcHMudjEuRGVsZXRlVGVhbVJlc3BvbnNlElcKCkF0dGFjaFRlYW0SIy50YW5rLmFnZW50b3BzLnYxLkF0dGFjaFRlYW1SZXF1ZXN0GiQudGFuay5hZ2VudG9wcy52MS5BdHRhY2hUZWFtUmVzcG9uc2USVwoKRGV0YWNoVGVhbRIjLnRhbmsuYWdlbnRvcHMudjEuRGV0YWNoVGVhbVJlcXVlc3QaJC50YW5rLmFnZW50b3BzLnYxLkRldGFjaFRlYW1SZXNwb25zZRJXCgpFeHBvcnRUZWFtEiMudGFuay5hZ2VudG9wcy52MS5FeHBvcnRUZWFtUmVxdWVzdBokLnRhbmsuYWdlbnRvcHMudjEuRXhwb3J0VGVhbVJlc3BvbnNlElcKCkltcG9ydFRlYW0SIy50YW5rLmFnZW50b3BzLnYxLkltcG9ydFRlYW1SZXF1ZXN0GiQudGFuay5hZ2VudG9wcy52MS5JbXBvcnRUZWFtUmVzcG9uc2USXQoMU2V0VGVhbVBhdXNlEiUudGFuay5hZ2VudG9wcy52MS5TZXRUZWFtUGF1c2VSZXF1ZXN0GiYudGFuay5hZ2VudG9wcy52MS5TZXRUZWFtUGF1c2VSZXNwb25zZRJRCghTdG9wVGVhbRIhLnRhbmsuYWdlbnRvcHMudjEuU3RvcFRlYW1SZXF1ZXN0GiIudGFuay5hZ2VudG9wcy52MS5TdG9wVGVhbVJlc3BvbnNlEl0KDFNldFRlYW1TaGlmdBIlLnRhbmsuYWdlbnRvcHMudjEuU2V0VGVhbVNoaWZ0UmVxdWVzdBomLnRhbmsuYWdlbnRvcHMudjEuU2V0VGVhbVNoaWZ0UmVzcG9uc2USYAoNR2V0VGVhbVJlcGxheRImLnRhbmsuYWdlbnRvcHMudjEuR2V0VGVhbVJlcGxheVJlcXVlc3QaJy50YW5rLmFnZW50b3BzLnYxLkdldFRlYW1SZXBsYXlSZXNwb25zZRJmCg9QdWJsaXNoVGVtcGxhdGUSKC50YW5rLmFnZW50b3BzLnYxLlB1Ymxpc2hUZW1wbGF0ZVJlcXVlc3QaKS50YW5rLmFnZW50b3BzLnYxLlB1Ymxpc2hUZW1wbGF0ZVJlc3BvbnNlQuABChRjb20udGFuay5hZ2VudG9wcy52MUINQWdlbnRvcHNQcm90b1ABWldnaXRodWIuY29tL3RhY3RpY2FsLWFnZW50LW5ldXJhbC1rbm93bGVkZ2UvY29udHJhY3RzL2dlbi9nby90YW5rL2FnZW50b3BzL3YxO2FnZW50b3BzdjGiAgNUQViqAhBUYW5rLkFnZW50b3BzLlYxygIQVGFua1xBZ2VudG9wc1xWMeICHFRhbmtcQWdlbnRvcHNcVjFcR1BCTWV0YWRhdGHqAhJUYW5rOjpBZ2VudG9wczo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+  fileDesc("Ch90YW5rL2FnZW50b3BzL3YxL2FnZW50b3BzLnByb3RvEhB0YW5rLmFnZW50b3BzLnYxIikKClRvb2xQb2xpY3kSDQoFYWxsb3cYASADKAkSDAoEZGVueRgCIAMoCSI3CghFbnZlbG9wZRILCgN1c2QYASABKAESDQoFdHVybnMYAiABKAUSDwoHbWludXRlcxgDIAEoBSL4AwoGTWVtYmVyEgoKAmlkGAEgASgJEhAKCGFnZW50X2lkGAIgASgJEhQKDHByaW5jaXBhbF9pZBgDIAEoCRIkCgRzZWF0GAQgASgOMhYudGFuay5hZ2VudG9wcy52MS5TZWF0Eg0KBXRpdGxlGAUgASgJEg4KBmhhbmRsZRgGIAEoCRIOCgZwcm9tcHQYByABKAkSDgoGbW9kZWxzGAggAygJEisKBXRvb2xzGAkgASgLMhwudGFuay5hZ2VudG9wcy52MS5Ub29sUG9saWN5EhAKCGRlbGVnYXRlGAogASgIEhMKC2RlbGVnYXRlX3RvGAsgAygJEhAKCHRyaWdnZXJzGAwgAygJEiwKCGVudmVsb3BlGA0gASgLMhoudGFuay5hZ2VudG9wcy52MS5FbnZlbG9wZRIPCgdlbmFibGVkGA4gASgIEhcKD3NwZW5kX3RvZGF5X3VzZBgPIAEoARIXCg9zcGVuZF9tb250aF91c2QYECABKAESEgoKcnVuc190b2RheRgRIAEoBRITCgtydW5uaW5nX25vdxgSIAEoBRIPCgd1c2VyX2lkGBMgASgJEi4KBnJlY29yZBgUIAEoCzIeLnRhbmsuYWdlbnRvcHMudjEuTWVtYmVyUmVjb3JkEhQKDG9wc19hZ2VudF9pZBgVIAEoCSKsAQoMTWVtYmVyUmVjb3JkEhAKCGZpbmlzaGVkGAEgASgFEg4KBmZhaWxlZBgCIAEoBRIQCghhY2NlcHRlZBgDIAEoBRIQCghyZWplY3RlZBgEIAEoBRIUCgxhdmdfY29zdF91c2QYBSABKAESEwoLYXZnX21pbnV0ZXMYBiABKAESKwoFa2luZHMYByADKAsyHC50YW5rLmFnZW50b3BzLnYxLktpbmRSZWNvcmQiYAoKS2luZFJlY29yZBIMCgRraW5kGAEgASgJEhAKCGZpbmlzaGVkGAIgASgFEg4KBmZhaWxlZBgDIAEoBRIQCghhY2NlcHRlZBgEIAEoBRIQCghyZWplY3RlZBgFIAEoBSLgBgoEVGVhbRIKCgJpZBgBIAEoCRIUCgx3b3Jrc3BhY2VfaWQYAiABKAkSDAoEbmFtZRgDIAEoCRIOCgZoYW5kbGUYBCABKAkSDwoHcHVycG9zZRgFIAEoCRIpCgdtZW1iZXJzGAYgAygLMhgudGFuay5hZ2VudG9wcy52MS5NZW1iZXISEwoLY2hhbm5lbF9pZHMYByADKAkSFQoNZGFpbHlfY2FwX3VzZBgIIAEoARIWCg5jb25jdXJyZW50X2NhcBgJIAEoBRIsCghlbnZlbG9wZRgKIAEoCzIaLnRhbmsuYWdlbnRvcHMudjEuRW52ZWxvcGUSFwoPc3BlbmRfdG9kYXlfdXNkGAsgASgBEhcKD3NwZW5kX21vbnRoX3VzZBgMIAEoARISCgpydW5zX3RvZGF5GA0gASgFEhMKC3J1bm5pbmdfbm93GA4gASgFEi4KCmNyZWF0ZWRfYXQYDyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi4KCnVwZGF0ZWRfYXQYECABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmNyZWF0ZWRfYnkYESABKAkSEAoIYm9hcmRfaWQYEiABKAkSDgoGcGF1c2VkGBMgASgIEicKBmNsYWltcxgUIAMoCzIXLnRhbmsuYWdlbnRvcHMudjEuQ2xhaW0SJgoDc2xvGBUgASgLMhkudGFuay5hZ2VudG9wcy52MS5UZWFtU2xvEiYKBXNoaWZ0GBYgASgLMhcudGFuay5hZ2VudG9wcy52MS5TaGlmdBIOCgZtZW1vcnkYFyADKAkSDAoEZ29hbBgYIAEoCRItCglzdGFydHNfYXQYGSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEisKB2VuZHNfYXQYGiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi0KBHBhY2UYGyABKAsyHy50YW5rLmFnZW50b3BzLnYxLlBhcnRpY2lwYXRpb24SMwoMbW9kZWxfcG9saWN5GBwgASgLMh0udGFuay5hZ2VudG9wcy52MS5Nb2RlbFBvbGljeRIPCgdwcml2YXRlGB0gASgIEhEKCWFnZW50X2lkcxgeIAMoCSLVAQoFU2hpZnQSDwoHZW5hYmxlZBgBIAEoCBIWCg5zdGFydF9ob3VyX3V0YxgCIAEoBRINCgVob3VycxgDIAEoBRILCgN1c2QYBCABKAESCwoDYXNrGAUgASgJEhIKCmNoYW5uZWxfaWQYBiABKAkSMwoPbGFzdF9zdGFydGVkX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIxCg1sYXN0X2JyaWVmX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJkChNTZXRUZWFtU2hpZnRSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIPCgd0ZWFtX2lkGAIgASgJEiYKBXNoaWZ0GAMgASgLMhcudGFuay5hZ2VudG9wcy52MS5TaGlmdCI8ChRTZXRUZWFtU2hpZnRSZXNwb25zZRIkCgR0ZWFtGAEgASgLMhYudGFuay5hZ2VudG9wcy52MS5UZWFtIokDCglSZXBsYXlSdW4SDgoGcnVuX2lkGAEgASgJEhUKDXBhcmVudF9ydW5faWQYAiABKAkSEQoJbWVtYmVyX2lkGAMgASgJEg0KBXRpdGxlGAQgASgJEg4KBmhhbmRsZRgFIAEoCRILCgNhc2sYBiABKAkSDQoFc3RhdGUYByABKAkSLgoKc3RhcnRlZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLAoIZW5kZWRfYXQYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhAKCGNvc3RfdXNkGAogASgBEhUKDXRyZWVfY29zdF91c2QYCyABKAESDwoHdmVyZGljdBgMIAEoCRISCgpjaGFubmVsX2lkGA0gASgJEhYKDnRocmVhZF9yb290X2lkGA4gASgJEg4KBnByX3VybBgPIAEoCRINCgVkZXB0aBgQIAEoBRIOCgZwZXJzb24YESABKAgSFAoMcmVxdWVzdGVkX2J5GBIgASgJIpMBChRHZXRUZWFtUmVwbGF5UmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSDwoHdGVhbV9pZBgCIAEoCRIpCgVzaW5jZRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKQoFdW50aWwYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIlUKFUdldFRlYW1SZXBsYXlSZXNwb25zZRIpCgRydW5zGAEgAygLMhsudGFuay5hZ2VudG9wcy52MS5SZXBsYXlSdW4SEQoJdG90YWxfdXNkGAIgASgBInAKFlB1Ymxpc2hUZW1wbGF0ZVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg8KB3RlYW1faWQYAiABKAkSDAoEbmFtZRgDIAEoCRIPCgdzdW1tYXJ5GAQgASgJEhAKCGV2ZXJ5b25lGAUgASgIIkcKF1B1Ymxpc2hUZW1wbGF0ZVJlc3BvbnNlEiwKCHRlbXBsYXRlGAEgASgLMhoudGFuay5hZ2VudG9wcy52MS5UZW1wbGF0ZSJ5CgVDbGFpbRIMCgRraW5kGAEgASgJEgsKA2tleRgCIAEoCRIOCgZydW5faWQYAyABKAkSDQoFdGl0bGUYBCABKAkSCwoDYXNrGAUgASgJEikKBXNpbmNlGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKwAQoHVGVhbVNsbxIgChhmaXJzdF9yZXN1bHRfbWludXRlc19wNTAYASABKAESFwoPcnVuX21pbnV0ZXNfcDk1GAIgASgBEhQKDGZpbmlzaGVkXzMwZBgDIAEoBRISCgpmYWlsZWRfMzBkGAQgASgFEhMKC3N0YWxsZWRfbm93GAUgASgFEhkKEWFjY2VwdGVkX3JhdGVfMzBkGAYgASgBEhAKCG5lYXJfY2FwGAcgASgIIkwKE1NldFRlYW1QYXVzZVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg8KB3RlYW1faWQYAiABKAkSDgoGcGF1c2VkGAMgASgIIjwKFFNldFRlYW1QYXVzZVJlc3BvbnNlEiQKBHRlYW0YASABKAsyFi50YW5rLmFnZW50b3BzLnYxLlRlYW0iSAoPU3RvcFRlYW1SZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIPCgd0ZWFtX2lkGAIgASgJEg4KBnJlYXNvbhgDIAEoCSJJChBTdG9wVGVhbVJlc3BvbnNlEiQKBHRlYW0YASABKAsyFi50YW5rLmFnZW50b3BzLnYxLlRlYW0SDwoHc3RvcHBlZBgCIAEoBSJ9CghUZW1wbGF0ZRILCgNrZXkYASABKAkSDAoEbmFtZRgCIAEoCRIPCgdzdW1tYXJ5GAMgASgJEiQKBHRlYW0YBCABKAsyFi50YW5rLmFnZW50b3BzLnYxLlRlYW0SEQoJc2hhcmVkX2J5GAUgASgJEgwKBG1pbmUYBiABKAgiPAoQTGlzdFRlYW1zUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEgoKY2hhbm5lbF9pZBgCIAEoCSJ9ChFMaXN0VGVhbXNSZXNwb25zZRIlCgV0ZWFtcxgBIAMoCzIWLnRhbmsuYWdlbnRvcHMudjEuVGVhbRItCgl0ZW1wbGF0ZXMYAiADKAsyGi50YW5rLmFnZW50b3BzLnYxLlRlbXBsYXRlEhIKCmNhbl9tYW5hZ2UYAyABKAgiNwoOR2V0VGVhbVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg8KB3RlYW1faWQYAiABKAkiNwoPR2V0VGVhbVJlc3BvbnNlEiQKBHRlYW0YASABKAsyFi50YW5rLmFnZW50b3BzLnYxLlRlYW0ijAMKEUNyZWF0ZVRlYW1SZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIMCgRuYW1lGAIgASgJEg4KBmhhbmRsZRgDIAEoCRIPCgdwdXJwb3NlGAQgASgJEhQKDHRlbXBsYXRlX2tleRgFIAEoCRIpCgdtZW1iZXJzGAYgAygLMhgudGFuay5hZ2VudG9wcy52MS5NZW1iZXISEgoKY2hhbm5lbF9pZBgHIAEoCRIMCgRnb2FsGAggASgJEi0KCXN0YXJ0c19hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKwoHZW5kc19hdBgKIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLQoEcGFjZRgLIAEoCzIfLnRhbmsuYWdlbnRvcHMudjEuUGFydGljaXBhdGlvbhIzCgxtb2RlbF9wb2xpY3kYDCABKAsyHS50YW5rLmFnZW50b3BzLnYxLk1vZGVsUG9saWN5Eg8KB3ByaXZhdGUYDSABKAgiOgoSQ3JlYXRlVGVhbVJlc3BvbnNlEiQKBHRlYW0YASABKAsyFi50YW5rLmFnZW50b3BzLnYxLlRlYW0iTwoRVXBkYXRlVGVhbVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEiQKBHRlYW0YAiABKAsyFi50YW5rLmFnZW50b3BzLnYxLlRlYW0iOgoSVXBkYXRlVGVhbVJlc3BvbnNlEiQKBHRlYW0YASABKAsyFi50YW5rLmFnZW50b3BzLnYxLlRlYW0iOgoRRGVsZXRlVGVhbVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg8KB3RlYW1faWQYAiABKAkiFAoSRGVsZXRlVGVhbVJlc3BvbnNlIk4KEUF0dGFjaFRlYW1SZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIPCgd0ZWFtX2lkGAIgASgJEhIKCmNoYW5uZWxfaWQYAyABKAkiOgoSQXR0YWNoVGVhbVJlc3BvbnNlEiQKBHRlYW0YASABKAsyFi50YW5rLmFnZW50b3BzLnYxLlRlYW0iTgoRRGV0YWNoVGVhbVJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg8KB3RlYW1faWQYAiABKAkSEgoKY2hhbm5lbF9pZBgDIAEoCSI6ChJEZXRhY2hUZWFtUmVzcG9uc2USJAoEdGVhbRgBIAEoCzIWLnRhbmsuYWdlbnRvcHMudjEuVGVhbSI6ChFFeHBvcnRUZWFtUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSDwoHdGVhbV9pZBgCIAEoCSIiChJFeHBvcnRUZWFtUmVzcG9uc2USDAoEeWFtbBgBIAEoCSJLChFJbXBvcnRUZWFtUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSDAoEeWFtbBgCIAEoCRISCgpjaGFubmVsX2lkGAMgASgJIjoKEkltcG9ydFRlYW1SZXNwb25zZRIkCgR0ZWFtGAEgASgLMhYudGFuay5hZ2VudG9wcy52MS5UZWFtIpECCg1QYXJ0aWNpcGF0aW9uEjIKBG1vZGUYASABKA4yJC50YW5rLmFnZW50b3BzLnYxLlBhcnRpY2lwYXRpb24uTW9kZRIqCgdjYWRlbmNlGAIgASgOMhkudGFuay5hZ2VudG9wcy52MS5DYWRlbmNlEhYKDnN0YXJ0X2hvdXJfdXRjGAMgASgFEg0KBWhvdXJzGAQgASgFEhAKCHdlZWtkYXlzGAUgAygFEhAKCGFkYXB0aXZlGAYgASgIIlUKBE1vZGUSFAoQTU9ERV9VTlNQRUNJRklFRBAAEhIKDk1PREVfTUVOVElPTkVEEAESEgoOTU9ERV9TQ0hFRFVMRUQQAhIPCgtNT0RFX0FMV0FZUxADItQBCgtNb2RlbFBvbGljeRIwCgRraW5kGAEgASgOMiIudGFuay5hZ2VudG9wcy52MS5Nb2RlbFBvbGljeS5LaW5kEg4KBm1vZGVscxgCIAMoCRIsCgZyb3V0ZXMYAyADKAsyHC50YW5rLmFnZW50b3BzLnYxLk1vZGVsUm91dGUiVQoES2luZBIUChBLSU5EX1VOU1BFQ0lGSUVEEAASFAoQS0lORF9ORVVSQUxfT05MWRABEhAKDEtJTkRfQUxMT1dFRBACEg8KC0tJTkRfUk9VVEVEEAMiKQoKTW9kZWxSb3V0ZRIMCgR3aGVuGAEgASgJEg0KBW1vZGVsGAIgASgJIk8KDlRyYWluaW5nQnVkZ2V0EhgKEG1pbnV0ZXNfcGVyX3dlZWsYASABKAUSFAoMdXNkX3Blcl93ZWVrGAIgASgBEg0KBW1vZGVzGAMgAygJItoFCgVBZ2VudBIKCgJpZBgBIAEoCRIQCghhZ2VudF9pZBgCIAEoCRIUCgxwcmluY2lwYWxfaWQYAyABKAkSDAoEbmFtZRgEIAEoCRIOCgZoYW5kbGUYBSABKAkSDwoHcGVyc29uYRgGIAEoCRIPCgdlbmFibGVkGAcgASgIEjYKDXBhcnRpY2lwYXRpb24YCCABKAsyHy50YW5rLmFnZW50b3BzLnYxLlBhcnRpY2lwYXRpb24SEwoLY2hhbm5lbF9pZHMYCSADKAkSFAoMYWxsX2NoYW5uZWxzGAogASgIEhAKCHRlYW1faWRzGAsgAygJEjMKDG1vZGVsX3BvbGljeRgMIAEoCzIdLnRhbmsuYWdlbnRvcHMudjEuTW9kZWxQb2xpY3kSDwoHcHJpdmF0ZRgNIAEoCBIyCgh0cmFpbmluZxgOIAEoCzIgLnRhbmsuYWdlbnRvcHMudjEuVHJhaW5pbmdCdWRnZXQSFQoNZGFpbHlfY2FwX3VzZBgPIAEoARIWCg5jb25jdXJyZW50X2NhcBgQIAEoBRIQCgh0ZW1wbGF0ZRgRIAEoCRIXCg9zcGVuZF90b2RheV91c2QYEiABKAESFwoPc3BlbmRfbW9udGhfdXNkGBMgASgBEhIKCnJ1bnNfdG9kYXkYFCABKAUSEwoLcnVubmluZ19ub3cYFSABKAUSLgoGcmVjb3JkGBYgASgLMh4udGFuay5hZ2VudG9wcy52MS5NZW1iZXJSZWNvcmQSLQoGc3RhdHVzGBcgASgOMh0udGFuay5hZ2VudG9wcy52MS5BZ2VudFN0YXR1cxITCgtzdGF0dXNfbm90ZRgYIAEoCRIuCgpjcmVhdGVkX2F0GBkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GBogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJcCg1BZ2VudFRlbXBsYXRlEgsKA2tleRgBIAEoCRIMCgRuYW1lGAIgASgJEg4KBmhhbmRsZRgDIAEoCRIPCgdwZXJzb25hGAQgASgJEg8KB3N1bW1hcnkYBSABKAkiKQoRTGlzdEFnZW50c1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJIoUBChJMaXN0QWdlbnRzUmVzcG9uc2USJwoGYWdlbnRzGAEgAygLMhcudGFuay5hZ2VudG9wcy52MS5BZ2VudBIyCgl0ZW1wbGF0ZXMYAiADKAsyHy50YW5rLmFnZW50b3BzLnYxLkFnZW50VGVtcGxhdGUSEgoKY2FuX21hbmFnZRgDIAEoCCJ5ChJDcmVhdGVBZ2VudFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEiYKBWFnZW50GAIgASgLMhcudGFuay5hZ2VudG9wcy52MS5BZ2VudBIUCgx0ZW1wbGF0ZV9rZXkYAyABKAkSDwoHdGVhbV9pZBgEIAEoCSI9ChNDcmVhdGVBZ2VudFJlc3BvbnNlEiYKBWFnZW50GAEgASgLMhcudGFuay5hZ2VudG9wcy52MS5BZ2VudCJSChJVcGRhdGVBZ2VudFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEiYKBWFnZW50GAIgASgLMhcudGFuay5hZ2VudG9wcy52MS5BZ2VudCI9ChNVcGRhdGVBZ2VudFJlc3BvbnNlEiYKBWFnZW50GAEgASgLMhcudGFuay5hZ2VudG9wcy52MS5BZ2VudCI2ChJEZWxldGVBZ2VudFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEgoKAmlkGAIgASgJIhUKE0RlbGV0ZUFnZW50UmVzcG9uc2UibQoSQXNzaWduQWdlbnRSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIPCgd0ZWFtX2lkGAIgASgJEgoKAmlkGAMgASgJEiQKBHNlYXQYBCABKA4yFi50YW5rLmFnZW50b3BzLnYxLlNlYXQiOwoTQXNzaWduQWdlbnRSZXNwb25zZRIkCgR0ZWFtGAEgASgLMhYudGFuay5hZ2VudG9wcy52MS5UZWFtIkkKFFVuYXNzaWduQWdlbnRSZXF1ZXN0EhQKDHdvcmtzcGFjZV9pZBgBIAEoCRIPCgd0ZWFtX2lkGAIgASgJEgoKAmlkGAMgASgJIj0KFVVuYXNzaWduQWdlbnRSZXNwb25zZRIkCgR0ZWFtGAEgASgLMhYudGFuay5hZ2VudG9wcy52MS5UZWFtIrICCglBbWVuZG1lbnQSCgoCaWQYASABKAkSEAoIYWdlbnRfaWQYAiABKAkSDgoGc291cmNlGAMgASgJEg8KB3N1bW1hcnkYBCABKAkSDgoGYmVmb3JlGAUgASgJEg0KBWFmdGVyGAYgASgJEhAKCGV2aWRlbmNlGAcgAygJEjEKBnN0YXR1cxgIIAEoDjIhLnRhbmsuYWdlbnRvcHMudjEuQW1lbmRtZW50U3RhdHVzEhIKCmRlY2lkZWRfYnkYCSABKAkSLgoKY3JlYXRlZF9hdBgKIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKZGVjaWRlZF9hdBgLIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDgoGdGFyZ2V0GAwgASgJIj8KFUxpc3RBbWVuZG1lbnRzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEAoIYWdlbnRfaWQYAiABKAkiSQoWTGlzdEFtZW5kbWVudHNSZXNwb25zZRIvCgphbWVuZG1lbnRzGAEgAygLMhsudGFuay5hZ2VudG9wcy52MS5BbWVuZG1lbnQibQoWRGVjaWRlQW1lbmRtZW50UmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSCgoCaWQYAiABKAkSMQoGc3RhdHVzGAMgASgOMiEudGFuay5hZ2VudG9wcy52MS5BbWVuZG1lbnRTdGF0dXMicQoXRGVjaWRlQW1lbmRtZW50UmVzcG9uc2USLgoJYW1lbmRtZW50GAEgASgLMhsudGFuay5hZ2VudG9wcy52MS5BbWVuZG1lbnQSJgoFYWdlbnQYAiABKAsyFy50YW5rLmFnZW50b3BzLnYxLkFnZW50ItYCCg9UcmFpbmluZ1Nlc3Npb24SCgoCaWQYASABKAkSEAoIYWdlbnRfaWQYAiABKAkSDAoEbW9kZRgDIAEoCRINCgVmb2N1cxgEIAEoCRIuCgpzdGFydGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIsCghlbmRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDwoHbWludXRlcxgHIAEoBRIQCghjb3N0X3VzZBgIIAEoARIPCgdzdW1tYXJ5GAkgASgJEg8KB3NvdXJjZXMYCiADKAkSFAoMYW1lbmRtZW50X2lkGAsgASgJEhQKDHNjb3JlX2JlZm9yZRgMIAEoARITCgtzY29yZV9hZnRlchgNIAEoARIUCgxiZW5jaG1hcmtfaWQYDiABKAkSDgoGcnVuX2lkGA8gASgJIkUKG0xpc3RUcmFpbmluZ1Nlc3Npb25zUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEAoIYWdlbnRfaWQYAiABKAkiUwocTGlzdFRyYWluaW5nU2Vzc2lvbnNSZXNwb25zZRIzCghzZXNzaW9ucxgBIAMoCzIhLnRhbmsuYWdlbnRvcHMudjEuVHJhaW5pbmdTZXNzaW9uIp0BCg1CZW5jaG1hcmtDYXNlEgoKAmlkGAEgASgJEhEKCXNpdHVhdGlvbhgCIAEoCRIQCghleHBlY3RlZBgDIAEoCRIVCg1zb3VyY2VfcnVuX2lkGAQgASgJEhcKD3NvdXJjZV9hZ2VudF9pZBgFIAEoCRIVCg1wYXNzZWRfYmVmb3JlGAYgASgIEhQKDHBhc3NlZF9hZnRlchgHIAEoCCLyAQoJQmVuY2htYXJrEgoKAmlkGAEgASgJEhAKCGFnZW50X2lkGAIgASgJEg0KBWNyYWZ0GAMgASgJEi4KBWNhc2VzGAQgAygLMh8udGFuay5hZ2VudG9wcy52MS5CZW5jaG1hcmtDYXNlEhQKDHNjb3JlX2JlZm9yZRgFIAEoARITCgtzY29yZV9hZnRlchgGIAEoARIuCgpjcmVhdGVkX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBItCglzY29yZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIj8KFUxpc3RCZW5jaG1hcmtzUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEAoIYWdlbnRfaWQYAiABKAkiSQoWTGlzdEJlbmNobWFya3NSZXNwb25zZRIvCgpiZW5jaG1hcmtzGAEgAygLMhsudGFuay5hZ2VudG9wcy52MS5CZW5jaG1hcmsiqgEKClNjb3JlUG9pbnQSJgoCYXQYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhAKCGFjY3VyYWN5GAIgASgBEhAKCGNvc3RfdXNkGAMgASgBEg8KB21pbnV0ZXMYBCABKAESFQoNb3ZlcnJpZGVfcmF0ZRgFIAEoARIXCg9oYW5kb2ZmX3F1YWxpdHkYBiABKAESDwoHc2FtcGxlcxgHIAEoBSKrAQoKU2NvcmVib2FyZBIPCgdzdWJqZWN0GAEgASgJEhIKCnN1YmplY3RfaWQYAiABKAkSKQoDbm93GAMgASgLMhwudGFuay5hZ2VudG9wcy52MS5TY29yZVBvaW50Ei0KB2hpc3RvcnkYBCADKAsyHC50YW5rLmFnZW50b3BzLnYxLlNjb3JlUG9pbnQSDwoHdnNfc29sbxgFIAEoARINCgVub3RlcxgGIAMoCSJPChRHZXRTY29yZWJvYXJkUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEAoIYWdlbnRfaWQYAiABKAkSDwoHdGVhbV9pZBgDIAEoCSJJChVHZXRTY29yZWJvYXJkUmVzcG9uc2USMAoKc2NvcmVib2FyZBgBIAEoCzIcLnRhbmsuYWdlbnRvcHMudjEuU2NvcmVib2FyZCJRCgNCaWQSEAoIYWdlbnRfaWQYASABKAkSCwoDZml0GAIgASgBEgwKBGxvYWQYAyABKAESDQoFc2NvcmUYBCABKAESDgoGcmVhc29uGAUgASgJIocCCgtOZWdvdGlhdGlvbhIKCgJpZBgBIAEoCRIPCgd0ZWFtX2lkGAIgASgJEgsKA2FzaxgDIAEoCRIMCgRraW5kGAQgASgJEiMKBGJpZHMYBSADKAsyFS50YW5rLmFnZW50b3BzLnYxLkJpZBIXCg93aW5uZXJfYWdlbnRfaWQYBiABKAkSDgoGcmVhc29uGAcgASgJEg4KBnJ1bl9pZBgIIAEoCRISCgpjaGFubmVsX2lkGAkgASgJEiYKAmF0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIPCgdoYW5kb2ZmGAsgASgIEhUKDWZyb21fYWdlbnRfaWQYDCABKAkiTwoXTGlzdE5lZ290aWF0aW9uc1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg8KB3RlYW1faWQYAiABKAkSDQoFbGltaXQYAyABKAUiTwoYTGlzdE5lZ290aWF0aW9uc1Jlc3BvbnNlEjMKDG5lZ290aWF0aW9ucxgBIAMoCzIdLnRhbmsuYWdlbnRvcHMudjEuTmVnb3RpYXRpb24iPgoIUG9zaXRpb24SEAoIYWdlbnRfaWQYASABKAkSDgoGc3RhbmNlGAIgASgJEhAKCGFyZ3VtZW50GAMgASgJIokCCgxEaXNhZ3JlZW1lbnQSCgoCaWQYASABKAkSDwoHdGVhbV9pZBgCIAEoCRIQCghxdWVzdGlvbhgDIAEoCRItCglwb3NpdGlvbnMYBCADKAsyGi50YW5rLmFnZW50b3BzLnYxLlBvc2l0aW9uEg4KBnN0YXR1cxgFIAEoCRISCgpyZXNvbHV0aW9uGAYgASgJEhMKC3Jlc29sdmVkX2J5GAcgASgJEhIKCmNoYW5uZWxfaWQYCCABKAkSFgoOdGhyZWFkX3Jvb3RfaWQYCSABKAkSDgoGcnVuX2lkGAogASgJEiYKAmF0GAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJBChhMaXN0RGlzYWdyZWVtZW50c1JlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEg8KB3RlYW1faWQYAiABKAkiUgoZTGlzdERpc2FncmVlbWVudHNSZXNwb25zZRI1Cg1kaXNhZ3JlZW1lbnRzGAEgAygLMh4udGFuay5hZ2VudG9wcy52MS5EaXNhZ3JlZW1lbnQiUgoaUmVzb2x2ZURpc2FncmVlbWVudFJlcXVlc3QSFAoMd29ya3NwYWNlX2lkGAEgASgJEgoKAmlkGAIgASgJEhIKCnJlc29sdXRpb24YAyABKAkiUwobUmVzb2x2ZURpc2FncmVlbWVudFJlc3BvbnNlEjQKDGRpc2FncmVlbWVudBgBIAEoCzIeLnRhbmsuYWdlbnRvcHMudjEuRGlzYWdyZWVtZW50IoMCCghEZWNpc2lvbhIKCgJpZBgBIAEoCRIQCghhZ2VudF9pZBgCIAEoCRIPCgd0ZWFtX2lkGAMgASgJEg4KBnJ1bl9pZBgEIAEoCRIOCgZhY3Rpb24YBSABKAkSCwoDd2h5GAYgASgJEhIKCmNvbmZpZGVuY2UYByABKAESFQoNcmV2ZXJzaWJpbGl0eRgIIAEoCRImCgJhdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFQoNb3ZlcnR1cm5lZF9ieRgKIAEoCRIxCg1vdmVydHVybmVkX2F0GAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJeChRMaXN0RGVjaXNpb25zUmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkSEAoIYWdlbnRfaWQYAiABKAkSDwoHdGVhbV9pZBgDIAEoCRINCgVsaW1pdBgEIAEoBSJGChVMaXN0RGVjaXNpb25zUmVzcG9uc2USLQoJZGVjaXNpb25zGAEgAygLMhoudGFuay5hZ2VudG9wcy52MS5EZWNpc2lvbiJ+CgdPcmdUZWFtEg8KB3RlYW1faWQYASABKAkSDAoEbmFtZRgCIAEoCRIMCgRnb2FsGAMgASgJEhEKCWFnZW50X2lkcxgEIAMoCRIPCgdsZWFybmVkGAUgAygJEg0KBXN0YXRlGAYgASgJEhMKC3J1bm5pbmdfbm93GAcgASgFIkwKCU9yZ05vdGljZRIMCgRraW5kGAEgASgJEgwKBHRleHQYAiABKAkSEQoJYWdlbnRfaWRzGAMgAygJEhAKCHRlYW1faWRzGAQgAygJIioKEkdldE9yZ0NoYXJ0UmVxdWVzdBIUCgx3b3Jrc3BhY2VfaWQYASABKAkilgEKE0dldE9yZ0NoYXJ0UmVzcG9uc2USKAoFdGVhbXMYASADKAsyGS50YW5rLmFnZW50b3BzLnYxLk9yZ1RlYW0SJwoGYWdlbnRzGAIgAygLMhcudGFuay5hZ2VudG9wcy52MS5BZ2VudBIsCgdub3RpY2VzGAMgAygLMhsudGFuay5hZ2VudG9wcy52MS5PcmdOb3RpY2UqWAoEU2VhdBIUChBTRUFUX1VOU1BFQ0lGSUVEEAASFAoQU0VBVF9DT09SRElOQVRPUhABEhMKD1NFQVRfU1BFQ0lBTElTVBACEg8KC1NFQVRfUEVSU09OEAMqXwoHQ2FkZW5jZRIXChNDQURFTkNFX1VOU1BFQ0lGSUVEEAASEQoNQ0FERU5DRV9EQUlMWRABEhEKDUNBREVOQ0VfSE9VUlMQAhIVChFDQURFTkNFX0hBTEZfSE9VUhADKsABCgtBZ2VudFN0YXR1cxIcChhBR0VOVF9TVEFUVVNfVU5TUEVDSUZJRUQQABIVChFBR0VOVF9TVEFUVVNfSURMRRABEhcKE0FHRU5UX1NUQVRVU19BQ1RJVkUQAhIYChRBR0VOVF9TVEFUVVNfQkxPQ0tFRBADEhgKFEFHRU5UX1NUQVRVU19XQUlUSU5HEAQSGQoVQUdFTlRfU1RBVFVTX1RSQUlOSU5HEAUSFAoQQUdFTlRfU1RBVFVTX09GRhAGKrIBCg9BbWVuZG1lbnRTdGF0dXMSIAocQU1FTkRNRU5UX1NUQVRVU19VTlNQRUNJRklFRBAAEh0KGUFNRU5ETUVOVF9TVEFUVVNfUFJPUE9TRUQQARIdChlBTUVORE1FTlRfU1RBVFVTX0FDQ0VQVEVEEAISIAocQU1FTkRNRU5UX1NUQVRVU19ST0xMRURfQkFDSxADEh0KGUFNRU5ETUVOVF9TVEFUVVNfREVDTElORUQQBDK9FgoKT3BzU2VydmljZRJUCglMaXN0VGVhbXMSIi50YW5rLmFnZW50b3BzLnYxLkxpc3RUZWFtc1JlcXVlc3QaIy50YW5rLmFnZW50b3BzLnYxLkxpc3RUZWFtc1Jlc3BvbnNlEk4KB0dldFRlYW0SIC50YW5rLmFnZW50b3BzLnYxLkdldFRlYW1SZXF1ZXN0GiEudGFuay5hZ2VudG9wcy52MS5HZXRUZWFtUmVzcG9uc2USVwoKQ3JlYXRlVGVhbRIjLnRhbmsuYWdlbnRvcHMudjEuQ3JlYXRlVGVhbVJlcXVlc3QaJC50YW5rLmFnZW50b3BzLnYxLkNyZWF0ZVRlYW1SZXNwb25zZRJXCgpVcGRhdGVUZWFtEiMudGFuay5hZ2VudG9wcy52MS5VcGRhdGVUZWFtUmVxdWVzdBokLnRhbmsuYWdlbnRvcHMudjEuVXBkYXRlVGVhbVJlc3BvbnNlElcKCkRlbGV0ZVRlYW0SIy50YW5rLmFnZW50b3BzLnYxLkRlbGV0ZVRlYW1SZXF1ZXN0GiQudGFuay5hZ2VudG9wcy52MS5EZWxldGVUZWFtUmVzcG9uc2USVwoKQXR0YWNoVGVhbRIjLnRhbmsuYWdlbnRvcHMudjEuQXR0YWNoVGVhbVJlcXVlc3QaJC50YW5rLmFnZW50b3BzLnYxLkF0dGFjaFRlYW1SZXNwb25zZRJXCgpEZXRhY2hUZWFtEiMudGFuay5hZ2VudG9wcy52MS5EZXRhY2hUZWFtUmVxdWVzdBokLnRhbmsuYWdlbnRvcHMudjEuRGV0YWNoVGVhbVJlc3BvbnNlElcKCkV4cG9ydFRlYW0SIy50YW5rLmFnZW50b3BzLnYxLkV4cG9ydFRlYW1SZXF1ZXN0GiQudGFuay5hZ2VudG9wcy52MS5FeHBvcnRUZWFtUmVzcG9uc2USVwoKSW1wb3J0VGVhbRIjLnRhbmsuYWdlbnRvcHMudjEuSW1wb3J0VGVhbVJlcXVlc3QaJC50YW5rLmFnZW50b3BzLnYxLkltcG9ydFRlYW1SZXNwb25zZRJdCgxTZXRUZWFtUGF1c2USJS50YW5rLmFnZW50b3BzLnYxLlNldFRlYW1QYXVzZVJlcXVlc3QaJi50YW5rLmFnZW50b3BzLnYxLlNldFRlYW1QYXVzZVJlc3BvbnNlElEKCFN0b3BUZWFtEiEudGFuay5hZ2VudG9wcy52MS5TdG9wVGVhbVJlcXVlc3QaIi50YW5rLmFnZW50b3BzLnYxLlN0b3BUZWFtUmVzcG9uc2USXQoMU2V0VGVhbVNoaWZ0EiUudGFuay5hZ2VudG9wcy52MS5TZXRUZWFtU2hpZnRSZXF1ZXN0GiYudGFuay5hZ2VudG9wcy52MS5TZXRUZWFtU2hpZnRSZXNwb25zZRJgCg1HZXRUZWFtUmVwbGF5EiYudGFuay5hZ2VudG9wcy52MS5HZXRUZWFtUmVwbGF5UmVxdWVzdBonLnRhbmsuYWdlbnRvcHMudjEuR2V0VGVhbVJlcGxheVJlc3BvbnNlEmYKD1B1Ymxpc2hUZW1wbGF0ZRIoLnRhbmsuYWdlbnRvcHMudjEuUHVibGlzaFRlbXBsYXRlUmVxdWVzdBopLnRhbmsuYWdlbnRvcHMudjEuUHVibGlzaFRlbXBsYXRlUmVzcG9uc2USVwoKTGlzdEFnZW50cxIjLnRhbmsuYWdlbnRvcHMudjEuTGlzdEFnZW50c1JlcXVlc3QaJC50YW5rLmFnZW50b3BzLnYxLkxpc3RBZ2VudHNSZXNwb25zZRJaCgtDcmVhdGVBZ2VudBIkLnRhbmsuYWdlbnRvcHMudjEuQ3JlYXRlQWdlbnRSZXF1ZXN0GiUudGFuay5hZ2VudG9wcy52MS5DcmVhdGVBZ2VudFJlc3BvbnNlEloKC1VwZGF0ZUFnZW50EiQudGFuay5hZ2VudG9wcy52MS5VcGRhdGVBZ2VudFJlcXVlc3QaJS50YW5rLmFnZW50b3BzLnYxLlVwZGF0ZUFnZW50UmVzcG9uc2USWgoLRGVsZXRlQWdlbnQSJC50YW5rLmFnZW50b3BzLnYxLkRlbGV0ZUFnZW50UmVxdWVzdBolLnRhbmsuYWdlbnRvcHMudjEuRGVsZXRlQWdlbnRSZXNwb25zZRJaCgtBc3NpZ25BZ2VudBIkLnRhbmsuYWdlbnRvcHMudjEuQXNzaWduQWdlbnRSZXF1ZXN0GiUudGFuay5hZ2VudG9wcy52MS5Bc3NpZ25BZ2VudFJlc3BvbnNlEmAKDVVuYXNzaWduQWdlbnQSJi50YW5rLmFnZW50b3BzLnYxLlVuYXNzaWduQWdlbnRSZXF1ZXN0GicudGFuay5hZ2VudG9wcy52MS5VbmFzc2lnbkFnZW50UmVzcG9uc2USYwoOTGlzdEFtZW5kbWVudHMSJy50YW5rLmFnZW50b3BzLnYxLkxpc3RBbWVuZG1lbnRzUmVxdWVzdBooLnRhbmsuYWdlbnRvcHMudjEuTGlzdEFtZW5kbWVudHNSZXNwb25zZRJmCg9EZWNpZGVBbWVuZG1lbnQSKC50YW5rLmFnZW50b3BzLnYxLkRlY2lkZUFtZW5kbWVudFJlcXVlc3QaKS50YW5rLmFnZW50b3BzLnYxLkRlY2lkZUFtZW5kbWVudFJlc3BvbnNlEnUKFExpc3RUcmFpbmluZ1Nlc3Npb25zEi0udGFuay5hZ2VudG9wcy52MS5MaXN0VHJhaW5pbmdTZXNzaW9uc1JlcXVlc3QaLi50YW5rLmFnZW50b3BzLnYxLkxpc3RUcmFpbmluZ1Nlc3Npb25zUmVzcG9uc2USYwoOTGlzdEJlbmNobWFya3MSJy50YW5rLmFnZW50b3BzLnYxLkxpc3RCZW5jaG1hcmtzUmVxdWVzdBooLnRhbmsuYWdlbnRvcHMudjEuTGlzdEJlbmNobWFya3NSZXNwb25zZRJgCg1HZXRTY29yZWJvYXJkEiYudGFuay5hZ2VudG9wcy52MS5HZXRTY29yZWJvYXJkUmVxdWVzdBonLnRhbmsuYWdlbnRvcHMudjEuR2V0U2NvcmVib2FyZFJlc3BvbnNlEmkKEExpc3ROZWdvdGlhdGlvbnMSKS50YW5rLmFnZW50b3BzLnYxLkxpc3ROZWdvdGlhdGlvbnNSZXF1ZXN0GioudGFuay5hZ2VudG9wcy52MS5MaXN0TmVnb3RpYXRpb25zUmVzcG9uc2USbAoRTGlzdERpc2FncmVlbWVudHMSKi50YW5rLmFnZW50b3BzLnYxLkxpc3REaXNhZ3JlZW1lbnRzUmVxdWVzdBorLnRhbmsuYWdlbnRvcHMudjEuTGlzdERpc2FncmVlbWVudHNSZXNwb25zZRJyChNSZXNvbHZlRGlzYWdyZWVtZW50EiwudGFuay5hZ2VudG9wcy52MS5SZXNvbHZlRGlzYWdyZWVtZW50UmVxdWVzdBotLnRhbmsuYWdlbnRvcHMudjEuUmVzb2x2ZURpc2FncmVlbWVudFJlc3BvbnNlEmAKDUxpc3REZWNpc2lvbnMSJi50YW5rLmFnZW50b3BzLnYxLkxpc3REZWNpc2lvbnNSZXF1ZXN0GicudGFuay5hZ2VudG9wcy52MS5MaXN0RGVjaXNpb25zUmVzcG9uc2USWgoLR2V0T3JnQ2hhcnQSJC50YW5rLmFnZW50b3BzLnYxLkdldE9yZ0NoYXJ0UmVxdWVzdBolLnRhbmsuYWdlbnRvcHMudjEuR2V0T3JnQ2hhcnRSZXNwb25zZULgAQoUY29tLnRhbmsuYWdlbnRvcHMudjFCDUFnZW50b3BzUHJvdG9QAVpXZ2l0aHViLmNvbS90YWN0aWNhbC1hZ2VudC1uZXVyYWwta25vd2xlZGdlL2NvbnRyYWN0cy9nZW4vZ28vdGFuay9hZ2VudG9wcy92MTthZ2VudG9wc3YxogIDVEFYqgIQVGFuay5BZ2VudG9wcy5WMcoCEFRhbmtcQWdlbnRvcHNcVjHiAhxUYW5rXEFnZW50b3BzXFYxXEdQQk1ldGFkYXRh6gISVGFuazo6QWdlbnRvcHM6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
 
 /**
  * Which tools a member may use, by tool name as the runner knows them (Bash, Edit,
@@ -198,6 +198,14 @@ export type Member = Message<"tank.agentops.v1.Member"> & {
    * @generated from field: tank.agentops.v1.MemberRecord record = 20;
    */
   record?: MemberRecord;
+
+  /**
+   * The workspace agent sitting in this seat (Agent.id). When set, the agent's own
+   * name, handle and persona are the seat's: a team assigns agents, it does not copy them.
+   *
+   * @generated from field: string ops_agent_id = 21;
+   */
+  opsAgentId: string;
 };
 
 /**
@@ -443,6 +451,52 @@ export type Team = Message<"tank.agentops.v1.Team"> & {
    * @generated from field: repeated string memory = 23;
    */
   memory: string[];
+
+  /**
+   * What the team is for and by when. A goal whose end passes with no closure is
+   * surfaced rather than worked on quietly forever.
+   *
+   * @generated from field: string goal = 24;
+   */
+  goal: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp starts_at = 25;
+   */
+  startsAt?: Timestamp;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp ends_at = 26;
+   */
+  endsAt?: Timestamp;
+
+  /**
+   * Pace: the team's participation, the same shape as an agent's. It sets how often
+   * the team reads its channels and acts on its own; it overrides its agents' own
+   * participation while they work for the team.
+   *
+   * @generated from field: tank.agentops.v1.Participation pace = 27;
+   */
+  pace?: Participation;
+
+  /**
+   * Optional, like an agent's: unset leaves the workspace's defaults.
+   *
+   * @generated from field: tank.agentops.v1.ModelPolicy model_policy = 28;
+   */
+  modelPolicy?: ModelPolicy;
+
+  /**
+   * @generated from field: bool private = 29;
+   */
+  private: boolean;
+
+  /**
+   * The agents on the team by Agent.id, in roster order (members carry the seats).
+   *
+   * @generated from field: repeated string agent_ids = 30;
+   */
+  agentIds: string[];
 };
 
 /**
@@ -1181,6 +1235,39 @@ export type CreateTeamRequest = Message<"tank.agentops.v1.CreateTeamRequest"> & 
    * @generated from field: string channel_id = 7;
    */
   channelId: string;
+
+  /**
+   * The team's goal, timeline and pace, and its optional model policy and private
+   * memory, set on the one create screen.
+   *
+   * @generated from field: string goal = 8;
+   */
+  goal: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp starts_at = 9;
+   */
+  startsAt?: Timestamp;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp ends_at = 10;
+   */
+  endsAt?: Timestamp;
+
+  /**
+   * @generated from field: tank.agentops.v1.Participation pace = 11;
+   */
+  pace?: Participation;
+
+  /**
+   * @generated from field: tank.agentops.v1.ModelPolicy model_policy = 12;
+   */
+  modelPolicy?: ModelPolicy;
+
+  /**
+   * @generated from field: bool private = 13;
+   */
+  private: boolean;
 };
 
 /**
@@ -1464,6 +1551,1934 @@ export const ImportTeamResponseSchema: GenMessage<ImportTeamResponse> = /*@__PUR
   messageDesc(file_tank_agentops_v1_agentops, 38);
 
 /**
+ * When an agent (or, as its pace, a team) takes part.
+ *
+ * @generated from message tank.agentops.v1.Participation
+ */
+export type Participation = Message<"tank.agentops.v1.Participation"> & {
+  /**
+   * @generated from field: tank.agentops.v1.Participation.Mode mode = 1;
+   */
+  mode: Participation_Mode;
+
+  /**
+   * @generated from field: tank.agentops.v1.Cadence cadence = 2;
+   */
+  cadence: Cadence;
+
+  /**
+   * MODE_SCHEDULED: 0..23
+   *
+   * @generated from field: int32 start_hour_utc = 3;
+   */
+  startHourUtc: number;
+
+  /**
+   * MODE_SCHEDULED: how long the window lasts
+   *
+   * @generated from field: int32 hours = 4;
+   */
+  hours: number;
+
+  /**
+   * 0 = Sunday; empty = every day
+   *
+   * @generated from field: repeated int32 weekdays = 5;
+   */
+  weekdays: number[];
+
+  /**
+   * Pace that adapts: a team on a slow cadence steps up to half-hourly while
+   * something urgent is open in its channels, then steps back down.
+   *
+   * @generated from field: bool adaptive = 6;
+   */
+  adaptive: boolean;
+};
+
+/**
+ * Describes the message tank.agentops.v1.Participation.
+ * Use `create(ParticipationSchema)` to create a new message.
+ */
+export const ParticipationSchema: GenMessage<Participation> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 39);
+
+/**
+ * @generated from enum tank.agentops.v1.Participation.Mode
+ */
+export enum Participation_Mode {
+  /**
+   * @generated from enum value: MODE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * only when @mentioned or handed work
+   *
+   * @generated from enum value: MODE_MENTIONED = 1;
+   */
+  MENTIONED = 1,
+
+  /**
+   * on its cadence, inside the hours and weekdays below
+   *
+   * @generated from enum value: MODE_SCHEDULED = 2;
+   */
+  SCHEDULED = 2,
+
+  /**
+   * on its cadence, any time
+   *
+   * @generated from enum value: MODE_ALWAYS = 3;
+   */
+  ALWAYS = 3,
+}
+
+/**
+ * Describes the enum tank.agentops.v1.Participation.Mode.
+ */
+export const Participation_ModeSchema: GenEnum<Participation_Mode> = /*@__PURE__*/
+  enumDesc(file_tank_agentops_v1_agentops, 39, 0);
+
+/**
+ * Which models an agent or team may use. Optional: unset (KIND_UNSPECIFIED) is the
+ * workspace's own default and nothing is forced.
+ *
+ * @generated from message tank.agentops.v1.ModelPolicy
+ */
+export type ModelPolicy = Message<"tank.agentops.v1.ModelPolicy"> & {
+  /**
+   * @generated from field: tank.agentops.v1.ModelPolicy.Kind kind = 1;
+   */
+  kind: ModelPolicy_Kind;
+
+  /**
+   * @generated from field: repeated string models = 2;
+   */
+  models: string[];
+
+  /**
+   * @generated from field: repeated tank.agentops.v1.ModelRoute routes = 3;
+   */
+  routes: ModelRoute[];
+};
+
+/**
+ * Describes the message tank.agentops.v1.ModelPolicy.
+ * Use `create(ModelPolicySchema)` to create a new message.
+ */
+export const ModelPolicySchema: GenMessage<ModelPolicy> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 40);
+
+/**
+ * @generated from enum tank.agentops.v1.ModelPolicy.Kind
+ */
+export enum ModelPolicy_Kind {
+  /**
+   * @generated from enum value: KIND_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * TANK Neural and nothing else: no call leaves TANK's inference
+   *
+   * @generated from enum value: KIND_NEURAL_ONLY = 1;
+   */
+  NEURAL_ONLY = 1,
+
+  /**
+   * exactly the models listed, preferred first
+   *
+   * @generated from enum value: KIND_ALLOWED = 2;
+   */
+  ALLOWED = 2,
+
+  /**
+   * by the routes below, by the kind of work
+   *
+   * @generated from enum value: KIND_ROUTED = 3;
+   */
+  ROUTED = 3,
+}
+
+/**
+ * Describes the enum tank.agentops.v1.ModelPolicy.Kind.
+ */
+export const ModelPolicy_KindSchema: GenEnum<ModelPolicy_Kind> = /*@__PURE__*/
+  enumDesc(file_tank_agentops_v1_agentops, 40, 0);
+
+/**
+ * @generated from message tank.agentops.v1.ModelRoute
+ */
+export type ModelRoute = Message<"tank.agentops.v1.ModelRoute"> & {
+  /**
+   * reasoning | routine | code | review | a task class
+   *
+   * @generated from field: string when = 1;
+   */
+  when: string;
+
+  /**
+   * "neural", "claude-opus-5-5", "claude-sonnet-5", ...
+   *
+   * @generated from field: string model = 2;
+   */
+  model: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.ModelRoute.
+ * Use `create(ModelRouteSchema)` to create a new message.
+ */
+export const ModelRouteSchema: GenMessage<ModelRoute> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 41);
+
+/**
+ * Time an idle agent spends getting better at its craft. Zero minutes means none.
+ *
+ * @generated from message tank.agentops.v1.TrainingBudget
+ */
+export type TrainingBudget = Message<"tank.agentops.v1.TrainingBudget"> & {
+  /**
+   * @generated from field: int32 minutes_per_week = 1;
+   */
+  minutesPerWeek: number;
+
+  /**
+   * @generated from field: double usd_per_week = 2;
+   */
+  usdPerWeek: number;
+
+  /**
+   * study (Vault and Atlas it has not absorbed) | tools (build or refine its own) |
+   * research (the web, docs, books, videos on its craft) | apprentice (replay the best
+   * agent in its craft in this workspace). Empty means all of them.
+   *
+   * @generated from field: repeated string modes = 3;
+   */
+  modes: string[];
+};
+
+/**
+ * Describes the message tank.agentops.v1.TrainingBudget.
+ * Use `create(TrainingBudgetSchema)` to create a new message.
+ */
+export const TrainingBudgetSchema: GenMessage<TrainingBudget> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 42);
+
+/**
+ * @generated from message tank.agentops.v1.Agent
+ */
+export type Agent = Message<"tank.agentops.v1.Agent"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * the agent principal's id
+   *
+   * @generated from field: string agent_id = 2;
+   */
+  agentId: string;
+
+  /**
+   * its user row, for @mentions
+   *
+   * @generated from field: string principal_id = 3;
+   */
+  principalId: string;
+
+  /**
+   * "CFO", "Ada"
+   *
+   * @generated from field: string name = 4;
+   */
+  name: string;
+
+  /**
+   * "cfo": what @ resolves
+   *
+   * @generated from field: string handle = 5;
+   */
+  handle: string;
+
+  /**
+   * personality and skills, in plain words
+   *
+   * @generated from field: string persona = 6;
+   */
+  persona: string;
+
+  /**
+   * @generated from field: bool enabled = 7;
+   */
+  enabled: boolean;
+
+  /**
+   * @generated from field: tank.agentops.v1.Participation participation = 8;
+   */
+  participation?: Participation;
+
+  /**
+   * Channels it works in on its own, solo. Its teams' channels are on the teams.
+   *
+   * @generated from field: repeated string channel_ids = 9;
+   */
+  channelIds: string[];
+
+  /**
+   * solo in every channel of the workspace
+   *
+   * @generated from field: bool all_channels = 10;
+   */
+  allChannels: boolean;
+
+  /**
+   * read only: the teams it is on
+   *
+   * @generated from field: repeated string team_ids = 11;
+   */
+  teamIds: string[];
+
+  /**
+   * optional
+   *
+   * @generated from field: tank.agentops.v1.ModelPolicy model_policy = 12;
+   */
+  modelPolicy?: ModelPolicy;
+
+  /**
+   * Private Neuron (optional): Neural only, and its memory walled off from every other
+   * agent and team in the workspace.
+   *
+   * @generated from field: bool private = 13;
+   */
+  private: boolean;
+
+  /**
+   * @generated from field: tank.agentops.v1.TrainingBudget training = 14;
+   */
+  training?: TrainingBudget;
+
+  /**
+   * 0 = no cap
+   *
+   * @generated from field: double daily_cap_usd = 15;
+   */
+  dailyCapUsd: number;
+
+  /**
+   * 0 = the workspace's
+   *
+   * @generated from field: int32 concurrent_cap = 16;
+   */
+  concurrentCap: number;
+
+  /**
+   * the starter it came from ("cfo"), "" for none
+   *
+   * @generated from field: string template = 17;
+   */
+  template: string;
+
+  /**
+   * @generated from field: double spend_today_usd = 18;
+   */
+  spendTodayUsd: number;
+
+  /**
+   * @generated from field: double spend_month_usd = 19;
+   */
+  spendMonthUsd: number;
+
+  /**
+   * @generated from field: int32 runs_today = 20;
+   */
+  runsToday: number;
+
+  /**
+   * @generated from field: int32 running_now = 21;
+   */
+  runningNow: number;
+
+  /**
+   * @generated from field: tank.agentops.v1.MemberRecord record = 22;
+   */
+  record?: MemberRecord;
+
+  /**
+   * @generated from field: tank.agentops.v1.AgentStatus status = 23;
+   */
+  status: AgentStatus;
+
+  /**
+   * why: "waiting on @qa", "stopped at a guardrail"
+   *
+   * @generated from field: string status_note = 24;
+   */
+  statusNote: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp created_at = 25;
+   */
+  createdAt?: Timestamp;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp updated_at = 26;
+   */
+  updatedAt?: Timestamp;
+};
+
+/**
+ * Describes the message tank.agentops.v1.Agent.
+ * Use `create(AgentSchema)` to create a new message.
+ */
+export const AgentSchema: GenMessage<Agent> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 43);
+
+/**
+ * A starter persona; everything in it is editable once added.
+ *
+ * @generated from message tank.agentops.v1.AgentTemplate
+ */
+export type AgentTemplate = Message<"tank.agentops.v1.AgentTemplate"> & {
+  /**
+   * @generated from field: string key = 1;
+   */
+  key: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string handle = 3;
+   */
+  handle: string;
+
+  /**
+   * @generated from field: string persona = 4;
+   */
+  persona: string;
+
+  /**
+   * @generated from field: string summary = 5;
+   */
+  summary: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.AgentTemplate.
+ * Use `create(AgentTemplateSchema)` to create a new message.
+ */
+export const AgentTemplateSchema: GenMessage<AgentTemplate> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 44);
+
+/**
+ * @generated from message tank.agentops.v1.ListAgentsRequest
+ */
+export type ListAgentsRequest = Message<"tank.agentops.v1.ListAgentsRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListAgentsRequest.
+ * Use `create(ListAgentsRequestSchema)` to create a new message.
+ */
+export const ListAgentsRequestSchema: GenMessage<ListAgentsRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 45);
+
+/**
+ * @generated from message tank.agentops.v1.ListAgentsResponse
+ */
+export type ListAgentsResponse = Message<"tank.agentops.v1.ListAgentsResponse"> & {
+  /**
+   * @generated from field: repeated tank.agentops.v1.Agent agents = 1;
+   */
+  agents: Agent[];
+
+  /**
+   * @generated from field: repeated tank.agentops.v1.AgentTemplate templates = 2;
+   */
+  templates: AgentTemplate[];
+
+  /**
+   * @generated from field: bool can_manage = 3;
+   */
+  canManage: boolean;
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListAgentsResponse.
+ * Use `create(ListAgentsResponseSchema)` to create a new message.
+ */
+export const ListAgentsResponseSchema: GenMessage<ListAgentsResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 46);
+
+/**
+ * Makes an agent and provisions its principal under the handle. A template key
+ * brings its name, handle and persona; what is given here replaces them.
+ *
+ * @generated from message tank.agentops.v1.CreateAgentRequest
+ */
+export type CreateAgentRequest = Message<"tank.agentops.v1.CreateAgentRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: tank.agentops.v1.Agent agent = 2;
+   */
+  agent?: Agent;
+
+  /**
+   * @generated from field: string template_key = 3;
+   */
+  templateKey: string;
+
+  /**
+   * assign at once, optional
+   *
+   * @generated from field: string team_id = 4;
+   */
+  teamId: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.CreateAgentRequest.
+ * Use `create(CreateAgentRequestSchema)` to create a new message.
+ */
+export const CreateAgentRequestSchema: GenMessage<CreateAgentRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 47);
+
+/**
+ * @generated from message tank.agentops.v1.CreateAgentResponse
+ */
+export type CreateAgentResponse = Message<"tank.agentops.v1.CreateAgentResponse"> & {
+  /**
+   * @generated from field: tank.agentops.v1.Agent agent = 1;
+   */
+  agent?: Agent;
+};
+
+/**
+ * Describes the message tank.agentops.v1.CreateAgentResponse.
+ * Use `create(CreateAgentResponseSchema)` to create a new message.
+ */
+export const CreateAgentResponseSchema: GenMessage<CreateAgentResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 48);
+
+/**
+ * Replaces everything editable on the agent named by agent.id.
+ *
+ * @generated from message tank.agentops.v1.UpdateAgentRequest
+ */
+export type UpdateAgentRequest = Message<"tank.agentops.v1.UpdateAgentRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: tank.agentops.v1.Agent agent = 2;
+   */
+  agent?: Agent;
+};
+
+/**
+ * Describes the message tank.agentops.v1.UpdateAgentRequest.
+ * Use `create(UpdateAgentRequestSchema)` to create a new message.
+ */
+export const UpdateAgentRequestSchema: GenMessage<UpdateAgentRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 49);
+
+/**
+ * @generated from message tank.agentops.v1.UpdateAgentResponse
+ */
+export type UpdateAgentResponse = Message<"tank.agentops.v1.UpdateAgentResponse"> & {
+  /**
+   * @generated from field: tank.agentops.v1.Agent agent = 1;
+   */
+  agent?: Agent;
+};
+
+/**
+ * Describes the message tank.agentops.v1.UpdateAgentResponse.
+ * Use `create(UpdateAgentResponseSchema)` to create a new message.
+ */
+export const UpdateAgentResponseSchema: GenMessage<UpdateAgentResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 50);
+
+/**
+ * Removes the agent from the workspace and from every team. What it said stays.
+ *
+ * @generated from message tank.agentops.v1.DeleteAgentRequest
+ */
+export type DeleteAgentRequest = Message<"tank.agentops.v1.DeleteAgentRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: string id = 2;
+   */
+  id: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.DeleteAgentRequest.
+ * Use `create(DeleteAgentRequestSchema)` to create a new message.
+ */
+export const DeleteAgentRequestSchema: GenMessage<DeleteAgentRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 51);
+
+/**
+ * @generated from message tank.agentops.v1.DeleteAgentResponse
+ */
+export type DeleteAgentResponse = Message<"tank.agentops.v1.DeleteAgentResponse"> & {
+};
+
+/**
+ * Describes the message tank.agentops.v1.DeleteAgentResponse.
+ * Use `create(DeleteAgentResponseSchema)` to create a new message.
+ */
+export const DeleteAgentResponseSchema: GenMessage<DeleteAgentResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 52);
+
+/**
+ * @generated from message tank.agentops.v1.AssignAgentRequest
+ */
+export type AssignAgentRequest = Message<"tank.agentops.v1.AssignAgentRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: string team_id = 2;
+   */
+  teamId: string;
+
+  /**
+   * Agent.id
+   *
+   * @generated from field: string id = 3;
+   */
+  id: string;
+
+  /**
+   * default specialist
+   *
+   * @generated from field: tank.agentops.v1.Seat seat = 4;
+   */
+  seat: Seat;
+};
+
+/**
+ * Describes the message tank.agentops.v1.AssignAgentRequest.
+ * Use `create(AssignAgentRequestSchema)` to create a new message.
+ */
+export const AssignAgentRequestSchema: GenMessage<AssignAgentRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 53);
+
+/**
+ * @generated from message tank.agentops.v1.AssignAgentResponse
+ */
+export type AssignAgentResponse = Message<"tank.agentops.v1.AssignAgentResponse"> & {
+  /**
+   * @generated from field: tank.agentops.v1.Team team = 1;
+   */
+  team?: Team;
+};
+
+/**
+ * Describes the message tank.agentops.v1.AssignAgentResponse.
+ * Use `create(AssignAgentResponseSchema)` to create a new message.
+ */
+export const AssignAgentResponseSchema: GenMessage<AssignAgentResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 54);
+
+/**
+ * @generated from message tank.agentops.v1.UnassignAgentRequest
+ */
+export type UnassignAgentRequest = Message<"tank.agentops.v1.UnassignAgentRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: string team_id = 2;
+   */
+  teamId: string;
+
+  /**
+   * @generated from field: string id = 3;
+   */
+  id: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.UnassignAgentRequest.
+ * Use `create(UnassignAgentRequestSchema)` to create a new message.
+ */
+export const UnassignAgentRequestSchema: GenMessage<UnassignAgentRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 55);
+
+/**
+ * @generated from message tank.agentops.v1.UnassignAgentResponse
+ */
+export type UnassignAgentResponse = Message<"tank.agentops.v1.UnassignAgentResponse"> & {
+  /**
+   * @generated from field: tank.agentops.v1.Team team = 1;
+   */
+  team?: Team;
+};
+
+/**
+ * Describes the message tank.agentops.v1.UnassignAgentResponse.
+ * Use `create(UnassignAgentResponseSchema)` to create a new message.
+ */
+export const UnassignAgentResponseSchema: GenMessage<UnassignAgentResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 56);
+
+/**
+ * A change an agent proposes to its own persona or tools, from its track record, a
+ * training session or an eval. Nothing changes until a person accepts it, and an
+ * accepted one can be rolled back.
+ *
+ * @generated from message tank.agentops.v1.Amendment
+ */
+export type Amendment = Message<"tank.agentops.v1.Amendment"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * Agent.id
+   *
+   * @generated from field: string agent_id = 2;
+   */
+  agentId: string;
+
+  /**
+   * track_record | training | eval | overturned
+   *
+   * @generated from field: string source = 3;
+   */
+  source: string;
+
+  /**
+   * "Was wrong twice about deploy timing: now flags it"
+   *
+   * @generated from field: string summary = 4;
+   */
+  summary: string;
+
+  /**
+   * the persona (or tool) as it was
+   *
+   * @generated from field: string before = 5;
+   */
+  before: string;
+
+  /**
+   * as it would be
+   *
+   * @generated from field: string after = 6;
+   */
+  after: string;
+
+  /**
+   * run ids, decision ids, session ids
+   *
+   * @generated from field: repeated string evidence = 7;
+   */
+  evidence: string[];
+
+  /**
+   * @generated from field: tank.agentops.v1.AmendmentStatus status = 8;
+   */
+  status: AmendmentStatus;
+
+  /**
+   * @generated from field: string decided_by = 9;
+   */
+  decidedBy: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp created_at = 10;
+   */
+  createdAt?: Timestamp;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp decided_at = 11;
+   */
+  decidedAt?: Timestamp;
+
+  /**
+   * persona | tool:<name>
+   *
+   * @generated from field: string target = 12;
+   */
+  target: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.Amendment.
+ * Use `create(AmendmentSchema)` to create a new message.
+ */
+export const AmendmentSchema: GenMessage<Amendment> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 57);
+
+/**
+ * @generated from message tank.agentops.v1.ListAmendmentsRequest
+ */
+export type ListAmendmentsRequest = Message<"tank.agentops.v1.ListAmendmentsRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * empty = every agent
+   *
+   * @generated from field: string agent_id = 2;
+   */
+  agentId: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListAmendmentsRequest.
+ * Use `create(ListAmendmentsRequestSchema)` to create a new message.
+ */
+export const ListAmendmentsRequestSchema: GenMessage<ListAmendmentsRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 58);
+
+/**
+ * @generated from message tank.agentops.v1.ListAmendmentsResponse
+ */
+export type ListAmendmentsResponse = Message<"tank.agentops.v1.ListAmendmentsResponse"> & {
+  /**
+   * @generated from field: repeated tank.agentops.v1.Amendment amendments = 1;
+   */
+  amendments: Amendment[];
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListAmendmentsResponse.
+ * Use `create(ListAmendmentsResponseSchema)` to create a new message.
+ */
+export const ListAmendmentsResponseSchema: GenMessage<ListAmendmentsResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 59);
+
+/**
+ * @generated from message tank.agentops.v1.DecideAmendmentRequest
+ */
+export type DecideAmendmentRequest = Message<"tank.agentops.v1.DecideAmendmentRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: string id = 2;
+   */
+  id: string;
+
+  /**
+   * ACCEPTED, DECLINED or ROLLED_BACK
+   *
+   * @generated from field: tank.agentops.v1.AmendmentStatus status = 3;
+   */
+  status: AmendmentStatus;
+};
+
+/**
+ * Describes the message tank.agentops.v1.DecideAmendmentRequest.
+ * Use `create(DecideAmendmentRequestSchema)` to create a new message.
+ */
+export const DecideAmendmentRequestSchema: GenMessage<DecideAmendmentRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 60);
+
+/**
+ * @generated from message tank.agentops.v1.DecideAmendmentResponse
+ */
+export type DecideAmendmentResponse = Message<"tank.agentops.v1.DecideAmendmentResponse"> & {
+  /**
+   * @generated from field: tank.agentops.v1.Amendment amendment = 1;
+   */
+  amendment?: Amendment;
+
+  /**
+   * @generated from field: tank.agentops.v1.Agent agent = 2;
+   */
+  agent?: Agent;
+};
+
+/**
+ * Describes the message tank.agentops.v1.DecideAmendmentResponse.
+ * Use `create(DecideAmendmentResponseSchema)` to create a new message.
+ */
+export const DecideAmendmentResponseSchema: GenMessage<DecideAmendmentResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 61);
+
+/**
+ * One stretch of idle time spent on the craft.
+ *
+ * @generated from message tank.agentops.v1.TrainingSession
+ */
+export type TrainingSession = Message<"tank.agentops.v1.TrainingSession"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string agent_id = 2;
+   */
+  agentId: string;
+
+  /**
+   * study | tools | research | apprentice
+   *
+   * @generated from field: string mode = 3;
+   */
+  mode: string;
+
+  /**
+   * what it worked on
+   *
+   * @generated from field: string focus = 4;
+   */
+  focus: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp started_at = 5;
+   */
+  startedAt?: Timestamp;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp ended_at = 6;
+   */
+  endedAt?: Timestamp;
+
+  /**
+   * @generated from field: int32 minutes = 7;
+   */
+  minutes: number;
+
+  /**
+   * @generated from field: double cost_usd = 8;
+   */
+  costUsd: number;
+
+  /**
+   * what it learned or built
+   *
+   * @generated from field: string summary = 9;
+   */
+  summary: string;
+
+  /**
+   * pages, threads, urls it read
+   *
+   * @generated from field: repeated string sources = 10;
+   */
+  sources: string[];
+
+  /**
+   * the diff it proposed, if any
+   *
+   * @generated from field: string amendment_id = 11;
+   */
+  amendmentId: string;
+
+  /**
+   * its benchmark, before and after
+   *
+   * @generated from field: double score_before = 12;
+   */
+  scoreBefore: number;
+
+  /**
+   * @generated from field: double score_after = 13;
+   */
+  scoreAfter: number;
+
+  /**
+   * @generated from field: string benchmark_id = 14;
+   */
+  benchmarkId: string;
+
+  /**
+   * @generated from field: string run_id = 15;
+   */
+  runId: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.TrainingSession.
+ * Use `create(TrainingSessionSchema)` to create a new message.
+ */
+export const TrainingSessionSchema: GenMessage<TrainingSession> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 62);
+
+/**
+ * @generated from message tank.agentops.v1.ListTrainingSessionsRequest
+ */
+export type ListTrainingSessionsRequest = Message<"tank.agentops.v1.ListTrainingSessionsRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: string agent_id = 2;
+   */
+  agentId: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListTrainingSessionsRequest.
+ * Use `create(ListTrainingSessionsRequestSchema)` to create a new message.
+ */
+export const ListTrainingSessionsRequestSchema: GenMessage<ListTrainingSessionsRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 63);
+
+/**
+ * @generated from message tank.agentops.v1.ListTrainingSessionsResponse
+ */
+export type ListTrainingSessionsResponse = Message<"tank.agentops.v1.ListTrainingSessionsResponse"> & {
+  /**
+   * @generated from field: repeated tank.agentops.v1.TrainingSession sessions = 1;
+   */
+  sessions: TrainingSession[];
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListTrainingSessionsResponse.
+ * Use `create(ListTrainingSessionsResponseSchema)` to create a new message.
+ */
+export const ListTrainingSessionsResponseSchema: GenMessage<ListTrainingSessionsResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 64);
+
+/**
+ * A test an agent writes for itself from the calls it got wrong or was unsure of.
+ *
+ * @generated from message tank.agentops.v1.BenchmarkCase
+ */
+export type BenchmarkCase = Message<"tank.agentops.v1.BenchmarkCase"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string situation = 2;
+   */
+  situation: string;
+
+  /**
+   * what actually turned out right
+   *
+   * @generated from field: string expected = 3;
+   */
+  expected: string;
+
+  /**
+   * the real past call it comes from
+   *
+   * @generated from field: string source_run_id = 4;
+   */
+  sourceRunId: string;
+
+  /**
+   * whose call (apprenticeship: the best agent in the craft)
+   *
+   * @generated from field: string source_agent_id = 5;
+   */
+  sourceAgentId: string;
+
+  /**
+   * @generated from field: bool passed_before = 6;
+   */
+  passedBefore: boolean;
+
+  /**
+   * @generated from field: bool passed_after = 7;
+   */
+  passedAfter: boolean;
+};
+
+/**
+ * Describes the message tank.agentops.v1.BenchmarkCase.
+ * Use `create(BenchmarkCaseSchema)` to create a new message.
+ */
+export const BenchmarkCaseSchema: GenMessage<BenchmarkCase> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 65);
+
+/**
+ * @generated from message tank.agentops.v1.Benchmark
+ */
+export type Benchmark = Message<"tank.agentops.v1.Benchmark"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string agent_id = 2;
+   */
+  agentId: string;
+
+  /**
+   * @generated from field: string craft = 3;
+   */
+  craft: string;
+
+  /**
+   * @generated from field: repeated tank.agentops.v1.BenchmarkCase cases = 4;
+   */
+  cases: BenchmarkCase[];
+
+  /**
+   * 0..1
+   *
+   * @generated from field: double score_before = 5;
+   */
+  scoreBefore: number;
+
+  /**
+   * @generated from field: double score_after = 6;
+   */
+  scoreAfter: number;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp created_at = 7;
+   */
+  createdAt?: Timestamp;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp scored_at = 8;
+   */
+  scoredAt?: Timestamp;
+};
+
+/**
+ * Describes the message tank.agentops.v1.Benchmark.
+ * Use `create(BenchmarkSchema)` to create a new message.
+ */
+export const BenchmarkSchema: GenMessage<Benchmark> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 66);
+
+/**
+ * @generated from message tank.agentops.v1.ListBenchmarksRequest
+ */
+export type ListBenchmarksRequest = Message<"tank.agentops.v1.ListBenchmarksRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: string agent_id = 2;
+   */
+  agentId: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListBenchmarksRequest.
+ * Use `create(ListBenchmarksRequestSchema)` to create a new message.
+ */
+export const ListBenchmarksRequestSchema: GenMessage<ListBenchmarksRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 67);
+
+/**
+ * @generated from message tank.agentops.v1.ListBenchmarksResponse
+ */
+export type ListBenchmarksResponse = Message<"tank.agentops.v1.ListBenchmarksResponse"> & {
+  /**
+   * @generated from field: repeated tank.agentops.v1.Benchmark benchmarks = 1;
+   */
+  benchmarks: Benchmark[];
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListBenchmarksResponse.
+ * Use `create(ListBenchmarksResponseSchema)` to create a new message.
+ */
+export const ListBenchmarksResponseSchema: GenMessage<ListBenchmarksResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 68);
+
+/**
+ * Scores over time, for an agent or a team.
+ *
+ * @generated from message tank.agentops.v1.ScorePoint
+ */
+export type ScorePoint = Message<"tank.agentops.v1.ScorePoint"> & {
+  /**
+   * @generated from field: google.protobuf.Timestamp at = 1;
+   */
+  at?: Timestamp;
+
+  /**
+   * benchmark pass rate and accepted work over judged work
+   *
+   * @generated from field: double accuracy = 2;
+   */
+  accuracy: number;
+
+  /**
+   * average per finished run
+   *
+   * @generated from field: double cost_usd = 3;
+   */
+  costUsd: number;
+
+  /**
+   * average per finished run
+   *
+   * @generated from field: double minutes = 4;
+   */
+  minutes: number;
+
+  /**
+   * work rolled back, rejected or overturned, over finished
+   *
+   * @generated from field: double override_rate = 5;
+   */
+  overrideRate: number;
+
+  /**
+   * team only: accepted hand-offs and won bids that held
+   *
+   * @generated from field: double handoff_quality = 6;
+   */
+  handoffQuality: number;
+
+  /**
+   * @generated from field: int32 samples = 7;
+   */
+  samples: number;
+};
+
+/**
+ * Describes the message tank.agentops.v1.ScorePoint.
+ * Use `create(ScorePointSchema)` to create a new message.
+ */
+export const ScorePointSchema: GenMessage<ScorePoint> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 69);
+
+/**
+ * @generated from message tank.agentops.v1.Scoreboard
+ */
+export type Scoreboard = Message<"tank.agentops.v1.Scoreboard"> & {
+  /**
+   * agent | team
+   *
+   * @generated from field: string subject = 1;
+   */
+  subject: string;
+
+  /**
+   * @generated from field: string subject_id = 2;
+   */
+  subjectId: string;
+
+  /**
+   * @generated from field: tank.agentops.v1.ScorePoint now = 3;
+   */
+  now?: ScorePoint;
+
+  /**
+   * oldest first, one per eval
+   *
+   * @generated from field: repeated tank.agentops.v1.ScorePoint history = 4;
+   */
+  history: ScorePoint[];
+
+  /**
+   * Team only: how the team did against its best single agent on the same asks.
+   *
+   * @generated from field: double vs_solo = 5;
+   */
+  vsSolo: number;
+
+  /**
+   * @generated from field: repeated string notes = 6;
+   */
+  notes: string[];
+};
+
+/**
+ * Describes the message tank.agentops.v1.Scoreboard.
+ * Use `create(ScoreboardSchema)` to create a new message.
+ */
+export const ScoreboardSchema: GenMessage<Scoreboard> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 70);
+
+/**
+ * @generated from message tank.agentops.v1.GetScoreboardRequest
+ */
+export type GetScoreboardRequest = Message<"tank.agentops.v1.GetScoreboardRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * one of agent_id or team_id
+   *
+   * @generated from field: string agent_id = 2;
+   */
+  agentId: string;
+
+  /**
+   * @generated from field: string team_id = 3;
+   */
+  teamId: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.GetScoreboardRequest.
+ * Use `create(GetScoreboardRequestSchema)` to create a new message.
+ */
+export const GetScoreboardRequestSchema: GenMessage<GetScoreboardRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 71);
+
+/**
+ * @generated from message tank.agentops.v1.GetScoreboardResponse
+ */
+export type GetScoreboardResponse = Message<"tank.agentops.v1.GetScoreboardResponse"> & {
+  /**
+   * @generated from field: tank.agentops.v1.Scoreboard scoreboard = 1;
+   */
+  scoreboard?: Scoreboard;
+};
+
+/**
+ * Describes the message tank.agentops.v1.GetScoreboardResponse.
+ * Use `create(GetScoreboardResponseSchema)` to create a new message.
+ */
+export const GetScoreboardResponseSchema: GenMessage<GetScoreboardResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 72);
+
+/**
+ * Who took incoming team work and why: agents bid on their record and load.
+ *
+ * @generated from message tank.agentops.v1.Bid
+ */
+export type Bid = Message<"tank.agentops.v1.Bid"> & {
+  /**
+   * @generated from field: string agent_id = 1;
+   */
+  agentId: string;
+
+  /**
+   * its record on this kind of work, 0..1
+   *
+   * @generated from field: double fit = 2;
+   */
+  fit: number;
+
+  /**
+   * what it is carrying now, 0..1
+   *
+   * @generated from field: double load = 3;
+   */
+  load: number;
+
+  /**
+   * @generated from field: double score = 4;
+   */
+  score: number;
+
+  /**
+   * "@qa got this wrong last time; I'll take it"
+   *
+   * @generated from field: string reason = 5;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.Bid.
+ * Use `create(BidSchema)` to create a new message.
+ */
+export const BidSchema: GenMessage<Bid> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 73);
+
+/**
+ * @generated from message tank.agentops.v1.Negotiation
+ */
+export type Negotiation = Message<"tank.agentops.v1.Negotiation"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string team_id = 2;
+   */
+  teamId: string;
+
+  /**
+   * @generated from field: string ask = 3;
+   */
+  ask: string;
+
+  /**
+   * @generated from field: string kind = 4;
+   */
+  kind: string;
+
+  /**
+   * @generated from field: repeated tank.agentops.v1.Bid bids = 5;
+   */
+  bids: Bid[];
+
+  /**
+   * @generated from field: string winner_agent_id = 6;
+   */
+  winnerAgentId: string;
+
+  /**
+   * @generated from field: string reason = 7;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: string run_id = 8;
+   */
+  runId: string;
+
+  /**
+   * @generated from field: string channel_id = 9;
+   */
+  channelId: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp at = 10;
+   */
+  at?: Timestamp;
+
+  /**
+   * A mid-task hand-off: the agent saw it was the wrong one for the job.
+   *
+   * @generated from field: bool handoff = 11;
+   */
+  handoff: boolean;
+
+  /**
+   * @generated from field: string from_agent_id = 12;
+   */
+  fromAgentId: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.Negotiation.
+ * Use `create(NegotiationSchema)` to create a new message.
+ */
+export const NegotiationSchema: GenMessage<Negotiation> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 74);
+
+/**
+ * @generated from message tank.agentops.v1.ListNegotiationsRequest
+ */
+export type ListNegotiationsRequest = Message<"tank.agentops.v1.ListNegotiationsRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: string team_id = 2;
+   */
+  teamId: string;
+
+  /**
+   * @generated from field: int32 limit = 3;
+   */
+  limit: number;
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListNegotiationsRequest.
+ * Use `create(ListNegotiationsRequestSchema)` to create a new message.
+ */
+export const ListNegotiationsRequestSchema: GenMessage<ListNegotiationsRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 75);
+
+/**
+ * @generated from message tank.agentops.v1.ListNegotiationsResponse
+ */
+export type ListNegotiationsResponse = Message<"tank.agentops.v1.ListNegotiationsResponse"> & {
+  /**
+   * @generated from field: repeated tank.agentops.v1.Negotiation negotiations = 1;
+   */
+  negotiations: Negotiation[];
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListNegotiationsResponse.
+ * Use `create(ListNegotiationsResponseSchema)` to create a new message.
+ */
+export const ListNegotiationsResponseSchema: GenMessage<ListNegotiationsResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 76);
+
+/**
+ * Two agents held in tension, surfaced to a person rather than averaged away.
+ *
+ * @generated from message tank.agentops.v1.Position
+ */
+export type Position = Message<"tank.agentops.v1.Position"> & {
+  /**
+   * @generated from field: string agent_id = 1;
+   */
+  agentId: string;
+
+  /**
+   * speed | risk | cost | ...
+   *
+   * @generated from field: string stance = 2;
+   */
+  stance: string;
+
+  /**
+   * @generated from field: string argument = 3;
+   */
+  argument: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.Position.
+ * Use `create(PositionSchema)` to create a new message.
+ */
+export const PositionSchema: GenMessage<Position> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 77);
+
+/**
+ * @generated from message tank.agentops.v1.Disagreement
+ */
+export type Disagreement = Message<"tank.agentops.v1.Disagreement"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string team_id = 2;
+   */
+  teamId: string;
+
+  /**
+   * @generated from field: string question = 3;
+   */
+  question: string;
+
+  /**
+   * @generated from field: repeated tank.agentops.v1.Position positions = 4;
+   */
+  positions: Position[];
+
+  /**
+   * open | resolved
+   *
+   * @generated from field: string status = 5;
+   */
+  status: string;
+
+  /**
+   * @generated from field: string resolution = 6;
+   */
+  resolution: string;
+
+  /**
+   * @generated from field: string resolved_by = 7;
+   */
+  resolvedBy: string;
+
+  /**
+   * @generated from field: string channel_id = 8;
+   */
+  channelId: string;
+
+  /**
+   * @generated from field: string thread_root_id = 9;
+   */
+  threadRootId: string;
+
+  /**
+   * @generated from field: string run_id = 10;
+   */
+  runId: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp at = 11;
+   */
+  at?: Timestamp;
+};
+
+/**
+ * Describes the message tank.agentops.v1.Disagreement.
+ * Use `create(DisagreementSchema)` to create a new message.
+ */
+export const DisagreementSchema: GenMessage<Disagreement> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 78);
+
+/**
+ * @generated from message tank.agentops.v1.ListDisagreementsRequest
+ */
+export type ListDisagreementsRequest = Message<"tank.agentops.v1.ListDisagreementsRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: string team_id = 2;
+   */
+  teamId: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListDisagreementsRequest.
+ * Use `create(ListDisagreementsRequestSchema)` to create a new message.
+ */
+export const ListDisagreementsRequestSchema: GenMessage<ListDisagreementsRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 79);
+
+/**
+ * @generated from message tank.agentops.v1.ListDisagreementsResponse
+ */
+export type ListDisagreementsResponse = Message<"tank.agentops.v1.ListDisagreementsResponse"> & {
+  /**
+   * @generated from field: repeated tank.agentops.v1.Disagreement disagreements = 1;
+   */
+  disagreements: Disagreement[];
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListDisagreementsResponse.
+ * Use `create(ListDisagreementsResponseSchema)` to create a new message.
+ */
+export const ListDisagreementsResponseSchema: GenMessage<ListDisagreementsResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 80);
+
+/**
+ * @generated from message tank.agentops.v1.ResolveDisagreementRequest
+ */
+export type ResolveDisagreementRequest = Message<"tank.agentops.v1.ResolveDisagreementRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: string id = 2;
+   */
+  id: string;
+
+  /**
+   * the side taken, or the person's own words
+   *
+   * @generated from field: string resolution = 3;
+   */
+  resolution: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.ResolveDisagreementRequest.
+ * Use `create(ResolveDisagreementRequestSchema)` to create a new message.
+ */
+export const ResolveDisagreementRequestSchema: GenMessage<ResolveDisagreementRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 81);
+
+/**
+ * @generated from message tank.agentops.v1.ResolveDisagreementResponse
+ */
+export type ResolveDisagreementResponse = Message<"tank.agentops.v1.ResolveDisagreementResponse"> & {
+  /**
+   * @generated from field: tank.agentops.v1.Disagreement disagreement = 1;
+   */
+  disagreement?: Disagreement;
+};
+
+/**
+ * Describes the message tank.agentops.v1.ResolveDisagreementResponse.
+ * Use `create(ResolveDisagreementResponseSchema)` to create a new message.
+ */
+export const ResolveDisagreementResponseSchema: GenMessage<ResolveDisagreementResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 82);
+
+/**
+ * Why an agent acted, written once at the action and never regenerated, so asking
+ * twice gets the same answer. An overturned decision traces back to who made it.
+ *
+ * @generated from message tank.agentops.v1.Decision
+ */
+export type Decision = Message<"tank.agentops.v1.Decision"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string agent_id = 2;
+   */
+  agentId: string;
+
+  /**
+   * @generated from field: string team_id = 3;
+   */
+  teamId: string;
+
+  /**
+   * @generated from field: string run_id = 4;
+   */
+  runId: string;
+
+  /**
+   * @generated from field: string action = 5;
+   */
+  action: string;
+
+  /**
+   * @generated from field: string why = 6;
+   */
+  why: string;
+
+  /**
+   * 0..1, its own
+   *
+   * @generated from field: double confidence = 7;
+   */
+  confidence: number;
+
+  /**
+   * easy | hard | none
+   *
+   * @generated from field: string reversibility = 8;
+   */
+  reversibility: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp at = 9;
+   */
+  at?: Timestamp;
+
+  /**
+   * the decision, run or person that overturned it
+   *
+   * @generated from field: string overturned_by = 10;
+   */
+  overturnedBy: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp overturned_at = 11;
+   */
+  overturnedAt?: Timestamp;
+};
+
+/**
+ * Describes the message tank.agentops.v1.Decision.
+ * Use `create(DecisionSchema)` to create a new message.
+ */
+export const DecisionSchema: GenMessage<Decision> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 83);
+
+/**
+ * @generated from message tank.agentops.v1.ListDecisionsRequest
+ */
+export type ListDecisionsRequest = Message<"tank.agentops.v1.ListDecisionsRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+
+  /**
+   * @generated from field: string agent_id = 2;
+   */
+  agentId: string;
+
+  /**
+   * @generated from field: string team_id = 3;
+   */
+  teamId: string;
+
+  /**
+   * @generated from field: int32 limit = 4;
+   */
+  limit: number;
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListDecisionsRequest.
+ * Use `create(ListDecisionsRequestSchema)` to create a new message.
+ */
+export const ListDecisionsRequestSchema: GenMessage<ListDecisionsRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 84);
+
+/**
+ * @generated from message tank.agentops.v1.ListDecisionsResponse
+ */
+export type ListDecisionsResponse = Message<"tank.agentops.v1.ListDecisionsResponse"> & {
+  /**
+   * @generated from field: repeated tank.agentops.v1.Decision decisions = 1;
+   */
+  decisions: Decision[];
+};
+
+/**
+ * Describes the message tank.agentops.v1.ListDecisionsResponse.
+ * Use `create(ListDecisionsResponseSchema)` to create a new message.
+ */
+export const ListDecisionsResponseSchema: GenMessage<ListDecisionsResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 85);
+
+/**
+ * The living org: every team and agent as they are right now, what each team has
+ * learned, and what the overseer noticed (duplicated work, an idle team, a goal past
+ * its end, a solo agent ready for a team).
+ *
+ * @generated from message tank.agentops.v1.OrgTeam
+ */
+export type OrgTeam = Message<"tank.agentops.v1.OrgTeam"> & {
+  /**
+   * @generated from field: string team_id = 1;
+   */
+  teamId: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string goal = 3;
+   */
+  goal: string;
+
+  /**
+   * @generated from field: repeated string agent_ids = 4;
+   */
+  agentIds: string[];
+
+  /**
+   * titles of its Atlas pages and memory lines
+   *
+   * @generated from field: repeated string learned = 5;
+   */
+  learned: string[];
+
+  /**
+   * working | idle | paused | overdue
+   *
+   * @generated from field: string state = 6;
+   */
+  state: string;
+
+  /**
+   * @generated from field: int32 running_now = 7;
+   */
+  runningNow: number;
+};
+
+/**
+ * Describes the message tank.agentops.v1.OrgTeam.
+ * Use `create(OrgTeamSchema)` to create a new message.
+ */
+export const OrgTeamSchema: GenMessage<OrgTeam> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 86);
+
+/**
+ * @generated from message tank.agentops.v1.OrgNotice
+ */
+export type OrgNotice = Message<"tank.agentops.v1.OrgNotice"> & {
+  /**
+   * duplicate | idle | overdue | candidate | near_cap | nominate
+   *
+   * @generated from field: string kind = 1;
+   */
+  kind: string;
+
+  /**
+   * @generated from field: string text = 2;
+   */
+  text: string;
+
+  /**
+   * @generated from field: repeated string agent_ids = 3;
+   */
+  agentIds: string[];
+
+  /**
+   * @generated from field: repeated string team_ids = 4;
+   */
+  teamIds: string[];
+};
+
+/**
+ * Describes the message tank.agentops.v1.OrgNotice.
+ * Use `create(OrgNoticeSchema)` to create a new message.
+ */
+export const OrgNoticeSchema: GenMessage<OrgNotice> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 87);
+
+/**
+ * @generated from message tank.agentops.v1.GetOrgChartRequest
+ */
+export type GetOrgChartRequest = Message<"tank.agentops.v1.GetOrgChartRequest"> & {
+  /**
+   * @generated from field: string workspace_id = 1;
+   */
+  workspaceId: string;
+};
+
+/**
+ * Describes the message tank.agentops.v1.GetOrgChartRequest.
+ * Use `create(GetOrgChartRequestSchema)` to create a new message.
+ */
+export const GetOrgChartRequestSchema: GenMessage<GetOrgChartRequest> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 88);
+
+/**
+ * @generated from message tank.agentops.v1.GetOrgChartResponse
+ */
+export type GetOrgChartResponse = Message<"tank.agentops.v1.GetOrgChartResponse"> & {
+  /**
+   * @generated from field: repeated tank.agentops.v1.OrgTeam teams = 1;
+   */
+  teams: OrgTeam[];
+
+  /**
+   * @generated from field: repeated tank.agentops.v1.Agent agents = 2;
+   */
+  agents: Agent[];
+
+  /**
+   * @generated from field: repeated tank.agentops.v1.OrgNotice notices = 3;
+   */
+  notices: OrgNotice[];
+};
+
+/**
+ * Describes the message tank.agentops.v1.GetOrgChartResponse.
+ * Use `create(GetOrgChartResponseSchema)` to create a new message.
+ */
+export const GetOrgChartResponseSchema: GenMessage<GetOrgChartResponse> = /*@__PURE__*/
+  messageDesc(file_tank_agentops_v1_agentops, 89);
+
+/**
  * Where a member sits in the team.
  *
  * @generated from enum tank.agentops.v1.Seat
@@ -1501,6 +3516,133 @@ export enum Seat {
  */
 export const SeatSchema: GenEnum<Seat> = /*@__PURE__*/
   enumDesc(file_tank_agentops_v1_agentops, 0);
+
+/**
+ * How often something reads its channels and acts without being asked.
+ *
+ * @generated from enum tank.agentops.v1.Cadence
+ */
+export enum Cadence {
+  /**
+   * @generated from enum value: CADENCE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * about once a day per channel
+   *
+   * @generated from enum value: CADENCE_DAILY = 1;
+   */
+  DAILY = 1,
+
+  /**
+   * every few hours
+   *
+   * @generated from enum value: CADENCE_HOURS = 2;
+   */
+  HOURS = 2,
+
+  /**
+   * every half hour
+   *
+   * @generated from enum value: CADENCE_HALF_HOUR = 3;
+   */
+  HALF_HOUR = 3,
+}
+
+/**
+ * Describes the enum tank.agentops.v1.Cadence.
+ */
+export const CadenceSchema: GenEnum<Cadence> = /*@__PURE__*/
+  enumDesc(file_tank_agentops_v1_agentops, 1);
+
+/**
+ * @generated from enum tank.agentops.v1.AgentStatus
+ */
+export enum AgentStatus {
+  /**
+   * @generated from enum value: AGENT_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: AGENT_STATUS_IDLE = 1;
+   */
+  IDLE = 1,
+
+  /**
+   * a run is going
+   *
+   * @generated from enum value: AGENT_STATUS_ACTIVE = 2;
+   */
+  ACTIVE = 2,
+
+  /**
+   * stopped at a guardrail, a cap or a question
+   *
+   * @generated from enum value: AGENT_STATUS_BLOCKED = 3;
+   */
+  BLOCKED = 3,
+
+  /**
+   * waiting on another agent's hand-off
+   *
+   * @generated from enum value: AGENT_STATUS_WAITING = 4;
+   */
+  WAITING = 4,
+
+  /**
+   * @generated from enum value: AGENT_STATUS_TRAINING = 5;
+   */
+  TRAINING = 5,
+
+  /**
+   * @generated from enum value: AGENT_STATUS_OFF = 6;
+   */
+  OFF = 6,
+}
+
+/**
+ * Describes the enum tank.agentops.v1.AgentStatus.
+ */
+export const AgentStatusSchema: GenEnum<AgentStatus> = /*@__PURE__*/
+  enumDesc(file_tank_agentops_v1_agentops, 2);
+
+/**
+ * @generated from enum tank.agentops.v1.AmendmentStatus
+ */
+export enum AmendmentStatus {
+  /**
+   * @generated from enum value: AMENDMENT_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: AMENDMENT_STATUS_PROPOSED = 1;
+   */
+  PROPOSED = 1,
+
+  /**
+   * @generated from enum value: AMENDMENT_STATUS_ACCEPTED = 2;
+   */
+  ACCEPTED = 2,
+
+  /**
+   * @generated from enum value: AMENDMENT_STATUS_ROLLED_BACK = 3;
+   */
+  ROLLED_BACK = 3,
+
+  /**
+   * @generated from enum value: AMENDMENT_STATUS_DECLINED = 4;
+   */
+  DECLINED = 4,
+}
+
+/**
+ * Describes the enum tank.agentops.v1.AmendmentStatus.
+ */
+export const AmendmentStatusSchema: GenEnum<AmendmentStatus> = /*@__PURE__*/
+  enumDesc(file_tank_agentops_v1_agentops, 3);
 
 /**
  * @generated from service tank.agentops.v1.OpsService
@@ -1617,6 +3759,138 @@ export const OpsService: GenService<{
     methodKind: "unary";
     input: typeof PublishTemplateRequestSchema;
     output: typeof PublishTemplateResponseSchema;
+  },
+  /**
+   * Agents: the workspace's crew, each usable solo or on teams.
+   *
+   * @generated from rpc tank.agentops.v1.OpsService.ListAgents
+   */
+  listAgents: {
+    methodKind: "unary";
+    input: typeof ListAgentsRequestSchema;
+    output: typeof ListAgentsResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.CreateAgent
+   */
+  createAgent: {
+    methodKind: "unary";
+    input: typeof CreateAgentRequestSchema;
+    output: typeof CreateAgentResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.UpdateAgent
+   */
+  updateAgent: {
+    methodKind: "unary";
+    input: typeof UpdateAgentRequestSchema;
+    output: typeof UpdateAgentResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.DeleteAgent
+   */
+  deleteAgent: {
+    methodKind: "unary";
+    input: typeof DeleteAgentRequestSchema;
+    output: typeof DeleteAgentResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.AssignAgent
+   */
+  assignAgent: {
+    methodKind: "unary";
+    input: typeof AssignAgentRequestSchema;
+    output: typeof AssignAgentResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.UnassignAgent
+   */
+  unassignAgent: {
+    methodKind: "unary";
+    input: typeof UnassignAgentRequestSchema;
+    output: typeof UnassignAgentResponseSchema;
+  },
+  /**
+   * How agents get better, and the record of what they did.
+   *
+   * @generated from rpc tank.agentops.v1.OpsService.ListAmendments
+   */
+  listAmendments: {
+    methodKind: "unary";
+    input: typeof ListAmendmentsRequestSchema;
+    output: typeof ListAmendmentsResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.DecideAmendment
+   */
+  decideAmendment: {
+    methodKind: "unary";
+    input: typeof DecideAmendmentRequestSchema;
+    output: typeof DecideAmendmentResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.ListTrainingSessions
+   */
+  listTrainingSessions: {
+    methodKind: "unary";
+    input: typeof ListTrainingSessionsRequestSchema;
+    output: typeof ListTrainingSessionsResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.ListBenchmarks
+   */
+  listBenchmarks: {
+    methodKind: "unary";
+    input: typeof ListBenchmarksRequestSchema;
+    output: typeof ListBenchmarksResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.GetScoreboard
+   */
+  getScoreboard: {
+    methodKind: "unary";
+    input: typeof GetScoreboardRequestSchema;
+    output: typeof GetScoreboardResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.ListNegotiations
+   */
+  listNegotiations: {
+    methodKind: "unary";
+    input: typeof ListNegotiationsRequestSchema;
+    output: typeof ListNegotiationsResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.ListDisagreements
+   */
+  listDisagreements: {
+    methodKind: "unary";
+    input: typeof ListDisagreementsRequestSchema;
+    output: typeof ListDisagreementsResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.ResolveDisagreement
+   */
+  resolveDisagreement: {
+    methodKind: "unary";
+    input: typeof ResolveDisagreementRequestSchema;
+    output: typeof ResolveDisagreementResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.ListDecisions
+   */
+  listDecisions: {
+    methodKind: "unary";
+    input: typeof ListDecisionsRequestSchema;
+    output: typeof ListDecisionsResponseSchema;
+  },
+  /**
+   * @generated from rpc tank.agentops.v1.OpsService.GetOrgChart
+   */
+  getOrgChart: {
+    methodKind: "unary";
+    input: typeof GetOrgChartRequestSchema;
+    output: typeof GetOrgChartResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_tank_agentops_v1_agentops, 0);
