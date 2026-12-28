@@ -628,6 +628,7 @@ export function reduce(state, action) {
                 lastReadSeq: action.lastReadSeq,
                 mentionCount: 0,
                 muted: prev?.muted ?? false,
+                mute: prev?.mute ?? 0,
                 starred: prev?.starred ?? false,
                 // Reading a Tread changes where you read to, never how you read it or what you hear.
                 notifyPref: prev?.notifyPref ?? 0,

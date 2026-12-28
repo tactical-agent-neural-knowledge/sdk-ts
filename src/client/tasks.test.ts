@@ -472,7 +472,7 @@ describe("reading a Tread keeps its view", () => {
     s.dispatch({
       type: "readStates/upsert",
       readStates: [
-        create(ChannelReadStateSchema, { channelId: "c1", view: ChannelView.SIMPLE, notifyPref: 2 }),
+        create(ChannelReadStateSchema, { channelId: "c1", view: ChannelView.SIMPLE, notifyPref: 2, mute: 1 }),
       ],
     });
     s.dispatch({ type: "readStates/updated", channelId: "c1", lastReadSeq: 9n, userId: "" });
@@ -480,6 +480,7 @@ describe("reading a Tread keeps its view", () => {
     expect(rs?.lastReadSeq).toBe(9n);
     expect(rs?.view).toBe(ChannelView.SIMPLE);
     expect(rs?.notifyPref).toBe(2);
+    expect(rs?.mute).toBe(1);
   });
 });
 

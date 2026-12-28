@@ -219,6 +219,12 @@ export type ChannelReadState = Message<"tank.channel.v1.ChannelReadState"> & {
      * @generated from field: tank.channel.v1.ChannelView view = 8;
      */
     view: ChannelView;
+    /**
+     * muted is true exactly when this is MUTE_SCOPE_ALL.
+     *
+     * @generated from field: tank.channel.v1.MuteScope mute = 9;
+     */
+    mute: MuteScope;
 };
 /**
  * Describes the message tank.channel.v1.ChannelReadState.
@@ -859,6 +865,12 @@ export type SetChannelPreferenceRequest = Message<"tank.channel.v1.SetChannelPre
      * @generated from field: optional tank.channel.v1.ChannelView view = 5;
      */
     view?: ChannelView;
+    /**
+     * Wins over muted when both are set; muted = true is MUTE_SCOPE_ALL, false is UNSPECIFIED.
+     *
+     * @generated from field: optional tank.channel.v1.MuteScope mute = 6;
+     */
+    mute?: MuteScope;
 };
 /**
  * Describes the message tank.channel.v1.SetChannelPreferenceRequest.
@@ -972,6 +984,38 @@ export declare enum NotifyPref {
  * Describes the enum tank.channel.v1.NotifyPref.
  */
 export declare const NotifyPrefSchema: GenEnum<NotifyPref>;
+/**
+ * Whose messages stop notifying the caller in one channel. ALL is the old
+ * `muted`: it also silences @mentions and keeps the channel out of the badge.
+ * AGENTS and PEOPLE drop messages by who wrote them (an agent or bot, or a
+ * person) and still let an @mention of the caller through.
+ *
+ * @generated from enum tank.channel.v1.MuteScope
+ */
+export declare enum MuteScope {
+    /**
+     * not muted
+     *
+     * @generated from enum value: MUTE_SCOPE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: MUTE_SCOPE_AGENTS = 1;
+     */
+    AGENTS = 1,
+    /**
+     * @generated from enum value: MUTE_SCOPE_PEOPLE = 2;
+     */
+    PEOPLE = 2,
+    /**
+     * @generated from enum value: MUTE_SCOPE_ALL = 3;
+     */
+    ALL = 3
+}
+/**
+ * Describes the enum tank.channel.v1.MuteScope.
+ */
+export declare const MuteScopeSchema: GenEnum<MuteScope>;
 /**
  * @generated from service tank.channel.v1.ChannelService
  */
