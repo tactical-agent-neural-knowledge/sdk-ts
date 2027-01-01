@@ -5,6 +5,7 @@ import {
   RUN_TONE_MUI_COLOR,
   RUN_TONE_PAPER_COLOR,
   type RunTone,
+  runLabel,
   runStateLabel,
   runStatusLine,
   runStatusPhrase,
@@ -120,5 +121,34 @@ describe("runStatusLine", () => {
     expect(runStatusLine({ state: RunState.AWAITING_MERGE_APPROVAL })).toBe(
       "Ready to check. Waiting for your go to merge",
     );
+  });
+});
+
+describe("a run that stopped waiting for an answer", () => {
+  // The control plane ends a run approval_expired with Run.status "the agent's question went
+  // unanswered" when nobody answered its question; the card says "I stopped waiting for an
+  // answer to my question", and the strip and pill said the approval expired (Guide QA,
+  // qa-walk-note3-0340, 2027-01-01).
+  const question = { state: RunState.APPROVAL_EXPIRED, status: "the agent's question went unanswered" };
+
+  it("says it stopped waiting for an answer, not that an approval expired", () => {
+    expect(runStatusLine(question)).toBe("Stopped waiting for an answer to the agent's question");
+    expect(runLabel(question)).toBe("no answer in time");
+  });
+
+  it("keeps the approval words when it was a plan or a request that waited", () => {
+    for (const status of [
+      "plan not approved in time",
+      "the agent's request for approval went unanswered",
+      "",
+    ]) {
+      expect(runStatusLine({ state: RunState.APPROVAL_EXPIRED, status })).toBe("The approval expired");
+      expect(runLabel({ state: RunState.APPROVAL_EXPIRED, status })).toBe("no yes in time");
+    }
+  });
+
+  it("gives every other run its state's label", () => {
+    expect(runLabel({ state: RunState.AWAITING_ANSWER, status: "question" })).toBe("waiting for you");
+    expect(runLabel({ state: RunState.DONE })).toBe("done");
   });
 });

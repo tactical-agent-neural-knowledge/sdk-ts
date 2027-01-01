@@ -68,6 +68,18 @@ export function runStateLabel(state: RunState): string {
   return RUN_STATE_LABEL[state] ?? "unknown";
 }
 
+// approval_expired also ends a run whose question nobody answered, with Run.status "the
+// agent's question went unanswered" (agent-control cards.ExpiredQuestion). No plan waited
+// there, so "no yes in time" contradicted the card's "I stopped waiting for an answer".
+function expiredOnQuestion(run: Pick<Run, "state"> & { status?: string }): boolean {
+  return run.state === RunState.APPROVAL_EXPIRED && /\bquestion\b/i.test(run.status ?? "");
+}
+
+/** `runStateLabel`, with an expired question said as one rather than as an approval. */
+export function runLabel(run: Pick<Run, "state"> & { status?: string }): string {
+  return expiredOnQuestion(run) ? "no answer in time" : runStateLabel(run.state);
+}
+
 /** MUI palette key per tone (`secondary` = Cybernetic Purple, `warning` = Industrial Amber). */
 export const RUN_TONE_MUI_COLOR: Record<RunTone, "secondary" | "warning" | "success" | "error" | "default"> =
   {
@@ -137,5 +149,6 @@ export function runStatusPhrase(state: RunState): string {
 export function runStatusLine(run: Pick<Run, "state"> & { status?: string }): string {
   const status = run.status?.trim();
   if (run.state === RunState.QUEUED && status) return status;
+  if (expiredOnQuestion(run)) return "Stopped waiting for an answer to the agent's question";
   return runStatusPhrase(run.state);
 }

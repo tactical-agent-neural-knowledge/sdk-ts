@@ -69,6 +69,7 @@ export {
   RUN_TONE_MUI_COLOR,
   RUN_TONE_PAPER_COLOR,
   type RunTone,
+  runLabel,
   runStateLabel,
   runStatusLine,
   runStatusPhrase,
