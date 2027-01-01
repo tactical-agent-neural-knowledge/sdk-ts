@@ -10,6 +10,10 @@ export declare function runTone(state: RunState): RunTone;
 export declare function isTerminalRunState(state: RunState): boolean;
 /** Plain label for a run state ("ready to check", "checking it live", …). */
 export declare function runStateLabel(state: RunState): string;
+/** `runStateLabel`, with an expired question said as one rather than as an approval. */
+export declare function runLabel(run: Pick<Run, "state"> & {
+    status?: string;
+}): string;
 /** MUI palette key per tone (`secondary` = Cybernetic Purple, `warning` = Industrial Amber). */
 export declare const RUN_TONE_MUI_COLOR: Record<RunTone, "secondary" | "warning" | "success" | "error" | "default">;
 /** react-native-paper `MD3Colors` slot per tone (`secondary` = purple, `tertiary` = amber); `cancelled` uses the outline. */
