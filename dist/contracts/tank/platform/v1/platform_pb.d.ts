@@ -3637,6 +3637,311 @@ export type GetBenchmarksResponse = Message<"tank.platform.v1.GetBenchmarksRespo
  */
 export declare const GetBenchmarksResponseSchema: GenMessage<GetBenchmarksResponse>;
 /**
+ * Head-to-head benchmarks (Robby, 2027-01-01): every night a small, a medium and a large task,
+ * picked at random and different each night, are solved separately by Neural, a neural-router,
+ * @tank and Claude Opus 5.5, and each answer is graded against the task's reference. The
+ * console shows correctness, cost, time to output and tokens side by side; @tank and the
+ * neural-router also say which source did what, with its tokens and cost.
+ *
+ * @generated from message tank.platform.v1.HeadToHeadEntry
+ */
+export type HeadToHeadEntry = Message<"tank.platform.v1.HeadToHeadEntry"> & {
+    /**
+     * "neural", "neural-router", "tank" or "claude-opus-5-5"
+     *
+     * @generated from field: string contestant = 1;
+     */
+    contestant: string;
+    /**
+     * 0..1, the grader's
+     *
+     * @generated from field: double score = 2;
+     */
+    score: number;
+    /**
+     * score at or above the pass mark
+     *
+     * @generated from field: bool correct = 3;
+     */
+    correct: boolean;
+    /**
+     * the grader's one line
+     *
+     * @generated from field: string verdict = 4;
+     */
+    verdict: string;
+    /**
+     * ask to last token
+     *
+     * @generated from field: int64 duration_ms = 5;
+     */
+    durationMs: bigint;
+    /**
+     * @generated from field: int64 input_tokens = 6;
+     */
+    inputTokens: bigint;
+    /**
+     * @generated from field: int64 output_tokens = 7;
+     */
+    outputTokens: bigint;
+    /**
+     * TANK's raw cost, before markup
+     *
+     * @generated from field: double cost_usd = 8;
+     */
+    costUsd: number;
+    /**
+     * @tank and neural-router: what was used for what
+     *
+     * @generated from field: repeated tank.platform.v1.BenchmarkSource sources = 9;
+     */
+    sources: BenchmarkSource[];
+    /**
+     * the start of the answer, at most 2,000 characters
+     *
+     * @generated from field: string answer = 10;
+     */
+    answer: string;
+    /**
+     * set when the contestant gave no answer
+     *
+     * @generated from field: string error = 11;
+     */
+    error: string;
+};
+/**
+ * Describes the message tank.platform.v1.HeadToHeadEntry.
+ * Use `create(HeadToHeadEntrySchema)` to create a new message.
+ */
+export declare const HeadToHeadEntrySchema: GenMessage<HeadToHeadEntry>;
+/**
+ * @generated from message tank.platform.v1.HeadToHeadTask
+ */
+export type HeadToHeadTask = Message<"tank.platform.v1.HeadToHeadTask"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * "small", "medium" or "large"
+     *
+     * @generated from field: string size = 2;
+     */
+    size: string;
+    /**
+     * the task's family: "calculation", "lookup", "code", ...
+     *
+     * @generated from field: string kind = 3;
+     */
+    kind: string;
+    /**
+     * @generated from field: string title = 4;
+     */
+    title: string;
+    /**
+     * @generated from field: string prompt = 5;
+     */
+    prompt: string;
+    /**
+     * one per contestant, in the run's contestant order
+     *
+     * @generated from field: repeated tank.platform.v1.HeadToHeadEntry entries = 6;
+     */
+    entries: HeadToHeadEntry[];
+};
+/**
+ * Describes the message tank.platform.v1.HeadToHeadTask.
+ * Use `create(HeadToHeadTaskSchema)` to create a new message.
+ */
+export declare const HeadToHeadTaskSchema: GenMessage<HeadToHeadTask>;
+/**
+ * HeadToHeadTotal is one contestant over a run, or over the runs a list covers.
+ *
+ * @generated from message tank.platform.v1.HeadToHeadTotal
+ */
+export type HeadToHeadTotal = Message<"tank.platform.v1.HeadToHeadTotal"> & {
+    /**
+     * @generated from field: string contestant = 1;
+     */
+    contestant: string;
+    /**
+     * @generated from field: int32 tasks = 2;
+     */
+    tasks: number;
+    /**
+     * @generated from field: int32 correct = 3;
+     */
+    correct: number;
+    /**
+     * @generated from field: double mean_score = 4;
+     */
+    meanScore: number;
+    /**
+     * summed over the tasks
+     *
+     * @generated from field: int64 duration_ms = 5;
+     */
+    durationMs: bigint;
+    /**
+     * @generated from field: int64 input_tokens = 6;
+     */
+    inputTokens: bigint;
+    /**
+     * @generated from field: int64 output_tokens = 7;
+     */
+    outputTokens: bigint;
+    /**
+     * @generated from field: double cost_usd = 8;
+     */
+    costUsd: number;
+};
+/**
+ * Describes the message tank.platform.v1.HeadToHeadTotal.
+ * Use `create(HeadToHeadTotalSchema)` to create a new message.
+ */
+export declare const HeadToHeadTotalSchema: GenMessage<HeadToHeadTotal>;
+/**
+ * @generated from message tank.platform.v1.HeadToHeadRun
+ */
+export type HeadToHeadRun = Message<"tank.platform.v1.HeadToHeadRun"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+    /**
+     * @generated from field: google.protobuf.Timestamp started_at = 2;
+     */
+    startedAt?: Timestamp;
+    /**
+     * unset while running
+     *
+     * @generated from field: google.protobuf.Timestamp finished_at = 3;
+     */
+    finishedAt?: Timestamp;
+    /**
+     * "queued", "running", "done" or "failed"
+     *
+     * @generated from field: string state = 4;
+     */
+    state: string;
+    /**
+     * "nightly" or "manual"
+     *
+     * @generated from field: string trigger = 5;
+     */
+    trigger: string;
+    /**
+     * @generated from field: string error = 6;
+     */
+    error: string;
+    /**
+     * @generated from field: repeated string contestants = 7;
+     */
+    contestants: string[];
+    /**
+     * only in GetHeadToHeadRun
+     *
+     * @generated from field: repeated tank.platform.v1.HeadToHeadTask tasks = 8;
+     */
+    tasks: HeadToHeadTask[];
+    /**
+     * @generated from field: repeated tank.platform.v1.HeadToHeadTotal totals = 9;
+     */
+    totals: HeadToHeadTotal[];
+};
+/**
+ * Describes the message tank.platform.v1.HeadToHeadRun.
+ * Use `create(HeadToHeadRunSchema)` to create a new message.
+ */
+export declare const HeadToHeadRunSchema: GenMessage<HeadToHeadRun>;
+/**
+ * @generated from message tank.platform.v1.ListHeadToHeadRunsRequest
+ */
+export type ListHeadToHeadRunsRequest = Message<"tank.platform.v1.ListHeadToHeadRunsRequest"> & {
+    /**
+     * @generated from field: int32 limit = 1;
+     */
+    limit: number;
+};
+/**
+ * Describes the message tank.platform.v1.ListHeadToHeadRunsRequest.
+ * Use `create(ListHeadToHeadRunsRequestSchema)` to create a new message.
+ */
+export declare const ListHeadToHeadRunsRequestSchema: GenMessage<ListHeadToHeadRunsRequest>;
+/**
+ * @generated from message tank.platform.v1.ListHeadToHeadRunsResponse
+ */
+export type ListHeadToHeadRunsResponse = Message<"tank.platform.v1.ListHeadToHeadRunsResponse"> & {
+    /**
+     * newest first
+     *
+     * @generated from field: repeated tank.platform.v1.HeadToHeadRun runs = 1;
+     */
+    runs: HeadToHeadRun[];
+    /**
+     * every finished run listed, per contestant
+     *
+     * @generated from field: repeated tank.platform.v1.HeadToHeadTotal totals = 2;
+     */
+    totals: HeadToHeadTotal[];
+};
+/**
+ * Describes the message tank.platform.v1.ListHeadToHeadRunsResponse.
+ * Use `create(ListHeadToHeadRunsResponseSchema)` to create a new message.
+ */
+export declare const ListHeadToHeadRunsResponseSchema: GenMessage<ListHeadToHeadRunsResponse>;
+/**
+ * @generated from message tank.platform.v1.GetHeadToHeadRunRequest
+ */
+export type GetHeadToHeadRunRequest = Message<"tank.platform.v1.GetHeadToHeadRunRequest"> & {
+    /**
+     * @generated from field: string id = 1;
+     */
+    id: string;
+};
+/**
+ * Describes the message tank.platform.v1.GetHeadToHeadRunRequest.
+ * Use `create(GetHeadToHeadRunRequestSchema)` to create a new message.
+ */
+export declare const GetHeadToHeadRunRequestSchema: GenMessage<GetHeadToHeadRunRequest>;
+/**
+ * @generated from message tank.platform.v1.GetHeadToHeadRunResponse
+ */
+export type GetHeadToHeadRunResponse = Message<"tank.platform.v1.GetHeadToHeadRunResponse"> & {
+    /**
+     * @generated from field: tank.platform.v1.HeadToHeadRun run = 1;
+     */
+    run?: HeadToHeadRun;
+};
+/**
+ * Describes the message tank.platform.v1.GetHeadToHeadRunResponse.
+ * Use `create(GetHeadToHeadRunResponseSchema)` to create a new message.
+ */
+export declare const GetHeadToHeadRunResponseSchema: GenMessage<GetHeadToHeadRunResponse>;
+/**
+ * @generated from message tank.platform.v1.StartHeadToHeadRunRequest
+ */
+export type StartHeadToHeadRunRequest = Message<"tank.platform.v1.StartHeadToHeadRunRequest"> & {};
+/**
+ * Describes the message tank.platform.v1.StartHeadToHeadRunRequest.
+ * Use `create(StartHeadToHeadRunRequestSchema)` to create a new message.
+ */
+export declare const StartHeadToHeadRunRequestSchema: GenMessage<StartHeadToHeadRunRequest>;
+/**
+ * @generated from message tank.platform.v1.StartHeadToHeadRunResponse
+ */
+export type StartHeadToHeadRunResponse = Message<"tank.platform.v1.StartHeadToHeadRunResponse"> & {
+    /**
+     * @generated from field: tank.platform.v1.HeadToHeadRun run = 1;
+     */
+    run?: HeadToHeadRun;
+};
+/**
+ * Describes the message tank.platform.v1.StartHeadToHeadRunResponse.
+ * Use `create(StartHeadToHeadRunResponseSchema)` to create a new message.
+ */
+export declare const StartHeadToHeadRunResponseSchema: GenMessage<StartHeadToHeadRunResponse>;
+/**
  * Workspace performance (Robby, 2026-12-03): what every workspace's agents and people
  * did today, in the last 7 days and in the last 30 days. Every figure is the server's;
  * the console draws what it is handed and formats durations, nothing more.
@@ -5029,6 +5334,30 @@ export declare const PlatformService: GenService<{
         methodKind: "unary";
         input: typeof GetBenchmarksRequestSchema;
         output: typeof GetBenchmarksResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.platform.v1.PlatformService.ListHeadToHeadRuns
+     */
+    listHeadToHeadRuns: {
+        methodKind: "unary";
+        input: typeof ListHeadToHeadRunsRequestSchema;
+        output: typeof ListHeadToHeadRunsResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.platform.v1.PlatformService.GetHeadToHeadRun
+     */
+    getHeadToHeadRun: {
+        methodKind: "unary";
+        input: typeof GetHeadToHeadRunRequestSchema;
+        output: typeof GetHeadToHeadRunResponseSchema;
+    };
+    /**
+     * @generated from rpc tank.platform.v1.PlatformService.StartHeadToHeadRun
+     */
+    startHeadToHeadRun: {
+        methodKind: "unary";
+        input: typeof StartHeadToHeadRunRequestSchema;
+        output: typeof StartHeadToHeadRunResponseSchema;
     };
     /**
      * @generated from rpc tank.platform.v1.PlatformService.GetWorkspacePerformance
