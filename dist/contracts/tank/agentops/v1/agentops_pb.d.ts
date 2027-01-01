@@ -1,5 +1,6 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv1";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import type { RouterConfig } from "../../agent/v1/agent_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file tank/agentops/v1/agentops.proto.
@@ -1600,6 +1601,13 @@ export type Agent = Message<"tank.agentops.v1.Agent"> & {
      * @generated from field: google.protobuf.Timestamp updated_at = 26;
      */
     updatedAt?: Timestamp;
+    /**
+     * Set, this agent is a neural-router (tank.agent.v1.AGENT_KIND_ROUTER): it answers from the
+     * cheapest tier that can, and sends only the rest to a frontier model.
+     *
+     * @generated from field: tank.agent.v1.RouterConfig router = 27;
+     */
+    router?: RouterConfig;
 };
 /**
  * Describes the message tank.agentops.v1.Agent.
@@ -2380,6 +2388,151 @@ export type GetScoreboardResponse = Message<"tank.agentops.v1.GetScoreboardRespo
  * Use `create(GetScoreboardResponseSchema)` to create a new message.
  */
 export declare const GetScoreboardResponseSchema: GenMessage<GetScoreboardResponse>;
+/**
+ * @generated from message tank.agentops.v1.GetRouterSavingsRequest
+ */
+export type GetRouterSavingsRequest = Message<"tank.agentops.v1.GetRouterSavingsRequest"> & {
+    /**
+     * @generated from field: string workspace_id = 1;
+     */
+    workspaceId: string;
+    /**
+     * @generated from field: string agent_id = 2;
+     */
+    agentId: string;
+    /**
+     * 0 = 30
+     *
+     * @generated from field: int32 days = 3;
+     */
+    days: number;
+};
+/**
+ * Describes the message tank.agentops.v1.GetRouterSavingsRequest.
+ * Use `create(GetRouterSavingsRequestSchema)` to create a new message.
+ */
+export declare const GetRouterSavingsRequestSchema: GenMessage<GetRouterSavingsRequest>;
+/**
+ * One tier's share of a router agent's asks.
+ *
+ * @generated from message tank.agentops.v1.RouterTierUse
+ */
+export type RouterTierUse = Message<"tank.agentops.v1.RouterTierUse"> & {
+    /**
+     * tool | cache | neural | frontier
+     *
+     * @generated from field: string tier = 1;
+     */
+    tier: string;
+    /**
+     * @generated from field: int32 asks = 2;
+     */
+    asks: number;
+    /**
+     * Neural's for the cheap tiers; a frontier tier's are its runs'
+     *
+     * @generated from field: int64 input_tokens = 3;
+     */
+    inputTokens: bigint;
+    /**
+     * @generated from field: int64 output_tokens = 4;
+     */
+    outputTokens: bigint;
+    /**
+     * the asker said it was right
+     *
+     * @generated from field: int32 accepted = 5;
+     */
+    accepted: number;
+    /**
+     * the asker said it was wrong
+     *
+     * @generated from field: int32 corrected = 6;
+     */
+    corrected: number;
+};
+/**
+ * Describes the message tank.agentops.v1.RouterTierUse.
+ * Use `create(RouterTierUseSchema)` to create a new message.
+ */
+export declare const RouterTierUseSchema: GenMessage<RouterTierUse>;
+/**
+ * @generated from message tank.agentops.v1.RouterSavings
+ */
+export type RouterSavings = Message<"tank.agentops.v1.RouterSavings"> & {
+    /**
+     * @generated from field: string agent_id = 1;
+     */
+    agentId: string;
+    /**
+     * @generated from field: int32 days = 2;
+     */
+    days: number;
+    /**
+     * @generated from field: int32 asks = 3;
+     */
+    asks: number;
+    /**
+     * @generated from field: repeated tank.agentops.v1.RouterTierUse tiers = 4;
+     */
+    tiers: RouterTierUse[];
+    /**
+     * Frontier tokens this agent spent, per ask it took.
+     *
+     * @generated from field: double frontier_tokens_per_ask = 5;
+     */
+    frontierTokensPerAsk: number;
+    /**
+     * The workspace's other agents (@tank and the crew): frontier tokens per run, over the same
+     * days, and how many runs that averages. 0 runs means there is no baseline yet.
+     *
+     * @generated from field: double baseline_tokens_per_ask = 6;
+     */
+    baselineTokensPerAsk: number;
+    /**
+     * @generated from field: int32 baseline_runs = 7;
+     */
+    baselineRuns: number;
+    /**
+     * 1 - frontier_tokens_per_ask / baseline_tokens_per_ask, 0 with no baseline.
+     *
+     * @generated from field: double saved_share = 8;
+     */
+    savedShare: number;
+    /**
+     * @generated from field: double cache_hit_rate = 9;
+     */
+    cacheHitRate: number;
+    /**
+     * Neural's agreement with the frontier answers it shadowed, 0..1, and over how many.
+     *
+     * @generated from field: double shadow_agreement = 10;
+     */
+    shadowAgreement: number;
+    /**
+     * @generated from field: int32 shadow_scored = 11;
+     */
+    shadowScored: number;
+};
+/**
+ * Describes the message tank.agentops.v1.RouterSavings.
+ * Use `create(RouterSavingsSchema)` to create a new message.
+ */
+export declare const RouterSavingsSchema: GenMessage<RouterSavings>;
+/**
+ * @generated from message tank.agentops.v1.GetRouterSavingsResponse
+ */
+export type GetRouterSavingsResponse = Message<"tank.agentops.v1.GetRouterSavingsResponse"> & {
+    /**
+     * @generated from field: tank.agentops.v1.RouterSavings savings = 1;
+     */
+    savings?: RouterSavings;
+};
+/**
+ * Describes the message tank.agentops.v1.GetRouterSavingsResponse.
+ * Use `create(GetRouterSavingsResponseSchema)` to create a new message.
+ */
+export declare const GetRouterSavingsResponseSchema: GenMessage<GetRouterSavingsResponse>;
 /**
  * Who took incoming team work and why: agents bid on their record and load.
  *
@@ -3224,6 +3377,17 @@ export declare const OpsService: GenService<{
         methodKind: "unary";
         input: typeof GetScoreboardRequestSchema;
         output: typeof GetScoreboardResponseSchema;
+    };
+    /**
+     * A neural-router agent's savings: frontier tokens per ask against the workspace's other
+     * agents, the cache hit rate, the tier mix and Neural's shadow agreement. Owners and admins.
+     *
+     * @generated from rpc tank.agentops.v1.OpsService.GetRouterSavings
+     */
+    getRouterSavings: {
+        methodKind: "unary";
+        input: typeof GetRouterSavingsRequestSchema;
+        output: typeof GetRouterSavingsResponseSchema;
     };
     /**
      * @generated from rpc tank.agentops.v1.OpsService.ListNegotiations
