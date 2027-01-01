@@ -4262,6 +4262,24 @@ export type RadarRow = Message<"tank.platform.v1.RadarRow"> & {
      * @generated from field: double neural_gpu_share_usd = 38;
      */
     neuralGpuShareUsd: number;
+    /**
+     * questions neural-router agents took (agent.router_calls)
+     *
+     * @generated from field: int32 router_asks = 39;
+     */
+    routerAsks: number;
+    /**
+     * of those, the ones escalated to a frontier model
+     *
+     * @generated from field: int32 router_frontier_asks = 40;
+     */
+    routerFrontierAsks: number;
+    /**
+     * the frontier tokens of those escalations' runs
+     *
+     * @generated from field: int64 router_frontier_tokens = 41;
+     */
+    routerFrontierTokens: bigint;
 };
 /**
  * Describes the message tank.platform.v1.RadarRow.
