@@ -11,3 +11,6 @@ refreshed 2026-12-28 · 8905dabc3a21
 
 ## Verified
 - `pnpm typecheck`: exit 0 with the vendored tree at `07adb0b53a01`.
+
+## Learned in runs
+- scripts/sync-contracts.sh writes the src/contracts/*.ts barrels unsorted and the formatter then sorts their exports, so dist must be rebuilt (rm -rf dist && npx tsc -p tsconfig.build.json) after formatting or the "dist is current" check fails. (learned 2027-01-01, run 397500056223593277)
