@@ -3479,6 +3479,60 @@ export type BenchmarkMethod = Message<"tank.platform.v1.BenchmarkMethod"> & {
  */
 export declare const BenchmarkMethodSchema: GenMessage<BenchmarkMethod>;
 /**
+ * BenchmarkSource is one source an agent with several of them drew on over the range
+ * (@tank and neural-router, 2027-01-01: "what was used for what and how many tokens and the
+ * cost from each"): a model, or one of a neural-router's tiers (tool, cache, neural, frontier).
+ *
+ * @generated from message tank.platform.v1.BenchmarkSource
+ */
+export type BenchmarkSource = Message<"tank.platform.v1.BenchmarkSource"> & {
+    /**
+     * "tank" or "neural-router"
+     *
+     * @generated from field: string agent = 1;
+     */
+    agent: string;
+    /**
+     * the model, or "tool" / "cache" for a tier with none
+     *
+     * @generated from field: string source = 2;
+     */
+    source: string;
+    /**
+     * @tank: the run's mode ("task", "plan", "verify", ...); neural-router: tier and project type ("neural · database")
+     *
+     * @generated from field: string used_for = 3;
+     */
+    usedFor: string;
+    /**
+     * runs for a model, asks for a tier
+     *
+     * @generated from field: int64 calls = 4;
+     */
+    calls: bigint;
+    /**
+     * cache reads and writes included
+     *
+     * @generated from field: int64 input_tokens = 5;
+     */
+    inputTokens: bigint;
+    /**
+     * @generated from field: int64 output_tokens = 6;
+     */
+    outputTokens: bigint;
+    /**
+     * TANK's raw cost, before markup
+     *
+     * @generated from field: double cost_usd = 7;
+     */
+    costUsd: number;
+};
+/**
+ * Describes the message tank.platform.v1.BenchmarkSource.
+ * Use `create(BenchmarkSourceSchema)` to create a new message.
+ */
+export declare const BenchmarkSourceSchema: GenMessage<BenchmarkSource>;
+/**
  * @generated from message tank.platform.v1.GetBenchmarksResponse
  */
 export type GetBenchmarksResponse = Message<"tank.platform.v1.GetBenchmarksResponse"> & {
@@ -3570,6 +3624,12 @@ export type GetBenchmarksResponse = Message<"tank.platform.v1.GetBenchmarksRespo
      * @generated from field: repeated string charged_months = 18;
      */
     chargedMonths: string[];
+    /**
+     * most cost first
+     *
+     * @generated from field: repeated tank.platform.v1.BenchmarkSource sources = 19;
+     */
+    sources: BenchmarkSource[];
 };
 /**
  * Describes the message tank.platform.v1.GetBenchmarksResponse.
