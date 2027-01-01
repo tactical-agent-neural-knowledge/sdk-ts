@@ -391,7 +391,8 @@ export type RunContext = Message<"tank.agentctl.v1.RunContext"> & {
     treadPlan?: TreadPlan;
     /**
      * How the run was started: "" (a summon), recon, neural, remediation, continue,
-     * verify, crew, or ops (an Ops team member at work).
+     * verify, crew, ops (an Ops team member at work), or router (a neural-router agent's ask
+     * that its cheaper tiers escalated: a lean preamble and its project type's tools only).
      *
      * @generated from field: string mode = 33;
      */
@@ -514,6 +515,13 @@ export type RunContext = Message<"tank.agentctl.v1.RunContext"> & {
      * @generated from field: string acceptance_first = 48;
      */
     acceptanceFirst: string;
+    /**
+     * A router run's project type: code | search | database | calculator | general; "" for
+     * every other run.
+     *
+     * @generated from field: string router_project = 49;
+     */
+    routerProject: string;
 };
 /**
  * Describes the message tank.agentctl.v1.RunContext.

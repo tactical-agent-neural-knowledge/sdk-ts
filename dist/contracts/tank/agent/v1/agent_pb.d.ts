@@ -73,12 +73,50 @@ export type Agent = Message<"tank.agent.v1.Agent"> & {
      * @generated from field: string min_plan = 11;
      */
     minPlan: string;
+    /**
+     * How a neural-router agent (AGENT_KIND_ROUTER) routes its asks; unset for every other kind.
+     *
+     * @generated from field: tank.agent.v1.RouterConfig router = 12;
+     */
+    router?: RouterConfig;
 };
 /**
  * Describes the message tank.agent.v1.Agent.
  * Use `create(AgentSchema)` to create a new message.
  */
 export declare const AgentSchema: GenMessage<Agent>;
+/**
+ * What a neural-router agent works on, and how eagerly it leaves the frontier model. Each ask
+ * goes to the cheapest tier that can answer it: a deterministic tool, a cached answer, TANK's
+ * Neural model, and a frontier model only for what those cannot answer.
+ *
+ * @generated from message tank.agent.v1.RouterConfig
+ */
+export type RouterConfig = Message<"tank.agent.v1.RouterConfig"> & {
+    /**
+     * @generated from field: tank.agent.v1.RouterProjectType project_type = 1;
+     */
+    projectType: RouterProjectType;
+    /**
+     * 0..1: the least confidence a Neural answer needs to be posted without escalating.
+     * 0 means the default (0.7).
+     *
+     * @generated from field: double escalate_below = 2;
+     */
+    escalateBelow: number;
+    /**
+     * How long a cached answer is served, in seconds. 0 means the default (one day); negative
+     * turns the answer cache off.
+     *
+     * @generated from field: int32 cache_ttl_seconds = 3;
+     */
+    cacheTtlSeconds: number;
+};
+/**
+ * Describes the message tank.agent.v1.RouterConfig.
+ * Use `create(RouterConfigSchema)` to create a new message.
+ */
+export declare const RouterConfigSchema: GenMessage<RouterConfig>;
 /**
  * @generated from message tank.agent.v1.Run
  */
@@ -3618,6 +3656,41 @@ export declare enum RunState {
  */
 export declare const RunStateSchema: GenEnum<RunState>;
 /**
+ * @generated from enum tank.agent.v1.RouterProjectType
+ */
+export declare enum RouterProjectType {
+    /**
+     * general: no deterministic tier, Neural then frontier
+     *
+     * @generated from enum value: ROUTER_PROJECT_TYPE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * @generated from enum value: ROUTER_PROJECT_TYPE_CODE = 1;
+     */
+    CODE = 1,
+    /**
+     * @generated from enum value: ROUTER_PROJECT_TYPE_SEARCH = 2;
+     */
+    SEARCH = 2,
+    /**
+     * @generated from enum value: ROUTER_PROJECT_TYPE_DATABASE = 3;
+     */
+    DATABASE = 3,
+    /**
+     * @generated from enum value: ROUTER_PROJECT_TYPE_CALCULATOR = 4;
+     */
+    CALCULATOR = 4,
+    /**
+     * @generated from enum value: ROUTER_PROJECT_TYPE_GENERAL = 5;
+     */
+    GENERAL = 5
+}
+/**
+ * Describes the enum tank.agent.v1.RouterProjectType.
+ */
+export declare const RouterProjectTypeSchema: GenEnum<RouterProjectType>;
+/**
  * What an agent principal is. @neural is the agent of kind AGENT_KIND_NEURAL: it resolves to
  * that principal in any Tread of a workspace that has it, whatever the workspace's Crew or
  * Ops handles are. It is the same on web, desktop and mobile: it appears in the mention
@@ -3651,7 +3724,14 @@ export declare enum AgentKind {
      *
      * @generated from enum value: AGENT_KIND_NEURAL = 3;
      */
-    NEURAL = 3
+    NEURAL = 3,
+    /**
+     * A neural-router agent: opt-in, routes each ask to the cheapest tier that answers it
+     * (Agent.router). The workspace agent never routes this way.
+     *
+     * @generated from enum value: AGENT_KIND_ROUTER = 4;
+     */
+    ROUTER = 4
 }
 /**
  * Describes the enum tank.agent.v1.AgentKind.
