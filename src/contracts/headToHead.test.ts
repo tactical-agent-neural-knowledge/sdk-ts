@@ -29,8 +29,8 @@ describe("a nightly head-to-head run", () => {
     });
     const got = fromBinary(HeadToHeadRunSchema, toBinary(HeadToHeadRunSchema, sent));
     expect(got.contestants).toEqual(["neural", "neural-router", "tank", "claude-opus-5-5"]);
-    expect(got.tasks[0].entries[0].sources[0].usedFor).toBe("tool · calculator");
-    expect(got.totals[0].correct).toBe(3);
+    expect(got.tasks[0]?.entries[0]?.sources[0]?.usedFor).toBe("tool · calculator");
+    expect(got.totals[0]?.correct).toBe(3);
   });
 
   it("is listed, read and started through PlatformService", () => {
