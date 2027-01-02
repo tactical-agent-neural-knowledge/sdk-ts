@@ -3708,6 +3708,12 @@ export type HeadToHeadEntry = Message<"tank.platform.v1.HeadToHeadEntry"> & {
      * @generated from field: string error = 11;
      */
     error: string;
+    /**
+     * the real @tank run behind the entry; empty for one-call contestants
+     *
+     * @generated from field: string run_id = 12;
+     */
+    runId: string;
 };
 /**
  * Describes the message tank.platform.v1.HeadToHeadEntry.
