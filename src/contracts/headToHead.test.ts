@@ -22,6 +22,7 @@ describe("a nightly head-to-head run", () => {
               inputTokens: 0n,
               sources: [{ agent: "neural-router", source: "tool", usedFor: "tool · calculator", calls: 1n }],
             },
+            { contestant: "tank", score: 1, correct: true, runId: "397562142424352974" },
           ],
         },
       ],
@@ -31,6 +32,8 @@ describe("a nightly head-to-head run", () => {
     expect(got.contestants).toEqual(["neural", "neural-router", "tank", "claude-opus-5-5"]);
     expect(got.tasks[0]?.entries[0]?.sources[0]?.usedFor).toBe("tool · calculator");
     expect(got.totals[0]?.correct).toBe(3);
+    expect(got.tasks[0]?.entries[1]?.runId).toBe("397562142424352974");
+    expect(got.tasks[0]?.entries[0]?.runId).toBe("");
   });
 
   it("is listed, read and started through PlatformService", () => {
